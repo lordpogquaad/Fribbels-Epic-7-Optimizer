@@ -930,7 +930,7 @@
               "name": "profile",
               "type": "string",
               "short": null,
-              "default": "auto",
+              "default": null,
               "multiple": false,
               "inHeader": true,
               "inCode": true
@@ -939,7 +939,7 @@
               "name": "program",
               "type": "string",
               "short": null,
-              "default": "orphan",
+              "default": null,
               "multiple": false,
               "inHeader": true,
               "inCode": true
@@ -1087,7 +1087,7 @@
               "name": "profile",
               "type": "string",
               "short": null,
-              "default": "auto",
+              "default": null,
               "multiple": false,
               "inHeader": true,
               "inCode": true
@@ -1096,7 +1096,7 @@
               "name": "program",
               "type": "string",
               "short": null,
-              "default": "orphan",
+              "default": null,
               "multiple": false,
               "inHeader": true,
               "inCode": true
@@ -1245,7 +1245,7 @@
               "name": "profile",
               "type": "string",
               "short": null,
-              "default": "auto",
+              "default": null,
               "multiple": false,
               "inHeader": true,
               "inCode": true
@@ -1254,7 +1254,7 @@
               "name": "program",
               "type": "string",
               "short": null,
-              "default": "orphan",
+              "default": null,
               "multiple": false,
               "inHeader": true,
               "inCode": true

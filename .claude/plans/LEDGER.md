@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-11-28
 
+- `[Repo]` **Found, filed as R64: the Poge7optimizer VS Code profile's `maven.executable.path` names `apache-maven-3.10.0`, but only `apache-maven-3.10.2` is in `1. App/3. Backend/2. Apache Maven/`.** Read from the config repo's `vscode-profiles.mirror.json` during its machine-tools audit (`/audit-fix --improve` over `tools/tools/`, 2026-11-28); the 2026-11-25 Maven update moved the folder and the profile key was not in that change. Nothing changed here.
 - `[Repo]` **`config-tool.mjs` never runs a library through the direct form (config repo's `common-tools` audit, Marcus said "apply all proposals", 2026-11-28): commit `ff9b6de`.** `node config-tool.mjs common-tools/config-root.mjs` used to find the config repo's library module, run it and exit 0 with no output. A name through `lib`, `node_modules`, `common-tools` or a dot folder is now "not found" (RC 2), the same guard as the config repo's `find-tool.mjs` (its commit `8fa5b64d`; `config-tool-shims.test.js` there pins the copy). Checked: the library path exits 2, `hook-tools/hook-coverage.mjs --help` still runs (RC 0), `yarn prettier --check` on the file RC 0, `yarn lint` RC 0.
 
 ## 2026-11-27
