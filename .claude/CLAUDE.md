@@ -33,6 +33,8 @@ yarn test:hooks         the project hooks' test mirrors in .claude/hooks-test/
 yarn lint:claude        real YAML parse, then frontmatter and wiring audits of .claude/agents and .claude/skills
 yarn lint               eslint (flat config, eslint.config.mjs)
 yarn lint:strict        report-only strict eslint (eslint.strict.config.mjs); always exits 0, not a gate
+yarn lint:py            ruff on the scanner's Python (config ruff.toml at the repo root)
+yarn lint:py:types      mypy on the same Python
 yarn typecheck          tsc7 (TypeScript 7 alias) -p ./ --noEmit; checkJs is off, so JS types are not checked
 yarn typecheck:strict:report   report-only: checkJs on, writes .claude/plans/TYPECHECK-REPORT.md
 yarn lint:spotbugs      report-only SpotBugs, writes target/spotbugsXml.xml; RC 1 only when Maven cannot run
@@ -49,6 +51,7 @@ pwsh -File "1. Master/2. PS1/build_backend.ps1"      backend jar
 
 Acceptance gate before claiming a JS/config change works: `yarn lint` → `yarn typecheck` → `yarn build`.
 Backend changes: `build_backend.ps1` must produce a fresh `backend.jar`; check the `SUCCESS` line and the jar's timestamp.
+Scanner (Python) changes: `yarn lint:py` → `yarn lint:py:types`.
 
 ## Windows/session traps
 
@@ -71,7 +74,8 @@ Open work is in `.claude/plans/FIX LIST.md`, finished work in `.claude/plans/LED
 whole repo, because work crosses areas. The fix list is grouped by area; the ledger is dated newest first,
 each entry tagged with its area (`[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`).
 Check the fix list when starting work, and move a finished row to the ledger with its evidence.
-Copilot-era files in `.github/` stay until fix-list row `R8` removes them; do not build on them.
+Copilot-era files in `.github/` stay until fix-list rows `R23` (audit `.github/_archive/` first) and `R8`
+remove them; do not build on them.
 
 This repo is covered by the standing commit + push grant (global `rules/repo-commands.md`, since
 2026-11-10): commit verified work and push it to `origin` without asking. Never push to `upstream`.

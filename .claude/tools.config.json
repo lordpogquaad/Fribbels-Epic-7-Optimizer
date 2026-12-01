@@ -5,5 +5,8 @@
   },
   "rules": {
     "alwaysLoadedTopicRules": ["RULES.md", "section-locations.md", "machine.md"]
+  },
+  "guard": {
+    "protectedPaths": ["2. Personal"]
   }
 }
