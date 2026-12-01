@@ -62,12 +62,6 @@ Escalating to the lead is always available to you; escalating on your own author
 quietly lower your standard of care instead — an unmet need is something you report, not something
 you absorb.
 
-No per-agent configuration can enforce this. The advisor is a server tool the API runs: "It has no name you can
-reference in permission rules or hook matchers" (`code.claude.com/tools-reference`). An agent's
-`disallowedTools` field removes tools from its pool (`code.claude.com/sub-agents`), so that list can't
-block it either; only `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` turns the advisor off, for the whole
-session (`code.claude.com/advisor.md`). That page names instructions as the
-intended control: "if you want Claude to consult more or less often during a task, say so in your
-instructions." This section is that control — honor it as a standing constraint of this agent.
+No per-agent setting can block the advisor, so this instruction is the control: honor it as a standing constraint of this agent.
 
 **Advisor exception:** this lane exists to avoid current-generation models, and the advisor forwards the whole transcript to one.
