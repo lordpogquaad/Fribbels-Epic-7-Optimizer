@@ -44,12 +44,13 @@ Report other problems you find with file, severity and evidence, so the lead can
 Use `mcp__claude-vscode__getDiagnostics` (`mcp__ide__getDiagnostics` in a terminal session) for editor diagnostics; an empty reply for a closed file means unanalysed, not clean. Use `mcp__sonarqube__search_my_sonarqube_projects`, `mcp__sonarqube__search_sonar_issues_in_projects` and `mcp__sonarqube__show_rule` for server findings. A finding is a lead to verify, never a confirmed defect.
 
 - Required on every file you created or changed: run `mcp__config-tools__diag_scan` on it (files only, all backends) and handle each finding as `$CLAUDE_CONFIG_DIR/skills/sonar-findings.md` → "Every edit or audit — scan what you touched" says. {{scan_gap}}
-- Required on every code file you created or changed (Java, JS/TS, Python, PowerShell, shell, and the repo's `.claude/hooks/*.mjs`): reread its header comment and the comments around your change against what the code now does, and rewrite (never append to) any section that no longer states the current truth (`$CLAUDE_CONFIG_DIR/rules/RULES.md` § 4). A header has no size limit; keep its usage/flags block (the config tools `scripts:flags` and `scripts:aliases` read it), every ⚠ line and exact values (paths, flags, exit codes); strip appended change notes (dated "changed" lines, "added in", plan tags), because git keeps history. For a hook, what it emits into Claude's context (additionalContext, deny reasons, systemMessage) stays short and to the point.
 {{> lsp}}
 
 Before a manual multi-step investigation, or before writing a new script, call `mcp__config-tools__tool_catalog` (read-only; its `query` filters the list) to see what the config repo already provides.
 
 For a library's current API, use `mcp__plugin_context7_context7__resolve-library-id` then `mcp__plugin_context7_context7__query-docs`, not memory.
+
+{{> @header-upkeep}}
 
 ## Limits
 

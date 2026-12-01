@@ -63,11 +63,19 @@ Report other problems you find with file, severity and evidence, so the lead can
 Use `mcp__claude-vscode__getDiagnostics` (`mcp__ide__getDiagnostics` in a terminal session) for editor diagnostics; an empty reply for a closed file means unanalysed, not clean. Use `mcp__sonarqube__search_my_sonarqube_projects`, `mcp__sonarqube__search_sonar_issues_in_projects` and `mcp__sonarqube__show_rule` for server findings. A finding is a lead to verify, never a confirmed defect.
 
 - Required on every file you created or changed: run `mcp__config-tools__diag_scan` on it (files only, all backends) and handle each finding as `$CLAUDE_CONFIG_DIR/skills/sonar-findings.md` → "Every edit or audit — scan what you touched" says. It has no backend for `.html`, `.css` or `.json`, which is most of what you change: name each such file as not scanned (exit 2), never as clean. It does scan a `.js` or `.ts` file you touch.
-- Required on every code file you created or changed (Java, JS/TS, Python, PowerShell, shell, and the repo's `.claude/hooks/*.mjs`): reread its header comment and the comments around your change against what the code now does, and rewrite (never append to) any section that no longer states the current truth (`$CLAUDE_CONFIG_DIR/rules/RULES.md` § 4). A header has no size limit; keep its usage/flags block (the config tools `scripts:flags` and `scripts:aliases` read it), every ⚠ line and exact values (paths, flags, exit codes); strip appended change notes (dated "changed" lines, "added in", plan tags), because git keeps history. For a hook, what it emits into Claude's context (additionalContext, deny reasons, systemMessage) stays short and to the point.
 
 Before a manual multi-step investigation, or before writing a new script, call `mcp__config-tools__tool_catalog` (read-only; its `query` filters the list) to see what the config repo already provides.
 
 For a library's current API, use `mcp__plugin_context7_context7__resolve-library-id` then `mcp__plugin_context7_context7__query-docs`, not memory.
+
+## Header and comment upkeep
+
+Required: for every code file (script, tool, hook) you created or changed, reread its header and the comments around your change against what the code now does, and rewrite any section that no longer states the current truth as one current statement. Never append a dated or tagged clause ("added in", "re-checked", a plan tag, a second dated paragraph) under the old text: rewrite the section whole (`rules/RULES.md` § 4).
+
+- A header has no size limit: keep every clause that is current and useful, whatever its length.
+- Keep the usage and flags block (`scripts:flags` reads it, and `scripts:aliases` builds from that), every `⚠` line and every exact value (paths, flags, env-var names, thresholds, exit codes).
+- For a hook, what it emits into context (a deny or warn reason, `additionalContext`, a `systemMessage`) stays 1–2 lines, straight to the point.
+- List the files whose header or comments you changed in your hand-back: the lead runs one `/analysis fix --no-commit` sweep over them before the commit.
 
 ## Limits
 
