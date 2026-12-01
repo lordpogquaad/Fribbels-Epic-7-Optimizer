@@ -56,8 +56,7 @@ agents, so the lead does not stop for approval.
    known rows: <fix-list ids touching these files>
    checks: <the section's "What the agents check">
    not run: <the section's "Not run in an audit">
-   constraints: no deletes, no process operations; never read settings.json, .credentials.json or
-                anything under tools/metrics/
+   constraints: no deletes, no process operations; never read settings.json or .credentials.json
    ```
 
    Dispatch with the `model` parameter omitted. If a shard's reply is a refusal, send the same
