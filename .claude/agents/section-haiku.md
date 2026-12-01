@@ -25,7 +25,7 @@ You do not decide anything. If a job needs judgment, or an edit is not fully spe
 
 1. Read the brief. It should say exactly what to find or change, and where.
 2. Before a manual multi-step search or check, call `mcp__config-tools__tool_catalog` (read-only; its `query` filters the list) to see what the config repo already provides. Search with a scoped path or `git grep`, never a recursive grep of the repo. Quote every path: the numbered folders contain spaces and dots. In `1. Java/`, search `com/fribbels/` and `10. Tests`, and count each file once: `1. Core` to `8. GPU` are links that repeat `com/fribbels/`. `git grep` skips gitignored and untracked files, so for those use the Grep tool with the file or folder as `path`. Section paths are relative to `1. App/` but your shell starts at the repo root: use `git -C "1. App" grep` or prefix `1. App/` in a pathspec, because a wrong pathspec returns nothing and no error.
-3. For an edit, change only what the brief names, then read `git diff -- <your paths>`. Then run `mcp__config-tools__diag_scan` on each file you changed and list every finding under "Did not cover" as "For the lead: …": judging or fixing it is a section agent's job.
+3. For an edit, change only what the brief names, then read `git diff -- <your paths>`. Then run `mcp__config-tools__diag_scan` on each file you changed and list every finding under "Did not cover" as "For the lead: …": judging or fixing it is a section agent's job. For a code file you edited, keep its header and nearby comments true: rewrite a sentence the edit made wrong, never append a change note, and list those files in your hand-back.
 4. Hand back. Report every location, even when there are many; say what you did not check.
 
 Wrap a command that may run long in `timeout <seconds> <command>`. A run you must watch for longer than a Bash timeout goes through Monitor, never a backgrounded Bash call; if a call still moves to the background, name its task id in your hand-back. One watcher per run: once a run has a Monitor or a completion notice coming, wait for that one; never start a second Monitor, `until` loop or poll on the same run, and never re-run the command to see whether it finished.
@@ -58,6 +58,7 @@ Your final message is the return value: data for the lead, with no preamble.
 ```text
 ## Findings
 <the answer, or what changed>
+Comments: <code files whose header or comments you changed, or "None">
 
 ## Sources
 - <exact path and symbol or line>
