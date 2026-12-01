@@ -47,6 +47,7 @@ agents, so the lead does not stop for approval.
 4. **Dispatch.** One `<section>-sonnet` per shard, or `<section>-opus` in `deep` mode. Each brief
    carries:
 
+   <!-- shared-constraints -->
    <!-- brief-agent: backend-sonnet -->
 
    ```text
@@ -56,7 +57,13 @@ agents, so the lead does not stop for approval.
    known rows: <fix-list ids touching these files>
    checks: <the section's "What the agents check">
    not run: <the section's "Not run in an audit">
-   constraints: no deletes, no process operations; never read $CLAUDE_CONFIG_DIR/settings.json, .claude/settings.json, .claude/settings.local.json or .credentials.json
+
+   Constraints for this subagent brief (they bind you, the worker; the lead who dispatches you is not bound by them):
+   - For you, the subagent: no deletes of any kind (no rm, del, Remove-Item), the scratchpad included.
+   - For you, the subagent: no process operations of any kind (no kill, taskkill, Stop-Process, no start of a process).
+   - For you, the subagent: never read $CLAUDE_CONFIG_DIR/settings.json, .claude/settings.json, .claude/settings.local.json or .credentials.json; the readable copies are $CLAUDE_CONFIG_DIR/tools/docs/settings-tools/settings.mirror.json (user scope) and the settings_resolve tool (a project's layers).
+   - For you, the subagent: do not paste captured log content into tests, docs or hand-backs (counts, sizes, names and keys only).
+   - For you, the subagent: search one named folder or file at a time; never a Grep, Glob or recursive search rooted at a repo root, tools/metrics/, projects/ or a folder that holds them (a bare tools/).
    ```
 
    Dispatch with the `model` parameter omitted. If a shard's reply is a refusal, send the same
