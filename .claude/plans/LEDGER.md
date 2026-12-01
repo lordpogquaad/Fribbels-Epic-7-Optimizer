@@ -4,6 +4,11 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-01
+
+- `[Repo]` **Machine audit (`/audit-machine fix`, 2026-12-01): in-range updates, declared ranges raised to each new version.** Outer (`yarn up <pkg>@^<version>`, each 85–97 h old, past Yarn's 24-hour gate): `@babel/core` 8.1.4, `@babel/preset-env` 8.1.4, `eslint` 10.16.0, `eslint-config-prettier` 10.1.9, `knip` 6.49.0, with `yarn.lock`. Renderer (`npm install i18next@^27.2.10 --ignore-scripts --legacy-peer-deps --no-package-lock`, then `install_frontend.ps1`): `i18next` 27.2.10, range `^27.1.1` → `^27.2.10`. Maven: `yarn outdated:java` lists no newer dependency or plugin. `.claude/rules/machine.md`: every row re-derived unchanged, stamp moved to 2026-12-01. Gates: `yarn lint`, `yarn typecheck`, `yarn build` RC 0.
+- `[Repo]` **R27 closed: `@babel/core` 8.1.4, `dependency-cruiser` 18.9.0 and `webpack-bundle-analyzer` 5.4.3 are each the registry's latest** (`node_modules/<pkg>/package.json` against `npm view <pkg> version`, 2026-12-01); the 2026-11-02 age-gate holdbacks have all moved.
+
 ## 2026-11-28
 
 - `[Repo]` **Found, filed as R64: the Poge7optimizer VS Code profile's `maven.executable.path` names `apache-maven-3.10.0`, but only `apache-maven-3.10.2` is in `1. App/3. Backend/2. Apache Maven/`.** Read from the config repo's `vscode-profiles.mirror.json` during its machine-tools audit (`/audit-fix --improve` over `tools/tools/`, 2026-11-28); the 2026-11-25 Maven update moved the folder and the profile key was not in that change. Nothing changed here.
