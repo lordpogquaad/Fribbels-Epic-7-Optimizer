@@ -4,6 +4,18 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-02
+
+- `[Repo]` **R64 closed: the Poge7optimizer profile's `maven.executable.path` now names `apache-maven-3.10.2/bin/mvn.cmd`** (Marcus: "check extension -> adjust settings for what we need"). The file exists, and `npm --prefix "$CLAUDE_CONFIG_DIR" run vscode:snapshot` (RC 0) shows the 3.10.2 path in the mirror. Project memory `java-build` had copied the same 3.10.0 path; it now points at `build_backend.ps1`'s `$env:JAVA_HOME` and `$mvnExe` lines instead.
+- `[Repo]` **Java debugging set in the Poge7optimizer profile:** `java.debug.settings.console` `internalConsole`, `hotCodeReplace` `auto`, `stepping.skipClasses` `["$JDK", "$Libraries"]`; `vmArgs` (the aparapi native-access flag) and `java.debug.logLevel` `verbose` stay. Recorded in the config repo's settings master list (config c3d5da84).
+- `[Repo]` **Extension settings checked, no other change needed.** ESLint, Prettier, Yarn, PowerShell, TypeScript 7, remark, Maven for Java, Language Support for Java, markdownlint, plus the built-ins (JavaScript Debugger and its companion, JS/TS Chat Features, Node Debug Auto-attach, NPM support, Terminal Suggest), each against the four layers (Default, profile, workspace, folder) and the master list:
+  - the TypeScript 7 extension bundles 7.0.2, the same version as `1. App/node_modules/tsc7`;
+  - Prettier is pinned to `1. App/node_modules/prettier` (3.10.1) and finds the repo-root `.prettierrc.json`;
+  - markdownlint's own precedence puts the repo-root `.markdownlint-cli2.jsonc` above the profile's `markdownlint.configFile`;
+  - remark is idle here (`remark.requireConfig` true, no remark config in the repo);
+  - auto-attach stays `disabled`, so no debugger bootloader rides on every `node` a terminal starts;
+  - the npm panel needs no `npm.scriptExplorerExclude` here, since no `1. App` script requires a string flag.
+
 ## 2026-12-01
 
 - `[Repo]` **Section agents now keep headers and comments true as they work (Marcus, 2026-12-01).** `.claude/agent-families/section/family.md` includes the config repo's shared section `{{> @header-upkeep}}` (config 178fe488, text in `tools/tools/agent-tools/lib/agent-section-templates.mjs`) as its own `## Header and comment upkeep` section before `## Limits`: reread the header and comments around a change in every code file created or changed, rewrite (never append) what is stale, keep the usage/flags block, every ⚠ line and exact values, keep a hook's emitted text short, and list those files in the hand-back for the lead's `/analysis fix --no-commit` sweep; the return template's `Comments:` line is that list. The eight sonnet and opus agents were re-rendered with `render-agents.mjs` (`--check`: 8 of 8 match); the four `-opus48` twins read their base at run time and pick it up unedited. `section-haiku.md` got a one-line version and the same hand-back line. Gates: `yarn lint:claude` RC 0, Prettier check clean, `diag_scan` clean (yaml; markdownlint-cli2 not installed in the repo).
