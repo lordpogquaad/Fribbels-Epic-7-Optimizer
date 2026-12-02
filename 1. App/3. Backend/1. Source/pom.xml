@@ -106,7 +106,9 @@
                 <configuration>
                     <!-- A run that finds no test is a failure, not BUILD SUCCESS (B29). -->
                     <failIfNoTests>true</failIfNoTests>
-                    <argLine>@{argLine}                        --add-opens java.base/java.lang=ALL-UNNAMED                        --add-opens java.base/java.lang.reflect=ALL-UNNAMED                        --add-opens java.base/java.nio=ALL-UNNAMED                        --add-opens java.base/java.util=ALL-UNNAMED                    </argLine>
+                    <!-- Native access matches the backend's runtime flag: aparapi's GPU path calls System.load,
+                         which JDK 24+ restricts. CPU-only test runs never reach it. -->
+                    <argLine>@{argLine}                        --enable-native-access=ALL-UNNAMED                        --add-opens java.base/java.lang=ALL-UNNAMED                        --add-opens java.base/java.lang.reflect=ALL-UNNAMED                        --add-opens java.base/java.nio=ALL-UNNAMED                        --add-opens java.base/java.util=ALL-UNNAMED                    </argLine>
                 </configuration>
             </plugin>
             <plugin>
