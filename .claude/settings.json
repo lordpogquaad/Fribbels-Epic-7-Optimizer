@@ -58,6 +58,7 @@
     "pyright-lsp@claude-plugins-official": true
   },
   "plansDirectory": "./.claude/plans",
+  "advisorModel": "fable",
   "autoMemoryEnabled": true,
   "autoMemoryDirectory": "F:/VSCode-Data/.claude/Project-Memory/Fribbels Epic 7 Optimizer",
   "verbose": true,
