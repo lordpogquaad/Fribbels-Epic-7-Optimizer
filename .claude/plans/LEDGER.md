@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-03
 
+- `[Repo]` **R67 closed: `.claude/skills/README.md` is now generated** by the config tool `generate-skills-readme.mjs --skills .claude/skills` (Marcus: adopt the generator). Its "Possible next Skills" ideas became R68 and R69; its authoring note (keep Skill bodies short for Fable 5, never instruct reasoning echo) already lives in the config repo's `rules/no-reasoning-echo-instructions.md` and memory `fable-5-behavior-notes`. `--check` RC 0 after the write.
 - `[Repo]` **Section agents can search the docs corpus.** The section family and `section-haiku` are granted `mcp__config-tools__docs_find` and carry the config repo's shared `## Docs you can search` section, one table row per docs host group (ffe3c57). Re-rendered in c154811 after the config template changed: each corpus folder is a code span (a `www.` folder had read as a bare URL, markdownlint MD034) and result paths are explained from the corpus root the run read. The `-opus48` twins read their base's body, so they carry no copy. Gates: `yarn lint:claude` RC 0 (38 agents, 0 violations), `render-agents --check` RC 0, Prettier RC 0; a live `docs:find --host node` printed the mirror path the section describes. R67 (skills README vs its generator) filed for Marcus.
 
 ## 2026-12-02
