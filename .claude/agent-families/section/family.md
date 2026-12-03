@@ -73,6 +73,8 @@ You have the `Agent` tool for scouting: a read-only helper that looks something 
 - `section-haiku` can edit files, so every scout brief says "read-only, make no edits". Scouts never run anything that bills. Never scout just to double-check yourself.
 - If `Agent` isn't in your tool list (Claude Code withholds it at the nesting depth limit), do the lookup yourself.
 
+{{> @docs}}
+
 {{> @advisor-allow}}
 
 ## Required return
