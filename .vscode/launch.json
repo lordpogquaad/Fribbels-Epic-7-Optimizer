@@ -17,10 +17,7 @@
       "windows": {
         "runtimeExecutable": "${workspaceFolder}/1. App/node_modules/.bin/electron.cmd"
       },
-      "args": [
-        ".",
-        "--remote-debugging-port=9222"
-      ],
+      "args": [".", "--remote-debugging-port=9222"],
       "env": {
         "START_HOT": "1",
         "NODE_ENV": "development",
@@ -40,10 +37,7 @@
   "compounds": [
     {
       "name": "Electron: Full App",
-      "configurations": [
-        "Electron: Main",
-        "Electron: Renderer"
-      ]
+      "configurations": ["Electron: Main", "Electron: Renderer"]
     }
   ]
 }

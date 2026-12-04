@@ -10,9 +10,7 @@
       "label": "Lint: ESLint (yarn lint)",
       "type": "shell",
       "command": "yarn",
-      "args": [
-        "lint"
-      ],
+      "args": ["lint"],
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
@@ -29,11 +27,7 @@
       "label": "Typecheck: tsc7 (yarn typecheck)",
       "type": "shell",
       "command": "yarn",
-      "args": [
-        "typecheck",
-        "--pretty",
-        "false"
-      ],
+      "args": ["typecheck", "--pretty", "false"],
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
@@ -50,11 +44,7 @@
       "label": "Lint: ruff (yarn lint:py)",
       "type": "shell",
       "command": "yarn",
-      "args": [
-        "lint:py",
-        "--output-format",
-        "concise"
-      ],
+      "args": ["lint:py", "--output-format", "concise"],
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
@@ -67,10 +57,7 @@
         "owner": "ruff",
         "source": "ruff",
         "severity": "warning",
-        "fileLocation": [
-          "relative",
-          "${workspaceFolder}/1. App"
-        ],
+        "fileLocation": ["relative", "${workspaceFolder}/1. App"],
         "pattern": {
           "regexp": "^(.+?):(\\d+):(\\d+): ([A-Z]+\\d+) (?:\\[\\*\\] )?(.*)$",
           "file": 1,
@@ -87,10 +74,7 @@
       "label": "Typecheck: mypy (yarn lint:py:types)",
       "type": "shell",
       "command": "yarn",
-      "args": [
-        "lint:py:types",
-        "--show-column-numbers"
-      ],
+      "args": ["lint:py:types", "--show-column-numbers"],
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
@@ -102,10 +86,7 @@
       "problemMatcher": {
         "owner": "mypy",
         "source": "mypy",
-        "fileLocation": [
-          "autoDetect",
-          "${workspaceFolder}/1. App"
-        ],
+        "fileLocation": ["autoDetect", "${workspaceFolder}/1. App"],
         "pattern": {
           "regexp": "^(.+?):(\\d+):(\\d+): (error|warning): (.*?)(?:  \\[([\\w-]+)\\])?$",
           "file": 1,
@@ -125,10 +106,7 @@
       "label": "Java: compile (mvn compile)",
       "type": "shell",
       "command": "${workspaceFolder}/1. App/3. Backend/2. Apache Maven/apache-maven-3.10.2/bin/mvn.cmd",
-      "args": [
-        "-B",
-        "compile"
-      ],
+      "args": ["-B", "compile"],
       "options": {
         "cwd": "${workspaceFolder}/1. App/3. Backend/1. Source",
         "env": {

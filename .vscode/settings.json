@@ -1,7 +1,6 @@
 {
-  "eslint.workingDirectories": [
-    "1. App"
-  ],
+  "eslint.workingDirectories": ["1. App"],
+  "yarn.packageJson": "1. App/package.json",
   "sonarlint.connectedMode.project": {
     "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
     "connectionId": "lordpogquaad"
@@ -26,10 +25,8 @@
     "**/.mypy_cache": true,
     "**/.ruff_cache": true
   },
-  // The Python Environments extension rejects this key at the user/profile level; it belongs here.
-  "python-envs.workspaceSearchPaths": [
-    ".venv"
-  ],
+  // The Python Environments extension ignores this key at the user/profile level and logs an error; it reads only the workspace-folder value.
+  "python-envs.workspaceSearchPaths": [".venv"],
   "python-envs.pythonProjects": [
     {
       "path": ".",
@@ -37,8 +34,8 @@
       "packageManager": "ms-python.python:pip"
     }
   ],
-  // Testing-view runs get the same JVM flags as `mvn test`: surefire's argLine in pom.xml, plus
-  // aparapi's native-access flag (project memory jdk25-migration-fixes).
+  // Testing-view runs get the JVM flags `mvn test` uses: the same five as surefire's argLine in
+  // 1. App/3. Backend/1. Source/pom.xml (four --add-opens plus aparapi's native-access flag; project memory jdk25-migration-fixes).
   "java.test.config": [
     {
       "name": "backend",
