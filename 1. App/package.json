@@ -33,7 +33,7 @@
     "format:check": "yarn format:base --check",
     "lint:md": "markdownlint-cli2 --config ../.markdownlint-cli2.jsonc \"../**/*.md\" \"#**/node_modules/**\"",
     "lint:ps": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-ps.mjs",
-    "lint:claude": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" check-yaml.mjs .claude/agents .claude/skills && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-agent-frontmatter.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-skill-wiring.mjs",
+    "lint:claude": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" check-yaml.mjs .claude/agents .claude/skills && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-agent-frontmatter.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-skill-wiring.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" render-agents.mjs .claude/agent-families/section --check",
     "hooks:lint": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-hooks.mjs --dir ../.claude/hooks",
     "hooks:lint:json": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-hooks.mjs --dir ../.claude/hooks --json",
     "hooks:lint:no-inventory": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-hooks.mjs --dir ../.claude/hooks --no-inventory",

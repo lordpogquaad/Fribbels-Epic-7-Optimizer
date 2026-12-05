@@ -301,7 +301,7 @@
     },
     {
       "name": "lint:claude",
-      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" check-yaml.mjs .claude/agents .claude/skills && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-agent-frontmatter.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-skill-wiring.mjs",
+      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" check-yaml.mjs .claude/agents .claude/skills && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-agent-frontmatter.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-skill-wiring.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" render-agents.mjs .claude/agent-families/section --check",
       "run": "yarn lint:claude <flags>",
       "steps": [
         {
@@ -516,6 +516,52 @@
             ]
           },
           "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/skill-tools/audit-skill-wiring.mjs"]
+        },
+        {
+          "kind": "config-tool",
+          "tool": "render-agents.mjs",
+          "bakedArgs": [".claude/agent-families/section", "--check"],
+          "cwd": "..",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "check",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "out",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--check", "--out"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/agent-tools/render-agents.mjs"]
         }
       ]
     },
@@ -571,6 +617,7 @@
           ],
           "positionals": null,
           "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "forwardsArgv": true,
           "usage": {
             "forms": [
               {
@@ -636,6 +683,7 @@
           ],
           "positionals": null,
           "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "forwardsArgv": true,
           "usage": {
             "forms": [
               {
@@ -702,6 +750,7 @@
           ],
           "positionals": null,
           "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "forwardsArgv": true,
           "usage": {
             "forms": [
               {
@@ -768,6 +817,7 @@
           ],
           "positionals": null,
           "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "forwardsArgv": true,
           "usage": {
             "forms": [
               {
