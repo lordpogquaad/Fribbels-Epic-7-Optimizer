@@ -18,6 +18,9 @@ export default defineConfig([
     '**/main.prod.js', // generated webpack prod bundle (NOT webpack.config.main.prod.js)
     '**/renderer.prod.js', // generated webpack prod bundle (NOT the config of the same suffix)
     '2. Frontend/1. Source/8. DIST/**', // prod build output
+    '2. Frontend/1. Source/1. HTML/assets/**', // build output of 3. ASSETS (yarn copy-assets), no JS to lint
+    '2. Frontend/1. Source/3. ASSETS/**', // images and fonts, no JS to lint
+    '.mypy_cache/**', // mypy cache, no JS
     'release/**', // electron-builder output
     '3. Backend/**', // Java backend
     '**/*.min.js',

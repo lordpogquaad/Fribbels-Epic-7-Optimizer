@@ -31,5 +31,7 @@
     "regenerator-runtime", // entry string in webpack.config.renderer.*
     "css-loader", // loader string in webpack.config.renderer.*
     "style-loader" // loader string in webpack.config.renderer.*
-  ]
+  ],
+  // pwsh is a system binary the lint:java, lint:spotbugs and coverage:java scripts call, not a package.
+  "ignoreBinaries": ["pwsh"]
 }
