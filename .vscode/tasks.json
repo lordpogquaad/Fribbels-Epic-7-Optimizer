@@ -14,7 +14,10 @@
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
-      "group": "test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
       "presentation": {
         "reveal": "silent",
         "clear": true
@@ -31,7 +34,10 @@
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
-      "group": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "presentation": {
         "reveal": "silent",
         "clear": true
@@ -120,6 +126,38 @@
       },
       "problemMatcher": {
         "owner": "maven-javac",
+        "source": "javac",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^\\[(ERROR|WARNING)\\] /?(.+?):\\[(\\d+),(\\d+)\\] (.*)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "column": 4,
+          "message": 5
+        }
+      }
+    },
+    // Maven test with the repo's Maven, from the pom folder. Same command shape and env as the compile task, so run one mvn
+    // at a time. Compiler lines match as in the compile task; surefire failure lines carry no file path and stay in the output.
+    {
+      "label": "Java: test (mvn test)",
+      "type": "shell",
+      "command": "${workspaceFolder}/1. App/3. Backend/2. Apache Maven/apache-maven-3.10.2/bin/mvn.cmd",
+      "args": ["-B", "test"],
+      "options": {
+        "cwd": "${workspaceFolder}/1. App/3. Backend/1. Source",
+        "env": {
+          "JAVA_HOME": "C:\\Program Files\\Java\\latest\\jdk-27"
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "silent",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "maven-javac-test",
         "source": "javac",
         "fileLocation": "absolute",
         "pattern": {

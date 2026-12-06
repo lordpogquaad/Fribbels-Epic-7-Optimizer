@@ -23,7 +23,14 @@
     "**/.mypy_cache/**": true,
     "**/.ruff_cache/**": true,
     "**/.remember/**": true,
-    "**/trashcan/**": true
+    "**/trashcan/**": true,
+    // 1. Java/1. Core … 8. GPU are junction copies of com/fribbels/*: watch and search under com/fribbels.
+    "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}/**": true
+  },
+  // Build output the Explorer does not need (the installer folder, release, stays visible).
+  "files.exclude": {
+    "**/1. HTML/assets": true,
+    "**/8. DIST": true
   },
   "search.exclude": {
     "**/1. App/release": true,
@@ -32,7 +39,11 @@
     "**/3. Backend/1. Source/target": true,
     "**/1. HTML/assets": true,
     "**/.mypy_cache": true,
-    "**/.ruff_cache": true
+    "**/.ruff_cache": true,
+    "**/.remember": true,
+    "**/trashcan": true,
+    // 1. Java/1. Core … 8. GPU are junction copies of com/fribbels/*: search under com/fribbels.
+    "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}": true
   },
   // The Python Environments extension ignores this key at the user/profile level and logs an error; it reads only the workspace-folder value.
   "python-envs.workspaceSearchPaths": [".venv"],
