@@ -1,10 +1,15 @@
 {
   "eslint.workingDirectories": ["1. App"],
   "yarn.packageJson": "1. App/package.json",
-  // Yarn 4 runs this repo's scripts (1. App/yarn.lock, packageManager in 1. App/package.json). On "auto" the npm
-  // extension looks for a lockfile only at the repo root, finds none and picks npm, so the npm scripts code lens
-  // (debug.javascript.codelens.npmScripts) and the NPM Scripts view would run `npm run`.
+  // Yarn 4 runs this repo's scripts and installs (1. App/yarn.lock, packageManager in 1. App/package.json). On "auto"
+  // the npm extension looks for a lockfile only at the repo root, finds none and picks npm: scriptRunner would make the
+  // npm scripts code lens (debug.javascript.codelens.npmScripts) and the NPM Scripts view run `npm run`, and
+  // packageManager would make its install commands use npm.
+  // ⚠ Both keys cover every package.json in this folder, the npm-only renderer manifest (2. Frontend/1. Source/)
+  // included. That manifest has no "scripts" block, so the npm extension makes no task, lens or install entry for
+  // it; if it ever gains scripts, its entries would run Yarn, which is wrong there (install_frontend.ps1 installs it).
   "npm.scriptRunner": "yarn",
+  "npm.packageManager": "yarn",
   "sonarlint.connectedMode.project": {
     "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
     "connectionId": "lordpogquaad"
