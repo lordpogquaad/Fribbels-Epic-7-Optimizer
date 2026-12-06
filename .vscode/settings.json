@@ -45,6 +45,9 @@
     // 1. Java/1. Core … 8. GPU are junction copies of com/fribbels/*: search under com/fribbels.
     "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}": true
   },
+  // Pylance walks and watches only its include roots: the repo's Python is the scanner. Without it the start-up
+  // scan took 17 s and walked the Java junction folders (2026-12-06 Python Language Server log).
+  "python.analysis.include": ["1. App/2. Frontend/1. Source/7. PY"],
   // The Python Environments extension ignores this key at the user/profile level and logs an error; it reads only the workspace-folder value.
   "python-envs.workspaceSearchPaths": [".venv"],
   "python-envs.pythonProjects": [
