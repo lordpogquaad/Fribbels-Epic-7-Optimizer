@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-05
 
+- `[Backend]` **Machine audit (`/audit-machine runtimes and packages --fix`, 2026-12-05 evening): `versions-maven-plugin` 2.25.3 → 2.26.0** in `pom.xml` (approved by Marcus; an exact pin, no range). `yarn outdated:java` ran on 2.26.0 (rc 0, no newer dependency or plugin); `build_backend.ps1` rc 0, 160 tests, 0 failures, `BUILD SUCCESS`, jar rebuilt 20:16. Held: outer `knip` 6.52.0 by Yarn's 24-hour gate (published 12:55Z).
 - `[Repo]` **Open: `npx <bin>` from `1. App/` fails in this repo's spaced path, with or without the capture script-shell.** npm hands the bin name quoted (`^"prettier^"`), and the `.CMD` shim's `%~dp0` then resolves to the wrong folder, so the shim is not found. Proved on 2026-12-05 by rolling the script-shell back (`npm config delete script-shell`), seeing the same failure, and re-enabling it. The config repo (no spaces) runs the same `npx prettier` with rc 0. Workaround: `yarn <bin>` or `node node_modules/<pkg>/bin/<bin>`. Fix candidates: an npm or cmd-shim issue upstream; check the npm issue tracker before filing.
 - `[Repo]` **Yarn runs are captured.** `.yarnrc.yml` loads the config repo's `yarn-plugin-capture.cjs` (`eba2dc8`): `yarn lint` writes `script-runs/optimizer/lint.md`, `.full.txt` and `.diagnostics.json` and keeps the script's own rc (smoked with rc 0 and rc 2). `yarn install` writes no report. Rollback: drop the `plugins` entry.
 
