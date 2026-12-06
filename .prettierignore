@@ -20,6 +20,8 @@ logs
 *.log
 .eslintcache
 .mypy_cache
+.ruff_cache
+__pycache__
 
 # Compiled native addons (http://nodejs.org/api/addons.html)
 build/Release
@@ -55,6 +57,9 @@ translation.missing.json
 2. Personal
 trashcan
 .github
+
+# Claude Code's own settings file: off-limits to edits, so Prettier must never rewrite it
+.claude/settings.json
 
 # A translated copy of the upstream README, not edited here (markdownlint skips it too)
 localization

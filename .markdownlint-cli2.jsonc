@@ -6,7 +6,7 @@
     // Personal and archived folders, and the Copilot-era leftovers slated for removal (FIX LIST R8).
     "2. Personal/**",
     "trashcan/**",
-    // Session journal: git-hidden by its own nested .gitignore, which `gitignore: true` does not read.
+    // Session journal: also ignored by the root .gitignore, but listed here so the editor extension skips it too.
     ".remember/**",
     ".github/**",
     // A translated copy of the upstream README, not edited here.
