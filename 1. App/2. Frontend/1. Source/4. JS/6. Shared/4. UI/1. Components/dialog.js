@@ -39,14 +39,7 @@ let e7StatToDisplayStat = {};
 let optimizerStatToDisplayStat = {};
 
 // --- Per-Slot Priorities dialog -------------------------------------------
-const SLOT_PRIORITY_SLOTS = [
-  'Weapon',
-  'Helmet',
-  'Armor',
-  'Necklace',
-  'Ring',
-  'Boots',
-];
+const SLOT_PRIORITY_SLOTS = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
 // Per-slot legal substats (ITEM_ALLOWED_SUBSTATS).  Fixed-main slots exclude
 // their flat main (Weapon=flat ATK, Helmet=flat HP, Armor=flat DEF) plus the
 // hard slot bans (Weapon: no DEF at all; Armor: no ATK at all).
@@ -213,8 +206,7 @@ const Dialog = {
     ];
     const catLegal = (slot, type) => _slotPrioAllowed(slot, type);
     const catIcon = (c) =>
-      (Assets && Assets.getAssetByStat ? Assets.getAssetByStat(c.icon) : '') ||
-      '';
+      (Assets && Assets.getAssetByStat ? Assets.getAssetByStat(c.icon) : '') || '';
     // Effective weight (0 or 1–6) → {checked, enhance(0–5)} for the inputs.
     const decompose = (w) => {
       if (!(w > 0)) return { checked: false, enhance: 0 };
@@ -302,12 +294,8 @@ const Dialog = {
         const popup = Swal.getPopup();
 
         const effOf = (slot, cat) => {
-          const base = popup.querySelector(
-            `.slotPrioBase[data-slot="${slot}"][data-cat="${cat}"]`,
-          );
-          const enh = popup.querySelector(
-            `.slotPrioEnh[data-slot="${slot}"][data-cat="${cat}"]`,
-          );
+          const base = popup.querySelector(`.slotPrioBase[data-slot="${slot}"][data-cat="${cat}"]`);
+          const enh = popup.querySelector(`.slotPrioEnh[data-slot="${slot}"][data-cat="${cat}"]`);
           if (!base || base.disabled || !base.checked) return 0;
           let e = parseFloat(enh.value);
           if (!Number.isFinite(e)) e = 0;
@@ -349,14 +337,10 @@ const Dialog = {
 
         // Enable/disable a category's enhance input + its − / + step buttons.
         const toggleEnh = (slot, cat, on) => {
-          const enh = popup.querySelector(
-            `.slotPrioEnh[data-slot="${slot}"][data-cat="${cat}"]`,
-          );
+          const enh = popup.querySelector(`.slotPrioEnh[data-slot="${slot}"][data-cat="${cat}"]`);
           if (enh) enh.disabled = !on;
           popup
-            .querySelectorAll(
-              `.slotPrioEnhStep[data-slot="${slot}"][data-cat="${cat}"]`,
-            )
+            .querySelectorAll(`.slotPrioEnhStep[data-slot="${slot}"][data-cat="${cat}"]`)
             .forEach((b) => {
               b.disabled = !on;
             });
@@ -375,9 +359,7 @@ const Dialog = {
         popup.querySelectorAll('.slotPrioEnhStep').forEach((btn) => {
           btn.addEventListener('click', () => {
             const { slot, cat, delta } = btn.dataset;
-            const enh = popup.querySelector(
-              `.slotPrioEnh[data-slot="${slot}"][data-cat="${cat}"]`,
-            );
+            const enh = popup.querySelector(`.slotPrioEnh[data-slot="${slot}"][data-cat="${cat}"]`);
             if (!enh || enh.disabled) return;
             let e = parseFloat(enh.value);
             if (!Number.isFinite(e)) e = 0;
@@ -396,9 +378,7 @@ const Dialog = {
                 `.slotPrioEnh[data-slot="${slot}"][data-cat="${c.cat}"]`,
               );
               if (!base || base.disabled) return;
-              const { checked, enhance } = decompose(
-                Number.isFinite(gw[c.gcat]) ? gw[c.gcat] : 0,
-              );
+              const { checked, enhance } = decompose(Number.isFinite(gw[c.gcat]) ? gw[c.gcat] : 0);
               base.checked = checked;
               enh.value = enhance;
               toggleEnh(slot, c.cat, checked);
@@ -512,10 +492,8 @@ const Dialog = {
       { gcat: 'res', label: 'ER', icon: 'EffectResistancePercent' },
     ];
     const catIcon = (c) =>
-      (Assets && Assets.getAssetByStat ? Assets.getAssetByStat(c.icon) : '') ||
-      '';
-    const setIcon = (set) =>
-      (Assets && Assets.getSetAsset ? Assets.getSetAsset(set) : '') || '';
+      (Assets && Assets.getAssetByStat ? Assets.getAssetByStat(c.icon) : '') || '';
+    const setIcon = (set) => (Assets && Assets.getSetAsset ? Assets.getSetAsset(set) : '') || '';
     const decompose = (w) => {
       if (!(w > 0)) return { checked: false, enhance: 0 };
       return {
@@ -587,9 +565,7 @@ const Dialog = {
     if (sets.length === 0) {
       await Swal.fire({
         title: i18next.t('Per-Set Priorities'),
-        text: i18next.t(
-          'Force at least one set first to set per-set priorities.',
-        ),
+        text: i18next.t('Force at least one set first to set per-set priorities.'),
         confirmButtonText: i18next.t('OK'),
       });
       return null;
@@ -619,12 +595,8 @@ const Dialog = {
       didOpen: () => {
         const popup = Swal.getPopup();
         const effOf = (set, cat) => {
-          const base = popup.querySelector(
-            `.setPrioBase[data-set="${set}"][data-cat="${cat}"]`,
-          );
-          const enh = popup.querySelector(
-            `.setPrioEnh[data-set="${set}"][data-cat="${cat}"]`,
-          );
+          const base = popup.querySelector(`.setPrioBase[data-set="${set}"][data-cat="${cat}"]`);
+          const enh = popup.querySelector(`.setPrioEnh[data-set="${set}"][data-cat="${cat}"]`);
           if (!base || !base.checked) return 0;
           let e = parseFloat(enh.value);
           if (!Number.isFinite(e)) e = 0;
@@ -635,14 +607,11 @@ const Dialog = {
           SET_CATS.forEach((c) => {
             const eff = effOf(set, c.cat);
             sum += eff;
-            const span = popup.querySelector(
-              `.setPrioEff[data-set="${set}"][data-cat="${c.cat}"]`,
-            );
+            const span = popup.querySelector(`.setPrioEff[data-set="${set}"][data-cat="${c.cat}"]`);
             if (span) span.textContent = `= ${eff}`;
           });
           const b = popup.querySelector(`#setPrioBudget_${set}`);
-          if (b)
-            b.textContent = `${i18next.t('Budget')}: ${Math.round(sum * 10) / 10} / 9`;
+          if (b) b.textContent = `${i18next.t('Budget')}: ${Math.round(sum * 10) / 10} / 9`;
         };
 
         popup.querySelectorAll('.modSlotTab').forEach((btn) => {
@@ -661,14 +630,10 @@ const Dialog = {
         });
 
         const toggleEnh = (set, cat, on) => {
-          const enh = popup.querySelector(
-            `.setPrioEnh[data-set="${set}"][data-cat="${cat}"]`,
-          );
+          const enh = popup.querySelector(`.setPrioEnh[data-set="${set}"][data-cat="${cat}"]`);
           if (enh) enh.disabled = !on;
           popup
-            .querySelectorAll(
-              `.setPrioEnhStep[data-set="${set}"][data-cat="${cat}"]`,
-            )
+            .querySelectorAll(`.setPrioEnhStep[data-set="${set}"][data-cat="${cat}"]`)
             .forEach((b) => {
               b.disabled = !on;
             });
@@ -678,8 +643,7 @@ const Dialog = {
           cb.addEventListener('change', () => {
             const { set } = cb.dataset;
             const inputs = popup.querySelector(`#setPrioInputs_${set}`);
-            if (inputs)
-              inputs.classList.toggle('slotSectionDimmed', !cb.checked);
+            if (inputs) inputs.classList.toggle('slotSectionDimmed', !cb.checked);
             if (cb.checked) {
               const anyOn = SET_CATS.some((c) => {
                 const b = popup.querySelector(
@@ -720,9 +684,7 @@ const Dialog = {
         popup.querySelectorAll('.setPrioEnhStep').forEach((btn) => {
           btn.addEventListener('click', () => {
             const { set, cat, delta } = btn.dataset;
-            const enh = popup.querySelector(
-              `.setPrioEnh[data-set="${set}"][data-cat="${cat}"]`,
-            );
+            const enh = popup.querySelector(`.setPrioEnh[data-set="${set}"][data-cat="${cat}"]`);
             if (!enh || enh.disabled) return;
             let e = parseFloat(enh.value);
             if (!Number.isFinite(e)) e = 0;
@@ -746,9 +708,7 @@ const Dialog = {
             const base = popup.querySelector(
               `.setPrioBase[data-set="${set}"][data-cat="${c.cat}"]`,
             );
-            const enh = popup.querySelector(
-              `.setPrioEnh[data-set="${set}"][data-cat="${c.cat}"]`,
-            );
+            const enh = popup.querySelector(`.setPrioEnh[data-set="${set}"][data-cat="${c.cat}"]`);
             if (!base || !base.checked) {
               entry[c.cat] = 0;
               return;
@@ -825,8 +785,7 @@ const Dialog = {
         max: 'inputResMaxLimit',
       },
     ];
-    const icon = (k) =>
-      (Assets && Assets.getAssetByStat ? Assets.getAssetByStat(k) : '') || '';
+    const icon = (k) => (Assets && Assets.getAssetByStat ? Assets.getAssetByStat(k) : '') || '';
     const v = (field) => (Number.isFinite(s[field]) ? s[field] : '');
     const row = (st) => `
       <div style="display:flex;align-items:center;gap:6px;margin:3px 0;">
@@ -1012,16 +971,10 @@ const Dialog = {
         1,
       )} ${i18next.t('atk')}, ${artifactStats.health.toFixed(
         1,
-      )} ${i18next.t('hp')}, ${artifactStats.defense.toFixed(
-        1,
-      )} ${i18next.t('def')})</option>`;
+      )} ${i18next.t('hp')}, ${artifactStats.defense.toFixed(1)} ${i18next.t('def')})</option>`;
     }
 
-    $("select[id='editArtifactLevel']")
-      .find('option')
-      .remove()
-      .end()
-      .append(html);
+    $("select[id='editArtifactLevel']").find('option').remove().end().append(html);
   },
 
   changeSkillOptionsDialog: async (heroId) => {
@@ -1032,9 +985,7 @@ const Dialog = {
     if (!hero) {
       return;
     }
-    const heroData = HeroData.getHeroExtraInfo(
-      hero.name.replace(/\s#\d+$/, ''),
-    );
+    const heroData = HeroData.getHeroExtraInfo(hero.name.replace(/\s#\d+$/, ''));
 
     const result = await Swal.fire({
       title: '',
@@ -1042,9 +993,7 @@ const Dialog = {
       html: `
                     <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                    <p style="color: var(--font-color)" data-t>${i18next.t(
-                      'Skill options',
-                    )}</p>
+                    <p style="color: var(--font-color)" data-t>${i18next.t('Skill options')}</p>
                     <div class="horizontalSpace"></div>
                     <div class="horizontalSpace"></div>
 
@@ -1057,25 +1006,13 @@ const Dialog = {
                             </div>
                             <div class="tabsContentWrapper">
                                 <div class="tabsContent active" id="a">
-                                    ${generateSkillOptionsHtml(
-                                      'S1',
-                                      hero,
-                                      heroData,
-                                    )}
+                                    ${generateSkillOptionsHtml('S1', hero, heroData)}
                                 </div>
                                 <div class="tabsContent" id="b">
-                                    ${generateSkillOptionsHtml(
-                                      'S2',
-                                      hero,
-                                      heroData,
-                                    )}
+                                    ${generateSkillOptionsHtml('S2', hero, heroData)}
                                 </div>
                                 <div class="tabsContent" id="c">
-                                    ${generateSkillOptionsHtml(
-                                      'S3',
-                                      hero,
-                                      heroData,
-                                    )}
+                                    ${generateSkillOptionsHtml('S3', hero, heroData)}
                                 </div>
                             </div>
                         </div>
@@ -1124,9 +1061,7 @@ const Dialog = {
   },
 
   switchBonusTab: (event, tabId) => {
-    document
-      .querySelectorAll('.bonusStatsTab')
-      .forEach((t) => t.classList.remove('active'));
+    document.querySelectorAll('.bonusStatsTab').forEach((t) => t.classList.remove('active'));
     document.querySelectorAll('.bonusStatsTabPanel').forEach((p) => {
       p.style.display = 'none';
     });
@@ -1164,11 +1099,7 @@ const Dialog = {
         eeNumber: Dialog._heroForBaseStats?.eeNumber,
       };
       const panel = document.getElementById('baseStatsTab');
-      if (panel)
-        panel.innerHTML = getBaseStatsHtml(
-          liveHero,
-          Dialog._heroInfoForBaseStats,
-        );
+      if (panel) panel.innerHTML = getBaseStatsHtml(liveHero, Dialog._heroInfoForBaseStats);
     }
   },
 
@@ -1196,8 +1127,7 @@ const Dialog = {
     const resultsEl = document.getElementById('rtaResults');
     const hero = Dialog._heroForBaseStats;
     if (!hero || !resultsEl) return;
-    if (statusEl)
-      statusEl.textContent = i18next.t('Fetching from epic7rtastats…');
+    if (statusEl) statusEl.textContent = i18next.t('Fetching from epic7rtastats…');
     resultsEl.innerHTML = '';
     try {
       const data = await RtaStats.analyzeHero(hero.name);
@@ -1212,12 +1142,7 @@ const Dialog = {
   },
 
   _renderRtaResults: (data) => {
-    const lowPickStr =
-      data.lowPick === null
-        ? 'unknown'
-        : data.lowPick
-          ? 'YES — low pick'
-          : 'no';
+    const lowPickStr = data.lowPick === null ? 'unknown' : data.lowPick ? 'YES — low pick' : 'no';
     const head = `<div style="color: var(--font-color); margin-bottom:6px; font-size:13px;">
         <b>${data.heroName}</b> — Pick ${data.pickRate} · Win ${data.winRate} · Low-pick: ${lowPickStr}
       </div>`;
@@ -1256,11 +1181,9 @@ const Dialog = {
     if (/Broken/i.test(`${combo.fourPieceSet} ${combo.twoPieceSets}`)) {
       wanted.add('Broken');
     }
-    document
-      .querySelectorAll('#buildPlannerTab .targetSetCheckbox')
-      .forEach((cb) => {
-        cb.checked = wanted.has(cb.value);
-      });
+    document.querySelectorAll('#buildPlannerTab .targetSetCheckbox').forEach((cb) => {
+      cb.checked = wanted.has(cb.value);
+    });
     // Usage % = this combo's SET-LEVEL pick rate (so a niche build reads low even on a
     // popular hero).
     const usageEl = document.getElementById('editHeroUsageRate');
@@ -1285,24 +1208,15 @@ const Dialog = {
     if (!hero) return;
     if (statusEl) statusEl.textContent = i18next.t('Loading community builds…');
     try {
-      if (
-        !Dialog._communityBuilds ||
-        Dialog._communityBuildsHero !== hero.name
-      ) {
+      if (!Dialog._communityBuilds || Dialog._communityBuildsHero !== hero.name) {
         Dialog._communityBuilds = await CommunityBuilds.getBuilds(hero.name);
         Dialog._communityBuildsHero = hero.name;
       }
       const selected = Array.from(
-        document.querySelectorAll(
-          '#buildPlannerTab .targetSetCheckbox:checked',
-        ),
+        document.querySelectorAll('#buildPlannerTab .targetSetCheckbox:checked'),
       ).map((c) => c.value);
-      const r = CommunityBuilds.analyzeForSets(
-        Dialog._communityBuilds,
-        selected,
-      );
-      const label =
-        selected.filter((s) => s !== 'Broken').join(' + ') || 'all builds';
+      const r = CommunityBuilds.analyzeForSets(Dialog._communityBuilds, selected);
+      const label = selected.filter((s) => s !== 'Broken').join(' + ') || 'all builds';
       if (r.matching > 0 && r.medianSpd > 0) {
         const spdEl = document.getElementById('editHeroTargetSpeed');
         if (spdEl) spdEl.value = r.medianSpd;
@@ -1316,8 +1230,7 @@ const Dialog = {
       }
     } catch (e) {
       Log.error('Community speed failed', e);
-      if (statusEl)
-        statusEl.textContent = `${i18next.t('Community lookup failed')}: ${e.message}`;
+      if (statusEl) statusEl.textContent = `${i18next.t('Community lookup failed')}: ${e.message}`;
     }
   },
 
@@ -1380,10 +1293,7 @@ const Dialog = {
       .join('');
     const skillStr = (data.skills || [])
       .filter((s) => s.name)
-      .map(
-        (s) =>
-          `${Dialog._esc(s.name)}${s.top ? ` ${s.top.level} (${s.top.pct})` : ''}`,
-      )
+      .map((s) => `${Dialog._esc(s.name)}${s.top ? ` ${s.top.level} (${s.top.pct})` : ''}`)
       .join(' · ');
 
     return `<div style="color: var(--font-color); font-size:12px;">
@@ -1417,15 +1327,12 @@ const Dialog = {
     const top = data.equip && data.equip[0];
     if (top && top.setKeys) {
       const wanted = new Set(top.setKeys);
-      document
-        .querySelectorAll('#buildPlannerTab .targetSetCheckbox')
-        .forEach((cb) => {
-          cb.checked = wanted.has(cb.value);
-        });
+      document.querySelectorAll('#buildPlannerTab .targetSetCheckbox').forEach((cb) => {
+        cb.checked = wanted.has(cb.value);
+      });
     }
     const statusEl = document.getElementById('stoveApplyStatus');
-    if (statusEl)
-      statusEl.textContent = 'Applied speed + top sets to the plan.';
+    if (statusEl) statusEl.textContent = 'Applied speed + top sets to the plan.';
   },
 
   // Push the meta build into the optimizer: each stat's tier (1–6) → priority slider,
@@ -1542,9 +1449,7 @@ const Dialog = {
     const statusEl = document.getElementById('sendPlanStatus');
     if (!hero || !hero.id) return;
     const spd = Math.round(
-      Number.parseFloat(
-        document.getElementById('editHeroTargetSpeed')?.value,
-      ) || 0,
+      Number.parseFloat(document.getElementById('editHeroTargetSpeed')?.value) || 0,
     );
     try {
       $('#inputHeroAdd').val(hero.id).change(); // load this hero into the optimizer
@@ -1608,13 +1513,10 @@ const Dialog = {
     }
     if (builds && builds.length) {
       const selected = Array.from(
-        document.querySelectorAll(
-          '#buildPlannerTab .targetSetCheckbox:checked',
-        ),
+        document.querySelectorAll('#buildPlannerTab .targetSetCheckbox:checked'),
       ).map((c) => c.value);
       const r = CommunityBuilds.analyzeForSets(builds, selected);
-      const label =
-        selected.filter((x) => x !== 'Broken').join(' + ') || 'all builds';
+      const label = selected.filter((x) => x !== 'Broken').join(' + ') || 'all builds';
       if (r.matching > 0) {
         parts.push(
           `<div><b>Community:</b> ${r.matching}/${r.total} (${r.usagePct.toFixed(0)}%) run ${Dialog._esc(label)} — median spd <b>${r.medianSpd}</b></div>`,
@@ -1698,9 +1600,7 @@ const Dialog = {
                                 <div class="horizontalLineWithMoreSpace"></div>
 
                                 <div class="editGearFormRow">
-                                    <div class="editGearStatLabel" data-t>${i18next.t(
-                                      'EE',
-                                    )}</div>
+                                    <div class="editGearStatLabel" data-t>${i18next.t('EE')}</div>
 
                                     <select id="editEe" class="editGearStatSelect">
                                         ${getEeEnhanceHtml(hero, ee)}
@@ -1820,9 +1720,7 @@ const Dialog = {
                                 </div>
 
                                 <div class="editGearFormRow">
-                                    <div class="editGearStatLabel" data-t>${i18next.t(
-                                      'Eff',
-                                    )}</div>
+                                    <div class="editGearStatLabel" data-t>${i18next.t('Eff')}</div>
                                     <span class="valuePadding input-holder">
                                         <input type="number" class="bonusStatInput" max="100" accuracy="1" min="0" id="editHeroBonusEffectiveness" value="${
                                           hero.bonusEff || ''
@@ -1831,9 +1729,7 @@ const Dialog = {
                                 </div>
 
                                 <div class="editGearFormRow">
-                                    <div class="editGearStatLabel" data-t>${i18next.t(
-                                      'Res',
-                                    )}</div>
+                                    <div class="editGearStatLabel" data-t>${i18next.t('Res')}</div>
                                     <span class="valuePadding input-holder">
                                         <input type="number" class="bonusStatInput" max="100" accuracy="1" min="0" id="editHeroBonusEffectResistance" value="${
                                           hero.bonusRes || ''
@@ -1950,9 +1846,7 @@ const Dialog = {
                                 )}</div>
                                 <span class="valuePadding input-holder">
                                     <input type="number" class="bonusStatInput" max="95" accuracy="1" min="0" id="editHeroCrPush" value="${
-                                      hero.crPush
-                                        ? Math.round(hero.crPush * 100)
-                                        : ''
+                                      hero.crPush ? Math.round(hero.crPush * 100) : ''
                                     }" placeholder="0">
                                 </span>
                             </div>
@@ -2036,13 +1930,10 @@ const Dialog = {
                                     ${group.sets
                                       .map((s) => {
                                         const k = `${s}Set`;
-                                        const checked = (
-                                          hero.targetSets || []
-                                        ).includes(k)
+                                        const checked = (hero.targetSets || []).includes(k)
                                           ? 'checked'
                                           : '';
-                                        const icon =
-                                          Assets.getSetAsset(k) || '';
+                                        const icon = Assets.getSetAsset(k) || '';
                                         return `<label class="targetSetOption" title="${s}">
                                         <input type="checkbox" class="targetSetCheckbox" value="${k}" ${checked}>
                                         <img class="targetSetIcon" src="${icon}" alt="${s}">
@@ -2057,9 +1948,7 @@ const Dialog = {
                             </div>
                             <label class="targetSetOption" style="margin-top:10px;" title="Incomplete / 'broken' set — e.g. very fast units running a Speed 4-piece plus pieces that don't complete a 2-piece bonus. epic7rtastats labels these builds 'Broken'.">
                                 <input type="checkbox" class="targetSetCheckbox" value="Broken" ${
-                                  (hero.targetSets || []).includes('Broken')
-                                    ? 'checked'
-                                    : ''
+                                  (hero.targetSets || []).includes('Broken') ? 'checked' : ''
                                 }>
                                 <span style="color: var(--font-color); font-size:12px;">${i18next.t('Broken (incomplete set)')}</span>
                             </label>
@@ -2087,18 +1976,9 @@ const Dialog = {
         const stars = $('#editStars').val();
 
         const editedHero = {
-          attack: Number.parseInt(
-            document.getElementById('editHeroBonusAttack').value,
-            10,
-          ),
-          defense: Number.parseInt(
-            document.getElementById('editHeroBonusDefense').value,
-            10,
-          ),
-          health: Number.parseInt(
-            document.getElementById('editHeroBonusHealth').value,
-            10,
-          ),
+          attack: Number.parseInt(document.getElementById('editHeroBonusAttack').value, 10),
+          defense: Number.parseInt(document.getElementById('editHeroBonusDefense').value, 10),
+          health: Number.parseInt(document.getElementById('editHeroBonusHealth').value, 10),
           attackPercent: Number.parseFloat(
             document.getElementById('editHeroBonusAttackPercent').value,
           ),
@@ -2108,16 +1988,9 @@ const Dialog = {
           healthPercent: Number.parseFloat(
             document.getElementById('editHeroBonusHealthPercent').value,
           ),
-          speed: Number.parseInt(
-            document.getElementById('editHeroBonusSpeed').value,
-            10,
-          ),
-          critChance: Number.parseFloat(
-            document.getElementById('editHeroBonusCritChance').value,
-          ),
-          critDamage: Number.parseFloat(
-            document.getElementById('editHeroBonusCritDamage').value,
-          ),
+          speed: Number.parseInt(document.getElementById('editHeroBonusSpeed').value, 10),
+          critChance: Number.parseFloat(document.getElementById('editHeroBonusCritChance').value),
+          critDamage: Number.parseFloat(document.getElementById('editHeroBonusCritDamage').value),
           effectiveness: Number.parseFloat(
             document.getElementById('editHeroBonusEffectiveness').value,
           ),
@@ -2129,28 +2002,16 @@ const Dialog = {
             0.95,
             Math.max(
               0,
-              (Number.parseFloat(
-                document.getElementById('editHeroCrPush').value,
-              ) || 0) / 100,
+              (Number.parseFloat(document.getElementById('editHeroCrPush').value) || 0) / 100,
             ),
           ),
           // Build Planner fields (manual; Hero-grid display/sort only).
           targetSpeed:
-            Number.parseInt(
-              document.getElementById('editHeroTargetSpeed').value,
-              10,
-            ) || 0,
-          usageRate:
-            Number.parseInt(
-              document.getElementById('editHeroUsageRate').value,
-              10,
-            ) || 0,
-          lowPickRate: !!document.getElementById('editHeroLowPickRate')
-            ?.checked,
+            Number.parseInt(document.getElementById('editHeroTargetSpeed').value, 10) || 0,
+          usageRate: Number.parseInt(document.getElementById('editHeroUsageRate').value, 10) || 0,
+          lowPickRate: !!document.getElementById('editHeroLowPickRate')?.checked,
           targetSets: Array.from(
-            document.querySelectorAll(
-              '#buildPlannerTab .targetSetCheckbox:checked',
-            ),
+            document.querySelectorAll('#buildPlannerTab .targetSetCheckbox:checked'),
           ).map((c) => c.value),
 
           finalAtkMultiplier: Number.parseFloat(
@@ -2163,11 +2024,7 @@ const Dialog = {
             document.getElementById('editHeroFinalHpMultiplier').value,
           ),
 
-          cdCapBonus:
-            Number.parseInt(
-              document.getElementById('editHeroCdCapBonus').value,
-              10,
-            ) || 0,
+          cdCapBonus: Number.parseInt(document.getElementById('editHeroCdCapBonus').value, 10) || 0,
 
           aeiAttack: 0,
           aeiDefense: 0,
@@ -2270,24 +2127,12 @@ const Dialog = {
                               <div class="horizontalSpace"></div>
 
                               <select id="optionsEnhanceLimit${index}" class="optionsExcludeGearFrom">
-                                <option value="0" data-t>${i18next.t(
-                                  '+0 and higher',
-                                )}</option>
-                                <option value="3" data-t>${i18next.t(
-                                  '+3 and higher',
-                                )}</option>
-                                <option value="6" data-t>${i18next.t(
-                                  '+6 and higher',
-                                )}</option>
-                                <option value="9" data-t>${i18next.t(
-                                  '+9 and higher',
-                                )}</option>
-                                <option value="12" data-t>${i18next.t(
-                                  '+12 and higher',
-                                )}</option>
-                                <option value="15" data-t>${i18next.t(
-                                  '+15 only',
-                                )}</option>
+                                <option value="0" data-t>${i18next.t('+0 and higher')}</option>
+                                <option value="3" data-t>${i18next.t('+3 and higher')}</option>
+                                <option value="6" data-t>${i18next.t('+6 and higher')}</option>
+                                <option value="9" data-t>${i18next.t('+9 and higher')}</option>
+                                <option value="12" data-t>${i18next.t('+12 and higher')}</option>
+                                <option value="15" data-t>${i18next.t('+15 only')}</option>
                               </select><br>
                               <div class="horizontalSpace" ></div>
 
@@ -2305,58 +2150,42 @@ const Dialog = {
                                 )}</div>
                               </div>
                               <input type="number" id="inputMinAtkLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Atk',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Atk')}</div>
                               <input type="number" id="inputMaxAtkLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputAtkTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinDefLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Def',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Def')}</div>
                               <input type="number" id="inputMaxDefLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputDefTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinHpLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Hp',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Hp')}</div>
                               <input type="number" id="inputMaxHpLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputHpTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinSpdLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Spd',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Spd')}</div>
                               <input type="number" id="inputMaxSpdLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputSpdTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinCrLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'CRate',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('CRate')}</div>
                               <input type="number" id="inputMaxCrLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputCrTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinCdLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'CDmg',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('CDmg')}</div>
                               <input type="number" id="inputMaxCdLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputCdTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinEffLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Eff',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Eff')}</div>
                               <input type="number" id="inputMaxEffLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputEffTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
 
                               <input type="number" id="inputMinResLimit${index}" class="optimizer-number-input stat-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Res',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Res')}</div>
                               <input type="number" id="inputMaxResLimit${index}" class="optimizer-number-input stat-number-input"><br>
                               <input type="number" id="inputResTarget${index}" class="optimizer-number-input stat-number-input" style="margin-left:90px" placeholder="↑T"><br>
                             </div>
@@ -2368,123 +2197,83 @@ const Dialog = {
                                 )}</div>
                               </div>
                               <input type="number" id="inputMinCpLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Cp',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Cp')}</div>
                               <input type="number" id="inputMaxCpLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinItemGSLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'ItemGS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('ItemGS')}</div>
                               <input type="number" id="inputMaxItemGSLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinHppsLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'HpS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('HpS')}</div>
                               <input type="number" id="inputMaxHppsLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinEhpLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Ehp',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Ehp')}</div>
                               <input type="number" id="inputMaxEhpLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinEhppsLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'EhpS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('EhpS')}</div>
                               <input type="number" id="inputMaxEhppsLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinDmgLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Dmg',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Dmg')}</div>
                               <input type="number" id="inputMaxDmgLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinDmgpsLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'DmgS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('DmgS')}</div>
                               <input type="number" id="inputMaxDmgpsLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinMcdmgLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Mcd',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Mcd')}</div>
                               <input type="number" id="inputMaxMcdmgLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinMcdmgpsLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'McdS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('McdS')}</div>
                               <input type="number" id="inputMaxMcdmgpsLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinDmgHLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'DmgH',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('DmgH')}</div>
                               <input type="number" id="inputMaxDmgHLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinDmgDLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'DmgD',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('DmgD')}</div>
                               <input type="number" id="inputMaxDmgDLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinScoreLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'GS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('GS')}</div>
                               <input type="number" id="inputMaxScoreLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinBSLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'BS',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('BS')}</div>
                               <input type="number" id="inputMaxBSLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinPriorityLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Prio',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Prio')}</div>
                               <input type="number" id="inputMaxPriorityLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinUpgradesLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Upg',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Upg')}</div>
                               <input type="number" id="inputMaxUpgradesLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinConversionsLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Conv',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Conv')}</div>
                               <input type="number" id="inputMaxConversionsLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinEquippedLimit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'Eq',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('Eq')}</div>
                               <input type="number" id="inputMaxEquippedLimit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinS1Limit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'S1',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('S1')}</div>
                               <input type="number" id="inputMaxS1Limit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinS2Limit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'S2',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('S2')}</div>
                               <input type="number" id="inputMaxS2Limit${index}" class="optimizer-number-input rating-number-input"><br>
 
                               <input type="number" id="inputMinS3Limit${index}" class="optimizer-number-input rating-number-input">
-                              <div class="inputStatLabel" data-t>${i18next.t(
-                                'S3',
-                              )}</div>
+                              <div class="inputStatLabel" data-t>${i18next.t('S3')}</div>
                               <input type="number" id="inputMaxS3Limit${index}" class="optimizer-number-input rating-number-input"><br>
 
                             </div>
@@ -2500,66 +2289,50 @@ const Dialog = {
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Atk',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Atk')}</div>
                                 <input class="sliderInput" id="atkSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="atkSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Def',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Def')}</div>
                                 <input class="sliderInput" id="defSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="defSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Hp',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Hp')}</div>
                                 <input class="sliderInput" id="hpSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="hpSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Spd',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Spd')}</div>
                                 <input class="sliderInput" id="spdSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="spdSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Cr',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Cr')}</div>
                                 <input class="sliderInput" id="crSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="crSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Cd',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Cd')}</div>
                                 <input class="sliderInput" id="cdSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="cdSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Eff',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Eff')}</div>
                                 <input class="sliderInput" id="effSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="effSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
 
 
                               <div class="sliderRow">
-                                <div class="sliderLabel" data-t>${i18next.t(
-                                  'Res',
-                                )}</div>
+                                <div class="sliderLabel" data-t>${i18next.t('Res')}</div>
                                 <input class="sliderInput" id="resSlider${index}Input" type="number" value="0" readonly>
                                 <div class="sliderContainer"><input class="slider" id="resSlider${index}" type="range" min="-1" max="3" value="0" step="0.1"></div>
                               </div>
@@ -2627,21 +2400,15 @@ const Dialog = {
                                 <option value="AttackPercent" data-t>${i18next.t(
                                   'Attack %',
                                 )}</option>
-                                <option value="Attack" data-t>${i18next.t(
-                                  'Attack',
-                                )}</option>
+                                <option value="Attack" data-t>${i18next.t('Attack')}</option>
                                 <option value="HealthPercent" data-t>${i18next.t(
                                   'Health %',
                                 )}</option>
-                                <option value="Health" data-t>${i18next.t(
-                                  'Health',
-                                )}</option>
+                                <option value="Health" data-t>${i18next.t('Health')}</option>
                                 <option value="DefensePercent" data-t>${i18next.t(
                                   'Defense %',
                                 )}</option>
-                                <option value="Defense" data-t>${i18next.t(
-                                  'Defense',
-                                )}</option>
+                                <option value="Defense" data-t>${i18next.t('Defense')}</option>
                               </select><br>
 
                               <select multiple="multiple" id="inputRingStat${index}" class="inputGearFilterSelect">
@@ -2654,256 +2421,142 @@ const Dialog = {
                                 <option value="AttackPercent" data-t>${i18next.t(
                                   'Attack %',
                                 )}</option>
-                                <option value="Attack" data-t>${i18next.t(
-                                  'Attack',
-                                )}</option>
+                                <option value="Attack" data-t>${i18next.t('Attack')}</option>
                                 <option value="HealthPercent" data-t>${i18next.t(
                                   'Health %',
                                 )}</option>
-                                <option value="Health" data-t>${i18next.t(
-                                  'Health',
-                                )}</option>
+                                <option value="Health" data-t>${i18next.t('Health')}</option>
                                 <option value="DefensePercent" data-t>${i18next.t(
                                   'Defense %',
                                 )}</option>
-                                <option value="Defense" data-t>${i18next.t(
-                                  'Defense',
-                                )}</option>
+                                <option value="Defense" data-t>${i18next.t('Defense')}</option>
                               </select><br>
 
                               <select multiple="multiple" id="inputBootsStat${index}" class="inputGearFilterSelect">
-                                <option value="Speed" data-t>${i18next.t(
-                                  'Speed',
-                                )}</option>
+                                <option value="Speed" data-t>${i18next.t('Speed')}</option>
                                 <option value="AttackPercent" data-t>${i18next.t(
                                   'Attack %',
                                 )}</option>
-                                <option value="Attack" data-t>${i18next.t(
-                                  'Attack',
-                                )}</option>
+                                <option value="Attack" data-t>${i18next.t('Attack')}</option>
                                 <option value="HealthPercent" data-t>${i18next.t(
                                   'Health %',
                                 )}</option>
-                                <option value="Health" data-t>${i18next.t(
-                                  'Health',
-                                )}</option>
+                                <option value="Health" data-t>${i18next.t('Health')}</option>
                                 <option value="DefensePercent" data-t>${i18next.t(
                                   'Defense %',
                                 )}</option>
-                                <option value="Defense" data-t>${i18next.t(
-                                  'Defense',
-                                )}</option>
+                                <option value="Defense" data-t>${i18next.t('Defense')}</option>
                               </select><br>
 
                               <div class="panelLabel">
-                                <div class="panelLabelText" data-t>${i18next.t(
-                                  'Sets',
-                                )}</div>
+                                <div class="panelLabelText" data-t>${i18next.t('Sets')}</div>
                               </div>
                               <select multiple="multiple" id="inputSet1${index}" class="inputSetFilterSelect">
                                 <!-- <option value="None" data-t>None</option> -->
                                 <optgroup label="4 Piece" data-t>
-                                  <option value="Attack" data-t>${i18next.t(
-                                    'Attack',
-                                  )}</option>
-                                  <option value="Counter" data-t>${i18next.t(
-                                    'Counter',
-                                  )}</option>
+                                  <option value="Attack" data-t>${i18next.t('Attack')}</option>
+                                  <option value="Counter" data-t>${i18next.t('Counter')}</option>
                                   <option value="Destruction" data-t>${i18next.t(
                                     'Destruction',
                                   )}</option>
-                                  <option value="Injury" data-t>${i18next.t(
-                                    'Injury',
-                                  )}</option>
+                                  <option value="Injury" data-t>${i18next.t('Injury')}</option>
                                   <option value="Lifesteal" data-t>${i18next.t(
                                     'Lifesteal',
                                   )}</option>
                                   <option value="Protection" data-t>${i18next.t(
                                     'Protection',
                                   )}</option>
-                                  <option value="Rage" data-t>${i18next.t(
-                                    'Rage',
-                                  )}</option>
-                                  <option value="Revenge" data-t>${i18next.t(
-                                    'Revenge',
-                                  )}</option>
-                                  <option value="Reversal" data-t>${i18next.t(
-                                    'Reversal',
-                                  )}</option>
-                                  <option value="Riposte" data-t>${i18next.t(
-                                    'Riposte',
-                                  )}</option>
-                                  <option value="Speed" data-t>${i18next.t(
-                                    'Speed',
-                                  )}</option>
+                                  <option value="Rage" data-t>${i18next.t('Rage')}</option>
+                                  <option value="Revenge" data-t>${i18next.t('Revenge')}</option>
+                                  <option value="Reversal" data-t>${i18next.t('Reversal')}</option>
+                                  <option value="Riposte" data-t>${i18next.t('Riposte')}</option>
+                                  <option value="Speed" data-t>${i18next.t('Speed')}</option>
                                 </optgroup>
                                 <optgroup label="2 Piece" data-t>
-                                  <option value="Critical" data-t>${i18next.t(
-                                    'Critical',
-                                  )}</option>
-                                  <option value="Defense" data-t>${i18next.t(
-                                    'Defense',
-                                  )}</option>
-                                  <option value="Health" data-t>${i18next.t(
-                                    'Health',
-                                  )}</option>
-                                  <option value="Hit" data-t>${i18next.t(
-                                    'Hit',
-                                  )}</option>
-                                  <option value="Immunity" data-t>${i18next.t(
-                                    'Immunity',
-                                  )}</option>
+                                  <option value="Critical" data-t>${i18next.t('Critical')}</option>
+                                  <option value="Defense" data-t>${i18next.t('Defense')}</option>
+                                  <option value="Health" data-t>${i18next.t('Health')}</option>
+                                  <option value="Hit" data-t>${i18next.t('Hit')}</option>
+                                  <option value="Immunity" data-t>${i18next.t('Immunity')}</option>
                                   <option value="Penetration" data-t>${i18next.t(
                                     'Penetration',
                                   )}</option>
-                                  <option value="Resist" data-t>${i18next.t(
-                                    'Resist',
-                                  )}</option>
-                                  <option value="Torrent" data-t>${i18next.t(
-                                    'Torrent',
-                                  )}</option>
-                                  <option value="Unity" data-t>${i18next.t(
-                                    'Unity',
-                                  )}</option>
+                                  <option value="Resist" data-t>${i18next.t('Resist')}</option>
+                                  <option value="Torrent" data-t>${i18next.t('Torrent')}</option>
+                                  <option value="Unity" data-t>${i18next.t('Unity')}</option>
                                 </optgroup>
                               </select><br>
 
                               <select multiple="multiple" id="inputSet2${index}" class="inputSetFilterSelect">
                                 <!-- <option value="None" data-t>None</option> -->
                                 <optgroup label="2 Piece" data-t>
-                                  <option value="Critical" data-t>${i18next.t(
-                                    'Critical',
-                                  )}</option>
-                                  <option value="Defense" data-t>${i18next.t(
-                                    'Defense',
-                                  )}</option>
-                                  <option value="Health" data-t>${i18next.t(
-                                    'Health',
-                                  )}</option>
-                                  <option value="Hit" data-t>${i18next.t(
-                                    'Hit',
-                                  )}</option>
-                                  <option value="Immunity" data-t>${i18next.t(
-                                    'Immunity',
-                                  )}</option>
+                                  <option value="Critical" data-t>${i18next.t('Critical')}</option>
+                                  <option value="Defense" data-t>${i18next.t('Defense')}</option>
+                                  <option value="Health" data-t>${i18next.t('Health')}</option>
+                                  <option value="Hit" data-t>${i18next.t('Hit')}</option>
+                                  <option value="Immunity" data-t>${i18next.t('Immunity')}</option>
                                   <option value="Penetration" data-t>${i18next.t(
                                     'Penetration',
                                   )}</option>
-                                  <option value="Resist" data-t>${i18next.t(
-                                    'Resist',
-                                  )}</option>
-                                  <option value="Torrent" data-t>${i18next.t(
-                                    'Torrent',
-                                  )}</option>
-                                  <option value="Unity" data-t>${i18next.t(
-                                    'Unity',
-                                  )}</option>
+                                  <option value="Resist" data-t>${i18next.t('Resist')}</option>
+                                  <option value="Torrent" data-t>${i18next.t('Torrent')}</option>
+                                  <option value="Unity" data-t>${i18next.t('Unity')}</option>
                                 </optgroup>
                               </select><br>
 
                               <select multiple="multiple" id="inputSet3${index}" class="inputSetFilterSelect">
                                 <!-- <option value="None" data-t>None</option> -->
                                 <optgroup label="2 Piece" data-t>
-                                  <option value="Critical" data-t>${i18next.t(
-                                    'Critical',
-                                  )}</option>
-                                  <option value="Defense" data-t>${i18next.t(
-                                    'Defense',
-                                  )}</option>
-                                  <option value="Health" data-t>${i18next.t(
-                                    'Health',
-                                  )}</option>
-                                  <option value="Hit" data-t>${i18next.t(
-                                    'Hit',
-                                  )}</option>
-                                  <option value="Immunity" data-t>${i18next.t(
-                                    'Immunity',
-                                  )}</option>
+                                  <option value="Critical" data-t>${i18next.t('Critical')}</option>
+                                  <option value="Defense" data-t>${i18next.t('Defense')}</option>
+                                  <option value="Health" data-t>${i18next.t('Health')}</option>
+                                  <option value="Hit" data-t>${i18next.t('Hit')}</option>
+                                  <option value="Immunity" data-t>${i18next.t('Immunity')}</option>
                                   <option value="Penetration" data-t>${i18next.t(
                                     'Penetration',
                                   )}</option>
-                                  <option value="Resist" data-t>${i18next.t(
-                                    'Resist',
-                                  )}</option>
-                                  <option value="Torrent" data-t>${i18next.t(
-                                    'Torrent',
-                                  )}</option>
-                                  <option value="Unity" data-t>${i18next.t(
-                                    'Unity',
-                                  )}</option>
+                                  <option value="Resist" data-t>${i18next.t('Resist')}</option>
+                                  <option value="Torrent" data-t>${i18next.t('Torrent')}</option>
+                                  <option value="Unity" data-t>${i18next.t('Unity')}</option>
                                 </optgroup>
                               </select>
 
                               <div class="panelLabel">
-                                <div class="panelLabelText" data-t>${i18next.t(
-                                  'Exclude',
-                                )}</div>
+                                <div class="panelLabelText" data-t>${i18next.t('Exclude')}</div>
                               </div>
                               <select multiple="multiple" id="inputExcludeSet${index}" class="inputSetFilterSelect">
                                 <!-- <option value="None" data-t>None</option> -->
                                 <optgroup label="4 Piece" data-t>
-                                  <option value="Attack" data-t>${i18next.t(
-                                    'Attack',
-                                  )}</option>
-                                  <option value="Counter" data-t>${i18next.t(
-                                    'Counter',
-                                  )}</option>
+                                  <option value="Attack" data-t>${i18next.t('Attack')}</option>
+                                  <option value="Counter" data-t>${i18next.t('Counter')}</option>
                                   <option value="Destruction" data-t>${i18next.t(
                                     'Destruction',
                                   )}</option>
-                                  <option value="Injury" data-t>${i18next.t(
-                                    'Injury',
-                                  )}</option>
+                                  <option value="Injury" data-t>${i18next.t('Injury')}</option>
                                   <option value="Lifesteal" data-t>${i18next.t(
                                     'Lifesteal',
                                   )}</option>
                                   <option value="Protection" data-t>${i18next.t(
                                     'Protection',
                                   )}</option>
-                                  <option value="Rage" data-t>${i18next.t(
-                                    'Rage',
-                                  )}</option>
-                                  <option value="Revenge" data-t>${i18next.t(
-                                    'Revenge',
-                                  )}</option>
-                                  <option value="Reversal" data-t>${i18next.t(
-                                    'Reversal',
-                                  )}</option>
-                                  <option value="Riposte" data-t>${i18next.t(
-                                    'Riposte',
-                                  )}</option>
-                                  <option value="Speed" data-t>${i18next.t(
-                                    'Speed',
-                                  )}</option>
+                                  <option value="Rage" data-t>${i18next.t('Rage')}</option>
+                                  <option value="Revenge" data-t>${i18next.t('Revenge')}</option>
+                                  <option value="Reversal" data-t>${i18next.t('Reversal')}</option>
+                                  <option value="Riposte" data-t>${i18next.t('Riposte')}</option>
+                                  <option value="Speed" data-t>${i18next.t('Speed')}</option>
                                 </optgroup>
                                 <optgroup label="2 Piece" data-t>
-                                  <option value="Critical" data-t>${i18next.t(
-                                    'Critical',
-                                  )}</option>
-                                  <option value="Defense" data-t>${i18next.t(
-                                    'Defense',
-                                  )}</option>
-                                  <option value="Health" data-t>${i18next.t(
-                                    'Health',
-                                  )}</option>
-                                  <option value="Hit" data-t>${i18next.t(
-                                    'Hit',
-                                  )}</option>
-                                  <option value="Immunity" data-t>${i18next.t(
-                                    'Immunity',
-                                  )}</option>
+                                  <option value="Critical" data-t>${i18next.t('Critical')}</option>
+                                  <option value="Defense" data-t>${i18next.t('Defense')}</option>
+                                  <option value="Health" data-t>${i18next.t('Health')}</option>
+                                  <option value="Hit" data-t>${i18next.t('Hit')}</option>
+                                  <option value="Immunity" data-t>${i18next.t('Immunity')}</option>
                                   <option value="Penetration" data-t>${i18next.t(
                                     'Penetration',
                                   )}</option>
-                                  <option value="Resist" data-t>${i18next.t(
-                                    'Resist',
-                                  )}</option>
-                                  <option value="Torrent" data-t>${i18next.t(
-                                    'Torrent',
-                                  )}</option>
-                                  <option value="Unity" data-t>${i18next.t(
-                                    'Unity',
-                                  )}</option>
+                                  <option value="Resist" data-t>${i18next.t('Resist')}</option>
+                                  <option value="Torrent" data-t>${i18next.t('Torrent')}</option>
+                                  <option value="Unity" data-t>${i18next.t('Unity')}</option>
                                 </optgroup>
                               </select><br>
                               <button id="openSlotSubstatFilter${index}" class="optimizer-btn" style="margin-top:6px;width:100%" type="button">Substat Filter</button>
@@ -3048,18 +2701,14 @@ const Dialog = {
 
         Selectors.refreshAllowGearFrom(index);
         $(`#optionsExcludeGearFrom${index}`).change(() => {
-          const selects = $(`#optionsExcludeGearFrom${index}`).multipleSelect(
-            'getSelects',
-          );
+          const selects = $(`#optionsExcludeGearFrom${index}`).multipleSelect('getSelects');
           $('#optionsExcludeGearFrom').multipleSelect('setSelects', selects);
           $('#optionsExcludeGearFrom').multipleSelect('refresh');
           Settings.saveSettings();
         });
 
         $(`#optionsEnhanceLimit${index}`).change(() => {
-          const selects = $(`#optionsEnhanceLimit${index}`).multipleSelect(
-            'getSelects',
-          );
+          const selects = $(`#optionsEnhanceLimit${index}`).multipleSelect('getSelects');
           $('#optionsEnhanceLimit').multipleSelect('setSelects', selects);
           $('#optionsEnhanceLimit').multipleSelect('refresh');
           Settings.saveSettings();
@@ -3074,12 +2723,7 @@ const Dialog = {
         $(`#optionsEnhanceLimit${index}`).multipleSelect('setSelects', selects);
         $(`#optionsEnhanceLimit${index}`).multipleSelect('refresh');
 
-        OptimizerTab.loadPreviousHeroFilters(
-          { hero },
-          index,
-          false,
-          'multiOptimizer',
-        );
+        OptimizerTab.loadPreviousHeroFilters({ hero }, index, false, 'multiOptimizer');
 
         document
           .getElementById(`openSlotSubstatFilter${index}`)
@@ -3098,10 +2742,7 @@ const Dialog = {
       confirmButtonText: i18next.t('Save'),
       cancelButtonText: i18next.t('Cancel'),
       preConfirm: async () => {
-        const params = await OptimizerTab.getOptimizationRequestParams(
-          true,
-          index,
-        );
+        const params = await OptimizerTab.getOptimizationRequestParams(true, index);
         return params;
       },
     });
@@ -3212,9 +2853,7 @@ const Dialog = {
                             <input type="checkbox" id="slotOverride_${slot}" class="slotOverrideCheckbox" data-slot="${slot}" ${
                               hasOverride ? 'checked' : ''
                             }>
-                            <span data-t>${i18next.t(
-                              'Custom config for this slot',
-                            )}</span>
+                            <span data-t>${i18next.t('Custom config for this slot')}</span>
                         </label>
                     </div>
                     <div class="slotOptionsSection${
@@ -3224,27 +2863,19 @@ const Dialog = {
                           'Options (blank = inherit from Global)',
                         )}</p>
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Limit Rolls',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Limit Rolls')}</div>
                             ${limitRollsSelect}
                         </div>
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Mod Grade',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Mod Grade')}</div>
                             ${modGradeSelect}
                         </div>
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Roll Quality',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Roll Quality')}</div>
                             ${rollQualitySelect}
                         </div>
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Wanted Stats',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Wanted Stats')}</div>
                             ${keepStatOptionsSelect}
                         </div>
                     </div>
@@ -3313,9 +2944,7 @@ const Dialog = {
           label: i18next.t('Allow replacing wanted with wanted'),
         },
       ],
-      (v) =>
-        hero.keepStatOptions === v ||
-        (!hero.keepStatOptions && v === 'neverReplace'),
+      (v) => hero.keepStatOptions === v || (!hero.keepStatOptions && v === 'neverReplace'),
     );
 
     const maxModPiecesHtml = globalSelectHtml(
@@ -3324,10 +2953,7 @@ const Dialog = {
         { value: 6, label: i18next.t('No limit') },
         ...[1, 2, 3, 4, 5].map((n) => ({ value: n, label: String(n) })),
       ],
-      (v) =>
-        v === 6
-          ? !hero.maxModPieces || hero.maxModPieces >= 6
-          : hero.maxModPieces === v,
+      (v) => (v === 6 ? !hero.maxModPieces || hero.maxModPieces >= 6 : hero.maxModPieces === v),
     );
 
     const { value: formValues } = await Swal.fire({
@@ -3422,14 +3048,7 @@ const Dialog = {
                                       'Mod Slots',
                                     )}</div>
                                     <div class="modSlotCheckboxes">
-                                        ${[
-                                          'Weapon',
-                                          'Helmet',
-                                          'Armor',
-                                          'Necklace',
-                                          'Ring',
-                                          'Boots',
-                                        ]
+                                        ${['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots']
                                           .map((slot) => {
                                             const checked =
                                               hero.modSlots == null ||
@@ -3485,10 +3104,7 @@ const Dialog = {
                                               'Wanted substats',
                                             )}</div>
                                             <div id="keepContainer" class="draggableMovableContainer">
-                                                ${generateStatList(
-                                                  hero,
-                                                  'keep',
-                                                )}
+                                                ${generateStatList(hero, 'keep')}
                                             </div>
                                         </div>
                                     </div>
@@ -3498,10 +3114,7 @@ const Dialog = {
                                               "Don't change",
                                             )}</div>
                                             <div id="ignoreContainer" class="draggableMovableContainer">
-                                                ${generateStatList(
-                                                  hero,
-                                                  'ignore',
-                                                )}
+                                                ${generateStatList(hero, 'ignore')}
                                             </div>
                                         </div>
                                     </div>
@@ -3511,10 +3124,7 @@ const Dialog = {
                                               'Unwanted substats',
                                             )}</div>
                                             <div id="modifyContainer" class="draggableMovableContainer">
-                                                ${generateStatList(
-                                                  hero,
-                                                  'discard',
-                                                )}
+                                                ${generateStatList(hero, 'discard')}
                                             </div>
                                         </div>
                                     </div>
@@ -3561,47 +3171,35 @@ const Dialog = {
         // Placeholder — replaced with real implementation once modEstimateItems is fetched.
         let updateModEstimate = () => {};
 
-        globalThis.keepGroup = Sortable.create(
-          document.getElementById('keepContainer'),
-          {
-            group: 'nested',
-            filter: '.draggableColumnLabel',
-            animation: 100,
-            fallbackOnBody: true,
-            onEnd: () => updateModEstimate(),
-          },
-        );
-        globalThis.ignoreGroup = Sortable.create(
-          document.getElementById('ignoreContainer'),
-          {
-            group: 'nested',
-            filter: '.draggableColumnLabel',
-            animation: 100,
-            fallbackOnBody: true,
-            onEnd: () => updateModEstimate(),
-          },
-        );
-        globalThis.modifyGroup = Sortable.create(
-          document.getElementById('modifyContainer'),
-          {
-            group: 'nested',
-            filter: '.draggableColumnLabel',
-            animation: 100,
-            fallbackOnBody: true,
-            onEnd: () => updateModEstimate(),
-          },
-        );
+        globalThis.keepGroup = Sortable.create(document.getElementById('keepContainer'), {
+          group: 'nested',
+          filter: '.draggableColumnLabel',
+          animation: 100,
+          fallbackOnBody: true,
+          onEnd: () => updateModEstimate(),
+        });
+        globalThis.ignoreGroup = Sortable.create(document.getElementById('ignoreContainer'), {
+          group: 'nested',
+          filter: '.draggableColumnLabel',
+          animation: 100,
+          fallbackOnBody: true,
+          onEnd: () => updateModEstimate(),
+        });
+        globalThis.modifyGroup = Sortable.create(document.getElementById('modifyContainer'), {
+          group: 'nested',
+          filter: '.draggableColumnLabel',
+          animation: 100,
+          fallbackOnBody: true,
+          onEnd: () => updateModEstimate(),
+        });
 
         // ── Slot tab sortables (shared right panel for rules) ─────────
-        globalThis.slotKeepGroup = Sortable.create(
-          document.getElementById('slotKeepContainer'),
-          {
-            group: 'slotNested',
-            filter: '.draggableColumnLabel',
-            animation: 100,
-            fallbackOnBody: true,
-          },
-        );
+        globalThis.slotKeepGroup = Sortable.create(document.getElementById('slotKeepContainer'), {
+          group: 'slotNested',
+          filter: '.draggableColumnLabel',
+          animation: 100,
+          fallbackOnBody: true,
+        });
         globalThis.slotIgnoreGroup = Sortable.create(
           document.getElementById('slotIgnoreContainer'),
           {
@@ -3658,8 +3256,7 @@ const Dialog = {
             .map((s) => {
               const badge = modConstraintBadge(s);
               // In slot panels suppress badges for other slots
-              const showBadge =
-                !relevantBadge || badge.includes(relevantBadge) ? badge : '';
+              const showBadge = !relevantBadge || badge.includes(relevantBadge) ? badge : '';
               return `<div class="list-group-item" data-id="${s}"><span class="modStatLabel">${i18next.t(
                 optimizerStatToDisplayStat[s] || s,
               )}</span>${showBadge}</div>`;
@@ -3677,9 +3274,7 @@ const Dialog = {
           };
           const field = slotToField[slot];
           const availableStats =
-            field && optReq[field] && optReq[field].length > 0
-              ? optReq[field]
-              : [];
+            field && optReq[field] && optReq[field].length > 0 ? optReq[field] : [];
           const options = [
             { value: '', label: i18next.t('Any') },
             ...availableStats.map((s) => ({
@@ -3741,9 +3336,7 @@ const Dialog = {
           if (!listEl) return;
           const rules = modSlotState[slot].rules;
           const activeIdx =
-            globalThis.modDialogActiveSlot === slot
-              ? globalThis.modDialogActiveRuleIdx
-              : -1;
+            globalThis.modDialogActiveSlot === slot ? globalThis.modDialogActiveRuleIdx : -1;
 
           listEl.innerHTML = rules
             .map(
@@ -3775,31 +3368,25 @@ const Dialog = {
           if (globalThis.modDialogRuleListSortables[slot]) {
             globalThis.modDialogRuleListSortables[slot].destroy();
           }
-          globalThis.modDialogRuleListSortables[slot] = Sortable.create(
-            listEl,
-            {
-              handle: '.ruleRowDragHandle',
-              animation: 100,
-              onEnd: (evt) => {
-                const moved = modSlotState[slot].rules.splice(
-                  evt.oldIndex,
-                  1,
-                )[0];
-                modSlotState[slot].rules.splice(evt.newIndex, 0, moved);
-                if (globalThis.modDialogActiveSlot === slot) {
-                  const ai = globalThis.modDialogActiveRuleIdx;
-                  if (evt.oldIndex === ai) {
-                    globalThis.globalThislogActiveRuleIdx = evt.newIndex;
-                  } else if (evt.oldIndex < ai && evt.newIndex >= ai) {
-                    globalThis.modDialogActiveRuleIdx--;
-                  } else if (evt.oldIndex > ai && evt.newIndex <= ai) {
-                    globalThis.modDialogActiveRuleIdx++;
-                  }
+          globalThis.modDialogRuleListSortables[slot] = Sortable.create(listEl, {
+            handle: '.ruleRowDragHandle',
+            animation: 100,
+            onEnd: (evt) => {
+              const moved = modSlotState[slot].rules.splice(evt.oldIndex, 1)[0];
+              modSlotState[slot].rules.splice(evt.newIndex, 0, moved);
+              if (globalThis.modDialogActiveSlot === slot) {
+                const ai = globalThis.modDialogActiveRuleIdx;
+                if (evt.oldIndex === ai) {
+                  globalThis.globalThislogActiveRuleIdx = evt.newIndex;
+                } else if (evt.oldIndex < ai && evt.newIndex >= ai) {
+                  globalThis.modDialogActiveRuleIdx--;
+                } else if (evt.oldIndex > ai && evt.newIndex <= ai) {
+                  globalThis.modDialogActiveRuleIdx++;
                 }
-                renderRuleList(slot);
-              },
+              }
+              renderRuleList(slot);
             },
-          );
+          });
         }
 
         // ── Flush slot sortables → save to active rule ────────────────
@@ -3808,9 +3395,7 @@ const Dialog = {
           const idx = globalThis.modDialogActiveRuleIdx;
           if (slot && idx >= 0 && modSlotState[slot]?.rules[idx]) {
             const rule = modSlotState[slot].rules[idx];
-            rule.keepStats = globalThis.slotKeepGroup
-              .toArray()
-              .filter((x) => stats.includes(x));
+            rule.keepStats = globalThis.slotKeepGroup.toArray().filter((x) => stats.includes(x));
             rule.discardStats = globalThis.slotModifyGroup
               .toArray()
               .filter((x) => stats.includes(x));
@@ -3840,9 +3425,9 @@ const Dialog = {
             return el && el.value !== '' ? el.value : null;
           };
 
-          const modSlots = Array.from(
-            _swalEl.querySelectorAll('.modSlotCheckbox:checked'),
-          ).map((cb) => cb.value);
+          const modSlots = Array.from(_swalEl.querySelectorAll('.modSlotCheckbox:checked')).map(
+            (cb) => cb.value,
+          );
 
           const slotModConfig = {};
           SLOTS.forEach((slot) => {
@@ -3854,43 +3439,23 @@ const Dialog = {
             const limitRollsRaw = getSelectVal(`slotLimitRolls_${slot}`);
             const rollQualityRaw = getSelectVal(`slotRollQuality_${slot}`);
             slotModConfig[slot] = {
-              limitRolls:
-                limitRollsRaw === null
-                  ? null
-                  : Number.parseInt(limitRollsRaw, 10),
+              limitRolls: limitRollsRaw === null ? null : Number.parseInt(limitRollsRaw, 10),
               modGrade: getSelectVal(`slotModGrade_${slot}`),
-              rollQuality:
-                rollQualityRaw === null
-                  ? null
-                  : Number.parseFloat(rollQualityRaw),
+              rollQuality: rollQualityRaw === null ? null : Number.parseFloat(rollQualityRaw),
               keepStatOptions: getSelectVal(`slotKeepStatOptions_${slot}`),
               rules: slotData.rules.map(mapRule),
             };
           });
 
           return {
-            discardStats: globalThis.modifyGroup
-              .toArray()
-              .filter((x) => stats.includes(x)),
-            ignoreStats: globalThis.ignoreGroup
-              .toArray()
-              .filter((x) => stats.includes(x)),
-            keepStats: globalThis.keepGroup
-              .toArray()
-              .filter((x) => stats.includes(x)),
+            discardStats: globalThis.modifyGroup.toArray().filter((x) => stats.includes(x)),
+            ignoreStats: globalThis.ignoreGroup.toArray().filter((x) => stats.includes(x)),
+            keepStats: globalThis.keepGroup.toArray().filter((x) => stats.includes(x)),
             modGrade: _swalEl.querySelector('#modGrade').value,
             keepStatOptions: _swalEl.querySelector('#keepStatOptions').value,
-            rollQuality: Number.parseFloat(
-              _swalEl.querySelector('#rollQuality').value,
-            ),
-            limitRolls: Number.parseInt(
-              _swalEl.querySelector('#limitRolls').value,
-              10,
-            ),
-            maxModPieces: Number.parseInt(
-              _swalEl.querySelector('#maxModPieces').value,
-              10,
-            ),
+            rollQuality: Number.parseFloat(_swalEl.querySelector('#rollQuality').value),
+            limitRolls: Number.parseInt(_swalEl.querySelector('#limitRolls').value, 10),
+            maxModPieces: Number.parseInt(_swalEl.querySelector('#maxModPieces').value, 10),
             modSlots,
             slotModConfig,
             heroInfo,
@@ -3914,48 +3479,38 @@ const Dialog = {
           if (!rule) {
             const baseStats = stats.filter((s) => !slotImpossible.includes(s));
             document.getElementById('slotKeepContainer').innerHTML = '';
-            document.getElementById('slotIgnoreContainer').innerHTML =
-              buildStatDivs(baseStats, slot);
+            document.getElementById('slotIgnoreContainer').innerHTML = buildStatDivs(
+              baseStats,
+              slot,
+            );
             document.getElementById('slotModifyContainer').innerHTML = '';
             if (header) {
-              header.textContent = i18next.t(
-                'Select a rule to edit its substats',
-              );
+              header.textContent = i18next.t('Select a rule to edit its substats');
             }
             return;
           }
           // Exclude the rule's main stat and slot-impossible stats
-          const forbidden = new Set([
-            ...(rule.mainStat ? [rule.mainStat] : []),
-            ...slotImpossible,
-          ]);
+          const forbidden = new Set([...(rule.mainStat ? [rule.mainStat] : []), ...slotImpossible]);
           const availableStats = stats.filter((s) => !forbidden.has(s));
-          const keepList = (rule.keepStats || []).filter(
-            (s) => !forbidden.has(s),
-          );
-          const discardList = (rule.discardStats || []).filter(
-            (s) => !forbidden.has(s),
-          );
+          const keepList = (rule.keepStats || []).filter((s) => !forbidden.has(s));
+          const discardList = (rule.discardStats || []).filter((s) => !forbidden.has(s));
           const ignoreList =
             rule.ignoreStats && rule.ignoreStats.length > 0
               ? rule.ignoreStats.filter((s) => !forbidden.has(s))
-              : availableStats.filter(
-                  (s) => !keepList.includes(s) && !discardList.includes(s),
-                );
-          document.getElementById('slotKeepContainer').innerHTML =
-            buildStatDivs(keepList, slot);
-          document.getElementById('slotIgnoreContainer').innerHTML =
-            buildStatDivs(ignoreList, slot);
-          document.getElementById('slotModifyContainer').innerHTML =
-            buildStatDivs(discardList, slot);
+              : availableStats.filter((s) => !keepList.includes(s) && !discardList.includes(s));
+          document.getElementById('slotKeepContainer').innerHTML = buildStatDivs(keepList, slot);
+          document.getElementById('slotIgnoreContainer').innerHTML = buildStatDivs(
+            ignoreList,
+            slot,
+          );
+          document.getElementById('slotModifyContainer').innerHTML = buildStatDivs(
+            discardList,
+            slot,
+          );
           const mainLabel = rule.mainStat
-            ? i18next.t(
-                optimizerStatToDisplayStat[rule.mainStat] || rule.mainStat,
-              )
+            ? i18next.t(optimizerStatToDisplayStat[rule.mainStat] || rule.mainStat)
             : i18next.t('Any');
-          const setLabel = rule.set
-            ? rule.set.replace('Set', ' set')
-            : i18next.t('Any');
+          const setLabel = rule.set ? rule.set.replace('Set', ' set') : i18next.t('Any');
           if (header) {
             header.textContent = `${mainLabel} | ${setLabel}`;
           }
@@ -3963,10 +3518,7 @@ const Dialog = {
 
         // ── Switch tab ────────────────────────────────────────────────
         function switchTab(newTab) {
-          if (
-            globalThis.modDialogActiveSlot &&
-            globalThis.modDialogActiveRuleIdx >= 0
-          ) {
+          if (globalThis.modDialogActiveSlot && globalThis.modDialogActiveRuleIdx >= 0) {
             flushSlotSortables();
           }
           document
@@ -4017,13 +3569,10 @@ const Dialog = {
             const slot = cb.dataset.slot;
             const enabled = cb.checked;
             modSlotState[slot].override = enabled;
-            const optSec = document.getElementById(
-              `slotOptionsSection_${slot}`,
-            );
+            const optSec = document.getElementById(`slotOptionsSection_${slot}`);
             const ruleSec = document.getElementById(`slotRuleSection_${slot}`);
             if (optSec) optSec.classList.toggle('slotSectionDimmed', !enabled);
-            if (ruleSec)
-              ruleSec.classList.toggle('slotSectionDimmed', !enabled);
+            if (ruleSec) ruleSec.classList.toggle('slotSectionDimmed', !enabled);
           });
         });
 
@@ -4065,8 +3614,7 @@ const Dialog = {
 
         // ── Rule mainStat / set select changes ────────────────────────
         const _isActiveRule = (slot, idx) =>
-          globalThis.modDialogActiveSlot === slot &&
-          globalThis.modDialogActiveRuleIdx === idx;
+          globalThis.modDialogActiveSlot === slot && globalThis.modDialogActiveRuleIdx === idx;
 
         const _applyRuleSelectChange = (slot, idx, prop, value) => {
           if (modSlotState[slot]?.rules[idx]) {
@@ -4090,8 +3638,7 @@ const Dialog = {
           }
           if (e.target.classList.contains('rulePinStatSelect')) {
             if (modSlotState[slot]?.rules[idx]) {
-              modSlotState[slot].rules[idx].pinnedTarget =
-                e.target.value || null;
+              modSlotState[slot].rules[idx].pinnedTarget = e.target.value || null;
             }
           }
         });
@@ -4120,17 +3667,14 @@ const Dialog = {
           const ignoreEl = document.getElementById('ignoreContainer');
           const modifyEl = document.getElementById('modifyContainer');
           while (keepEl?.firstChild) ignoreEl.appendChild(keepEl.firstChild);
-          while (modifyEl?.firstChild)
-            ignoreEl.appendChild(modifyEl.firstChild);
+          while (modifyEl?.firstChild) ignoreEl.appendChild(modifyEl.firstChild);
           updateModEstimate();
         });
 
         // ── Toggle All Slots ───────────────────────────────────────────
         _swalEl.addEventListener('click', (e) => {
           if (!e.target.closest('#toggleAllSlotsBtn')) return;
-          const checkboxes = Array.from(
-            _swalEl.querySelectorAll('.modSlotCheckbox'),
-          );
+          const checkboxes = Array.from(_swalEl.querySelectorAll('.modSlotCheckbox'));
           const allChecked = checkboxes.every((cb) => cb.checked);
           checkboxes.forEach((cb) => {
             cb.checked = !allChecked;
@@ -4173,8 +3717,7 @@ const Dialog = {
           modSlotState[slot].rules.push(newRule);
           if (globalThis.modDialogActiveSlot === slot) {
             flushSlotSortables();
-            globalThis.modDialogActiveRuleIdx =
-              modSlotState[slot].rules.length - 1;
+            globalThis.modDialogActiveRuleIdx = modSlotState[slot].rules.length - 1;
             populateSlotSortables(newRule, slot);
           }
           renderRuleList(slot);
@@ -4192,9 +3735,7 @@ const Dialog = {
           };
           const field = slotToField[slot];
           const mainStats =
-            field && optReq[field] && optReq[field].length > 0
-              ? optReq[field]
-              : [null];
+            field && optReq[field] && optReq[field].length > 0 ? optReq[field] : [null];
           const allSets = [
             ...new Set([
               ...(optReq.inputSetsOne || []),
@@ -4208,8 +3749,7 @@ const Dialog = {
             for (const set of sets) {
               const exists = existing.some(
                 (r) =>
-                  (r.mainStat || null) === (mainStat || null) &&
-                  (r.set || null) === (set || null),
+                  (r.mainStat || null) === (mainStat || null) && (r.set || null) === (set || null),
               );
               if (!exists) {
                 existing.push({
@@ -4249,25 +3789,17 @@ const Dialog = {
               modSlotState[slot].override = true;
               const cb = document.getElementById(`slotOverride_${slot}`);
               if (cb) cb.checked = true;
-              const optSec = document.getElementById(
-                `slotOptionsSection_${slot}`,
-              );
-              const ruleSec = document.getElementById(
-                `slotRuleSection_${slot}`,
-              );
+              const optSec = document.getElementById(`slotOptionsSection_${slot}`);
+              const ruleSec = document.getElementById(`slotRuleSection_${slot}`);
               if (optSec) optSec.classList.remove('slotSectionDimmed');
               if (ruleSec) ruleSec.classList.remove('slotSectionDimmed');
             }
             const field = slotToField[slot];
             const mainStats =
-              field && optReq[field] && optReq[field].length > 0
-                ? optReq[field]
-                : [null];
+              field && optReq[field] && optReq[field].length > 0 ? optReq[field] : [null];
             const existing = modSlotState[slot].rules;
             const ruleExists = (ms, s) =>
-              existing.some(
-                (r) => (r.mainStat || null) === ms && (r.set || null) === s,
-              );
+              existing.some((r) => (r.mainStat || null) === ms && (r.set || null) === s);
             for (const mainStat of mainStats) {
               for (const set of sets) {
                 const ms = mainStat || null;
@@ -4327,9 +3859,7 @@ const Dialog = {
             // Stats that were invisible in the source slot (so never in any
             // list) but ARE valid in the target slot → put them in ignore
             // (neutral) so they don't silently fall through.
-            const freedStats = stats.filter(
-              (s) => impossibleFrom.has(s) && !impossibleTo.has(s),
-            );
+            const freedStats = stats.filter((s) => impossibleFrom.has(s) && !impossibleTo.has(s));
 
             modSlotState[toSlot] = {
               override: src.override,
@@ -4338,18 +3868,12 @@ const Dialog = {
               rollQuality: src.rollQuality,
               keepStatOptions: src.keepStatOptions,
               rules: src.rules.map((r) => {
-                const keepStats = (r.keepStats || []).filter(
-                  (s) => !impossibleTo.has(s),
-                );
-                const discardStats = (r.discardStats || []).filter(
-                  (s) => !impossibleTo.has(s),
-                );
+                const keepStats = (r.keepStats || []).filter((s) => !impossibleTo.has(s));
+                const discardStats = (r.discardStats || []).filter((s) => !impossibleTo.has(s));
                 const ignoreStats = [
                   ...(r.ignoreStats || []).filter((s) => !impossibleTo.has(s)),
                   // Add stats that were invisible in source but visible in target
-                  ...freedStats.filter(
-                    (s) => !keepStats.includes(s) && !discardStats.includes(s),
-                  ),
+                  ...freedStats.filter((s) => !keepStats.includes(s) && !discardStats.includes(s)),
                 ];
                 return {
                   ...r,
@@ -4362,21 +3886,14 @@ const Dialog = {
             // Sync override checkbox + section dimming
             const cb = document.getElementById(`slotOverride_${toSlot}`);
             if (cb) cb.checked = src.override;
-            const optSec = document.getElementById(
-              `slotOptionsSection_${toSlot}`,
-            );
-            const ruleSec = document.getElementById(
-              `slotRuleSection_${toSlot}`,
-            );
-            if (optSec)
-              optSec.classList.toggle('slotSectionDimmed', !src.override);
-            if (ruleSec)
-              ruleSec.classList.toggle('slotSectionDimmed', !src.override);
+            const optSec = document.getElementById(`slotOptionsSection_${toSlot}`);
+            const ruleSec = document.getElementById(`slotRuleSection_${toSlot}`);
+            if (optSec) optSec.classList.toggle('slotSectionDimmed', !src.override);
+            if (ruleSec) ruleSec.classList.toggle('slotSectionDimmed', !src.override);
             // Sync option selects
             const setSelectVal = (id, val) => {
               const el = document.getElementById(id);
-              if (el)
-                el.value = val !== null && val !== undefined ? String(val) : '';
+              if (el) el.value = val !== null && val !== undefined ? String(val) : '';
             };
             setSelectVal(`slotLimitRolls_${toSlot}`, src.limitRolls);
             setSelectVal(`slotModGrade_${toSlot}`, src.modGrade);
@@ -4404,8 +3921,7 @@ const Dialog = {
               return {};
             }
           };
-          const putStore = (obj) =>
-            localStorage.setItem(PRESETS_KEY, JSON.stringify(obj));
+          const putStore = (obj) => localStorage.setItem(PRESETS_KEY, JSON.stringify(obj));
 
           // All sets — matches enums.js setEnum values
           const ALL_SETS = [
@@ -4438,23 +3954,15 @@ const Dialog = {
 
           // Helpers
           const getGlobalSubstats = () => ({
-            keepStats: globalThis.keepGroup
-              .toArray()
-              .filter((x) => stats.includes(x)),
-            ignoreStats: globalThis.ignoreGroup
-              .toArray()
-              .filter((x) => stats.includes(x)),
-            discardStats: globalThis.modifyGroup
-              .toArray()
-              .filter((x) => stats.includes(x)),
+            keepStats: globalThis.keepGroup.toArray().filter((x) => stats.includes(x)),
+            ignoreStats: globalThis.ignoreGroup.toArray().filter((x) => stats.includes(x)),
+            discardStats: globalThis.modifyGroup.toArray().filter((x) => stats.includes(x)),
           });
 
           const refreshPresetSelect = () => {
             const sel = document.getElementById('presetSelect');
             if (!sel) return;
-            const names = Object.keys(getStore()).sort((a, b) =>
-              a.localeCompare(b),
-            );
+            const names = Object.keys(getStore()).sort((a, b) => a.localeCompare(b));
             sel.innerHTML =
               `<option value="">${i18next.t('\u2014 select preset \u2014')}</option>` +
               names.map((n) => `<option value="${n}">${n}</option>`).join('');
@@ -4505,120 +4013,95 @@ const Dialog = {
           // level keydown handler; stopImmediatePropagation stops any other
           // listener on this element; preventDefault stops the browser from
           // natively clicking any focused button.
-          document
-            .getElementById('modDialogPresetNameInput')
-            ?.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter') {
-                e.stopPropagation();
-                e.stopImmediatePropagation();
-                e.preventDefault();
-                saveCurrentPreset();
-              }
-            });
+          document.getElementById('modDialogPresetNameInput')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.stopPropagation();
+              e.stopImmediatePropagation();
+              e.preventDefault();
+              saveCurrentPreset();
+            }
+          });
 
           // Save preset button: stopPropagation prevents the click from
           // bubbling up to Swal2's popup/container click handlers.
-          document
-            .getElementById('presetSaveBtn')
-            ?.addEventListener('click', (e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              saveCurrentPreset();
-            });
+          document.getElementById('presetSaveBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            saveCurrentPreset();
+          });
 
           // Delete preset
-          document
-            .getElementById('presetDeleteBtn')
-            ?.addEventListener('click', (e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              const sel = document.getElementById('presetSelect');
-              const name = sel?.value;
-              if (!name) return;
-              const store = getStore();
-              delete store[name];
-              putStore(store);
-              refreshPresetSelect();
-              const nameEl = document.getElementById(
-                'modDialogPresetNameInput',
-              );
-              if (nameEl && nameEl.value === name) nameEl.value = '';
-            });
+          document.getElementById('presetDeleteBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            const sel = document.getElementById('presetSelect');
+            const name = sel?.value;
+            if (!name) return;
+            const store = getStore();
+            delete store[name];
+            putStore(store);
+            refreshPresetSelect();
+            const nameEl = document.getElementById('modDialogPresetNameInput');
+            if (nameEl && nameEl.value === name) nameEl.value = '';
+          });
 
           // Load preset → restore Global sortable lists
-          document
-            .getElementById('presetLoadBtn')
-            ?.addEventListener('click', (e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              const sel = document.getElementById('presetSelect');
-              const name = sel?.value;
-              if (!name) return;
-              const preset = getStore()[name];
-              if (!preset) return;
-              const keepSet = new Set(preset.keepStats || []);
-              const discardSet = new Set(preset.discardStats || []);
-              const ignoreSet = new Set(preset.ignoreStats || []);
-              const keepList = stats.filter((s) => keepSet.has(s));
-              const discardList = stats.filter((s) => discardSet.has(s));
-              // anything not explicitly in keep or discard falls into ignore
-              const ignoreList = stats.filter(
-                (s) =>
-                  ignoreSet.has(s) || (!keepSet.has(s) && !discardSet.has(s)),
-              );
-              document.getElementById('keepContainer').innerHTML =
-                buildStatDivs(keepList);
-              document.getElementById('ignoreContainer').innerHTML =
-                buildStatDivs(ignoreList);
-              document.getElementById('modifyContainer').innerHTML =
-                buildStatDivs(discardList);
-              const nameEl = document.getElementById(
-                'modDialogPresetNameInput',
-              );
-              if (nameEl) nameEl.value = name;
-            });
+          document.getElementById('presetLoadBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            const sel = document.getElementById('presetSelect');
+            const name = sel?.value;
+            if (!name) return;
+            const preset = getStore()[name];
+            if (!preset) return;
+            const keepSet = new Set(preset.keepStats || []);
+            const discardSet = new Set(preset.discardStats || []);
+            const ignoreSet = new Set(preset.ignoreStats || []);
+            const keepList = stats.filter((s) => keepSet.has(s));
+            const discardList = stats.filter((s) => discardSet.has(s));
+            // anything not explicitly in keep or discard falls into ignore
+            const ignoreList = stats.filter(
+              (s) => ignoreSet.has(s) || (!keepSet.has(s) && !discardSet.has(s)),
+            );
+            document.getElementById('keepContainer').innerHTML = buildStatDivs(keepList);
+            document.getElementById('ignoreContainer').innerHTML = buildStatDivs(ignoreList);
+            document.getElementById('modifyContainer').innerHTML = buildStatDivs(discardList);
+            const nameEl = document.getElementById('modDialogPresetNameInput');
+            if (nameEl) nameEl.value = name;
+          });
 
           // Apply current Global substats to all matching slot rules
-          document
-            .getElementById('presetApplyBtn')
-            ?.addEventListener('click', (e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              const targetSet =
-                document.getElementById('presetApplySetSelect')?.value || '';
-              const substats = getGlobalSubstats();
-              const SLOT_IMPOSSIBLE = {
-                Weapon: new Set(['Attack', 'Defense', 'DefensePercent']),
-                Helmet: new Set(['Health']),
-                Armor: new Set(['Defense', 'Attack', 'AttackPercent']),
-              };
-              let count = 0;
-              SLOTS.forEach((slot) => {
-                const impossible = SLOT_IMPOSSIBLE[slot] || new Set();
-                (modSlotState[slot]?.rules || []).forEach((rule) => {
-                  if (targetSet && (rule.set || '') !== targetSet) return;
-                  rule.keepStats = substats.keepStats.filter(
-                    (s) => !impossible.has(s),
-                  );
-                  rule.ignoreStats = substats.ignoreStats.filter(
-                    (s) => !impossible.has(s),
-                  );
-                  rule.discardStats = substats.discardStats.filter(
-                    (s) => !impossible.has(s),
-                  );
-                  count++;
-                });
-                renderRuleList(slot);
+          document.getElementById('presetApplyBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            const targetSet = document.getElementById('presetApplySetSelect')?.value || '';
+            const substats = getGlobalSubstats();
+            const SLOT_IMPOSSIBLE = {
+              Weapon: new Set(['Attack', 'Defense', 'DefensePercent']),
+              Helmet: new Set(['Health']),
+              Armor: new Set(['Defense', 'Attack', 'AttackPercent']),
+            };
+            let count = 0;
+            SLOTS.forEach((slot) => {
+              const impossible = SLOT_IMPOSSIBLE[slot] || new Set();
+              (modSlotState[slot]?.rules || []).forEach((rule) => {
+                if (targetSet && (rule.set || '') !== targetSet) return;
+                rule.keepStats = substats.keepStats.filter((s) => !impossible.has(s));
+                rule.ignoreStats = substats.ignoreStats.filter((s) => !impossible.has(s));
+                rule.discardStats = substats.discardStats.filter((s) => !impossible.has(s));
+                count++;
               });
-              const btn = document.getElementById('presetApplyBtn');
-              if (btn) {
-                const orig = btn.innerHTML;
-                btn.innerHTML = `\u2713 ${count} rule${count === 1 ? '' : 's'}`;
-                setTimeout(() => {
-                  btn.innerHTML = orig;
-                }, 1500);
-              }
+              renderRuleList(slot);
             });
+            const btn = document.getElementById('presetApplyBtn');
+            if (btn) {
+              const orig = btn.innerHTML;
+              btn.innerHTML = `\u2713 ${count} rule${count === 1 ? '' : 's'}`;
+              setTimeout(() => {
+                btn.innerHTML = orig;
+              }, 1500);
+            }
+          });
         })();
 
         tippy('#limitRollsLabel', {
@@ -4636,15 +4119,11 @@ const Dialog = {
 
         tippy('#modGradeLabel', {
           placement: 'top',
-          content: `<p>${i18next.t(
-            'Choose whether to use Greater or Lesser gem stats.',
-          )}</p>`,
+          content: `<p>${i18next.t('Choose whether to use Greater or Lesser gem stats.')}</p>`,
         });
         tippy('#modGrade', {
           placement: 'top',
-          content: `<p>${i18next.t(
-            'Choose whether to use Greater or Lesser gem stats.',
-          )}</p>`,
+          content: `<p>${i18next.t('Choose whether to use Greater or Lesser gem stats.')}</p>`,
         });
 
         tippy('#rollQualityLabel', {
@@ -4734,23 +4213,18 @@ const Dialog = {
           const display = document.getElementById('modEstimateDisplay');
           if (!display) return;
 
-          const limitRolls = Number.parseInt(
-            document.getElementById('limitRolls').value,
-            10,
-          );
+          const limitRolls = Number.parseInt(document.getElementById('limitRolls').value, 10);
           const keepStatOpts = document.getElementById('keepStatOptions').value;
           const enabledSlots = new Set(
-            Array.from(
-              _swalEl.querySelectorAll('.modSlotCheckbox:checked'),
-            ).map((cb) => cb.value),
+            Array.from(_swalEl.querySelectorAll('.modSlotCheckbox:checked')).map((cb) => cb.value),
           );
 
-          const keepList = (
-            globalThis.keepGroup ? global.keepGroup.toArray() : []
-          ).filter((x) => stats.includes(x));
+          const keepList = (globalThis.keepGroup ? global.keepGroup.toArray() : []).filter((x) =>
+            stats.includes(x),
+          );
           const discardList = new Set(
-            (global.modifyGroup ? global.modifyGroup.toArray() : []).filter(
-              (x) => stats.includes(x),
+            (global.modifyGroup ? global.modifyGroup.toArray() : []).filter((x) =>
+              stats.includes(x),
             ),
           );
 
@@ -4767,9 +4241,7 @@ const Dialog = {
             if (!enabledSlots.has(item.gear)) continue;
 
             const blocked = slotBlockedForEstimate[item.gear] || [];
-            const effectiveKeepLen = keepList.filter(
-              (s) => !blocked.includes(s),
-            ).length;
+            const effectiveKeepLen = keepList.filter((s) => !blocked.includes(s)).length;
             if (effectiveKeepLen === 0) continue;
 
             const substats = item.substats || [];
@@ -4778,8 +4250,7 @@ const Dialog = {
               const rolls = sub.rolls || 0;
               if (rolls > limitRolls) continue;
               const isDiscard = discardList.has(sub.type);
-              const isKeep =
-                keepList.includes(sub.type) && keepStatOpts === 'replace';
+              const isKeep = keepList.includes(sub.type) && keepStatOpts === 'replace';
               if (isDiscard || isKeep) candidates++;
             }
             estimate += candidates * effectiveKeepLen;
@@ -4797,12 +4268,8 @@ const Dialog = {
           display.className = className;
         };
 
-        document
-          .getElementById('limitRolls')
-          .addEventListener('change', updateModEstimate);
-        document
-          .getElementById('keepStatOptions')
-          .addEventListener('change', updateModEstimate);
+        document.getElementById('limitRolls').addEventListener('change', updateModEstimate);
+        document.getElementById('keepStatOptions').addEventListener('change', updateModEstimate);
         _swalEl
           .querySelectorAll('.modSlotCheckbox')
           .forEach((cb) => cb.addEventListener('change', updateModEstimate));
@@ -4814,9 +4281,7 @@ const Dialog = {
       confirmButtonText: i18next.t('OK'),
       cancelButtonText: i18next.t('Cancel'),
       preConfirm: async () => {
-        Log.trace(
-          '[preConfirm] triggered — call stack above shows what fired confirm',
-        );
+        Log.trace('[preConfirm] triggered — call stack above shows what fired confirm');
         // If the Save button pre-collected the data, use it directly.
         if (global._preCollectedModData) {
           const data = global._preCollectedModData;
@@ -4837,9 +4302,7 @@ const Dialog = {
                     <div class="editGearForm">
                         <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                        <p style="color: var(--font-color)">${i18next.t(
-                          'Build name',
-                        )}</p>
+                        <p style="color: var(--font-color)">${i18next.t('Build name')}</p>
                         <input type="text" class="bonusStatInput" id="editBuildName" value="${
                           name || ''
                         }" autofocus="autofocus" onfocus="this.select()" style="width:200px !important">
@@ -4867,9 +4330,7 @@ const Dialog = {
                     <div class="editGearForm">
                         <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
-                        <p style="color: var(--font-color)">${i18next.t(
-                          'Rank #',
-                        )}</p>
+                        <p style="color: var(--font-color)">${i18next.t('Rank #')}</p>
                         <input type="number" class="bonusStatInput" id="editRank" value="${defaultRank ?? ''}" autofocus="autofocus" onfocus="this.select()" style="width:100px !important">
                     </div>
                 `,
@@ -4938,81 +4399,63 @@ const Dialog = {
                         <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/themes@4.0.1/minimal/minimal.min.css" rel="stylesheet">
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Equipped',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Equipped')}</div>
                             <select id="editGearEquipped" class="editGearStatSelect">
                                 ${getEquippedHtml(item, heroes)}
                             </select>
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Type',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Type')}</div>
                             <select id="editGearType" class="editGearStatSelect" onchange="Dialog.changeEditGearMainStat()">
                                 ${getGearTypeOptionsHtml(item)}
                             </select>
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Set',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Set')}</div>
                             <select id="editGearSet" class="editGearStatSelect">
                                 ${getGearSetOptionsHtml(item)}
                             </select>
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Reforge',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Reforge')}</div>
                             <select id="editGearMaterial" class="editGearStatSelect">
                                 ${getGearMaterialOptionsHtml(item)}
                             </select>
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Rank',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Rank')}</div>
                             <select id="editGearRank" class="editGearStatSelect">
                                 ${getGearRankOptionsHtml(item)}
                             </select>
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Level',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Level')}</div>
                             <input type="number" class="editGearStatNumber" id="editGearLevel" value="${
                               item.level
                             }">
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Enhance',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Enhance')}</div>
                             <input type="number" class="editGearStatNumber" id="editGearEnhance" value="${
                               item.enhance
                             }">
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Locked',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Locked')}</div>
                             <input type="checkbox" id="editGearLocked" ${
                               item.locked ? 'checked' : ''
                             }>
                         </div>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Disable mods',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Disable mods')}</div>
                             <input type="checkbox" id="editGearDisableMods" ${
                               item.disableMods ? 'checked' : ''
                             }>
@@ -5021,9 +4464,7 @@ const Dialog = {
                         </br>
 
                         <div class="editGearFormRow">
-                            <div class="editGearStatLabel" data-t>${i18next.t(
-                              'Main Stat',
-                            )}</div>
+                            <div class="editGearStatLabel" data-t>${i18next.t('Main Stat')}</div>
                             <select id="editGearMainStatType" class="editGearStatSelect">
                                 ${getStatOptionsHtml(item.main)}
                             </select>
@@ -5099,11 +4540,7 @@ const Dialog = {
           });
           const hint = block.querySelector('.bigModHint');
           if (hint)
-            hint.textContent = targetOn
-              ? 'restricting targets'
-              : modOn
-                ? 'any target allowed'
-                : '';
+            hint.textContent = targetOn ? 'restricting targets' : modOn ? 'any target allowed' : '';
         }
 
         function setModOn(idx, on, force = false) {
@@ -5142,177 +4579,148 @@ const Dialog = {
         });
 
         // ── Auto Config / Reset Targets buttons ───────────────────────────
-        const _acTypeFromLbl = Object.fromEntries(
-          MOD_TARGET_STATS.map((s) => [s.label, s.type]),
-        );
-        const _acLabelFromType = Object.fromEntries(
-          MOD_TARGET_STATS.map((s) => [s.type, s.label]),
-        );
+        const _acTypeFromLbl = Object.fromEntries(MOD_TARGET_STATS.map((s) => [s.label, s.type]));
+        const _acLabelFromType = Object.fromEntries(MOD_TARGET_STATS.map((s) => [s.type, s.label]));
 
-        document
-          .getElementById('autoConfigPinTargets')
-          ?.addEventListener('click', () => {
-            if (!_itemScore) return;
+        document.getElementById('autoConfigPinTargets')?.addEventListener('click', () => {
+          if (!_itemScore) return;
 
-            // ── Parse regular-archetype hints (positive gain only) ───────────
-            const hintsByFrom = {};
-            for (const result of [_itemScore.official, _itemScore.unofficial]) {
-              if (!result) continue;
-              for (const [arch, hint] of Object.entries(result.modHint ?? {})) {
-                if (!hint) continue;
-                const diff =
-                  (result.modGS?.[arch] ?? 0) - (result.nonModGS?.[arch] ?? 0);
-                if (diff <= 0) continue;
-                for (const line of hint.split('\n')) {
-                  const trimmed = line.trim();
-                  if (!trimmed) continue;
-                  const arrowIdx = trimmed.indexOf('→');
-                  if (arrowIdx < 0) continue;
-                  const fromLbl = trimmed.slice(0, arrowIdx).trim();
-                  const toRaw = trimmed.slice(arrowIdx + 1).trim();
-                  const pipeIdx = toRaw.indexOf('|');
-                  const toLbl = (
-                    pipeIdx >= 0 ? toRaw.slice(0, pipeIdx) : toRaw
-                  ).trim();
-                  const toType = _acTypeFromLbl[toLbl];
-                  if (!toType) continue;
-                  if (!hintsByFrom[fromLbl]) hintsByFrom[fromLbl] = new Set();
-                  hintsByFrom[fromLbl].add(toType);
-                }
+          // ── Parse regular-archetype hints (positive gain only) ───────────
+          const hintsByFrom = {};
+          for (const result of [_itemScore.official, _itemScore.unofficial]) {
+            if (!result) continue;
+            for (const [arch, hint] of Object.entries(result.modHint ?? {})) {
+              if (!hint) continue;
+              const diff = (result.modGS?.[arch] ?? 0) - (result.nonModGS?.[arch] ?? 0);
+              if (diff <= 0) continue;
+              for (const line of hint.split('\n')) {
+                const trimmed = line.trim();
+                if (!trimmed) continue;
+                const arrowIdx = trimmed.indexOf('→');
+                if (arrowIdx < 0) continue;
+                const fromLbl = trimmed.slice(0, arrowIdx).trim();
+                const toRaw = trimmed.slice(arrowIdx + 1).trim();
+                const pipeIdx = toRaw.indexOf('|');
+                const toLbl = (pipeIdx >= 0 ? toRaw.slice(0, pipeIdx) : toRaw).trim();
+                const toType = _acTypeFromLbl[toLbl];
+                if (!toType) continue;
+                if (!hintsByFrom[fromLbl]) hintsByFrom[fromLbl] = new Set();
+                hintsByFrom[fromLbl].add(toType);
               }
             }
+          }
 
-            if (Object.keys(hintsByFrom).length > 0) {
-              // ── Regular archetype mode ──────────────────────────────────
-              // Hint slots: MOD ON + all valid targets. Non-hint: MOD OFF.
-              for (let i = 0; i < 4; i++) {
-                const sub = item.substats[i];
-                if (!sub?.type || sub.type === 'None') continue;
-                const idx = i + 1;
-                const fromLbl = _acLabelFromType[sub.type];
-                const targets = fromLbl
-                  ? [...(hintsByFrom[fromLbl] ?? [])]
-                  : [];
-                if (targets.length > 0) {
-                  // Clear existing checks + reset label highlight
-                  document
-                    .querySelectorAll(`.modTargetCb[data-idx="${idx}"]`)
-                    .forEach((cb) => {
-                      cb.checked = false;
-                      const lbl = cb.closest('label');
-                      if (lbl) {
-                        lbl.style.background = '';
-                        lbl.style.border = '1px solid transparent';
-                      }
-                    });
-                  targets.forEach((toType) => {
-                    const cb = document.getElementById(
-                      `bigModCb_${idx}_${toType}`,
-                    );
-                    if (cb && !cb.disabled) {
-                      cb.checked = true;
-                      const lbl = cb.closest('label');
-                      if (lbl) {
-                        lbl.style.background = 'rgba(76,175,80,0.15)';
-                        lbl.style.border = '1px solid rgba(76,175,80,0.35)';
-                      }
-                    }
-                  });
-                  setTargetOn(idx, true);
-                } else {
-                  document
-                    .querySelectorAll(`.modTargetCb[data-idx="${idx}"]`)
-                    .forEach((cb) => {
-                      cb.checked = false;
-                    });
-                  setTargetOn(idx, false);
-                  setModOn(idx, false, true);
-                }
-              }
-              return;
-            }
-
-            // ── Potential archetype mode ────────────────────────────────────
-            // Focus stat (Speed, HP%, Atk%, etc.) is valuable — DISABLE it.
-            // All other substats are ON so they can be freely replaced.
-            const potentialArchs =
-              globalThis.GearScorer?.POTENTIAL_ARCHETYPES ?? new Set();
-            const focusStatByArch = {
-              'Top Speed': new Set(['Speed']),
-              'HP Focus': new Set(['HealthPercent', 'Health']),
-              'Attack Focus': new Set(['AttackPercent', 'Attack']),
-              'Effectiveness Focus': new Set(['EffectivenessPercent']),
-              'Effect Resist Focus': new Set(['EffectResistancePercent']),
-              'Crit Chance Focus': new Set(['CriticalHitChancePercent']),
-            };
-            const activeFocusStats = new Set();
-            for (const result of [_itemScore.official, _itemScore.unofficial]) {
-              if (!result) continue;
-              for (const [arch, gs] of Object.entries(result.nonModGS ?? {})) {
-                if (!potentialArchs.has(arch) || !(gs > 0)) continue;
-                const stats = focusStatByArch[arch];
-                if (stats) stats.forEach((s) => activeFocusStats.add(s));
-              }
-            }
-            if (activeFocusStats.size === 0) {
-              // No regular-archetype hints and no potential archetypes.
-              // If the already-modified substat has no re-mod improvement listed for any
-              // archetype, disable only that substat's mod toggle — leaving other substats
-              // untouched (modificationFilter already blocks them from being re-modded).
-              for (let i = 0; i < 4; i++) {
-                const sub = item.substats[i];
-                if (!sub?.type || sub.type === 'None' || !sub.modified)
-                  continue;
-                const idx = i + 1;
-                document
-                  .querySelectorAll(`.modTargetCb[data-idx="${idx}"]`)
-                  .forEach((cb) => {
-                    cb.checked = false;
-                  });
-                setTargetOn(idx, false);
-                setModOn(idx, false, true);
-              }
-              return;
-            }
-
+          if (Object.keys(hintsByFrom).length > 0) {
+            // ── Regular archetype mode ──────────────────────────────────
+            // Hint slots: MOD ON + all valid targets. Non-hint: MOD OFF.
             for (let i = 0; i < 4; i++) {
               const sub = item.substats[i];
               if (!sub?.type || sub.type === 'None') continue;
               const idx = i + 1;
-              if (activeFocusStats.has(sub.type)) {
-                // Focus stat: MOD OFF (protect it — don't mod it away)
-                document
-                  .querySelectorAll(`.modTargetCb[data-idx="${idx}"]`)
-                  .forEach((cb) => {
-                    cb.checked = false;
-                  });
-                setTargetOn(idx, false);
-                setModOn(idx, false, true);
+              const fromLbl = _acLabelFromType[sub.type];
+              const targets = fromLbl ? [...(hintsByFrom[fromLbl] ?? [])] : [];
+              if (targets.length > 0) {
+                // Clear existing checks + reset label highlight
+                document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]`).forEach((cb) => {
+                  cb.checked = false;
+                  const lbl = cb.closest('label');
+                  if (lbl) {
+                    lbl.style.background = '';
+                    lbl.style.border = '1px solid transparent';
+                  }
+                });
+                targets.forEach((toType) => {
+                  const cb = document.getElementById(`bigModCb_${idx}_${toType}`);
+                  if (cb && !cb.disabled) {
+                    cb.checked = true;
+                    const lbl = cb.closest('label');
+                    if (lbl) {
+                      lbl.style.background = 'rgba(76,175,80,0.15)';
+                      lbl.style.border = '1px solid rgba(76,175,80,0.35)';
+                    }
+                  }
+                });
+                setTargetOn(idx, true);
               } else {
-                // Non-focus: MOD ON, any target allowed (no TARGET restriction)
-                setModOn(idx, true);
-                document
-                  .querySelectorAll(`.modTargetCb[data-idx="${idx}"]`)
-                  .forEach((cb) => {
-                    cb.checked = false;
-                  });
-                setTargetOn(idx, false);
-              }
-            }
-          });
-
-        document
-          .getElementById('resetPinTargets')
-          ?.addEventListener('click', () => {
-            for (let idx = 1; idx <= 4; idx++) {
-              document
-                .querySelectorAll(`.modTargetCb[data-idx="${idx}"]`)
-                .forEach((cb) => {
+                document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]`).forEach((cb) => {
                   cb.checked = false;
                 });
+                setTargetOn(idx, false);
+                setModOn(idx, false, true);
+              }
+            }
+            return;
+          }
+
+          // ── Potential archetype mode ────────────────────────────────────
+          // Focus stat (Speed, HP%, Atk%, etc.) is valuable — DISABLE it.
+          // All other substats are ON so they can be freely replaced.
+          const potentialArchs = globalThis.GearScorer?.POTENTIAL_ARCHETYPES ?? new Set();
+          const focusStatByArch = {
+            'Top Speed': new Set(['Speed']),
+            'HP Focus': new Set(['HealthPercent', 'Health']),
+            'Attack Focus': new Set(['AttackPercent', 'Attack']),
+            'Effectiveness Focus': new Set(['EffectivenessPercent']),
+            'Effect Resist Focus': new Set(['EffectResistancePercent']),
+            'Crit Chance Focus': new Set(['CriticalHitChancePercent']),
+          };
+          const activeFocusStats = new Set();
+          for (const result of [_itemScore.official, _itemScore.unofficial]) {
+            if (!result) continue;
+            for (const [arch, gs] of Object.entries(result.nonModGS ?? {})) {
+              if (!potentialArchs.has(arch) || !(gs > 0)) continue;
+              const stats = focusStatByArch[arch];
+              if (stats) stats.forEach((s) => activeFocusStats.add(s));
+            }
+          }
+          if (activeFocusStats.size === 0) {
+            // No regular-archetype hints and no potential archetypes.
+            // If the already-modified substat has no re-mod improvement listed for any
+            // archetype, disable only that substat's mod toggle — leaving other substats
+            // untouched (modificationFilter already blocks them from being re-modded).
+            for (let i = 0; i < 4; i++) {
+              const sub = item.substats[i];
+              if (!sub?.type || sub.type === 'None' || !sub.modified) continue;
+              const idx = i + 1;
+              document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]`).forEach((cb) => {
+                cb.checked = false;
+              });
+              setTargetOn(idx, false);
+              setModOn(idx, false, true);
+            }
+            return;
+          }
+
+          for (let i = 0; i < 4; i++) {
+            const sub = item.substats[i];
+            if (!sub?.type || sub.type === 'None') continue;
+            const idx = i + 1;
+            if (activeFocusStats.has(sub.type)) {
+              // Focus stat: MOD OFF (protect it — don't mod it away)
+              document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]`).forEach((cb) => {
+                cb.checked = false;
+              });
+              setTargetOn(idx, false);
+              setModOn(idx, false, true);
+            } else {
+              // Non-focus: MOD ON, any target allowed (no TARGET restriction)
+              setModOn(idx, true);
+              document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]`).forEach((cb) => {
+                cb.checked = false;
+              });
               setTargetOn(idx, false);
             }
-          });
+          }
+        });
+
+        document.getElementById('resetPinTargets')?.addEventListener('click', () => {
+          for (let idx = 1; idx <= 4; idx++) {
+            document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]`).forEach((cb) => {
+              cb.checked = false;
+            });
+            setTargetOn(idx, false);
+          }
+        });
       },
       focusConfirm: false,
       showCancelButton: true,
@@ -5326,16 +4734,11 @@ const Dialog = {
           material: document.getElementById('editGearMaterial').value,
           main: {
             type: document.getElementById('editGearMainStatType').value,
-            value: parseInt(
-              document.getElementById('editGearMainStatValue').value,
-              10,
-            ),
+            value: parseInt(document.getElementById('editGearMainStatValue').value, 10),
           },
           name: item.name,
-          enhance:
-            parseInt(document.getElementById('editGearEnhance').value, 10) || 0,
-          level:
-            parseInt(document.getElementById('editGearLevel').value, 10) || 0,
+          enhance: parseInt(document.getElementById('editGearEnhance').value, 10) || 0,
+          level: parseInt(document.getElementById('editGearLevel').value, 10) || 0,
           locked: document.getElementById('editGearLocked').checked,
           disableMods: document.getElementById('editGearDisableMods').checked,
         };
@@ -5372,9 +4775,7 @@ const Dialog = {
           const targetBtn = document.getElementById(`targetToggle${idx}`);
           if (!targetBtn || targetBtn.dataset.on !== 'true') return undefined;
           const checked = [
-            ...document.querySelectorAll(
-              `.modTargetCb[data-idx="${idx}"]:checked`,
-            ),
+            ...document.querySelectorAll(`.modTargetCb[data-idx="${idx}"]:checked`),
           ].map((cb) => cb.dataset.stat);
           return checked.length > 0 ? checked : undefined;
         }
@@ -5385,10 +4786,7 @@ const Dialog = {
         if (subStatType1 !== 'None')
           substats.push({
             type: subStatType1,
-            value: parseInt(
-              document.getElementById('editGearStat1Value').value || 0,
-              10,
-            ),
+            value: parseInt(document.getElementById('editGearStat1Value').value || 0, 10),
             rolls: origSubs[0]?.rolls,
             modified: $('#subMod1').prop('checked'),
             pinMod: $('#pinMod1').prop('checked') || undefined,
@@ -5398,10 +4796,7 @@ const Dialog = {
         if (subStatType2 !== 'None')
           substats.push({
             type: subStatType2,
-            value: Number.parseInt(
-              document.getElementById('editGearStat2Value').value || 0,
-              10,
-            ),
+            value: Number.parseInt(document.getElementById('editGearStat2Value').value || 0, 10),
             rolls: origSubs[1]?.rolls,
             modified: $('#subMod2').prop('checked'),
             pinMod: $('#pinMod2').prop('checked') || undefined,
@@ -5411,10 +4806,7 @@ const Dialog = {
         if (subStatType3 !== 'None')
           substats.push({
             type: subStatType3,
-            value: parseInt(
-              document.getElementById('editGearStat3Value').value || 0,
-              10,
-            ),
+            value: parseInt(document.getElementById('editGearStat3Value').value || 0, 10),
             rolls: origSubs[2]?.rolls,
             modified: $('#subMod3').prop('checked'),
             pinMod: $('#pinMod3').prop('checked') || undefined,
@@ -5424,10 +4816,7 @@ const Dialog = {
         if (subStatType4 !== 'None')
           substats.push({
             type: subStatType4,
-            value: Number.parseInt(
-              document.getElementById('editGearStat4Value').value || 0,
-              10,
-            ),
+            value: Number.parseInt(document.getElementById('editGearStat4Value').value || 0, 10),
             rolls: origSubs[3]?.rolls,
             modified: $('#subMod4').prop('checked'),
             pinMod: $('#pinMod4').prop('checked') || undefined,
@@ -5460,18 +4849,14 @@ const Dialog = {
             await Api.unequipItems([editedItem.id]);
           } else {
             editedItem.equippedById = equippedById;
-            editedItem.equippedByName = heroes.find(
-              (x) => x.id === equippedById,
-            ).name;
+            editedItem.equippedByName = heroes.find((x) => x.id === equippedById).name;
             await Api.equipItemsOnHero(equippedById, [editedItem.id]);
           }
         } else if (equippedById === 'None') {
           await Api.addItems([editedItem]);
         } else {
           editedItem.equippedById = equippedById;
-          editedItem.equippedByName = heroes.find(
-            (x) => x.id === equippedById,
-          ).name;
+          editedItem.equippedByName = heroes.find((x) => x.id === equippedById).name;
           await Api.addItems([editedItem]);
           await Api.equipItemsOnHero(equippedById, [editedItem.id]);
         }
@@ -5483,26 +4868,22 @@ const Dialog = {
 
   updateSetFilterCounts(counts, total, index) {
     const idx = index == null ? '' : index;
-    document
-      .querySelectorAll(`.selectorSetCount[data-set-index="${idx}"]`)
-      .forEach((span) => {
-        const count = counts[span.dataset.setKey] || 0;
-        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-        span.textContent = total > 0 ? `${count} (${pct}%)` : '';
-      });
+    document.querySelectorAll(`.selectorSetCount[data-set-index="${idx}"]`).forEach((span) => {
+      const count = counts[span.dataset.setKey] || 0;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      span.textContent = total > 0 ? `${count} (${pct}%)` : '';
+    });
   },
 
   updateMainStatCounts({ slots, totals }, index) {
     const idx = index == null ? '' : index;
-    document
-      .querySelectorAll(`.mainStatCount[data-set-index="${idx}"]`)
-      .forEach((span) => {
-        const { slot, mainType } = span.dataset;
-        const count = slots[slot]?.[mainType] || 0;
-        const total = totals[slot] || 0;
-        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-        span.textContent = total > 0 ? `${count} (${pct}%)` : '';
-      });
+    document.querySelectorAll(`.mainStatCount[data-set-index="${idx}"]`).forEach((span) => {
+      const { slot, mainType } = span.dataset;
+      const count = slots[slot]?.[mainType] || 0;
+      const total = totals[slot] || 0;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      span.textContent = total > 0 ? `${count} (${pct}%)` : '';
+    });
   },
 };
 
@@ -5523,9 +4904,7 @@ function generateSkillOptionsHtml(prefix, hero, heroData) {
   for (const skillType of skillTypes.options) {
     const note = skillType.note ? ` (${skillType.note})` : '';
     skillTypesHtml += `<option value='${skillType.name}' ${
-      safeGetSkill(hero, prefix).skillEffect === skillType.name
-        ? 'selected'
-        : ''
+      safeGetSkill(hero, prefix).skillEffect === skillType.name ? 'selected' : ''
     }>${skillType.name + note}</option>\n`;
   }
   const html = `
@@ -5569,9 +4948,7 @@ function getImprintHtml(hero, heroInfo) {
 
   for (const grade of Object.keys(fixedImprintValues)) {
     html += `<option value="${fixedImprintValues[grade]}" ${
-      parseFloat(hero.imprintNumber) === fixedImprintValues[grade]
-        ? 'selected'
-        : ''
+      parseFloat(hero.imprintNumber) === fixedImprintValues[grade] ? 'selected' : ''
     }>${fixedImprintValues[grade]}${displayText} - ${grade}</option>`;
   }
 
@@ -5651,10 +5028,7 @@ function getEeEnhanceHtml(hero, ee) {
   }
   const statType = ee.stat.type;
   const isFlat =
-    statType === 'max_hp' ||
-    statType === 'speed' ||
-    statType === 'att' ||
-    statType === 'def';
+    statType === 'max_hp' || statType === 'speed' || statType === 'att' || statType === 'def';
 
   const baseValue = isFlat ? ee.stat.value : Math.round(ee.stat.value * 100);
   const maxValue = baseValue * 2;
@@ -5762,9 +5136,7 @@ function _buildInlineModTargets(item, subIdx, modAnyIdx, targetOn) {
     invalid.add('AttackPercent');
   }
 
-  const labelMap = Object.fromEntries(
-    MOD_TARGET_STATS.map((s) => [s.type, s.label]),
-  );
+  const labelMap = Object.fromEntries(MOD_TARGET_STATS.map((s) => [s.type, s.label]));
   const allowed = new Set(sub?.allowedTargetStats ?? []);
 
   const showInitially = !isLocked && !!targetOn;
@@ -5824,8 +5196,7 @@ function _buildArchScoreSection(score) {
       const offMod = score.official?.modGS?.[k] ?? 0;
       const unNm = score.unofficial?.nonModGS?.[k] ?? 0;
       const unMod = score.unofficial?.modGS?.[k] ?? 0;
-      const hint =
-        score.official?.modHint?.[k] || score.unofficial?.modHint?.[k] || '';
+      const hint = score.official?.modHint?.[k] || score.unofficial?.modHint?.[k] || '';
       const isOffOnly = offKeys.includes(k) && !unKeys.includes(k);
       const isUnOnly = !offKeys.includes(k) && unKeys.includes(k);
       const badge = isOffOnly
@@ -5837,12 +5208,7 @@ function _buildArchScoreSection(score) {
       const modVal = Math.max(offMod, unMod);
       const modDiff = modVal - nmVal;
       const nmColor = nmVal > 0 ? '#7ec8e3' : 'rgba(255,255,255,0.25)';
-      const modColor =
-        modDiff > 0
-          ? '#4caf50'
-          : nmVal > 0
-            ? '#7ec8e3'
-            : 'rgba(255,255,255,0.2)';
+      const modColor = modDiff > 0 ? '#4caf50' : nmVal > 0 ? '#7ec8e3' : 'rgba(255,255,255,0.2)';
       const modLabel =
         modVal > 0
           ? modDiff > 0
@@ -5888,12 +5254,8 @@ function buildModTargetsPanel(item, score) {
 }
 
 function _buildBigModTargets(item, modAnyIdx, score) {
-  const labelMap = Object.fromEntries(
-    MOD_TARGET_STATS.map((s) => [s.type, s.label]),
-  );
-  const typeFromLbl = Object.fromEntries(
-    MOD_TARGET_STATS.map((s) => [s.label, s.type]),
-  );
+  const labelMap = Object.fromEntries(MOD_TARGET_STATS.map((s) => [s.type, s.label]));
+  const typeFromLbl = Object.fromEntries(MOD_TARGET_STATS.map((s) => [s.label, s.type]));
   const gearType = item.gear ?? '';
   const mainType = item.main?.type ?? '';
 
@@ -5905,8 +5267,7 @@ function _buildBigModTargets(item, modAnyIdx, score) {
       if (!result) continue;
       for (const [arch, hint] of Object.entries(result.modHint ?? {})) {
         if (!hint) continue;
-        const diff =
-          (result.modGS?.[arch] ?? 0) - (result.nonModGS?.[arch] ?? 0);
+        const diff = (result.modGS?.[arch] ?? 0) - (result.nonModGS?.[arch] ?? 0);
         if (diff <= 0) continue;
         // Each hint may contain multiple lines like "ER% → Def | 34"
         for (const line of hint.split('\n')) {
@@ -5923,11 +5284,7 @@ function _buildBigModTargets(item, modAnyIdx, score) {
           if (!toType) continue;
           if (!hintsByFrom[fromLbl]) hintsByFrom[fromLbl] = [];
           // Deduplicate: one chip per (arch, toType) pair
-          if (
-            !hintsByFrom[fromLbl].some(
-              (h) => h.arch === arch && h.toType === toType,
-            )
-          ) {
+          if (!hintsByFrom[fromLbl].some((h) => h.arch === arch && h.toType === toType)) {
             hintsByFrom[fromLbl].push({
               arch,
               toLbl,
@@ -6090,24 +5447,16 @@ function getStatOptionsHtml(stat) {
 <option value="AttackPercent" ${
     type === 'AttackPercent' ? 'selected' : ''
   }>${i18next.t('Attack %')}</option>
-<option value="Attack" ${type === 'Attack' ? 'selected' : ''}>${i18next.t(
-    'Attack',
-  )}</option>
+<option value="Attack" ${type === 'Attack' ? 'selected' : ''}>${i18next.t('Attack')}</option>
 <option value="HealthPercent" ${
     type === 'HealthPercent' ? 'selected' : ''
   }>${i18next.t('Health %')}</option>
-<option value="Health" ${type === 'Health' ? 'selected' : ''}>${i18next.t(
-    'Health',
-  )}</option>
+<option value="Health" ${type === 'Health' ? 'selected' : ''}>${i18next.t('Health')}</option>
 <option value="DefensePercent" ${
     type === 'DefensePercent' ? 'selected' : ''
   }>${i18next.t('Defense %')}</option>
-<option value="Defense" ${type === 'Defense' ? 'selected' : ''}>${i18next.t(
-    'Defense',
-  )}</option>
-<option value="Speed" ${type === 'Speed' ? 'selected' : ''}>${i18next.t(
-    'Speed',
-  )}</option>
+<option value="Defense" ${type === 'Defense' ? 'selected' : ''}>${i18next.t('Defense')}</option>
+<option value="Speed" ${type === 'Speed' ? 'selected' : ''}>${i18next.t('Speed')}</option>
 <option value="CriticalHitChancePercent" ${
     type === 'CriticalHitChancePercent' ? 'selected' : ''
   }>${i18next.t('Crit Chance')}</option>
@@ -6127,24 +5476,12 @@ function getGearTypeOptionsHtml(item) {
   const { gear } = item;
   return `
 <option value="None"></option>
-<option value="Weapon" ${gear === 'Weapon' ? 'selected' : ''}>${i18next.t(
-    'Weapon',
-  )}</option>
-<option value="Helmet" ${gear === 'Helmet' ? 'selected' : ''}>${i18next.t(
-    'Helmet',
-  )}</option>
-<option value="Armor" ${gear === 'Armor' ? 'selected' : ''}>${i18next.t(
-    'Armor',
-  )}</option>
-<option value="Necklace" ${gear === 'Necklace' ? 'selected' : ''}>${i18next.t(
-    'Necklace',
-  )}</option>
-<option value="Ring" ${gear === 'Ring' ? 'selected' : ''}>${i18next.t(
-    'Ring',
-  )}</option>
-<option value="Boots" ${gear === 'Boots' ? 'selected' : ''}>${i18next.t(
-    'Boots',
-  )}</option>
+<option value="Weapon" ${gear === 'Weapon' ? 'selected' : ''}>${i18next.t('Weapon')}</option>
+<option value="Helmet" ${gear === 'Helmet' ? 'selected' : ''}>${i18next.t('Helmet')}</option>
+<option value="Armor" ${gear === 'Armor' ? 'selected' : ''}>${i18next.t('Armor')}</option>
+<option value="Necklace" ${gear === 'Necklace' ? 'selected' : ''}>${i18next.t('Necklace')}</option>
+<option value="Ring" ${gear === 'Ring' ? 'selected' : ''}>${i18next.t('Ring')}</option>
+<option value="Boots" ${gear === 'Boots' ? 'selected' : ''}>${i18next.t('Boots')}</option>
 `;
 }
 
@@ -6152,12 +5489,8 @@ function getGearSetOptionsHtml(item) {
   const { set } = item;
   return `
 <option value="None"></option>
-<option value="SpeedSet" ${set === 'SpeedSet' ? 'selected' : ''}>${i18next.t(
-    'Speed',
-  )}</option>
-<option value="AttackSet" ${set === 'AttackSet' ? 'selected' : ''}>${i18next.t(
-    'Attack',
-  )}</option>
+<option value="SpeedSet" ${set === 'SpeedSet' ? 'selected' : ''}>${i18next.t('Speed')}</option>
+<option value="AttackSet" ${set === 'AttackSet' ? 'selected' : ''}>${i18next.t('Attack')}</option>
 <option value="DestructionSet" ${
     set === 'DestructionSet' ? 'selected' : ''
   }>${i18next.t('Destruction')}</option>
@@ -6167,36 +5500,24 @@ function getGearSetOptionsHtml(item) {
 <option value="CounterSet" ${
     set === 'CounterSet' ? 'selected' : ''
   }>${i18next.t('Counter')}</option>
-<option value="RageSet" ${set === 'RageSet' ? 'selected' : ''}>${i18next.t(
-    'Rage',
-  )}</option>
-<option value="HealthSet" ${set === 'HealthSet' ? 'selected' : ''}>${i18next.t(
-    'Health',
-  )}</option>
+<option value="RageSet" ${set === 'RageSet' ? 'selected' : ''}>${i18next.t('Rage')}</option>
+<option value="HealthSet" ${set === 'HealthSet' ? 'selected' : ''}>${i18next.t('Health')}</option>
 <option value="DefenseSet" ${
     set === 'DefenseSet' ? 'selected' : ''
   }>${i18next.t('Defense')}</option>
 <option value="CriticalSet" ${
     set === 'CriticalSet' ? 'selected' : ''
   }>${i18next.t('Critical')}</option>
-<option value="HitSet" ${set === 'HitSet' ? 'selected' : ''}>${i18next.t(
-    'Hit',
-  )}</option>
-<option value="ResistSet" ${set === 'ResistSet' ? 'selected' : ''}>${i18next.t(
-    'Resist',
-  )}</option>
-<option value="UnitySet" ${set === 'UnitySet' ? 'selected' : ''}>${i18next.t(
-    'Unity',
-  )}</option>
+<option value="HitSet" ${set === 'HitSet' ? 'selected' : ''}>${i18next.t('Hit')}</option>
+<option value="ResistSet" ${set === 'ResistSet' ? 'selected' : ''}>${i18next.t('Resist')}</option>
+<option value="UnitySet" ${set === 'UnitySet' ? 'selected' : ''}>${i18next.t('Unity')}</option>
 <option value="ImmunitySet" ${
     set === 'ImmunitySet' ? 'selected' : ''
   }>${i18next.t('Immunity')}</option>
 <option value="PenetrationSet" ${
     set === 'PenetrationSet' ? 'selected' : ''
   }>${i18next.t('Penetration')}</option>
-<option value="InjurySet" ${set === 'InjurySet' ? 'selected' : ''}>${i18next.t(
-    'Injury',
-  )}</option>
+<option value="InjurySet" ${set === 'InjurySet' ? 'selected' : ''}>${i18next.t('Injury')}</option>
 <option value="RevengeSet" ${
     set === 'RevengeSet' ? 'selected' : ''
   }>${i18next.t('Revenge')}</option>
@@ -6218,9 +5539,7 @@ function getGearSetOptionsHtml(item) {
 <option value="PursuitSet" ${
     set === 'PursuitSet' ? 'selected' : ''
   }>${i18next.t('Pursuit')}</option>
-<option value="FervorSet" ${
-    set === 'FervorSet' ? 'selected' : ''
-  }>${i18next.t('Fervor')}</option>
+<option value="FervorSet" ${set === 'FervorSet' ? 'selected' : ''}>${i18next.t('Fervor')}</option>
 <option value="WeakeningSet" ${
     set === 'WeakeningSet' ? 'selected' : ''
   }>${i18next.t('Weakening')}</option>
@@ -6231,21 +5550,11 @@ function getGearRankOptionsHtml(item) {
   const { rank } = item;
   return `
 <option value="None"></option>
-<option value="Epic" ${rank === 'Epic' ? 'selected' : ''}>${i18next.t(
-    'Epic',
-  )}</option>
-<option value="Heroic" ${rank === 'Heroic' ? 'selected' : ''}>${i18next.t(
-    'Heroic',
-  )}</option>
-<option value="Rare" ${rank === 'Rare' ? 'selected' : ''}>${i18next.t(
-    'Rare',
-  )}</option>
-<option value="Good" ${rank === 'Good' ? 'selected' : ''}>${i18next.t(
-    'Good',
-  )}</option>
-<option value="Normal" ${rank === 'Normal' ? 'selected' : ''}>${i18next.t(
-    'Normal',
-  )}</option>
+<option value="Epic" ${rank === 'Epic' ? 'selected' : ''}>${i18next.t('Epic')}</option>
+<option value="Heroic" ${rank === 'Heroic' ? 'selected' : ''}>${i18next.t('Heroic')}</option>
+<option value="Rare" ${rank === 'Rare' ? 'selected' : ''}>${i18next.t('Rare')}</option>
+<option value="Good" ${rank === 'Good' ? 'selected' : ''}>${i18next.t('Good')}</option>
+<option value="Normal" ${rank === 'Normal' ? 'selected' : ''}>${i18next.t('Normal')}</option>
 `;
 }
 
@@ -6253,9 +5562,7 @@ function getGearMaterialOptionsHtml(item) {
   const { material } = item;
   return `
 <option value="None">${i18next.t('None')}</option>
-<option value="Hunt" ${material === 'Hunt' ? 'selected' : ''}>${i18next.t(
-    'Hunt',
-  )}</option>
+<option value="Hunt" ${material === 'Hunt' ? 'selected' : ''}>${i18next.t('Hunt')}</option>
 <option value="Conversion" ${
     material === 'Conversion' ? 'selected' : ''
   }>${i18next.t('Conversion')}</option>
@@ -6289,9 +5596,7 @@ function generateStatList(hero, state) {
   } else if (state === 'discard') {
     list = discardStats;
   } else {
-    const ignoreList = stats.filter(
-      (x) => !keepStats.includes(x) && !discardStats.includes(x),
-    );
+    const ignoreList = stats.filter((x) => !keepStats.includes(x) && !discardStats.includes(x));
     list = ignoreList;
   }
 
@@ -6307,8 +5612,7 @@ function generateStatList(hero, state) {
 
 function getBaseStatsHtml(hero, heroInfo) {
   const base = heroInfo.calculatedStatus?.lv60SixStarFullyAwakened;
-  if (!base)
-    return '<p style="color:var(--font-color)">No base stats available</p>';
+  if (!base) return '<p style="color:var(--font-color)">No base stats available</p>';
 
   const b = (v) => Number.parseFloat(v) || 0;
 
@@ -6350,12 +5654,8 @@ function getBaseStatsHtml(hero, heroInfo) {
   const totalHpPct = passiveHpPct + bonusHpPct;
   const totalAtkPct = passiveAtkPct + bonusAtkPct;
   const totalDefPct = passiveDefPct + bonusDefPct;
-  const withBonusAtk = Math.round(
-    base.atk * (1 + totalAtkPct / 100) + bonusAtk,
-  );
-  const withBonusDef = Math.round(
-    base.def * (1 + totalDefPct / 100) + bonusDef,
-  );
+  const withBonusAtk = Math.round(base.atk * (1 + totalAtkPct / 100) + bonusAtk);
+  const withBonusDef = Math.round(base.def * (1 + totalDefPct / 100) + bonusDef);
   const withBonusHp = Math.round(base.hp * (1 + totalHpPct / 100) + bonusHp);
   const withBonusSpd = base.spd + passiveSpd + bonusSpd;
   const baseCr = Math.round(base.chc * 1000) / 10;
@@ -6374,14 +5674,10 @@ function getBaseStatsHtml(hero, heroInfo) {
   const withAeiDef = Math.round(
     base.def * (1 + (totalDefPct + aeiDefPct) / 100) + bonusDef + aeiDef,
   );
-  const withAeiHp = Math.round(
-    base.hp * (1 + (totalHpPct + aeiHpPct) / 100) + bonusHp + aeiHp,
-  );
+  const withAeiHp = Math.round(base.hp * (1 + (totalHpPct + aeiHpPct) / 100) + bonusHp + aeiHp);
   const withAeiSpd = base.spd + passiveSpd + bonusSpd + aeiSpd;
-  const withAeiCr =
-    Math.round((baseCr + passiveCr + bonusCr + aeiCr) * 10) / 10;
-  const withAeiCd =
-    Math.round((baseCd + passiveCd + bonusCd + aeiCd) * 10) / 10;
+  const withAeiCr = Math.round((baseCr + passiveCr + bonusCr + aeiCr) * 10) / 10;
+  const withAeiCd = Math.round((baseCd + passiveCd + bonusCd + aeiCd) * 10) / 10;
   const withAeiEff = Math.round((baseEff + bonusEff + aeiEff) * 10) / 10;
   const withAeiRes = Math.round((baseRes + bonusRes + aeiRes) * 10) / 10;
 
@@ -6416,20 +5712,12 @@ function getBaseStatsHtml(hero, heroInfo) {
             </tr>`;
 
   // Summarise what AEI is contributing for the subtitle
-  const artifactName =
-    hero.artifactName && hero.artifactName !== 'None'
-      ? hero.artifactName
-      : null;
+  const artifactName = hero.artifactName && hero.artifactName !== 'None' ? hero.artifactName : null;
   const imprintVal =
-    hero.imprintNumber && hero.imprintNumber !== 'None'
-      ? hero.imprintNumber
-      : null;
-  const eeVal =
-    hero.eeNumber && hero.eeNumber !== 'None' ? hero.eeNumber : null;
+    hero.imprintNumber && hero.imprintNumber !== 'None' ? hero.imprintNumber : null;
+  const eeVal = hero.eeNumber && hero.eeNumber !== 'None' ? hero.eeNumber : null;
   const aeiParts = [
-    artifactName
-      ? `Artifact: ${artifactName} (Lv ${hero.artifactLevel || '?'})`
-      : null,
+    artifactName ? `Artifact: ${artifactName} (Lv ${hero.artifactLevel || '?'})` : null,
     imprintVal ? `Imprint: ${imprintVal}` : null,
     eeVal ? `EE: ${eeVal}` : null,
   ].filter(Boolean);
@@ -6513,10 +5801,7 @@ const GEAR_SLOTS = [
   { key: 'Boots', label: 'Boots', icon: './assets/gearboots.png' },
 ];
 
-Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(
-  currentFilters,
-  index,
-) {
+Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(currentFilters, index) {
   const tabButtons = GEAR_SLOTS.map(
     (s, i) =>
       `<button type="button" class="ssf-tab${i === 0 ? ' ssf-tab-active' : ''}" data-slot="${s.key}" style="display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #555;background:#2a2a2a;color:#ccc;cursor:pointer;border-radius:4px;font-size:12px">
@@ -6534,13 +5819,10 @@ Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(
     const checkboxes = ALL_SUBSTATS.map((sub) => {
       const isExcluded = excluded.includes(sub.type);
       const isMainStat = SLOT_MAIN_STATS[s.key] === sub.type;
-      const isChecked =
-        !isExcluded && currentSubstats.includes(sub.type) ? 'checked' : '';
+      const isChecked = !isExcluded && currentSubstats.includes(sub.type) ? 'checked' : '';
       const disabledAttr = isExcluded ? 'disabled' : '';
       const opacityStyle = isExcluded ? 'opacity:0.3;' : '';
-      const titleAttr = isMainStat
-        ? 'title="Fixed main stat — cannot be a substat"'
-        : '';
+      const titleAttr = isMainStat ? 'title="Fixed main stat — cannot be a substat"' : '';
       const mainStatTag = isMainStat
         ? '<span style="font-size:10px;color:#888;margin-left:2px">(main)</span>'
         : '';
@@ -6613,12 +5895,9 @@ Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(
       const updateTabHighlight = () => {
         container.querySelectorAll('.ssf-tab').forEach((btn) => {
           const slot = btn.dataset.slot;
-          const enabledCb = container.querySelector(
-            `.ssf-enabled[data-slot="${slot}"]`,
-          );
+          const enabledCb = container.querySelector(`.ssf-enabled[data-slot="${slot}"]`);
           const hasSubs =
-            container.querySelectorAll(`.ssf-sub[data-slot="${slot}"]:checked`)
-              .length > 0;
+            container.querySelectorAll(`.ssf-sub[data-slot="${slot}"]:checked`).length > 0;
           if (enabledCb?.checked && hasSubs) {
             btn.style.borderColor = '#51A259';
             btn.style.color = '#51A259';
@@ -6635,30 +5914,24 @@ Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(
       updateTabHighlight();
 
       // Enable All / Disable All
-      container
-        .querySelector('#ssf-enable-all')
-        .addEventListener('click', () => {
-          container.querySelectorAll('.ssf-enabled').forEach((cb) => {
-            cb.checked = true;
-          });
-          updateTabHighlight();
+      container.querySelector('#ssf-enable-all').addEventListener('click', () => {
+        container.querySelectorAll('.ssf-enabled').forEach((cb) => {
+          cb.checked = true;
         });
-      container
-        .querySelector('#ssf-disable-all')
-        .addEventListener('click', () => {
-          container.querySelectorAll('.ssf-enabled').forEach((cb) => {
-            cb.checked = false;
-          });
-          updateTabHighlight();
+        updateTabHighlight();
+      });
+      container.querySelector('#ssf-disable-all').addEventListener('click', () => {
+        container.querySelectorAll('.ssf-enabled').forEach((cb) => {
+          cb.checked = false;
         });
+        updateTabHighlight();
+      });
 
       // +/- buttons
       container.querySelectorAll('.ssf-minus').forEach((btn) => {
         btn.addEventListener('click', () => {
           const slot = btn.dataset.slot;
-          const countEl = container.querySelector(
-            `.ssf-count[data-slot="${slot}"]`,
-          );
+          const countEl = container.querySelector(`.ssf-count[data-slot="${slot}"]`);
           const val = Number.parseInt(countEl.textContent, 10) || 1;
           if (val > 1) countEl.textContent = val - 1;
         });
@@ -6666,9 +5939,7 @@ Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(
       container.querySelectorAll('.ssf-plus').forEach((btn) => {
         btn.addEventListener('click', () => {
           const slot = btn.dataset.slot;
-          const countEl = container.querySelector(
-            `.ssf-count[data-slot="${slot}"]`,
-          );
+          const countEl = container.querySelector(`.ssf-count[data-slot="${slot}"]`);
           const val = Number.parseInt(countEl.textContent, 10) || 1;
           if (val < 4) countEl.textContent = val + 1;
         });
@@ -6678,19 +5949,13 @@ Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(
       const container = Swal.getHtmlContainer();
       const slotFilters = {};
       GEAR_SLOTS.forEach(({ key }) => {
-        const enabledCb = container.querySelector(
-          `.ssf-enabled[data-slot="${key}"]`,
-        );
+        const enabledCb = container.querySelector(`.ssf-enabled[data-slot="${key}"]`);
         const enabled = enabledCb ? enabledCb.checked : false;
         const substats = Array.from(
           container.querySelectorAll(`.ssf-sub[data-slot="${key}"]:checked`),
         ).map((cb) => cb.value);
-        const countEl = container.querySelector(
-          `.ssf-count[data-slot="${key}"]`,
-        );
-        const minCount = countEl
-          ? Number.parseInt(countEl.textContent, 10) || 1
-          : 1;
+        const countEl = container.querySelector(`.ssf-count[data-slot="${key}"]`);
+        const minCount = countEl ? Number.parseInt(countEl.textContent, 10) || 1 : 1;
         slotFilters[key] = { enabled, substats, minCount };
       });
       return { slotFilters };
@@ -6719,10 +5984,7 @@ const STAT_FLOOR_CONFIG = [
   { type: 'EffectResistancePercent', label: 'ER%', max: 25 },
 ];
 
-Dialog.slotStatFloorDialog = async function slotStatFloorDialog(
-  currentFilters,
-  index,
-) {
+Dialog.slotStatFloorDialog = async function slotStatFloorDialog(currentFilters, index) {
   const tabButtons = GEAR_SLOTS.map(
     (s, i) =>
       `<button type="button" class="ssfl-tab${i === 0 ? ' ssfl-tab-active' : ''}" data-slot="${s.key}" style="display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #555;background:#2a2a2a;color:#ccc;cursor:pointer;border-radius:4px;font-size:12px">
@@ -6804,9 +6066,7 @@ Dialog.slotStatFloorDialog = async function slotStatFloorDialog(
       const updateTabHighlight = () => {
         container.querySelectorAll('.ssfl-tab').forEach((btn) => {
           const slot = btn.dataset.slot;
-          const enabledCb = container.querySelector(
-            `.ssfl-enabled[data-slot="${slot}"]`,
-          );
+          const enabledCb = container.querySelector(`.ssfl-enabled[data-slot="${slot}"]`);
           const hasFloors = Array.from(
             container.querySelectorAll(`.ssfl-input[data-slot="${slot}"]`),
           ).some((inp) => Number(inp.value) > 0);
@@ -6826,39 +6086,31 @@ Dialog.slotStatFloorDialog = async function slotStatFloorDialog(
       });
       updateTabHighlight();
 
-      container
-        .querySelector('#ssfl-disable-all')
-        .addEventListener('click', () => {
-          container.querySelectorAll('.ssfl-enabled').forEach((cb) => {
-            cb.checked = false;
-          });
-          updateTabHighlight();
+      container.querySelector('#ssfl-disable-all').addEventListener('click', () => {
+        container.querySelectorAll('.ssfl-enabled').forEach((cb) => {
+          cb.checked = false;
         });
+        updateTabHighlight();
+      });
 
-      container
-        .querySelector('#ssfl-clear-all')
-        .addEventListener('click', () => {
-          container.querySelectorAll('.ssfl-input').forEach((inp) => {
-            inp.value = '';
-          });
-          updateTabHighlight();
+      container.querySelector('#ssfl-clear-all').addEventListener('click', () => {
+        container.querySelectorAll('.ssfl-input').forEach((inp) => {
+          inp.value = '';
         });
+        updateTabHighlight();
+      });
     },
     preConfirm: () => {
       const container = Swal.getHtmlContainer();
       const slotFilters = {};
       GEAR_SLOTS.forEach(({ key }) => {
-        const enabledCb = container.querySelector(
-          `.ssfl-enabled[data-slot="${key}"]`,
-        );
+        const enabledCb = container.querySelector(`.ssfl-enabled[data-slot="${key}"]`);
         const enabled = enabledCb ? enabledCb.checked : false;
         const floors = {};
-        container
-          .querySelectorAll(`.ssfl-input[data-slot="${key}"]`)
-          .forEach((inp) => {
-            const val = Number(inp.value);
-            if (val > 0) floors[inp.dataset.stat] = val;
-          });
+        container.querySelectorAll(`.ssfl-input[data-slot="${key}"]`).forEach((inp) => {
+          const val = Number(inp.value);
+          if (val > 0) floors[inp.dataset.stat] = val;
+        });
         slotFilters[key] = { enabled, floors };
       });
       return { slotFilters };

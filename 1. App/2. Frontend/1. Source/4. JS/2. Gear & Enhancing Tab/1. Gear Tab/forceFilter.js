@@ -37,18 +37,15 @@ function passesNumberCheck(number, min, max) {
 function countConfiguredChecks(params) {
   return [
     params.inputAtkMinForce != null || params.inputAtkMaxForce != null,
-    params.inputAtkPercentMinForce != null ||
-      params.inputAtkPercentMaxForce != null,
+    params.inputAtkPercentMinForce != null || params.inputAtkPercentMaxForce != null,
     params.inputCrMinForce != null || params.inputCrMaxForce != null,
     params.inputCdMinForce != null || params.inputCdMaxForce != null,
     params.inputDefMinForce != null || params.inputDefMaxForce != null,
-    params.inputDefPercentMinForce != null ||
-      params.inputDefPercentMaxForce != null,
+    params.inputDefPercentMinForce != null || params.inputDefPercentMaxForce != null,
     params.inputResMinForce != null || params.inputResMaxForce != null,
     params.inputEffMinForce != null || params.inputEffMaxForce != null,
     params.inputHpMinForce != null || params.inputHpMaxForce != null,
-    params.inputHpPercentMinForce != null ||
-      params.inputHpPercentMaxForce != null,
+    params.inputHpPercentMinForce != null || params.inputHpPercentMaxForce != null,
     params.inputSpdMinForce != null || params.inputSpdMaxForce != null,
   ].filter(Boolean).length;
 }
@@ -80,13 +77,10 @@ const ForceFilter = {
 
     return items.filter((item) => {
       const passes = [
-        passesGenericCheck(
-          item,
-          params.inputAtkMinForce,
-          params.inputAtkMaxForce,
-          'Attack',
-          [Gears.Weapon, Gears.Armor],
-        ),
+        passesGenericCheck(item, params.inputAtkMinForce, params.inputAtkMaxForce, 'Attack', [
+          Gears.Weapon,
+          Gears.Armor,
+        ]),
         passesGenericCheck(
           item,
           params.inputAtkPercentMinForce,
@@ -108,13 +102,10 @@ const ForceFilter = {
           'CriticalHitDamagePercent',
           [],
         ),
-        passesGenericCheck(
-          item,
-          params.inputDefMinForce,
-          params.inputDefMaxForce,
-          'Defense',
-          [Gears.Weapon, Gears.Armor],
-        ),
+        passesGenericCheck(item, params.inputDefMinForce, params.inputDefMaxForce, 'Defense', [
+          Gears.Weapon,
+          Gears.Armor,
+        ]),
         passesGenericCheck(
           item,
           params.inputDefPercentMinForce,
@@ -136,13 +127,7 @@ const ForceFilter = {
           'EffectivenessPercent',
           [],
         ),
-        passesGenericCheck(
-          item,
-          params.inputHpMinForce,
-          params.inputHpMaxForce,
-          'Health',
-          [],
-        ),
+        passesGenericCheck(item, params.inputHpMinForce, params.inputHpMaxForce, 'Health', []),
         passesGenericCheck(
           item,
           params.inputHpPercentMinForce,
@@ -150,19 +135,11 @@ const ForceFilter = {
           'HealthPercent',
           [],
         ),
-        passesGenericCheck(
-          item,
-          params.inputSpdMinForce,
-          params.inputSpdMaxForce,
-          'Speed',
-          [],
-        ),
+        passesGenericCheck(item, params.inputSpdMinForce, params.inputSpdMaxForce, 'Speed', []),
       ];
 
       const passCount = passes.filter((x) => x === true).length;
-      return forceAndMode
-        ? passCount === configuredCount
-        : passCount >= forceNumber;
+      return forceAndMode ? passCount === configuredCount : passCount >= forceNumber;
     });
   },
 };

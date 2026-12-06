@@ -82,8 +82,7 @@ const _ARCHETYPE_PRIORITY_WEIGHTS = {
 function _initArchetypeDropdown() {
   const select = document.getElementById('archetypeSelect');
   if (!select) return;
-  const rules =
-    globalThis.ARCHETYPE_RULES || globalThis.OFFICIAL_ARCHETYPE_RULES;
+  const rules = globalThis.ARCHETYPE_RULES || globalThis.OFFICIAL_ARCHETYPE_RULES;
   const names = rules?.Weapon
     ? [...new Set(rules.Weapon.map((r) => r.archetype))]
     : Object.keys(_ARCHETYPE_PRIORITY_WEIGHTS);
@@ -106,8 +105,7 @@ const _GLOBAL_TEMPLATES = [
 function _applyArchetypeByName(archetypeName) {
   if (!archetypeName) return;
 
-  const rules =
-    globalThis.ARCHETYPE_RULES || globalThis.OFFICIAL_ARCHETYPE_RULES;
+  const rules = globalThis.ARCHETYPE_RULES || globalThis.OFFICIAL_ARCHETYPE_RULES;
   const weaponRules = rules?.Weapon || [];
   const archetypeRule = weaponRules.find((r) => r.archetype === archetypeName);
 
@@ -279,24 +277,12 @@ function inputDisplayNumberNumber(value, base) {
 function fixSliders(index = '') {
   Log.debug('Fixing sliders');
   // priority spinners no longer use rangeslider-js
-  document
-    .querySelector(`#weaponFilterSlider${index}`)
-    ['rangeslider-js'].update();
-  document
-    .querySelector(`#helmetFilterSlider${index}`)
-    ['rangeslider-js'].update();
-  document
-    .querySelector(`#armorFilterSlider${index}`)
-    ['rangeslider-js'].update();
-  document
-    .querySelector(`#necklaceFilterSlider${index}`)
-    ['rangeslider-js'].update();
-  document
-    .querySelector(`#ringFilterSlider${index}`)
-    ['rangeslider-js'].update();
-  document
-    .querySelector(`#bootsFilterSlider${index}`)
-    ['rangeslider-js'].update();
+  document.querySelector(`#weaponFilterSlider${index}`)['rangeslider-js'].update();
+  document.querySelector(`#helmetFilterSlider${index}`)['rangeslider-js'].update();
+  document.querySelector(`#armorFilterSlider${index}`)['rangeslider-js'].update();
+  document.querySelector(`#necklaceFilterSlider${index}`)['rangeslider-js'].update();
+  document.querySelector(`#ringFilterSlider${index}`)['rangeslider-js'].update();
+  document.querySelector(`#bootsFilterSlider${index}`)['rangeslider-js'].update();
 }
 
 const PRIORITY_WEIGHT_STATS = [
@@ -495,8 +481,7 @@ function updatePriorityHints() {
   };
   _HINT_STATS.forEach(({ id, priorityKey }) => {
     params[priorityKey] =
-      Number.parseFloat(document.getElementById(`${id}SliderInput`)?.value) ||
-      0;
+      Number.parseFloat(document.getElementById(`${id}SliderInput`)?.value) || 0;
   });
 
   const est = PriorityFilter.estimatePriorityStats(params, baseStats);
@@ -604,12 +589,7 @@ function calculatePlaceholderRatings(index = '') {
   const minDef = readNumber(`inputMinDefLimit${index}`);
   const minHp = readNumber(`inputMinHpLimit${index}`);
 
-  if (
-    minDef === undefined ||
-    minHp === undefined ||
-    minDef === 0 ||
-    minHp === 0
-  ) {
+  if (minDef === undefined || minHp === undefined || minDef === 0 || minHp === 0) {
     $(`#inputMinEhpLimit${index}`).attr('placeholder', '');
   } else {
     const ehp = Math.floor(minHp * (minDef / 300 + 1));
@@ -619,12 +599,7 @@ function calculatePlaceholderRatings(index = '') {
   const minAtk = readNumber(`inputMinAtkLimit${index}`);
   const minCd = readNumber(`inputMinCdLimit${index}`);
 
-  if (
-    minAtk === undefined ||
-    minCd === undefined ||
-    minAtk === 0 ||
-    minCd === 0
-  ) {
+  if (minAtk === undefined || minCd === undefined || minAtk === 0 || minCd === 0) {
     $(`#inputMinMcdmgLimit${index}`).attr('placeholder', '');
   } else {
     const mcd = (minAtk * minCd) / 100;
@@ -709,13 +684,9 @@ function renderFilterPresets(heroId, heroResponseArg, index) {
       e.stopPropagation();
       // Confirm before deleting — the chip's tiny × is easy to misclick and the
       // preset (filters + sets + community-build row) is otherwise lost permanently.
-      const confirmed = await Dialog.confirmation(
-        `Delete preset "${preset.name}"?`,
-      );
+      const confirmed = await Dialog.confirmation(`Delete preset "${preset.name}"?`);
       if (!confirmed) return;
-      const updated = getFilterPresets(heroId).filter(
-        (p) => p.id !== preset.id,
-      );
+      const updated = getFilterPresets(heroId).filter((p) => p.id !== preset.id);
       saveFilterPresetsToStorage(heroId, updated);
       renderFilterPresets(heroId, heroResponseArg, index);
     });
@@ -820,23 +791,15 @@ function commitRename() {
 }
 
 function initPresetRenameModal() {
-  document
-    .getElementById('presetRenameConfirm')
-    ?.addEventListener('click', commitRename);
-  document
-    .getElementById('presetRenameCancel')
-    ?.addEventListener('click', closeRenameModal);
-  document
-    .getElementById('presetRenameOverlay')
-    ?.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeRenameModal();
-    });
-  document
-    .getElementById('presetRenameInput')
-    ?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') commitRename();
-      if (e.key === 'Escape') closeRenameModal();
-    });
+  document.getElementById('presetRenameConfirm')?.addEventListener('click', commitRename);
+  document.getElementById('presetRenameCancel')?.addEventListener('click', closeRenameModal);
+  document.getElementById('presetRenameOverlay')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeRenameModal();
+  });
+  document.getElementById('presetRenameInput')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') commitRename();
+    if (e.key === 'Escape') closeRenameModal();
+  });
 }
 
 function updateSlotSubstatFilterButton(index) {
@@ -913,12 +876,7 @@ function setOneSlotSlider(slot, pct) {
  * @param {Object} baseStats     - Hero base stats ({ atk, hp, def })
  * @param {number} [cliffPct=5] - Keep items scoring >= this % of the per-slot max
  */
-function autoConfigSlotFiltersFromTargets(
-  params,
-  allItems,
-  baseStats,
-  cliffPct = 5,
-) {
+function autoConfigSlotFiltersFromTargets(params, allItems, baseStats, cliffPct = 5) {
   const allPriorityZero =
     !params.inputAtkPriority &&
     !params.inputHpPriority &&
@@ -940,9 +898,7 @@ function autoConfigSlotFiltersFromTargets(
   // When substat mods are enabled the item pool expands 2–4× after scoring,
   // so we loosen the score cliff to keep enough source items feeding the
   // mod expansion (otherwise the suggested % can be too aggressive).
-  const effectiveCliff = params.inputSubstatMods
-    ? Math.min(cliffPct, 2)
-    : cliffPct;
+  const effectiveCliff = params.inputSubstatMods ? Math.min(cliffPct, 2) : cliffPct;
 
   const reforge = $('#inputPredictReforges').prop('checked');
   const SLOTS = ['weapon', 'helmet', 'armor', 'necklace', 'ring', 'boots'];
@@ -961,17 +917,13 @@ function autoConfigSlotFiltersFromTargets(
     if (gearItems.length === 0) return;
 
     // Score every item in this slot
-    gearItems.forEach((item) =>
-      PriorityFilter.scoreItem(item, params, baseStats, reforge),
-    );
+    gearItems.forEach((item) => PriorityFilter.scoreItem(item, params, baseStats, reforge));
 
     const maxScore = Math.max(...gearItems.map((x) => x.score || 0));
     if (maxScore <= 0) return; // no priority weights produce any signal for this slot
 
     const threshold = (effectiveCliff / 100) * maxScore;
-    const countAbove = gearItems.filter(
-      (x) => (x.score || 0) >= threshold,
-    ).length;
+    const countAbove = gearItems.filter((x) => (x.score || 0) >= threshold).length;
     const suggestedPct = Math.max(
       1,
       Math.min(100, Math.round((countAbove / gearItems.length) * 100)),
@@ -1047,23 +999,15 @@ function captureFilterState() {
   };
 
   // Slot substat filters (deep copy)
-  const slotSubstatFilterSnapshot = structuredClone(
-    slotSubstatFiltersMap[''] || {},
-  );
+  const slotSubstatFilterSnapshot = structuredClone(slotSubstatFiltersMap[''] || {});
 
   // Slot stat floor filters (deep copy)
-  const slotStatFloorSnapshot = structuredClone(
-    slotStatFloorFiltersMap[''] || {},
-  );
+  const slotStatFloorSnapshot = structuredClone(slotStatFloorFiltersMap[''] || {});
 
   // Per-slot / per-set priority matrices (deep copy) so Undo can restore them too —
   // the Reset handler now clears these, so capture/restore must round-trip them.
-  const slotPriorityConfigSnapshot = structuredClone(
-    slotPriorityConfigByIndex[''] || null,
-  );
-  const setPriorityConfigSnapshot = structuredClone(
-    setPriorityConfigByIndex[''] || null,
-  );
+  const slotPriorityConfigSnapshot = structuredClone(slotPriorityConfigByIndex[''] || null);
+  const setPriorityConfigSnapshot = structuredClone(setPriorityConfigByIndex[''] || null);
 
   return {
     ratings,
@@ -1105,8 +1049,7 @@ function restoreFilterState(state) {
     const sliderEl = document.querySelector(`#${id}`);
     if (!sliderEl?.['rangeslider-js']) return;
     const inputEl = document.getElementById(`${id}Input`);
-    const rawVal =
-      state.sliders[id] === undefined ? 0 : Number(state.sliders[id]);
+    const rawVal = state.sliders[id] === undefined ? 0 : Number(state.sliders[id]);
     sliderEl['rangeslider-js'].update({ value: rawVal });
     if (inputEl) {
       inputEl.value = rawVal;
@@ -1150,14 +1093,8 @@ function restoreFilterState(state) {
   $('#inputPredictReforges').prop('checked', state.options.predictReforges);
   $('#inputSubstatMods').prop('checked', state.options.substatMods);
   $('#inputAllowLockedItems').prop('checked', state.options.allowLockedItems);
-  $('#inputAllowEquippedItems').prop(
-    'checked',
-    state.options.allowEquippedItems,
-  );
-  $('#inputOrderedHeroPriority').prop(
-    'checked',
-    state.options.orderedHeroPriority,
-  );
+  $('#inputAllowEquippedItems').prop('checked', state.options.allowEquippedItems);
+  $('#inputOrderedHeroPriority').prop('checked', state.options.orderedHeroPriority);
   $('#inputKeepCurrentItems').prop('checked', state.options.keepCurrentItems);
 
   // Slot substat filters
@@ -1165,9 +1102,7 @@ function restoreFilterState(state) {
   updateSlotSubstatFilterButton('');
 
   // Slot stat floor filters
-  slotStatFloorFiltersMap[''] = structuredClone(
-    state.slotStatFloorSnapshot || {},
-  );
+  slotStatFloorFiltersMap[''] = structuredClone(state.slotStatFloorSnapshot || {});
   updateSlotStatFloorButton('');
 
   // Per-slot / per-set priority matrices (paired with the Reset that now clears them)
@@ -1211,41 +1146,27 @@ const OptimizerTab = {
       fixSliders();
     });
 
-    document
-      .getElementById('inputMinDefLimit')
-      .addEventListener('change', () => {
-        calculatePlaceholderRatings();
-      });
-    document
-      .getElementById('inputMinHpLimit')
-      .addEventListener('change', () => {
-        calculatePlaceholderRatings();
-      });
+    document.getElementById('inputMinDefLimit').addEventListener('change', () => {
+      calculatePlaceholderRatings();
+    });
+    document.getElementById('inputMinHpLimit').addEventListener('change', () => {
+      calculatePlaceholderRatings();
+    });
 
-    document
-      .getElementById('inputMinAtkLimit')
-      .addEventListener('change', () => {
-        calculatePlaceholderRatings();
-      });
-    document
-      .getElementById('inputMinCdLimit')
-      .addEventListener('change', () => {
-        calculatePlaceholderRatings();
-      });
+    document.getElementById('inputMinAtkLimit').addEventListener('change', () => {
+      calculatePlaceholderRatings();
+    });
+    document.getElementById('inputMinCdLimit').addEventListener('change', () => {
+      calculatePlaceholderRatings();
+    });
 
-    document
-      .getElementById('submitOptimizerRequest')
-      .addEventListener('click', () => {
-        submitOptimizationRequest();
-      });
-    document
-      .getElementById('submitOptimizerFilter')
-      .addEventListener('click', () => {
-        submitOptimizationFilterRequest();
-      });
-    const _quickFilterBtn = document.getElementById(
-      'submitOptimizerQuickFilter',
-    );
+    document.getElementById('submitOptimizerRequest').addEventListener('click', () => {
+      submitOptimizationRequest();
+    });
+    document.getElementById('submitOptimizerFilter').addEventListener('click', () => {
+      submitOptimizationFilterRequest();
+    });
+    const _quickFilterBtn = document.getElementById('submitOptimizerQuickFilter');
     if (_quickFilterBtn) {
       _quickFilterBtn.addEventListener('click', async () => {
         const cur = OptimizerTab.getOptimizationRequestParams();
@@ -1277,40 +1198,32 @@ const OptimizerTab = {
         }
       });
     }
-    document
-      .getElementById('submitOptimizerCancel')
-      .addEventListener('click', () => {
-        // Cancel = stop and show ALL kept results (served from the backend,
-        // paginated) — not just a 500-row snapshot.
-        if (progressTimer) {
-          clearInterval(progressTimer);
-        }
-        _cancelMode = 'all';
-        Api.cancelOptimizationRequest();
-        _lastRunFingerprints.delete(
-          document.getElementById('inputHeroAdd').value,
-        );
-        const snapId = currentExecutionId;
-        Api.getBestSoFar(snapId)
-          .then((response) => {
-            if (response && response.maximum > 0) {
-              // Backend mode: the grid pages through the full frozen result set.
-              OptimizerGrid.clearRestoredSource();
-              OptimizerGrid.reloadData();
-              const n = Number(response.maximum).toLocaleString();
-              updateOptimizerTabLabel(n);
-              $('#resultsFoundNum').text(n);
-              _clearStaleResultsBanner();
-              Notifier.info(
-                `Search cancelled — showing all ${n} results found`,
-              );
-            }
-          })
-          .catch(() => {});
-      });
-    const _quickCancelBtn = document.getElementById(
-      'submitOptimizerQuickCancel',
-    );
+    document.getElementById('submitOptimizerCancel').addEventListener('click', () => {
+      // Cancel = stop and show ALL kept results (served from the backend,
+      // paginated) — not just a 500-row snapshot.
+      if (progressTimer) {
+        clearInterval(progressTimer);
+      }
+      _cancelMode = 'all';
+      Api.cancelOptimizationRequest();
+      _lastRunFingerprints.delete(document.getElementById('inputHeroAdd').value);
+      const snapId = currentExecutionId;
+      Api.getBestSoFar(snapId)
+        .then((response) => {
+          if (response && response.maximum > 0) {
+            // Backend mode: the grid pages through the full frozen result set.
+            OptimizerGrid.clearRestoredSource();
+            OptimizerGrid.reloadData();
+            const n = Number(response.maximum).toLocaleString();
+            updateOptimizerTabLabel(n);
+            $('#resultsFoundNum').text(n);
+            _clearStaleResultsBanner();
+            Notifier.info(`Search cancelled — showing all ${n} results found`);
+          }
+        })
+        .catch(() => {});
+    });
+    const _quickCancelBtn = document.getElementById('submitOptimizerQuickCancel');
     if (_quickCancelBtn) {
       _quickCancelBtn.addEventListener('click', () => {
         // Quick Cancel = stop and show an instant 500-row snapshot of the best
@@ -1320,24 +1233,15 @@ const OptimizerTab = {
         }
         _cancelMode = 'quick';
         Api.cancelOptimizationRequest();
-        _lastRunFingerprints.delete(
-          document.getElementById('inputHeroAdd').value,
-        );
+        _lastRunFingerprints.delete(document.getElementById('inputHeroAdd').value);
         const snapId = currentExecutionId;
         Api.getBestSoFar(snapId)
           .then((response) => {
             if (response && response.maximum > 0) {
-              OptimizerGrid.setRestoredSource(
-                response.heroStats,
-                response.maximum,
-              );
+              OptimizerGrid.setRestoredSource(response.heroStats, response.maximum);
               const shown = Math.min(500, response.maximum);
-              updateOptimizerTabLabel(
-                Number(response.maximum).toLocaleString(),
-              );
-              $('#resultsFoundNum').text(
-                Number(response.maximum).toLocaleString(),
-              );
+              updateOptimizerTabLabel(Number(response.maximum).toLocaleString());
+              $('#resultsFoundNum').text(Number(response.maximum).toLocaleString());
               _clearStaleResultsBanner();
               Notifier.info(
                 `Search cancelled — quick preview of the best ${Number(shown).toLocaleString()} results`,
@@ -1348,77 +1252,67 @@ const OptimizerTab = {
       });
     }
 
-    document
-      .getElementById('submitOptimizerHeroLibrary')
-      .addEventListener('click', async () => {
-        const heroId = document.getElementById('inputHeroAdd').value;
-        const heroResponse = await Api.getHeroById(
-          heroId,
-          $('#inputPredictReforges').prop('checked'),
-        );
-        electron.shell.openExternal(
-          `https://fribbels.github.io/e7/hero-library.html?hero=${heroResponse.hero.name}`,
-        );
-      });
+    document.getElementById('submitOptimizerHeroLibrary').addEventListener('click', async () => {
+      const heroId = document.getElementById('inputHeroAdd').value;
+      const heroResponse = await Api.getHeroById(
+        heroId,
+        $('#inputPredictReforges').prop('checked'),
+      );
+      electron.shell.openExternal(
+        `https://fribbels.github.io/e7/hero-library.html?hero=${heroResponse.hero.name}`,
+      );
+    });
 
-    document
-      .getElementById('bottomTabBtnGear')
-      .addEventListener('click', () => {
-        OptimizerTab.switchBottomTab('gear');
-      });
-    document
-      .getElementById('bottomTabBtnFribbels')
-      .addEventListener('click', () => {
-        OptimizerTab.switchBottomTab('fribbels');
-      });
+    document.getElementById('bottomTabBtnGear').addEventListener('click', () => {
+      OptimizerTab.switchBottomTab('gear');
+    });
+    document.getElementById('bottomTabBtnFribbels').addEventListener('click', () => {
+      OptimizerTab.switchBottomTab('fribbels');
+    });
     // Wire all Fribbels Library event listeners and pass required dependencies
     FribbelsLibrary.init({
       recalculateFilters,
       updatePriorityWeightBar,
       getCurrentHero: () => currentHeroResponse,
     });
-    document
-      .getElementById('submitOptimizerReset')
-      .addEventListener('click', () => {
-        // Push current state to undo history before clearing
-        filterResetHistory.push(captureFilterState());
-        if (filterResetHistory.length > FILTER_RESET_HISTORY_LIMIT) {
-          filterResetHistory.shift();
-        }
-        showUndoResetButton();
+    document.getElementById('submitOptimizerReset').addEventListener('click', () => {
+      // Push current state to undo history before clearing
+      filterResetHistory.push(captureFilterState());
+      if (filterResetHistory.length > FILTER_RESET_HISTORY_LIMIT) {
+        filterResetHistory.shift();
+      }
+      showUndoResetButton();
 
-        clearRatings();
-        clearStats();
-        calculatePlaceholderRatings();
+      clearRatings();
+      clearStats();
+      calculatePlaceholderRatings();
 
-        Selectors.clearGearMainAndSets();
+      Selectors.clearGearMainAndSets();
 
-        clearSubstatPriority();
+      clearSubstatPriority();
 
-        clearOptions();
+      clearOptions();
 
-        slotSubstatFiltersMap[''] = {};
-        updateSlotSubstatFilterButton('');
+      slotSubstatFiltersMap[''] = {};
+      updateSlotSubstatFilterButton('');
 
-        slotStatFloorFiltersMap[''] = {};
-        updateSlotStatFloorButton('');
+      slotStatFloorFiltersMap[''] = {};
+      updateSlotStatFloorButton('');
 
-        // Per-slot / per-set priority matrices are live filter inputs (consumed even when the
-        // global sliders read 0, via hasAnySlotOverride/hasAnySetOverride). Clearing the maps
-        // above but not these left a hidden matrix silently filtering after a "Reset".
-        slotPriorityConfigByIndex[''] = null;
-        setPriorityConfigByIndex[''] = null;
+      // Per-slot / per-set priority matrices are live filter inputs (consumed even when the
+      // global sliders read 0, via hasAnySlotOverride/hasAnySetOverride). Clearing the maps
+      // above but not these left a hidden matrix silently filtering after a "Reset".
+      slotPriorityConfigByIndex[''] = null;
+      setPriorityConfigByIndex[''] = null;
 
-        recalculateFilters();
-      });
-    document
-      .getElementById('submitOptimizerUndoReset')
-      .addEventListener('click', () => {
-        if (filterResetHistory.length === 0) return;
-        const state = filterResetHistory.pop();
-        restoreFilterState(state);
-        hideUndoResetButton();
-      });
+      recalculateFilters();
+    });
+    document.getElementById('submitOptimizerUndoReset').addEventListener('click', () => {
+      if (filterResetHistory.length === 0) return;
+      const state = filterResetHistory.pop();
+      restoreFilterState(state);
+      hideUndoResetButton();
+    });
     _initArchetypeDropdown();
     document
       .getElementById('applyArchetypeBtn')
@@ -1433,30 +1327,26 @@ const OptimizerTab = {
       eff: readFloat('effSliderInput') || 0,
       res: readFloat('resSliderInput') || 0,
     });
-    document
-      .getElementById('openSlotPrioritiesBtn')
-      .addEventListener('click', async () => {
-        const result = await Dialog.editSlotPrioritiesDialog(
-          slotPriorityConfigByIndex[''] || null,
-          _readGlobalWeights(),
-        );
-        if (result) {
-          slotPriorityConfigByIndex[''] = result;
-          // Globals become the legal-slot average of the edited matrix (two-way).
-          reaverageGlobalsFromMatrix('');
-          // Re-run the filter so the slot heatmaps reflect the new weights.
-          // Persisted onto the hero on the next optimize (same as the sliders).
-          recalculateFilters();
-        }
-      });
+    document.getElementById('openSlotPrioritiesBtn').addEventListener('click', async () => {
+      const result = await Dialog.editSlotPrioritiesDialog(
+        slotPriorityConfigByIndex[''] || null,
+        _readGlobalWeights(),
+      );
+      if (result) {
+        slotPriorityConfigByIndex[''] = result;
+        // Globals become the legal-slot average of the edited matrix (two-way).
+        reaverageGlobalsFromMatrix('');
+        // Re-run the filter so the slot heatmaps reflect the new weights.
+        // Persisted onto the hero on the next optimize (same as the sliders).
+        recalculateFilters();
+      }
+    });
     const _openSetPrioBtn = document.getElementById('openSetPrioritiesBtn');
     if (_openSetPrioBtn) {
       _openSetPrioBtn.addEventListener('click', async () => {
         const params = OptimizerTab.getOptimizationRequestParams(false);
         if (!PriorityFilter.setForced(params)) {
-          Dialog.info(
-            'Force at least one set first to set per-set priorities.',
-          );
+          Dialog.info('Force at least one set first to set per-set priorities.');
           return;
         }
         const forcedSets = [...PriorityFilter.getRequiredSets(params)];
@@ -1471,163 +1361,95 @@ const OptimizerTab = {
         }
       });
     }
-    document
-      .getElementById('openSlotSubstatFilter')
-      .addEventListener('click', async () => {
-        const result = await Dialog.slotSubstatFilterDialog(
-          slotSubstatFiltersMap[''] || {},
-          '',
-        );
-        if (result) {
-          slotSubstatFiltersMap[''] = result.slotFilters;
-          updateSlotSubstatFilterButton('');
-          recalculateFilters();
-          Saves.autoSave();
-        }
-      });
-    document
-      .getElementById('openSlotStatFloor')
-      .addEventListener('click', async () => {
-        const result = await Dialog.slotStatFloorDialog(
-          slotStatFloorFiltersMap[''] || {},
-          '',
-        );
-        if (result) {
-          slotStatFloorFiltersMap[''] = result.slotFilters;
-          updateSlotStatFloorButton('');
-          recalculateFilters();
-          Saves.autoSave();
-        }
-      });
-    document
-      .getElementById('slotFilterSetAll')
-      .addEventListener('click', () => {
-        const pct = Math.min(
-          100,
-          Math.max(
-            1,
-            Number.parseInt(
-              document.getElementById('slotFilterAllInput').value,
-              10,
-            ) || 100,
-          ),
-        );
-        setAllSlotSliders(pct);
-        debouncedRecalculate();
-      });
-    document
-      .getElementById('slotFilterBalance')
-      .addEventListener('click', () => {
-        const SLOT_KEYS = [
-          'Weapon',
-          'Helmet',
-          'Armor',
-          'Necklace',
-          'Ring',
-          'Boots',
-        ];
-        const slots = [
-          'weapon',
-          'helmet',
-          'armor',
-          'necklace',
-          'ring',
-          'boots',
-        ];
-
-        const pct = Math.min(
-          100,
-          Math.max(
-            1,
-            Number.parseInt(
-              document.getElementById('slotFilterAllInput').value,
-              10,
-            ) || 1,
-          ),
-        );
-
-        // Use the largest slot at the given % as the target item count.
-        // Smaller slots (Necklace, Ring) get a higher % so they contribute
-        // the same number of items as the largest slot would at pct%.
-        const maxCount = Math.max(
-          ...SLOT_KEYS.map((s) => allItemsSlotCounts[s] || 1),
-        );
-        const targetCount = Math.ceil((pct / 100) * maxCount);
-
-        slots.forEach((slot, i) => {
-          const count = allItemsSlotCounts[SLOT_KEYS[i]] || 1;
-          const slotPct = Math.max(
-            1,
-            Math.min(100, Math.ceil((targetCount / count) * 100)),
-          );
-          setOneSlotSlider(slot, slotPct);
-        });
-
+    document.getElementById('openSlotSubstatFilter').addEventListener('click', async () => {
+      const result = await Dialog.slotSubstatFilterDialog(slotSubstatFiltersMap[''] || {}, '');
+      if (result) {
+        slotSubstatFiltersMap[''] = result.slotFilters;
+        updateSlotSubstatFilterButton('');
         recalculateFilters();
+        Saves.autoSave();
+      }
+    });
+    document.getElementById('openSlotStatFloor').addEventListener('click', async () => {
+      const result = await Dialog.slotStatFloorDialog(slotStatFloorFiltersMap[''] || {}, '');
+      if (result) {
+        slotStatFloorFiltersMap[''] = result.slotFilters;
+        updateSlotStatFloorButton('');
+        recalculateFilters();
+        Saves.autoSave();
+      }
+    });
+    document.getElementById('slotFilterSetAll').addEventListener('click', () => {
+      const pct = Math.min(
+        100,
+        Math.max(
+          1,
+          Number.parseInt(document.getElementById('slotFilterAllInput').value, 10) || 100,
+        ),
+      );
+      setAllSlotSliders(pct);
+      debouncedRecalculate();
+    });
+    document.getElementById('slotFilterBalance').addEventListener('click', () => {
+      const SLOT_KEYS = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
+      const slots = ['weapon', 'helmet', 'armor', 'necklace', 'ring', 'boots'];
+
+      const pct = Math.min(
+        100,
+        Math.max(1, Number.parseInt(document.getElementById('slotFilterAllInput').value, 10) || 1),
+      );
+
+      // Use the largest slot at the given % as the target item count.
+      // Smaller slots (Necklace, Ring) get a higher % so they contribute
+      // the same number of items as the largest slot would at pct%.
+      const maxCount = Math.max(...SLOT_KEYS.map((s) => allItemsSlotCounts[s] || 1));
+      const targetCount = Math.ceil((pct / 100) * maxCount);
+
+      slots.forEach((slot, i) => {
+        const count = allItemsSlotCounts[SLOT_KEYS[i]] || 1;
+        const slotPct = Math.max(1, Math.min(100, Math.ceil((targetCount / count) * 100)));
+        setOneSlotSlider(slot, slotPct);
       });
+
+      recalculateFilters();
+    });
     document.getElementById('slotFilterAuto').addEventListener('click', () => {
-      const targetM =
-        Number.parseFloat(
-          document.getElementById('slotFilterAutoTarget').value,
-        ) || 3;
+      const targetM = Number.parseFloat(document.getElementById('slotFilterAutoTarget').value) || 3;
       const TARGET = targetM * 1_000_000;
-      const SLOT_KEYS = [
-        'Weapon',
-        'Helmet',
-        'Armor',
-        'Necklace',
-        'Ring',
-        'Boots',
-      ];
+      const SLOT_KEYS = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
       const totalPre = SLOT_KEYS.reduce(
         (acc, s) => acc * Math.max(1, allItemsSlotCounts[s] || 1),
         1,
       );
-      const pct = Math.min(
-        100,
-        Math.max(1, Math.round(100 * Math.pow(TARGET / totalPre, 1 / 6))),
-      );
+      const pct = Math.min(100, Math.max(1, Math.round(100 * Math.pow(TARGET / totalPre, 1 / 6))));
       document.getElementById('slotFilterAllInput').value = pct;
       setAllSlotSliders(pct);
       recalculateFilters();
     });
-    document
-      .getElementById('slotFilterAutoFromTargets')
-      .addEventListener('click', async () => {
-        const heroId = document.getElementById('inputHeroAdd').value;
-        if (!heroId) return;
-        const params = OptimizerTab.getOptimizationRequestParams();
-        const heroResponse = await Api.getHeroById(
-          heroId,
-          $('#inputPredictReforges').prop('checked'),
-        );
-        const allItemsResponse = await getAllItemsCached();
-        PriorityFilter.clearScoreCache();
-        autoConfigSlotFiltersFromTargets(
-          params,
-          allItemsResponse.items,
-          heroResponse.baseStats,
-        );
-        recalculateFilters();
-      });
+    document.getElementById('slotFilterAutoFromTargets').addEventListener('click', async () => {
+      const heroId = document.getElementById('inputHeroAdd').value;
+      if (!heroId) return;
+      const params = OptimizerTab.getOptimizationRequestParams();
+      const heroResponse = await Api.getHeroById(
+        heroId,
+        $('#inputPredictReforges').prop('checked'),
+      );
+      const allItemsResponse = await getAllItemsCached();
+      PriorityFilter.clearScoreCache();
+      autoConfigSlotFiltersFromTargets(params, allItemsResponse.items, heroResponse.baseStats);
+      recalculateFilters();
+    });
 
-    document
-      .getElementById('slotFilterHeatmapApply')
-      .addEventListener('click', () => {
-        const pct = Number.parseInt(
-          document.getElementById('slotFilterHeatmapSelect').value,
-          10,
-        );
-        setAllSlotSliders(pct);
-        const globalSlider = document.getElementById('globalSlotFilterSlider');
-        const globalSliderValue = document.getElementById(
-          'globalSlotFilterValue',
-        );
-        if (globalSlider) globalSlider.value = pct;
-        if (globalSliderValue) globalSliderValue.textContent = `${pct}%`;
-        document.getElementById('slotFilterAllInput').value = pct;
-        recalculateFilters();
-      });
+    document.getElementById('slotFilterHeatmapApply').addEventListener('click', () => {
+      const pct = Number.parseInt(document.getElementById('slotFilterHeatmapSelect').value, 10);
+      setAllSlotSliders(pct);
+      const globalSlider = document.getElementById('globalSlotFilterSlider');
+      const globalSliderValue = document.getElementById('globalSlotFilterValue');
+      if (globalSlider) globalSlider.value = pct;
+      if (globalSliderValue) globalSliderValue.textContent = `${pct}%`;
+      document.getElementById('slotFilterAllInput').value = pct;
+      recalculateFilters();
+    });
 
     document.querySelectorAll('.slot-heatmap-select').forEach((sel) => {
       sel.addEventListener('change', () => {
@@ -1676,94 +1498,66 @@ const OptimizerTab = {
       });
     });
 
-    document
-      .getElementById('saveFilterPreset')
-      .addEventListener('click', () => {
-        const heroId = document.getElementById('inputHeroAdd').value;
-        if (!heroId) return;
-        saveFilterPreset(heroId, currentHeroResponse, '');
-      });
+    document.getElementById('saveFilterPreset').addEventListener('click', () => {
+      const heroId = document.getElementById('inputHeroAdd').value;
+      if (!heroId) return;
+      saveFilterPreset(heroId, currentHeroResponse, '');
+    });
     initPresetRenameModal();
-    document
-      .getElementById('gearPreviewAddBuild')
-      .addEventListener('click', () => {
-        addBuild();
-      });
-    document
-      .getElementById('gearPreviewRemoveBuild')
-      .addEventListener('click', () => {
-        removeBuild();
-      });
-    document
-      .getElementById('gearPreviewSaveSelected')
-      .addEventListener('click', () => {
-        saveSelectedBuilds();
-      });
-    document
-      .getElementById('gearPreviewCopyBuild')
-      .addEventListener('click', () => {
-        copyBuildToClipboard();
-      });
-    document
-      .getElementById('gearPreviewPinCompare')
-      .addEventListener('click', () => {
-        pinCurrentBuildRow();
-      });
-    document
-      .getElementById('gearPreviewCompare')
-      .addEventListener('click', () => {
-        openCompareModal();
-      });
-    document
-      .getElementById('compareBuildClose')
-      .addEventListener('click', () => {
+    document.getElementById('gearPreviewAddBuild').addEventListener('click', () => {
+      addBuild();
+    });
+    document.getElementById('gearPreviewRemoveBuild').addEventListener('click', () => {
+      removeBuild();
+    });
+    document.getElementById('gearPreviewSaveSelected').addEventListener('click', () => {
+      saveSelectedBuilds();
+    });
+    document.getElementById('gearPreviewCopyBuild').addEventListener('click', () => {
+      copyBuildToClipboard();
+    });
+    document.getElementById('gearPreviewPinCompare').addEventListener('click', () => {
+      pinCurrentBuildRow();
+    });
+    document.getElementById('gearPreviewCompare').addEventListener('click', () => {
+      openCompareModal();
+    });
+    document.getElementById('compareBuildClose').addEventListener('click', () => {
+      document.getElementById('compareBuildOverlay').style.display = 'none';
+    });
+    document.getElementById('compareBuildOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('compareBuildOverlay')) {
         document.getElementById('compareBuildOverlay').style.display = 'none';
-      });
-    document
-      .getElementById('compareBuildOverlay')
-      .addEventListener('click', (e) => {
-        if (e.target === document.getElementById('compareBuildOverlay')) {
-          document.getElementById('compareBuildOverlay').style.display = 'none';
-        }
-      });
-    document
-      .getElementById('gearPreviewEquip')
-      .addEventListener('click', () => {
-        equipSelectedGear();
-      });
-    document
-      .getElementById('gearPreviewUnequip')
-      .addEventListener('click', () => {
-        unequipSelectedGear();
-      });
+      }
+    });
+    document.getElementById('gearPreviewEquip').addEventListener('click', () => {
+      equipSelectedGear();
+    });
+    document.getElementById('gearPreviewUnequip').addEventListener('click', () => {
+      unequipSelectedGear();
+    });
     document.getElementById('gearPreviewLock').addEventListener('click', () => {
       lockSelectedGear();
     });
-    document
-      .getElementById('gearPreviewUnlock')
-      .addEventListener('click', () => {
-        unlockSelectedGear();
-      });
-    document
-      .getElementById('gearPreviewSelectAll')
-      .addEventListener('click', () => {
-        $('#optimizerGridWeapon').prop('checked', true);
-        $('#optimizerGridHelmet').prop('checked', true);
-        $('#optimizerGridArmor').prop('checked', true);
-        $('#optimizerGridNecklace').prop('checked', true);
-        $('#optimizerGridRing').prop('checked', true);
-        $('#optimizerGridBoots').prop('checked', true);
-      });
-    document
-      .getElementById('gearPreviewDeselectAll')
-      .addEventListener('click', () => {
-        $('#optimizerGridWeapon').prop('checked', false);
-        $('#optimizerGridHelmet').prop('checked', false);
-        $('#optimizerGridArmor').prop('checked', false);
-        $('#optimizerGridNecklace').prop('checked', false);
-        $('#optimizerGridRing').prop('checked', false);
-        $('#optimizerGridBoots').prop('checked', false);
-      });
+    document.getElementById('gearPreviewUnlock').addEventListener('click', () => {
+      unlockSelectedGear();
+    });
+    document.getElementById('gearPreviewSelectAll').addEventListener('click', () => {
+      $('#optimizerGridWeapon').prop('checked', true);
+      $('#optimizerGridHelmet').prop('checked', true);
+      $('#optimizerGridArmor').prop('checked', true);
+      $('#optimizerGridNecklace').prop('checked', true);
+      $('#optimizerGridRing').prop('checked', true);
+      $('#optimizerGridBoots').prop('checked', true);
+    });
+    document.getElementById('gearPreviewDeselectAll').addEventListener('click', () => {
+      $('#optimizerGridWeapon').prop('checked', false);
+      $('#optimizerGridHelmet').prop('checked', false);
+      $('#optimizerGridArmor').prop('checked', false);
+      $('#optimizerGridNecklace').prop('checked', false);
+      $('#optimizerGridRing').prop('checked', false);
+      $('#optimizerGridBoots').prop('checked', false);
+    });
 
     $('#inputHeroAdd').change(async () => {
       const heroId = document.getElementById('inputHeroAdd').value;
@@ -1809,51 +1603,43 @@ const OptimizerTab = {
     $('.inputSetFilterSelect').change(recalculateFilters);
     $('.icon-close').click(recalculateFilters);
 
-    document
-      .getElementById('inputOrderedHeroPriority')
-      .addEventListener('change', (e) => {
-        const panel = document.getElementById('heroPriorityPanel');
-        if (e.target.checked) {
-          panel.classList.remove('display-none');
-          populateHeroPriorityList();
-        } else {
-          panel.classList.add('display-none');
-        }
-      });
+    document.getElementById('inputOrderedHeroPriority').addEventListener('change', (e) => {
+      const panel = document.getElementById('heroPriorityPanel');
+      if (e.target.checked) {
+        panel.classList.remove('display-none');
+        populateHeroPriorityList();
+      } else {
+        panel.classList.add('display-none');
+      }
+    });
 
-    document
-      .getElementById('forceFilterToggle')
-      .addEventListener('click', () => {
-        const section = document.getElementById('forceFilterSection');
-        const label = document.getElementById('forceFilterToggleLabel');
-        const open = section.style.display === 'none';
-        section.style.display = open ? '' : 'none';
-        label.textContent =
-          (open ? '▾ ' : '▸ ') +
-          (label.dataset.t === undefined
-            ? 'Force Substat Filter'
-            : i18next.t('Force Substat Filter'));
-      });
+    document.getElementById('forceFilterToggle').addEventListener('click', () => {
+      const section = document.getElementById('forceFilterSection');
+      const label = document.getElementById('forceFilterToggleLabel');
+      const open = section.style.display === 'none';
+      section.style.display = open ? '' : 'none';
+      label.textContent =
+        (open ? '▾ ' : '▸ ') +
+        (label.dataset.t === undefined
+          ? 'Force Substat Filter'
+          : i18next.t('Force Substat Filter'));
+    });
 
-    document
-      .getElementById('mustHaveSubstatToggle')
-      .addEventListener('click', () => {
-        const section = document.getElementById('mustHaveSubstatSection');
-        const label = document.getElementById('mustHaveSubstatToggleLabel');
-        const open = section.style.display === 'none';
-        section.style.display = open ? '' : 'none';
-        label.textContent = (open ? '▾ ' : '▸ ') + 'Must-Have Substat';
-      });
+    document.getElementById('mustHaveSubstatToggle').addEventListener('click', () => {
+      const section = document.getElementById('mustHaveSubstatSection');
+      const label = document.getElementById('mustHaveSubstatToggleLabel');
+      const open = section.style.display === 'none';
+      section.style.display = open ? '' : 'none';
+      label.textContent = (open ? '▾ ' : '▸ ') + 'Must-Have Substat';
+    });
 
-    document
-      .getElementById('targetPriorityToggle')
-      .addEventListener('click', () => {
-        const section = document.getElementById('targetPrioritySection');
-        const label = document.getElementById('targetPriorityToggleLabel');
-        const open = section.style.display === 'none';
-        section.style.display = open ? '' : 'none';
-        label.textContent = (open ? '▾ ' : '▸ ') + 'Target Priority';
-      });
+    document.getElementById('targetPriorityToggle').addEventListener('click', () => {
+      const section = document.getElementById('targetPrioritySection');
+      const label = document.getElementById('targetPriorityToggleLabel');
+      const open = section.style.display === 'none';
+      section.style.display = open ? '' : 'none';
+      label.textContent = (open ? '▾ ' : '▸ ') + 'Target Priority';
+    });
 
     $('#mustHaveSubstatSelect').change(recalculateFilters);
     $('#mustHaveSubstatCount').change(recalculateFilters);
@@ -1873,94 +1659,75 @@ const OptimizerTab = {
       }
     });
 
-    document
-      .getElementById('substatPriorityLabel')
-      .addEventListener('click', async () => {
-        clearSubstatPriority();
-        recalculateFilters();
-      });
-    document
-      .getElementById('statsLabel')
-      .addEventListener('click', async () => {
-        clearStats();
-        recalculateFilters();
-      });
-    document
-      .getElementById('ratingsLabel')
-      .addEventListener('click', async () => {
-        clearRatings();
-        recalculateFilters();
-      });
-    document
-      .getElementById('skillsLabel')
-      .addEventListener('click', async () => {
-        clearSkills();
-        recalculateFilters();
-      });
-    document
-      .getElementById('optionsLabel')
-      .addEventListener('click', async () => {
-        clearOptions();
-        recalculateFilters();
-      });
+    document.getElementById('substatPriorityLabel').addEventListener('click', async () => {
+      clearSubstatPriority();
+      recalculateFilters();
+    });
+    document.getElementById('statsLabel').addEventListener('click', async () => {
+      clearStats();
+      recalculateFilters();
+    });
+    document.getElementById('ratingsLabel').addEventListener('click', async () => {
+      clearRatings();
+      recalculateFilters();
+    });
+    document.getElementById('skillsLabel').addEventListener('click', async () => {
+      clearSkills();
+      recalculateFilters();
+    });
+    document.getElementById('optionsLabel').addEventListener('click', async () => {
+      clearOptions();
+      recalculateFilters();
+    });
 
-    document
-      .getElementById('skillOptionsButton')
-      .addEventListener('click', async () => {
-        const heroId = document.getElementById('inputHeroAdd').value;
-        if (!heroId) return;
-        Log.debug('addSkills', heroId);
+    document.getElementById('skillOptionsButton').addEventListener('click', async () => {
+      const heroId = document.getElementById('inputHeroAdd').value;
+      if (!heroId) return;
+      Log.debug('addSkills', heroId);
 
-        await OptimizerTab.showSkillOptionsWindow(heroId);
+      await OptimizerTab.showSkillOptionsWindow(heroId);
 
-        Saves.autoSave();
-      });
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('addBonusStatsOptimizerButton')
-      .addEventListener('click', async () => {
-        const heroId = document.getElementById('inputHeroAdd').value;
-        if (!heroId) return;
+    document.getElementById('addBonusStatsOptimizerButton').addEventListener('click', async () => {
+      const heroId = document.getElementById('inputHeroAdd').value;
+      if (!heroId) return;
 
-        const { hero } = await Api.getHeroById(heroId);
+      const { hero } = await Api.getHeroById(heroId);
 
-        await HeroesTab.showBonusStatsWindow(hero);
-        // Re-pin the hero so the optimizer reflects the new bonus stats — including
-        // CR push, which drives the FSpd column (and the library's, same hero).
-        try {
-          const updated = await Api.getHeroById(
-            heroId,
-            $('#inputPredictReforges').prop('checked'),
-          );
-          OptimizerGrid.setPinnedHero(updated.hero);
-          OptimizerGrid.setBaseStats(updated.baseStats);
-          OptimizerGrid.refresh();
-          FribbelsLibrary.refreshCalcColumns?.();
-        } catch (e) {
-          Log.error('Failed to refresh hero after bonus edit:', e);
-        }
-        redrawHeroImage();
-        Saves.autoSave();
-      });
+      await HeroesTab.showBonusStatsWindow(hero);
+      // Re-pin the hero so the optimizer reflects the new bonus stats — including
+      // CR push, which drives the FSpd column (and the library's, same hero).
+      try {
+        const updated = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
+        OptimizerGrid.setPinnedHero(updated.hero);
+        OptimizerGrid.setBaseStats(updated.baseStats);
+        OptimizerGrid.refresh();
+        FribbelsLibrary.refreshCalcColumns?.();
+      } catch (e) {
+        Log.error('Failed to refresh hero after bonus edit:', e);
+      }
+      redrawHeroImage();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('addSubstatModsOptimizerButton')
-      .addEventListener('click', async () => {
-        const heroId = document.getElementById('inputHeroAdd').value;
-        if (!heroId) return;
+    document.getElementById('addSubstatModsOptimizerButton').addEventListener('click', async () => {
+      const heroId = document.getElementById('inputHeroAdd').value;
+      if (!heroId) return;
 
-        const { hero } = await Api.getHeroById(heroId);
+      const { hero } = await Api.getHeroById(heroId);
 
-        const modStats = await Dialog.editModStatsDialog(hero);
-        if (!modStats) return;
+      const modStats = await Dialog.editModStatsDialog(hero);
+      if (!modStats) return;
 
-        // mods
+      // mods
 
-        await Api.setModStats(modStats, hero.id);
-        Notifier.success('Saved mod stats');
-        Saves.autoSave();
-        redrawHeroImage();
-      });
+      await Api.setModStats(modStats, hero.id);
+      Notifier.success('Saved mod stats');
+      Saves.autoSave();
+      redrawHeroImage();
+    });
 
     const updatePriorityBar = () => {
       // Two-way binding: a manual global-slider edit broadcasts into the
@@ -1970,9 +1737,7 @@ const OptimizerTab = {
       updatePriorityWeightBar('');
       updatePriorityHints();
     };
-    _HINT_STATS.forEach(({ id }) =>
-      buildPrioritySpinner(id, updatePriorityBar),
-    );
+    _HINT_STATS.forEach(({ id }) => buildPrioritySpinner(id, updatePriorityBar));
     _HINT_STATS.forEach(({ id }) => {
       const el = document.getElementById(`${id}PriorityHint`);
       if (!el) return;
@@ -2058,9 +1823,7 @@ const OptimizerTab = {
       const min = Number.parseFloat(sliderEl.min);
       const max = Number.parseFloat(sliderEl.max);
       const parsed = Number.parseFloat(ev.target.value);
-      const clamped = Number.isNaN(parsed)
-        ? 0
-        : Math.min(max, Math.max(min, parsed));
+      const clamped = Number.isNaN(parsed) ? 0 : Math.min(max, Math.max(min, parsed));
       const rounded = Math.round(clamped * 10) / 10;
       nrInput.value = rounded;
       sliderEl['rangeslider-js'].update({ value: rounded });
@@ -2106,9 +1869,7 @@ const OptimizerTab = {
     });
     nrInput.addEventListener('change', (ev) => {
       const parsed = Number.parseInt(ev.target.value, 10);
-      const clamped = Number.isNaN(parsed)
-        ? 100
-        : Math.min(100, Math.max(1, parsed));
+      const clamped = Number.isNaN(parsed) ? 100 : Math.min(100, Math.max(1, parsed));
       nrInput.value = clamped;
       inputDriven = true;
       sliderEl['rangeslider-js'].update({
@@ -2130,19 +1891,14 @@ const OptimizerTab = {
   ) => {
     ModificationFilter.clear(index);
 
-    const gearMainFilters =
-      overrideGearMainFilters || Selectors.getGearMainFilters();
+    const gearMainFilters = overrideGearMainFilters || Selectors.getGearMainFilters();
     const { hero } = heroResponse;
     const { baseStats } = heroResponse;
     const heroId = hero.id;
     const allItems = allItemsResponse.items;
 
     if (!params.inputSets) {
-      params.inputSets = [
-        params.inputSetsOne,
-        params.inputSetsTwo,
-        params.inputSetsThree,
-      ];
+      params.inputSets = [params.inputSetsOne, params.inputSetsTwo, params.inputSetsThree];
     }
 
     Log.debug('Optimization params', params);
@@ -2157,12 +1913,8 @@ const OptimizerTab = {
       arr.forEach((i) => {
         if (bySlot[i.gear] !== undefined) bySlot[i.gear]++;
       });
-      const parts = _slots
-        .map((s) => `${s.substring(0, 2)}:${bySlot[s]}`)
-        .join(' ');
-      Log.debug(
-        `[FILTER] ${label.padEnd(22)} total=${String(arr.length).padStart(5)}  ${parts}`,
-      );
+      const parts = _slots.map((s) => `${s.substring(0, 2)}:${bySlot[s]}`).join(' ');
+      Log.debug(`[FILTER] ${label.padEnd(22)} total=${String(arr.length).padStart(5)}  ${parts}`);
     }
 
     const allHeroesResponse = await getAllHeroesCached();
@@ -2177,13 +1929,7 @@ const OptimizerTab = {
     _dbg('applySetReqPreFilter', items);
     Dialog.updateMainStatCounts(computeMainStatCounts(items), index);
     items = applyEquipLockFilters(items, params, heroId);
-    items = applyHeroPriorityFilter(
-      items,
-      params,
-      heroes,
-      hero,
-      allowedHeroIds,
-    );
+    items = applyHeroPriorityFilter(items, params, heroes, hero, allowedHeroIds);
     items = applyKeepCurrentItemsFilter(items, params, hero);
     items = applyGearMainFilters(items, gearMainFilters);
     _dbg('applyGearMainFilters', items);
@@ -2192,21 +1938,13 @@ const OptimizerTab = {
     _dbg('applyGSLimitFilter', items);
     items = applySlotSubstatFilters(items, params);
     _dbg('applySlotSubstatFilters', items);
-    Log.debug(
-      '[FILTER] inputSlotStatFloors:',
-      JSON.stringify(params.inputSlotStatFloors),
-    );
+    Log.debug('[FILTER] inputSlotStatFloors:', JSON.stringify(params.inputSlotStatFloors));
     items = applySlotStatFloorFilter(items, params);
     _dbg('applySlotStatFloorFilter', items);
 
     const forceNumber = Number.parseInt($('#forceNumberSelect').val(), 10);
     const forceAndMode = $('#forceAndMode').prop('checked') || false;
-    items = ForceFilter.applyForceFilters(
-      params,
-      items,
-      forceNumber,
-      forceAndMode,
-    );
+    items = ForceFilter.applyForceFilters(params, items, forceNumber, forceAndMode);
     _dbg('ForceFilter', items);
     items = applyAllFastRejects(items, params, baseStats, hero);
     _dbg('applyAllFastRejects', items);
@@ -2255,12 +1993,7 @@ const OptimizerTab = {
     if (params.inputSubstatMods) {
       items.forEach((it) => {
         if (it.mod) {
-          PriorityFilter.scoreItem(
-            it,
-            params,
-            baseStats,
-            params.inputPredictReforges,
-          );
+          PriorityFilter.scoreItem(it, params, baseStats, params.inputPredictReforges);
         }
       });
     }
@@ -2277,8 +2010,7 @@ const OptimizerTab = {
       Boots: 0,
     };
     items.forEach((item) => {
-      if (postModSlotCounts[item.gear] !== undefined)
-        postModSlotCounts[item.gear]++;
+      if (postModSlotCounts[item.gear] !== undefined) postModSlotCounts[item.gear]++;
     });
 
     // (Removed a dead `items.sort((a, b) => a.set - b.set)` — `item.set` is a string set name,
@@ -2316,22 +2048,12 @@ const OptimizerTab = {
     const setFormat = getSetFormat(setFilters.sets, showError);
 
     request.inputSubstatMods = readCheckbox(`inputSubstatMods${index}`);
-    request.inputAllowLockedItems = readCheckbox(
-      `inputAllowLockedItems${index}`,
-    );
-    request.inputAllowEquippedItems = readCheckbox(
-      `inputAllowEquippedItems${index}`,
-    );
-    request.inputOrderedHeroPriority = readCheckbox(
-      `inputOrderedHeroPriority${index}`,
-    );
-    request.inputKeepCurrentItems = readCheckbox(
-      `inputKeepCurrentItems${index}`,
-    );
+    request.inputAllowLockedItems = readCheckbox(`inputAllowLockedItems${index}`);
+    request.inputAllowEquippedItems = readCheckbox(`inputAllowEquippedItems${index}`);
+    request.inputOrderedHeroPriority = readCheckbox(`inputOrderedHeroPriority${index}`);
+    request.inputKeepCurrentItems = readCheckbox(`inputKeepCurrentItems${index}`);
     request.inputOnlyMaxedGear = readCheckbox(`inputOnlyMaxedGear${index}`);
-    request.inputUsePvECritDamageCap = readCheckbox(
-      `inputUsePvECritDamageCap${index}`,
-    );
+    request.inputUsePvECritDamageCap = readCheckbox(`inputUsePvECritDamageCap${index}`);
     // Substat mods are applied on top of reforged substats, so enabling mods forces
     // predict-reforges on regardless of the checkbox (intentional coupling).
     request.inputPredictReforges =
@@ -2391,9 +2113,7 @@ const OptimizerTab = {
     request.inputEffTargetRank = readNumber(`inputEffTargetRank${index}`);
     request.inputResTargetRank = readNumber(`inputResTargetRank${index}`);
     request.inputTargetRankScale =
-      Number.parseFloat(
-        document.getElementById(`inputTargetRankScale${index}`)?.value,
-      ) || 0;
+      Number.parseFloat(document.getElementById(`inputTargetRankScale${index}`)?.value) || 0;
 
     request.inputMinCpLimit = readNumber(`inputMinCpLimit${index}`);
     request.inputMaxCpLimit = readNumber(`inputMaxCpLimit${index}`);
@@ -2437,12 +2157,8 @@ const OptimizerTab = {
     request.inputMaxDdmgsLimit = readNumber(`inputMaxDdmgsLimit${index}`);
     request.inputMinUpgradesLimit = readNumber(`inputMinUpgradesLimit${index}`);
     request.inputMaxUpgradesLimit = readNumber(`inputMaxUpgradesLimit${index}`);
-    request.inputMinConversionsLimit = readNumber(
-      `inputMinConversionsLimit${index}`,
-    );
-    request.inputMaxConversionsLimit = readNumber(
-      `inputMaxConversionsLimit${index}`,
-    );
+    request.inputMinConversionsLimit = readNumber(`inputMinConversionsLimit${index}`);
+    request.inputMaxConversionsLimit = readNumber(`inputMaxConversionsLimit${index}`);
     request.inputMinEquippedLimit = readNumber(`inputMinEquippedLimit${index}`);
     request.inputMaxEquippedLimit = readNumber(`inputMaxEquippedLimit${index}`);
     request.inputMinScoreLimit = readNumber(`inputMinScoreLimit${index}`);
@@ -2485,24 +2201,12 @@ const OptimizerTab = {
     request.inputCdPriority = readFloat(`cdSlider${index}Input`);
     request.inputEffPriority = readFloat(`effSlider${index}Input`);
     request.inputResPriority = readFloat(`resSlider${index}Input`);
-    request.inputWeaponFilterPriority = readNumber(
-      `weaponFilterSlider${index}Input`,
-    );
-    request.inputHelmetFilterPriority = readNumber(
-      `helmetFilterSlider${index}Input`,
-    );
-    request.inputArmorFilterPriority = readNumber(
-      `armorFilterSlider${index}Input`,
-    );
-    request.inputNecklaceFilterPriority = readNumber(
-      `necklaceFilterSlider${index}Input`,
-    );
-    request.inputRingFilterPriority = readNumber(
-      `ringFilterSlider${index}Input`,
-    );
-    request.inputBootsFilterPriority = readNumber(
-      `bootsFilterSlider${index}Input`,
-    );
+    request.inputWeaponFilterPriority = readNumber(`weaponFilterSlider${index}Input`);
+    request.inputHelmetFilterPriority = readNumber(`helmetFilterSlider${index}Input`);
+    request.inputArmorFilterPriority = readNumber(`armorFilterSlider${index}Input`);
+    request.inputNecklaceFilterPriority = readNumber(`necklaceFilterSlider${index}Input`);
+    request.inputRingFilterPriority = readNumber(`ringFilterSlider${index}Input`);
+    request.inputBootsFilterPriority = readNumber(`bootsFilterSlider${index}Input`);
     request.inputPriorityScoreFloor = readNumber('priorityScoreFloor') || 0;
 
     // Per-slot priority overrides + ranking basis (filtering-only; the backend
@@ -2511,15 +2215,11 @@ const OptimizerTab = {
     request.setPriorityConfig = setPriorityConfigByIndex[index] || null;
     // Global Settings toggle: scan the whole space and keep only the best N by
     // priority (bounded, crash-proof) instead of stopping at the result cap.
-    request.keepBestN =
-      document.getElementById('settingKeepBestN')?.checked === true;
+    request.keepBestN = document.getElementById('settingKeepBestN')?.checked === true;
     // Keep-best-N has its own result cap (separate box) so it can differ from the
     // legacy stop-at-limit; 0 ⇒ backend falls back to settingMaxResults.
     request.keepBestNLimit =
-      Number.parseInt(
-        Settings.parseNumberValue('settingMaxResultsKeepN') || 0,
-        10,
-      ) || 0;
+      Number.parseInt(Settings.parseNumberValue('settingMaxResultsKeepN') || 0, 10) || 0;
     request.inputPriorityRankBasis =
       document.getElementById(`inputPriorityRankBasis${index}`)?.value || null;
 
@@ -2531,12 +2231,10 @@ const OptimizerTab = {
 
     request.inputSets = setFilters.sets;
 
-    [request.inputSetsOne, request.inputSetsTwo, request.inputSetsThree] =
-      setFilters.sets;
+    [request.inputSetsOne, request.inputSetsTwo, request.inputSetsThree] = setFilters.sets;
     request.inputExcludeSet = setFilters.exclude;
 
-    [request.inputNecklaceStat, request.inputRingStat, request.inputBootsStat] =
-      mainFilters;
+    [request.inputNecklaceStat, request.inputRingStat, request.inputBootsStat] = mainFilters;
 
     request.excludeFilter = excludeFilter;
     request.enhanceLimit = enhanceLimit;
@@ -2555,10 +2253,7 @@ const OptimizerTab = {
       'checked',
       optimizerSettings.settingDefaultUseReforgedStats,
     );
-    $(`#inputSubstatMods${index}`).prop(
-      'checked',
-      optimizerSettings.settingDefaultUseSubstatMods,
-    );
+    $(`#inputSubstatMods${index}`).prop('checked', optimizerSettings.settingDefaultUseSubstatMods);
     $(`#inputAllowLockedItems${index}`).prop(
       'checked',
       optimizerSettings.settingDefaultLockedItems,
@@ -2625,10 +2320,7 @@ const OptimizerTab = {
 
     if (!heroResponse) {
       const heroId = document.getElementById('inputHeroAdd').value;
-      heroResponse = await Api.getHeroById(
-        heroId,
-        $('#inputPredictReforges').prop('checked'),
-      );
+      heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
     }
     // Capture the RESOLVED response (after the null-arg fallback fetch), not the raw arg —
     // assigning the raw arg first would null out currentHeroResponse when called with no
@@ -2778,13 +2470,9 @@ const OptimizerTab = {
     if (!index) updatePriorityHints();
     OptimizerTab._applySlotFilterSliders(request, index);
     OptimizerTab._applySlotPriorityConfig(request, index);
-    $('#priorityScoreFloor').val(
-      inputDisplayNumberNumber(request.inputPriorityScoreFloor) || 0,
-    );
+    $('#priorityScoreFloor').val(inputDisplayNumberNumber(request.inputPriorityScoreFloor) || 0);
 
-    $('#forceNumberSelect').val(
-      inputDisplayNumberNumber(request.inputForceNumberSelect),
-    );
+    $('#forceNumberSelect').val(inputDisplayNumberNumber(request.inputForceNumberSelect));
     $('#forceAndMode').prop('checked', request.inputForceAndMode || false);
 
     // Restore the substat-force min/max inputs (global, single-optimizer only). They are
@@ -2892,13 +2580,9 @@ const OptimizerTab = {
     // rounded average.  Set directly (don't fire setAllSlotSliders, which would
     // overwrite the per-slot values just restored).
     if (!index) {
-      const vals = _slotFilterData.map(({ key }) =>
-        inputDisplayNumberNumber(request[key], 100),
-      );
+      const vals = _slotFilterData.map(({ key }) => inputDisplayNumberNumber(request[key], 100));
       const allEqual = vals.every((v) => v === vals[0]);
-      const pct = allEqual
-        ? vals[0]
-        : Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+      const pct = allEqual ? vals[0] : Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
       const allInput = document.getElementById('slotFilterAllInput');
       if (allInput) allInput.value = pct;
       const gSlider = document.getElementById('globalSlotFilterSlider');
@@ -2947,9 +2631,7 @@ const OptimizerTab = {
       params.inputResPriority === 0;
 
     if (allSlotsAt100 && noPriorities) {
-      Notifier.info(
-        'No stat priority selected. For best results, use the stat priority filter.',
-      );
+      Notifier.info('No stat priority selected. For best results, use the stat priority filter.');
     } else if (allSlotsAt100 && !noPriorities) {
       Notifier.info(
         "All slot filters are at Top 100% — stat priority will rank results but won't pre-filter items.",
@@ -2962,15 +2644,11 @@ const OptimizerTab = {
     }
 
     if (params.inputSetsOne?.length === 0) {
-      Notifier.info(
-        'No sets were selected. For best results, select at least one set.',
-      );
+      Notifier.info('No sets were selected. For best results, select at least one set.');
     }
 
     if (params.inputDefMinLimit > 10000) {
-      Dialog.error(
-        'Your minimum defense filter is over 10,000, did you mean HP?',
-      );
+      Dialog.error('Your minimum defense filter is over 10,000, did you mean HP?');
       return true;
     }
 
@@ -3016,52 +2694,26 @@ const OptimizerTab = {
           selectedGear[i].equippedByName = equippedByName;
           selectedGear[i].substats = moddedGear[i].substats;
           for (let j = 0; j < selectedGear[i].substats.length; j += 1) {
-            selectedGear[i].substats[j].modified =
-              moddedGear[i].substats[j].modified;
+            selectedGear[i].substats[j].modified = moddedGear[i].substats[j].modified;
             selectedGear[i].substats[j].value = moddedGear[i].substats[j].value;
-            selectedGear[i].substats[j].reforgedValue =
-              moddedGear[i].substats[j].reforgedValue;
+            selectedGear[i].substats[j].reforgedValue = moddedGear[i].substats[j].reforgedValue;
             selectedGear[i].substats[j].reforged = true;
           }
         }
       }
 
       document.getElementById('optimizer-heroes-equipped-weapon').innerHTML =
-        HtmlGenerator.buildItemPanel(
-          selectedGear[0],
-          'optimizerGrid',
-          baseStats,
-        );
+        HtmlGenerator.buildItemPanel(selectedGear[0], 'optimizerGrid', baseStats);
       document.getElementById('optimizer-heroes-equipped-helmet').innerHTML =
-        HtmlGenerator.buildItemPanel(
-          selectedGear[1],
-          'optimizerGrid',
-          baseStats,
-        );
+        HtmlGenerator.buildItemPanel(selectedGear[1], 'optimizerGrid', baseStats);
       document.getElementById('optimizer-heroes-equipped-armor').innerHTML =
-        HtmlGenerator.buildItemPanel(
-          selectedGear[2],
-          'optimizerGrid',
-          baseStats,
-        );
+        HtmlGenerator.buildItemPanel(selectedGear[2], 'optimizerGrid', baseStats);
       document.getElementById('optimizer-heroes-equipped-necklace').innerHTML =
-        HtmlGenerator.buildItemPanel(
-          selectedGear[3],
-          'optimizerGrid',
-          baseStats,
-        );
+        HtmlGenerator.buildItemPanel(selectedGear[3], 'optimizerGrid', baseStats);
       document.getElementById('optimizer-heroes-equipped-ring').innerHTML =
-        HtmlGenerator.buildItemPanel(
-          selectedGear[4],
-          'optimizerGrid',
-          baseStats,
-        );
+        HtmlGenerator.buildItemPanel(selectedGear[4], 'optimizerGrid', baseStats);
       document.getElementById('optimizer-heroes-equipped-boots').innerHTML =
-        HtmlGenerator.buildItemPanel(
-          selectedGear[5],
-          'optimizerGrid',
-          baseStats,
-        );
+        HtmlGenerator.buildItemPanel(selectedGear[5], 'optimizerGrid', baseStats);
 
       // Actionable decision-support: list exactly which pieces this build needs modded
       // (permanent in-game), the mod count vs the maxModPieces budget, and the RNG range.
@@ -3133,9 +2785,7 @@ const OptimizerTab = {
     const fribbelsSelector = document.getElementById('fribbelsHeroSelect');
     if (fribbelsSelector) clearHeroOptions('fribbelsHeroSelect');
     const optimizerHeroSelector = document.getElementById('inputHeroAdd');
-    const optimizerAllowGearFromSelector = document.getElementById(
-      'optionsExcludeGearFrom',
-    );
+    const optimizerAllowGearFromSelector = document.getElementById('optionsExcludeGearFrom');
     const { heroes } = getAllHeroesResponse;
     Utils.sortByAttribute(heroes, 'name');
     heroes.forEach((hero) => {
@@ -3243,26 +2893,20 @@ function buildPrioritySpinner(statId, updateCallback) {
 
   function applyStep(delta) {
     const current = Number.parseFloat(inputEl.value) || 0;
-    setVal(
-      Math.max(MIN, Math.min(MAX, Math.round((current + delta) * 10) / 10)),
-    );
+    setVal(Math.max(MIN, Math.min(MAX, Math.round((current + delta) * 10) / 10)));
   }
 
-  document
-    .querySelectorAll(`.priority-step-btn[data-id="${statId}"]`)
-    .forEach((btn) => {
-      const delta = Number.parseFloat(btn.dataset.delta);
-      addRepeatClick(btn, () => applyStep(delta));
-    });
+  document.querySelectorAll(`.priority-step-btn[data-id="${statId}"]`).forEach((btn) => {
+    const delta = Number.parseFloat(btn.dataset.delta);
+    addRepeatClick(btn, () => applyStep(delta));
+  });
 
   inputEl.addEventListener('input', () => {
     if (updateCallback) updateCallback();
   });
   inputEl.addEventListener('change', () => {
     const parsed = Number.parseFloat(inputEl.value);
-    const clamped = Number.isNaN(parsed)
-      ? 0
-      : Math.max(MIN, Math.min(MAX, parsed));
+    const clamped = Number.isNaN(parsed) ? 0 : Math.max(MIN, Math.min(MAX, parsed));
     setVal(Math.round(clamped * 10) / 10);
   });
 }
@@ -3308,30 +2952,12 @@ function clearStats() {
 function clearOptions() {
   const optimizerSettings = Settings.getOptimizerOptions();
 
-  $('#inputPredictReforges').prop(
-    'checked',
-    optimizerSettings.settingDefaultUseReforgedStats,
-  );
-  $('#inputSubstatMods').prop(
-    'checked',
-    optimizerSettings.settingDefaultUseSubstatMods,
-  );
-  $('#inputAllowLockedItems').prop(
-    'checked',
-    optimizerSettings.settingDefaultLockedItems,
-  );
-  $('#inputAllowEquippedItems').prop(
-    'checked',
-    optimizerSettings.settingDefaultEquippedItems,
-  );
-  $('#inputOrderedHeroPriority').prop(
-    'checked',
-    optimizerSettings.settingDefaultUseHeroPriority,
-  );
-  $('#inputKeepCurrentItems').prop(
-    'checked',
-    optimizerSettings.settingDefaultKeepCurrent,
-  );
+  $('#inputPredictReforges').prop('checked', optimizerSettings.settingDefaultUseReforgedStats);
+  $('#inputSubstatMods').prop('checked', optimizerSettings.settingDefaultUseSubstatMods);
+  $('#inputAllowLockedItems').prop('checked', optimizerSettings.settingDefaultLockedItems);
+  $('#inputAllowEquippedItems').prop('checked', optimizerSettings.settingDefaultEquippedItems);
+  $('#inputOrderedHeroPriority').prop('checked', optimizerSettings.settingDefaultUseHeroPriority);
+  $('#inputKeepCurrentItems').prop('checked', optimizerSettings.settingDefaultKeepCurrent);
   $('#inputUsePvECritDamageCap').prop('checked', false);
 }
 
@@ -3418,10 +3044,7 @@ async function redrawHeroImage() {
   const image = data.assets.thumbnail;
   $('#inputHeroImage').attr('src', image);
 
-  const heroResponse = await Api.getHeroById(
-    id,
-    $('#inputPredictReforges').prop('checked'),
-  );
+  const heroResponse = await Api.getHeroById(id, $('#inputPredictReforges').prop('checked'));
   const { hero } = heroResponse;
   if (!hero) return;
   const artifact = hero.artifactName;
@@ -3440,22 +3063,16 @@ async function redrawHeroImage() {
   }
   const imprintType = data.self_devotion.type;
 
-  const isFlat =
-    imprintType === 'max_hp' || imprintType === 'att' || imprintType === 'def';
+  const isFlat = imprintType === 'max_hp' || imprintType === 'att' || imprintType === 'def';
 
   const imprintNumber = isFlat
     ? Number.parseInt(hero.imprintNumber, 10)
     : Utils.round100ths(Number.parseFloat(hero.imprintNumber) / 100);
   const imprintMatch = Object.entries(data.self_devotion.grades).filter(
-    (x) =>
-      (isFlat ? Number.parseInt(x[1], 10) : Utils.round100ths(x[1])) ===
-      imprintNumber,
+    (x) => (isFlat ? Number.parseInt(x[1], 10) : Utils.round100ths(x[1])) === imprintNumber,
   );
   if (imprintMatch.length > 0) {
-    $('#inputImprintImage').attr(
-      'src',
-      `./assets/imprint${imprintMatch[0][0]}.png`,
-    );
+    $('#inputImprintImage').attr('src', `./assets/imprint${imprintMatch[0][0]}.png`);
   } else {
     $('#inputImprintImage').attr('src', Assets.getBlank());
   }
@@ -3506,10 +3123,7 @@ function invalidateItemsCache() {
   // Evict stale item-score cache entries (e.g. old mod UUIDs after hero change).
   PriorityFilter.clearScoreCache();
   // Warn if results on screen are now based on a different gear state.
-  const resultNum = parseInt(
-    ($('#resultsFoundNum').text() || '').replace(/,/g, ''),
-    10,
-  );
+  const resultNum = parseInt(($('#resultsFoundNum').text() || '').replace(/,/g, ''), 10);
   if (resultNum > 0) {
     _showStaleResultsBanner('⚠ Gear changed — results may be outdated');
   }
@@ -3602,10 +3216,7 @@ async function recalculateFilters(e, heroResponseArg) {
   let heroResponse = heroResponseArg;
 
   if (!heroResponse) {
-    heroResponse = await Api.getHeroById(
-      heroId,
-      $('#inputPredictReforges').prop('checked'),
-    );
+    heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
   }
 
   const allItemsResponse = await getAllItemsCached();
@@ -3622,8 +3233,7 @@ async function recalculateFilters(e, heroResponseArg) {
     Log.error('[recalculateFilters] applyItemFilters failed:', err);
     return;
   }
-  const { items, allItems, preModCount, postModCount, postModSlotCounts } =
-    filterResult;
+  const { items, allItems, preModCount, postModCount, postModSlotCounts } = filterResult;
 
   // A newer recalculateFilters() started while we were awaiting — drop this stale result
   // rather than clobbering the newer counts/heatmaps already (or about to be) on screen.
@@ -3670,16 +3280,10 @@ async function recalculateFilters(e, heroResponseArg) {
     rings.length *
     boots.length;
 
-  const weaponsPercent = Math.round(
-    (weapons.length / (poolWeapons || 1)) * 100,
-  );
-  const helmetsPercent = Math.round(
-    (helmets.length / (poolHelmets || 1)) * 100,
-  );
+  const weaponsPercent = Math.round((weapons.length / (poolWeapons || 1)) * 100);
+  const helmetsPercent = Math.round((helmets.length / (poolHelmets || 1)) * 100);
   const armorsPercent = Math.round((armors.length / (poolArmors || 1)) * 100);
-  const necklacesPercent = Math.round(
-    (necklaces.length / (poolNecklaces || 1)) * 100,
-  );
+  const necklacesPercent = Math.round((necklaces.length / (poolNecklaces || 1)) * 100);
   const ringsPercent = Math.round((rings.length / (poolRings || 1)) * 100);
   const bootsPercent = Math.round((boots.length / (poolBoots || 1)) * 100);
 
@@ -3688,10 +3292,7 @@ async function recalculateFilters(e, heroResponseArg) {
   const comboEl = document.getElementById('slotFilterEstCombo');
   if (comboEl) {
     const fmtCombo = formatCompactNumber(permutations);
-    const targetM =
-      Number.parseFloat(
-        document.getElementById('slotFilterAutoTarget')?.value,
-      ) || 3;
+    const targetM = Number.parseFloat(document.getElementById('slotFilterAutoTarget')?.value) || 3;
     const targetNum = targetM * 1_000_000;
     comboEl.textContent = `Est: ${fmtCombo} combos`;
     let comboClass;
@@ -3707,11 +3308,7 @@ async function recalculateFilters(e, heroResponseArg) {
 
   const modExpansionRow = document.getElementById('modExpansionRow');
   if (modExpansionRow) {
-    if (
-      params.inputSubstatMods &&
-      preModCount > 0 &&
-      postModCount > preModCount
-    ) {
+    if (params.inputSubstatMods && preModCount > 0 && postModCount > preModCount) {
       const ratio = (postModCount / preModCount).toFixed(1);
       document.getElementById('modExpansionInfo').textContent =
         `~${Number(postModCount).toLocaleString()} (${ratio}\u00d7)`;
@@ -3758,11 +3355,7 @@ async function recalculateFilters(e, heroResponseArg) {
   setSliderHeatmap('weaponSliderHeatmap', weapons.length, allWeapons.length);
   setSliderHeatmap('helmetSliderHeatmap', helmets.length, allHelmets.length);
   setSliderHeatmap('armorSliderHeatmap', armors.length, allArmors.length);
-  setSliderHeatmap(
-    'necklaceSliderHeatmap',
-    necklaces.length,
-    allNecklaces.length,
-  );
+  setSliderHeatmap('necklaceSliderHeatmap', necklaces.length, allNecklaces.length);
   setSliderHeatmap('ringSliderHeatmap', rings.length, allRings.length);
   setSliderHeatmap('bootsSliderHeatmap', boots.length, allBoots.length);
 }
@@ -3801,9 +3394,7 @@ function setsDisplayText(row) {
   const arr = [];
   if (row?.sets) {
     for (let i = 0; i < row.sets.length; i++) {
-      const count = Math.floor(
-        (row.sets[i] || 0) / (_SETS_PIECES_BY_IDX[i] || 1),
-      );
+      const count = Math.floor((row.sets[i] || 0) / (_SETS_PIECES_BY_IDX[i] || 1));
       // G7: _SETS_BY_IDX may be shorter than _SETS_PIECES_BY_IDX if a new set
       // is added to the piece-count array before a name is added here.
       const setName = _SETS_BY_IDX[i];
@@ -3870,8 +3461,7 @@ async function copyBuildToClipboard() {
         (response.items || [])
           .map((item) => {
             if (!item) return null;
-            const slotLabel =
-              SLOT_PAD[item.gear] || (item.gear || '').padEnd(8);
+            const slotLabel = SLOT_PAD[item.gear] || (item.gear || '').padEnd(8);
             const setLabel = (item.set || '').replace('Set', '').padEnd(12);
             const enhance = `+${item.enhance}`.padEnd(3);
             const mainLabel = STAT_LABEL[item.main.type] || item.main.type;
@@ -3926,9 +3516,7 @@ function openCompareModal() {
     return;
   }
   if (!rowB) {
-    Dialog.info(
-      'Select a second result row to compare against the pinned build.',
-    );
+    Dialog.info('Select a second result row to compare against the pinned build.');
     return;
   }
   const _buildKey = (r) =>
@@ -4041,14 +3629,8 @@ function openCompareModal() {
 async function addBuild() {
   const row = OptimizerGrid.getSelectedRow();
   const node = OptimizerGrid.getSelectedNode();
-  const selectedGear = filterSelectedGearByCheckbox(
-    OptimizerGrid.getSelectedGearIds(),
-  );
-  if (
-    !selectedGear.length ||
-    selectedGear.includes(undefined) ||
-    selectedGear.includes(null)
-  ) {
+  const selectedGear = filterSelectedGearByCheckbox(OptimizerGrid.getSelectedGearIds());
+  if (!selectedGear.length || selectedGear.includes(undefined) || selectedGear.includes(null)) {
     return;
   }
 
@@ -4070,11 +3652,7 @@ async function addBuild() {
   }
 
   await Api.addBuild(heroId, row);
-  await Api.editResultRows(
-    Number.parseInt(rowId, 10),
-    'star',
-    currentExecutionId,
-  );
+  await Api.editResultRows(Number.parseInt(rowId, 10), 'star', currentExecutionId);
 
   row.property = 'star';
   node.updateData(row);
@@ -4087,9 +3665,7 @@ async function addBuild() {
 async function removeBuild() {
   const row = OptimizerGrid.getSelectedRow();
   const node = OptimizerGrid.getSelectedNode();
-  const selectedGear = filterSelectedGearByCheckbox(
-    OptimizerGrid.getSelectedGearIds(),
-  );
+  const selectedGear = filterSelectedGearByCheckbox(OptimizerGrid.getSelectedGearIds());
   if (!row) return;
   if (selectedGear.length === 0) return;
 
@@ -4100,11 +3676,7 @@ async function removeBuild() {
   Log.debug('REMOVE BUILD', row);
 
   await Api.removeBuild(heroId, row);
-  await Api.editResultRows(
-    Number.parseInt(rowId, 10),
-    'not star',
-    currentExecutionId,
-  );
+  await Api.editResultRows(Number.parseInt(rowId, 10), 'not star', currentExecutionId);
 
   row.property = 'not star';
   node.updateData(row);
@@ -4135,24 +3707,14 @@ async function saveSelectedBuilds() {
     const row = node.data;
     if (!row) continue;
     const items = row.items;
-    if (
-      !items ||
-      items.length < 6 ||
-      items.includes(null) ||
-      items.includes(undefined)
-    )
-      continue;
+    if (!items || items.length < 6 || items.includes(null) || items.includes(undefined)) continue;
 
     if (row.mods?.some((x) => x)) {
       row.name = modName;
     }
 
     await Api.addBuild(heroId, row);
-    await Api.editResultRows(
-      Number.parseInt(row.id, 10),
-      'star',
-      currentExecutionId,
-    );
+    await Api.editResultRows(Number.parseInt(row.id, 10), 'star', currentExecutionId);
 
     row.property = 'star';
     node.updateData(row);
@@ -4168,9 +3730,7 @@ async function saveSelectedBuilds() {
 }
 
 async function equipSelectedGear() {
-  const selectedGear = filterSelectedGearByCheckbox(
-    OptimizerGrid.getSelectedGearIds(),
-  );
+  const selectedGear = filterSelectedGearByCheckbox(OptimizerGrid.getSelectedGearIds());
   if (selectedGear.length === 0) return;
   if (selectedGear.includes(undefined) || selectedGear.includes(null)) {
     return;
@@ -4200,11 +3760,7 @@ async function equipSelectedGear() {
   }
 
   await Api.addBuild(heroId, row);
-  await Api.editResultRows(
-    Number.parseInt(rowId, 10),
-    'star',
-    currentExecutionId,
-  );
+  await Api.editResultRows(Number.parseInt(rowId, 10), 'star', currentExecutionId);
 
   row.property = 'star';
   node.updateData(row);
@@ -4216,9 +3772,7 @@ async function equipSelectedGear() {
 }
 
 async function unequipSelectedGear() {
-  const selectedGear = filterSelectedGearByCheckbox(
-    OptimizerGrid.getSelectedGearIds(),
-  );
+  const selectedGear = filterSelectedGearByCheckbox(OptimizerGrid.getSelectedGearIds());
   if (selectedGear.length === 0) return;
 
   const heroId = getSelectedHeroId();
@@ -4226,10 +3780,7 @@ async function unequipSelectedGear() {
   await Api.unequipItems(selectedGear);
   invalidateItemsCache();
 
-  const heroResponse = await Api.getHeroById(
-    heroId,
-    $('#inputPredictReforges').prop('checked'),
-  );
+  const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
   const { hero } = heroResponse;
 
   OptimizerGrid.setPinnedHero(hero);
@@ -4239,9 +3790,7 @@ async function unequipSelectedGear() {
 }
 
 async function lockSelectedGear() {
-  const selectedGear = filterSelectedGearByCheckbox(
-    OptimizerGrid.getSelectedGearIds(),
-  );
+  const selectedGear = filterSelectedGearByCheckbox(OptimizerGrid.getSelectedGearIds());
 
   if (selectedGear.length === 0) return;
 
@@ -4252,9 +3801,7 @@ async function lockSelectedGear() {
 }
 
 async function unlockSelectedGear() {
-  const selectedGear = filterSelectedGearByCheckbox(
-    OptimizerGrid.getSelectedGearIds(),
-  );
+  const selectedGear = filterSelectedGearByCheckbox(OptimizerGrid.getSelectedGearIds());
 
   if (selectedGear.length === 0) return;
 
@@ -4311,10 +3858,7 @@ async function saveHeroResults(heroId, executionIdToSave, total) {
       // Storage full — evict the globally-oldest cached run (by timestamp) one at a
       // time and retry, until the new set fits or nothing is left.  Never silent:
       // each eviction is logged so a shrinking cache is visible, not mysterious.
-      Log.warn(
-        'e7opt: localStorage quota exceeded, evicting oldest cached runs',
-        quotaErr,
-      );
+      Log.warn('e7opt: localStorage quota exceeded, evicting oldest cached runs', quotaErr);
       let evicted = 0;
       let saved = false;
       for (let attempt = 0; attempt < 1000; attempt += 1) {
@@ -4343,13 +3887,9 @@ async function saveHeroResults(heroId, executionIdToSave, total) {
         }
       }
       if (saved) {
-        Log.warn(
-          `e7opt: evicted ${evicted} oldest cached run(s) to fit the new results`,
-        );
+        Log.warn(`e7opt: evicted ${evicted} oldest cached run(s) to fit the new results`);
       } else {
-        Log.warn(
-          'e7opt: could not persist results — localStorage full even after eviction',
-        );
+        Log.warn('e7opt: could not persist results — localStorage full even after eviction');
       }
     }
   } catch (e) {
@@ -4401,10 +3941,7 @@ function _attachArtifactStats(hero) {
 
 async function _attachHeroAndArtifact(params) {
   const heroId = document.getElementById('inputHeroAdd').value;
-  const heroResponse = await Api.getHeroById(
-    heroId,
-    $('#inputPredictReforges').prop('checked'),
-  );
+  const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
   params.hero = heroResponse.hero;
   _attachArtifactStats(params.hero);
 }
@@ -4518,9 +4055,7 @@ async function _runOptimizationRequest() {
 
   const inProgressResponse = await Api.getOptimizationInProgress();
   if (inProgressResponse.inProgress) {
-    Notifier.warn(
-      'Optimization already in progress. Please cancel before starting a new search.',
-    );
+    Notifier.warn('Optimization already in progress. Please cancel before starting a new search.');
     return;
   }
 
@@ -4551,18 +4086,10 @@ async function _runOptimizationRequest() {
   );
 
   const allItemsResponse = await Api.getAllItems();
-  const heroResponse = await Api.getHeroById(
-    heroId,
-    $('#inputPredictReforges').prop('checked'),
-  );
+  const heroResponse = await Api.getHeroById(heroId, $('#inputPredictReforges').prop('checked'));
   const { hero } = heroResponse;
   const { baseStats } = heroResponse;
-  Log.debug(
-    '[submitOptimizationRequest] hero:',
-    hero?.name,
-    'baseStats:',
-    baseStats,
-  );
+  Log.debug('[submitOptimizationRequest] hero:', hero?.name, 'baseStats:', baseStats);
 
   // Validate stat limits / targets up front: an inverted min>max LIMIT yields zero
   // results, so block; an out-of-order target trio only no-ops that stat's sweet
@@ -4586,10 +4113,7 @@ async function _runOptimizationRequest() {
     );
   } catch (e) {
     // Dialog.error() was already shown to the user before the throw — just stop here
-    Log.warn(
-      '[submitOptimizationRequest] aborted by validation:',
-      e.message,
-    );
+    Log.warn('[submitOptimizationRequest] aborted by validation:', e.message);
     return;
   }
   const { items } = filterResult;
@@ -4638,9 +4162,7 @@ async function _runOptimizationRequest() {
   // ── #17 Dedup identical re-runs ────────────────────────────────────────────
   const _runFp = _buildRequestFingerprint(mergedRequest, items);
   if (_lastRunFingerprints.get(heroId) === _runFp) {
-    Notifier.info(
-      'Results are current — nothing has changed since the last run.',
-    );
+    Notifier.info('Results are current — nothing has changed since the last run.');
     return;
   }
   // ──────────────────────────────────────────────────────────────────────────
@@ -4720,10 +4242,7 @@ async function _runOptimizationRequest() {
       const searchedStr = Number(searchedCount).toLocaleString();
       const resultsStr = Number(resultsCounter).toLocaleString();
 
-      const maxResults = Number.parseInt(
-        Settings.parseNumberValue('settingMaxResults') || 0,
-        10,
-      );
+      const maxResults = Number.parseInt(Settings.parseNumberValue('settingMaxResults') || 0, 10);
       if (_cancelMode !== null) {
         // Cancelled — the cancel handler already messaged the user; no dialogs.
         $('#maxPermutationsNum').text(searchedStr);
@@ -4771,9 +4290,7 @@ async function _runOptimizationRequest() {
       }
       OptimizerGrid.clearRestoredSource();
       OptimizerGrid.reloadData();
-      Notifier.error(
-        'Optimization failed — see the console/Java logs. Please try again.',
-      );
+      Notifier.error('Optimization failed — see the console/Java logs. Please try again.');
     });
 }
 
@@ -4805,11 +4322,7 @@ async function updateProgress() {
   // the prior snapshot stays visible while the next loads (no purge-blank), and the
   // in-flight guard self-paces it to however fast the backend can actually produce one.
   const now = Date.now();
-  if (
-    !_liveSnapshotInFlight &&
-    progressTimer &&
-    now - lastPartialGridReload >= 1000
-  ) {
+  if (!_liveSnapshotInFlight && progressTimer && now - lastPartialGridReload >= 1000) {
     lastPartialGridReload = now;
     _liveSnapshotInFlight = true;
     const snapExecId = currentExecutionId;
@@ -4824,15 +4337,9 @@ async function updateProgress() {
           response.heroStats?.length
         ) {
           if (OptimizerGrid.isRestoredMode()) {
-            OptimizerGrid.updateRestoredSnapshot(
-              response.heroStats,
-              response.maximum,
-            );
+            OptimizerGrid.updateRestoredSnapshot(response.heroStats, response.maximum);
           } else {
-            OptimizerGrid.setRestoredSource(
-              response.heroStats,
-              response.maximum,
-            );
+            OptimizerGrid.setRestoredSource(response.heroStats, response.maximum);
           }
         }
         return null;
@@ -4901,9 +4408,7 @@ function renderModChecklist(mods, moddedGear, hero) {
   }
 
   const budget =
-    typeof hero?.maxModPieces === 'number' &&
-    hero.maxModPieces >= 1 &&
-    hero.maxModPieces <= 6
+    typeof hero?.maxModPieces === 'number' && hero.maxModPieces >= 1 && hero.maxModPieces <= 6
       ? hero.maxModPieces
       : null;
   const atCap = budget != null && entries.length >= budget;
@@ -4914,10 +4419,8 @@ function renderModChecklist(mods, moddedGear, hero) {
   // (reforged for lvl-85 reforgeable or lvl-90 gear).  Defensive: any miss ⇒ no range.
   const rangeStr = (mod, item) => {
     try {
-      if (!item || typeof Constants === 'undefined' || !Constants.modValues)
-        return '';
-      const reforgeType =
-        item.level === 85 || item.level === 90 ? 'reforged' : 'unreforged';
+      if (!item || typeof Constants === 'undefined' || !Constants.modValues) return '';
+      const reforgeType = item.level === 85 || item.level === 90 ? 'reforged' : 'unreforged';
       const sub = item.substats && item.substats[mod.index];
       const rollIndex = sub && sub.rolls ? sub.rolls - 1 : 0;
       const r =
@@ -4988,8 +4491,7 @@ function computeMainStatCounts(items) {
   const totals = { Necklace: 0, Ring: 0, Boots: 0 };
   for (const item of items) {
     if (slots[item.gear] !== undefined && item.main?.type) {
-      slots[item.gear][item.main.type] =
-        (slots[item.gear][item.main.type] || 0) + 1;
+      slots[item.gear][item.main.type] = (slots[item.gear][item.main.type] || 0) + 1;
       totals[item.gear]++;
     }
   }
@@ -5004,9 +4506,7 @@ function applyBasicFilters(allItems, params, heroId) {
   }
 
   if (!params.inputAllowEquippedItems) {
-    items = items.filter(
-      (item) => !item.equippedById || item.equippedById === heroId,
-    );
+    items = items.filter((item) => !item.equippedById || item.equippedById === heroId);
   }
 
   if (params.enhanceLimit?.length > 0) {
@@ -5044,10 +4544,7 @@ function applySetRequirementPreFilter(items, params) {
 
   if (setFormat === 1) {
     // [4+2]: no free slots — every item must be from one of the two required sets
-    const validSets = new Set([
-      ...(inputSets[0] || []),
-      ...(inputSets[1] || []),
-    ]);
+    const validSets = new Set([...(inputSets[0] || []), ...(inputSets[1] || [])]);
     if (validSets.size === 0) return items;
     return items.filter((item) => validSets.has(item.set));
   }
@@ -5080,9 +4577,7 @@ function applySetRequirementPreFilter(items, params) {
     if (forcedFreeSlots.size > 2) return []; // need 4 req-set slots but fewer than 4 exist
     if (forcedFreeSlots.size === 2) {
       // Both free positions are determined; the other 4 slots must all use required-set items
-      return items.filter(
-        (item) => forcedFreeSlots.has(item.gear) || reqSets.has(item.set),
-      );
+      return items.filter((item) => forcedFreeSlots.has(item.gear) || reqSets.has(item.set));
     }
     return items;
   }
@@ -5097,16 +4592,12 @@ function applySetRequirementPreFilter(items, params) {
       if (bySlot[item.gear]) bySlot[item.gear].push(item);
     }
 
-    const slotsWithReqSet = SLOTS.filter((s) =>
-      bySlot[s].some((x) => reqSets.has(x.set)),
-    );
+    const slotsWithReqSet = SLOTS.filter((s) => bySlot[s].some((x) => reqSets.has(x.set)));
     if (slotsWithReqSet.length < 2) return []; // can't form a 2-piece
     if (slotsWithReqSet.length === 2) {
       // Only these 2 slots can supply required-set items, so both must — prune non-req items from them
       const mustUseReqSet = new Set(slotsWithReqSet);
-      return items.filter(
-        (item) => !mustUseReqSet.has(item.gear) || reqSets.has(item.set),
-      );
+      return items.filter((item) => !mustUseReqSet.has(item.gear) || reqSets.has(item.set));
     }
     return items;
   }
@@ -5127,9 +4618,7 @@ function applySetRequirementPreFilter(items, params) {
     if (forcedFreeSlots.size > 2) return []; // need 4 req-set slots but fewer than 4 exist
     if (forcedFreeSlots.size === 2) {
       // Both free positions determined; the other 4 slots must use required-set items
-      return items.filter(
-        (item) => forcedFreeSlots.has(item.gear) || reqSets.has(item.set),
-      );
+      return items.filter((item) => forcedFreeSlots.has(item.gear) || reqSets.has(item.set));
     }
     return items;
   }
@@ -5153,11 +4642,7 @@ function applyKeepCurrentItemsFilter(items, params, hero) {
 }
 
 function applyGearMainFilters(items, gearMainFilters) {
-  const [necklaceStats, ringStats, bootsStats] = gearMainFilters ?? [
-    [],
-    [],
-    [],
-  ];
+  const [necklaceStats, ringStats, bootsStats] = gearMainFilters ?? [[], [], []];
   return items.filter((item) => {
     if (item.gear === 'Necklace' && necklaceStats?.length > 0) {
       return necklaceStats.includes(item.main?.type);
@@ -5269,10 +4754,7 @@ function applyMustHaveSubstatFilter(params, items) {
     Boots: false,
   };
   for (const item of items) {
-    if (
-      slotHasStat[item.gear] === false &&
-      item.substats?.some((s) => s.type === stat)
-    ) {
+    if (slotHasStat[item.gear] === false && item.substats?.some((s) => s.type === stat)) {
       slotHasStat[item.gear] = true;
     }
   }
@@ -5325,10 +4807,7 @@ function throwInvalidSets(showError, message) {
 }
 
 function throwTopToBottom(showError) {
-  throwInvalidSets(
-    showError,
-    'Invalid sets, fill in the set filters from top to bottom.',
-  );
+  throwInvalidSets(showError, 'Invalid sets, fill in the set filters from top to bottom.');
 }
 
 function getSetFormatForEmptyFirstSlot(sets, showError) {
@@ -5356,10 +4835,8 @@ function getSetFormatForTwoPiece(sets, showError) {
 }
 
 function getSetFormat(sets, showError) {
-  if (sets[0].length === 0)
-    return getSetFormatForEmptyFirstSlot(sets, showError);
-  if (hasFourPieceSet(sets[0]))
-    return getSetFormatForFourPiece(sets, showError);
+  if (sets[0].length === 0) return getSetFormatForEmptyFirstSlot(sets, showError);
+  if (hasFourPieceSet(sets[0])) return getSetFormatForFourPiece(sets, showError);
   if (hasTwoPieceSet(sets[0])) return getSetFormatForTwoPiece(sets, showError);
   return undefined;
 }

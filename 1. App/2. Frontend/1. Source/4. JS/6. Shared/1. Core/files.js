@@ -48,10 +48,7 @@ const Files = {
     }
 
     if (!fs.existsSync(Files.path(`${folder}/settings.ini`))) {
-      Files.saveFile(
-        `${folder}/settings.ini`,
-        JSON.stringify(Settings.getDefaultSettings()),
-      );
+      Files.saveFile(`${folder}/settings.ini`, JSON.stringify(Settings.getDefaultSettings()));
     }
   },
 
@@ -90,11 +87,7 @@ const Files = {
     }
 
     if (__dirname.includes('app.asar')) {
-      return path.join(
-        path.dirname(remote.app.getPath('exe')),
-        '1. Master',
-        '2. Data',
-      );
+      return path.join(path.dirname(remote.app.getPath('exe')), '1. Master', '2. Data');
     }
     return `${Files.getRootPath()}/1. App/1. Master/2. Data`;
   },
@@ -108,18 +101,13 @@ const Files = {
     }
 
     if (__dirname.includes('app.asar')) {
-      return path.join(
-        path.dirname(remote.app.getPath('exe')),
-        '1. Master',
-        '3. Jar',
-      );
+      return path.join(path.dirname(remote.app.getPath('exe')), '1. Master', '3. Jar');
     }
     return `${Files.getRootPath()}/1. App/1. Master/3. Jar`;
   },
 
   getLocalesPath: () => {
-    const localesSubpath =
-      '2. Frontend/1. Source/6. JSON/3. TRANSLATION/locales';
+    const localesSubpath = '2. Frontend/1. Source/6. JSON/3. TRANSLATION/locales';
     if (os.platform() === 'darwin') {
       if (__dirname.includes('app.asar')) {
         return path.resolve(remote.app.getAppPath(), `../../${localesSubpath}`);
@@ -164,8 +152,7 @@ const Files = {
   },
 
   getScannerPyPath: () => {
-    const pySubpath =
-      '2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py';
+    const pySubpath = '2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py';
     if (os.platform() === 'darwin') {
       if (__dirname.includes('app.asar')) {
         return path.resolve(remote.app.getAppPath(), `../../${pySubpath}`);

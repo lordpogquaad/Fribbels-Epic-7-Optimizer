@@ -80,12 +80,7 @@ const KNOWN_RING = [
   'EffectivenessPercent',
   'EffectResistancePercent',
 ];
-const KNOWN_BOOTS = [
-  'AttackPercent',
-  'HealthPercent',
-  'DefensePercent',
-  'Speed',
-];
+const KNOWN_BOOTS = ['AttackPercent', 'HealthPercent', 'DefensePercent', 'Speed'];
 
 // Valid substat pools per gear slot (mirrors E7 drop rules)
 const SLOT_SUBSTATS = {
@@ -259,8 +254,7 @@ function multiSelectTd(currentValues, options, onChange) {
   }
 
   function updateTrigger(vals) {
-    const text =
-      !vals || vals.length === 0 ? 'Any' : vals.map(_label).join(', ');
+    const text = !vals || vals.length === 0 ? 'Any' : vals.map(_label).join(', ');
     trigger.textContent = text;
     trigger.title = text;
   }
@@ -377,8 +371,7 @@ function textTd(value, onChange, wide) {
   const input = document.createElement('input');
   input.type = 'text';
   input.value = value || '';
-  input.className =
-    'archetype-cell-input' + (wide ? ' archetype-cell-wide' : '');
+  input.className = 'archetype-cell-input' + (wide ? ' archetype-cell-wide' : '');
   input.addEventListener('change', () => onChange(input.value.trim()));
   td.appendChild(input);
   return td;
@@ -410,9 +403,7 @@ function numTd(value, onChange) {
 function _makeStatWeightInputHandler(archetype, refreshTrigger, inp, stat) {
   return () => {
     const v = Number.parseFloat(inp.value);
-    const fresh = ArchetypeStore.getArchetypes().find(
-      (a) => a.id === archetype.id,
-    );
+    const fresh = ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id);
     const newSw = { ...(fresh?.statWeights ? fresh.statWeights : {}) };
     if (Number.isNaN(v)) {
       delete newSw[stat];
@@ -440,8 +431,7 @@ function statWeightsTd(archetype) {
     const sw = archetype.statWeights;
     const anyVal = sw?._any == null ? 1 : sw._any;
     const hasCustom =
-      anyVal !== 1 ||
-      (sw && Object.entries(sw).some(([k, v]) => k !== '_any' && v !== anyVal));
+      anyVal !== 1 || (sw && Object.entries(sw).some(([k, v]) => k !== '_any' && v !== anyVal));
     trigger.textContent = hasCustom ? 'Wts\u2605' : 'Wts';
     trigger.title = hasCustom
       ? 'Custom stat weights active — click to edit'
@@ -450,9 +440,7 @@ function statWeightsTd(archetype) {
 
   function buildPanel() {
     panel.innerHTML = '';
-    const current = ArchetypeStore.getArchetypes().find(
-      (a) => a.id === archetype.id,
-    );
+    const current = ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id);
     const sw = current?.statWeights ? current.statWeights : {};
     const anyVal = sw._any == null ? 1 : sw._any;
 
@@ -472,9 +460,7 @@ function statWeightsTd(archetype) {
     anyInp.title = 'Default multiplier for all stats not explicitly overridden';
     anyInp.addEventListener('input', () => {
       const v = Number.parseFloat(anyInp.value);
-      const fresh = ArchetypeStore.getArchetypes().find(
-        (a) => a.id === archetype.id,
-      );
+      const fresh = ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id);
       const newSw = { ...(fresh?.statWeights ? fresh.statWeights : {}) };
       if (Number.isNaN(v) || v === 1) {
         delete newSw._any;
@@ -571,9 +557,7 @@ function _onDragStart(e, id) {
 
 function _onDragEnd(e) {
   e.currentTarget.classList.remove('arch-row-dragging');
-  document
-    .querySelectorAll('.arch-row-over')
-    .forEach((el) => el.classList.remove('arch-row-over'));
+  document.querySelectorAll('.arch-row-over').forEach((el) => el.classList.remove('arch-row-over'));
 }
 
 function _onDragOver(e) {
@@ -618,8 +602,7 @@ function _makeSpan(className, text) {
 function makeSlotChangeHandler(sel, slot, idx, archetype, refreshTrigger) {
   return function onSlotChange() {
     const currentFresh =
-      ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id) ||
-      archetype;
+      ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id) || archetype;
     const ss = { ...currentFresh.slotSubstats };
     ss[slot] = ss[slot] ? [...ss[slot]] : [null, null, null, null, null, null];
     ss[slot][idx] = sel.value || null;
@@ -649,9 +632,7 @@ function slotSubstatsTd(archetype) {
     return (
       ss &&
       Object.keys(ss).length > 0 &&
-      Object.values(ss).some(
-        (arr) => Array.isArray(arr) && arr.some((v) => v !== null),
-      )
+      Object.values(ss).some((arr) => Array.isArray(arr) && arr.some((v) => v !== null))
     );
   }
 
@@ -674,9 +655,7 @@ function slotSubstatsTd(archetype) {
     }
     panel.appendChild(headerRow);
 
-    const fresh =
-      ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id) ||
-      archetype;
+    const fresh = ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id) || archetype;
     const slotSubstats = fresh.slotSubstats || {};
 
     SLOT_ORDER.forEach((slot) => {
@@ -805,9 +784,7 @@ function renderRow(archetype) {
   // Main stats — helpers to keep the current mainStats object intact
   function updateMain(slot, v) {
     Log.debug('[ArchetypeTab] update mainStats', archetype.id, slot, '→', v);
-    const existing = ArchetypeStore.getArchetypes().find(
-      (a) => a.id === archetype.id,
-    );
+    const existing = ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id);
     const ms = existing ? { ...existing.mainStats } : {};
     ms[slot] = v;
     ArchetypeStore.updateArchetype(archetype.id, { mainStats: ms });
@@ -816,25 +793,17 @@ function renderRow(archetype) {
   const necklaceVals = archetype.mainStats?.Necklace
     ? archetype.mainStats.Necklace.filter((x) => x !== null)
     : null;
-  tr.appendChild(
-    multiSelectTd(necklaceVals, KNOWN_NECKLACE, (v) =>
-      updateMain('Necklace', v),
-    ),
-  );
+  tr.appendChild(multiSelectTd(necklaceVals, KNOWN_NECKLACE, (v) => updateMain('Necklace', v)));
 
   const ringVals = archetype.mainStats?.Ring
     ? archetype.mainStats.Ring.filter((x) => x !== null)
     : null;
-  tr.appendChild(
-    multiSelectTd(ringVals, KNOWN_RING, (v) => updateMain('Ring', v)),
-  );
+  tr.appendChild(multiSelectTd(ringVals, KNOWN_RING, (v) => updateMain('Ring', v)));
 
   const bootsVals = archetype.mainStats?.Boots
     ? archetype.mainStats.Boots.filter((x) => x !== null)
     : null;
-  tr.appendChild(
-    multiSelectTd(bootsVals, KNOWN_BOOTS, (v) => updateMain('Boots', v)),
-  );
+  tr.appendChild(multiSelectTd(bootsVals, KNOWN_BOOTS, (v) => updateMain('Boots', v)));
 
   // Substats S1–S6
   const substats = archetype.substats || [null, null, null, null, null, null];
@@ -842,9 +811,7 @@ function renderRow(archetype) {
     const idx = i;
     tr.appendChild(
       singleSelectTd(substats[i], (v) => {
-        const existing = ArchetypeStore.getArchetypes().find(
-          (a) => a.id === archetype.id,
-        );
+        const existing = ArchetypeStore.getArchetypes().find((a) => a.id === archetype.id);
         const ss = existing
           ? [...(existing.substats || [null, null, null, null, null, null])]
           : [null, null, null, null, null, null];
@@ -925,19 +892,13 @@ const ArchetypeTab = {
 
     _renderTable();
 
-    document
-      .getElementById('archetypeResetDefaults')
-      .addEventListener('click', () => {
-        if (
-          !globalThis.confirm(
-            'Reset all archetypes to built-in defaults? This cannot be undone.',
-          )
-        )
-          return;
-        Log.debug('[ArchetypeTab] resetToDefaults');
-        ArchetypeStore.resetToDefaults();
-        _renderTable();
-      });
+    document.getElementById('archetypeResetDefaults').addEventListener('click', () => {
+      if (!globalThis.confirm('Reset all archetypes to built-in defaults? This cannot be undone.'))
+        return;
+      Log.debug('[ArchetypeTab] resetToDefaults');
+      ArchetypeStore.resetToDefaults();
+      _renderTable();
+    });
 
     const _saveBtn = document.getElementById('archetypeSave');
     document.getElementById('archetypeSave').addEventListener('click', () => {
@@ -973,76 +934,57 @@ const ArchetypeTab = {
       }
     });
 
-    document
-      .getElementById('archetypeExportJson')
-      .addEventListener('click', () => {
-        Log.debug('[ArchetypeTab] exportJson clicked');
-        const filename = _remote.dialog.showSaveDialogSync(
-          _remote.getCurrentWindow(),
-          {
-            title: 'Export Archetypes',
-            defaultPath: 'e7-archetypes.json',
-            buttonLabel: 'Export',
-            filters: [{ name: 'JSON', extensions: ['json'] }],
-          },
-        );
-        if (!filename) {
-          Log.debug('[ArchetypeTab] exportJson cancelled');
-          return;
-        }
-        Log.debug('[ArchetypeTab] exportJson writing to:', filename);
-        const json = JSON.stringify(ArchetypeStore.getArchetypes(), null, 2);
+    document.getElementById('archetypeExportJson').addEventListener('click', () => {
+      Log.debug('[ArchetypeTab] exportJson clicked');
+      const filename = _remote.dialog.showSaveDialogSync(_remote.getCurrentWindow(), {
+        title: 'Export Archetypes',
+        defaultPath: 'e7-archetypes.json',
+        buttonLabel: 'Export',
+        filters: [{ name: 'JSON', extensions: ['json'] }],
+      });
+      if (!filename) {
+        Log.debug('[ArchetypeTab] exportJson cancelled');
+        return;
+      }
+      Log.debug('[ArchetypeTab] exportJson writing to:', filename);
+      const json = JSON.stringify(ArchetypeStore.getArchetypes(), null, 2);
+      try {
+        _fs.writeFileSync(filename, json, 'utf8');
+        Log.debug('[ArchetypeTab] exportJson write OK');
+      } catch (e) {
+        Log.error('[ArchetypeTab] exportJson write FAILED:', e);
+      }
+    });
+
+    document.getElementById('archetypeImportJson').addEventListener('click', () => {
+      document.getElementById('archetypeImportFile').click();
+    });
+
+    document.getElementById('archetypeImportFile').addEventListener('change', (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      Log.debug('[ArchetypeTab] importJson reading file:', file.name);
+      file.text().then((text) => {
         try {
-          _fs.writeFileSync(filename, json, 'utf8');
-          Log.debug('[ArchetypeTab] exportJson write OK');
-        } catch (e) {
-          Log.error('[ArchetypeTab] exportJson write FAILED:', e);
+          const parsed = JSON.parse(text);
+          if (!Array.isArray(parsed)) throw new Error('Expected a JSON array of archetypes.');
+          const isValid =
+            parsed.length > 0 &&
+            parsed.every(
+              (a) => typeof a.id === 'string' && a.id.length > 0 && Array.isArray(a.substats),
+            );
+          if (!isValid)
+            throw new Error('Each archetype must have a non-empty string id and a substats array.');
+          Log.debug('[ArchetypeTab] importJson loaded', parsed.length, 'archetypes');
+          ArchetypeStore.saveArchetypes(parsed);
+          _renderTable();
+        } catch (err) {
+          Log.error('[ArchetypeTab] importJson FAILED:', err);
+          globalThis.alert(`Import failed: ${err.message}`);
         }
       });
-
-    document
-      .getElementById('archetypeImportJson')
-      .addEventListener('click', () => {
-        document.getElementById('archetypeImportFile').click();
-      });
-
-    document
-      .getElementById('archetypeImportFile')
-      .addEventListener('change', (event) => {
-        const file = event.target.files?.[0];
-        if (!file) return;
-        Log.debug('[ArchetypeTab] importJson reading file:', file.name);
-        file.text().then((text) => {
-          try {
-            const parsed = JSON.parse(text);
-            if (!Array.isArray(parsed))
-              throw new Error('Expected a JSON array of archetypes.');
-            const isValid =
-              parsed.length > 0 &&
-              parsed.every(
-                (a) =>
-                  typeof a.id === 'string' &&
-                  a.id.length > 0 &&
-                  Array.isArray(a.substats),
-              );
-            if (!isValid)
-              throw new Error(
-                'Each archetype must have a non-empty string id and a substats array.',
-              );
-            Log.debug(
-              '[ArchetypeTab] importJson loaded',
-              parsed.length,
-              'archetypes',
-            );
-            ArchetypeStore.saveArchetypes(parsed);
-            _renderTable();
-          } catch (err) {
-            Log.error('[ArchetypeTab] importJson FAILED:', err);
-            globalThis.alert(`Import failed: ${err.message}`);
-          }
-        });
-        event.target.value = '';
-      });
+      event.target.value = '';
+    });
   },
 };
 

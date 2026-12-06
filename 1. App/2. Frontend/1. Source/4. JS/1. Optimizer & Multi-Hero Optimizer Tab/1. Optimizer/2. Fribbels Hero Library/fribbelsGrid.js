@@ -162,8 +162,7 @@ function buildColumnDefs() {
       field: 'sets',
       width: 85,
       cellRenderer: (p) => _callbacks.setIcons(p.data?.sets),
-      comparator: (a, b) =>
-        _callbacks.abbrevSets(a).localeCompare(_callbacks.abbrevSets(b)),
+      comparator: (a, b) => _callbacks.abbrevSets(a).localeCompare(_callbacks.abbrevSets(b)),
     },
     {
       headerName: ' gs',
@@ -456,8 +455,7 @@ const FribbelsGrid = {
     // hero (these are community builds for that hero); eff weight is the global box.
     const crp = globalThis.OptimizerGrid?.getLoadedHeroCrp?.() ?? 0;
     globalThis.OptimizerGrid?.decorateCalcFields?.(rows, crp);
-    if (pinnedRow)
-      globalThis.OptimizerGrid?.decorateCalcFields?.([pinnedRow], crp);
+    if (pinnedRow) globalThis.OptimizerGrid?.decorateCalcFields?.([pinnedRow], crp);
     aggregateCurrentHeroStats(rows);
     _gridApi.setGridOption('rowData', rows);
     _gridApi.setGridOption('pinnedTopRowData', pinnedRow ? [pinnedRow] : []);

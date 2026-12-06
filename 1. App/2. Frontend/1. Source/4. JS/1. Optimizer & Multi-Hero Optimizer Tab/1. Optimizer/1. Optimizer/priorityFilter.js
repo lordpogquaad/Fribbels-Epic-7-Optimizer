@@ -79,16 +79,7 @@ function globalPriorities(params) {
 // The 8 user-facing priority categories (one per global slider).  Per-slot /
 // per-set configs are authored at the 11 real substat TYPE level (flat & % split,
 // e.g. flat ATK vs ATK%) — the globals are the per-category average of those rows.
-const _PRIORITY_CATEGORIES = [
-  'atk',
-  'hp',
-  'def',
-  'spd',
-  'cr',
-  'cd',
-  'eff',
-  'res',
-];
+const _PRIORITY_CATEGORIES = ['atk', 'hp', 'def', 'spd', 'cr', 'cd', 'eff', 'res'];
 const _ALL_SLOTS = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
 
 // Per-slot legal substat TYPES (ITEM_ALLOWED_SUBSTATS).  Fixed-main slots exclude
@@ -263,12 +254,7 @@ const _RELEVANCE_FORCE = {
     'inputAtkPercentMinForce',
     'inputAtkPercentMaxForce',
   ],
-  hp: [
-    'inputHpMinForce',
-    'inputHpMaxForce',
-    'inputHpPercentMinForce',
-    'inputHpPercentMaxForce',
-  ],
+  hp: ['inputHpMinForce', 'inputHpMaxForce', 'inputHpPercentMinForce', 'inputHpPercentMaxForce'],
   def: [
     'inputDefMinForce',
     'inputDefMaxForce',
@@ -507,11 +493,7 @@ function _pinSig(item) {
   let has = false;
   for (let i = 0; i < subs.length; i += 1) {
     const s = subs[i];
-    if (
-      s.pinMod ||
-      s.pinModOff ||
-      (s.allowedTargetStats && s.allowedTargetStats.length)
-    ) {
+    if (s.pinMod || s.pinModOff || (s.allowedTargetStats && s.allowedTargetStats.length)) {
       has = true;
       break;
     }
@@ -519,8 +501,7 @@ function _pinSig(item) {
   if (!has) return '';
   return subs
     .map(
-      (s) =>
-        `${s.pinMod ? 1 : 0}${s.pinModOff ? 1 : 0}${(s.allowedTargetStats || []).join('/')}`,
+      (s) => `${s.pinMod ? 1 : 0}${s.pinModOff ? 1 : 0}${(s.allowedTargetStats || []).join('/')}`,
     )
     .join('|');
 }
@@ -566,9 +547,7 @@ function calculateScore(item, params, baseStats, reforge) {
   // Higher-precision per-item weighted score (×100) sent to the backend, which sums it
   // into the build-level `buildScore` ranking (avoids the per-item rounding the integer
   // `priority` loses).  `priority` itself is unchanged (legacy `prio` column + filters).
-  item.priorityScore = !Number.isFinite(score)
-    ? 0
-    : Math.max(0, Math.round(score * 100));
+  item.priorityScore = !Number.isFinite(score) ? 0 : Math.max(0, Math.round(score * 100));
   _scoreCache.set(cacheKey, {
     score: item.score,
     priority: item.priority,
@@ -647,21 +626,16 @@ function calculateRankScore(item, params, baseStats, reforge, hero) {
   };
 
   let bestDelta = 0;
-  const candidates = ModificationFilter.enumerateModCandidates(
-    item,
-    hero || {},
-  );
+  const candidates = ModificationFilter.enumerateModCandidates(item, hero || {});
   for (let k = 0; k < candidates.length; k += 1) {
     const cand = candidates[k];
     const remRoll =
       statRolls(cand.originalType, stats[cand.originalType] || 0, baseStats) *
       (weights[cand.originalType] || 0);
     const addRoll =
-      statRolls(cand.replacementStat, cand.value, baseStats) *
-      (weights[cand.replacementStat] || 0);
+      statRolls(cand.replacementStat, cand.value, baseStats) * (weights[cand.replacementStat] || 0);
     const delta = addRoll - remRoll;
-    const boosted =
-      delta > 0 ? delta * _rankFactorOf(cand.replacementStat) : delta;
+    const boosted = delta > 0 ? delta * _rankFactorOf(cand.replacementStat) : delta;
     if (boosted > bestDelta) bestDelta = boosted;
   }
 
@@ -705,34 +679,23 @@ function calculateBuildScore(heroStat, params, baseStats, verbose = false) {
   const rawSpd = baseStats.spd || 0;
 
   const effBaseAtk =
-    rawAtk *
-      (1 + ((hero.bonusAtkPercent || 0) + (hero.aeiAtkPercent || 0)) / 100) +
+    rawAtk * (1 + ((hero.bonusAtkPercent || 0) + (hero.aeiAtkPercent || 0)) / 100) +
     (hero.bonusAtk || 0) +
     (hero.aeiAtk || 0);
   const effBaseHp =
-    rawHp *
-      (1 + ((hero.bonusHpPercent || 0) + (hero.aeiHpPercent || 0)) / 100) +
+    rawHp * (1 + ((hero.bonusHpPercent || 0) + (hero.aeiHpPercent || 0)) / 100) +
     (hero.bonusHp || 0) +
     (hero.aeiHp || 0);
   const effBaseDef =
-    rawDef *
-      (1 + ((hero.bonusDefPercent || 0) + (hero.aeiDefPercent || 0)) / 100) +
+    rawDef * (1 + ((hero.bonusDefPercent || 0) + (hero.aeiDefPercent || 0)) / 100) +
     (hero.bonusDef || 0) +
     (hero.aeiDef || 0);
   const effBaseSpd = rawSpd + (hero.bonusSpeed || 0) + (hero.aeiSpeed || 0);
-  const effBaseCr =
-    (baseStats.cr || 0) + (hero.bonusCr || 0) + (hero.aeiCr || 0);
-  const effBaseCd =
-    (baseStats.cd || 0) + (hero.bonusCd || 0) + (hero.aeiCd || 0);
+  const effBaseCr = (baseStats.cr || 0) + (hero.bonusCr || 0) + (hero.aeiCr || 0);
+  const effBaseCd = (baseStats.cd || 0) + (hero.bonusCd || 0) + (hero.aeiCd || 0);
   // Some hero data sources store eff/res as decimal 0-1 rather than integer %. Normalize.
-  const rawEff =
-    (baseStats.eff ?? 0) < 1
-      ? (baseStats.eff ?? 0) * 100
-      : (baseStats.eff ?? 0);
-  const rawRes =
-    (baseStats.res ?? 0) < 1
-      ? (baseStats.res ?? 0) * 100
-      : (baseStats.res ?? 0);
+  const rawEff = (baseStats.eff ?? 0) < 1 ? (baseStats.eff ?? 0) * 100 : (baseStats.eff ?? 0);
+  const rawRes = (baseStats.res ?? 0) < 1 ? (baseStats.res ?? 0) * 100 : (baseStats.res ?? 0);
   const effBaseEff = rawEff + (hero.bonusEff || 0) + (hero.aeiEff || 0);
   const effBaseRes = rawRes + (hero.bonusRes || 0) + (hero.aeiRes || 0);
 
@@ -743,8 +706,7 @@ function calculateBuildScore(heroStat, params, baseStats, verbose = false) {
     Math.floor((s[SET_INDEX.HealthSet] || 0) / 2) * 0.2 * rawHp +
     ((s[SET_INDEX.WarfareSet] || 0) >= 4 ? 0.2 * rawHp : 0) -
     Math.floor((s[SET_INDEX.TorrentSet] || 0) / 2) * 0.1 * rawHp; // TorrentSet subtracts HP
-  const defSetBonus =
-    Math.floor((s[SET_INDEX.DefenseSet] || 0) / 2) * 0.2 * rawDef;
+  const defSetBonus = Math.floor((s[SET_INDEX.DefenseSet] || 0) / 2) * 0.2 * rawDef;
   const crSetBonus = Math.floor((s[SET_INDEX.CriticalSet] || 0) / 2) * 12;
   const cdSetBonus = (s[SET_INDEX.DestructionSet] || 0) >= 4 ? 60 : 0;
   const effSetBonus = Math.floor((s[SET_INDEX.HitSet] || 0) / 2) * 20;
@@ -757,36 +719,26 @@ function calculateBuildScore(heroStat, params, baseStats, verbose = false) {
 
   // ── Roll counts (pure gear substat + variable-main contribution only) ─────
   const atkRolls =
-    (((heroStat.atk - effBaseAtk - WEAPON_ATK - artiAtk - atkSetBonus) /
-      rawAtk) *
-      100) /
+    (((heroStat.atk - effBaseAtk - WEAPON_ATK - artiAtk - atkSetBonus) / rawAtk) * 100) /
     ROLL_DIVISORS.AttackPercent;
   const hpRolls =
-    (((heroStat.hp - effBaseHp - HELM_HP - artiHp - hpSetBonus) / rawHp) *
-      100) /
+    (((heroStat.hp - effBaseHp - HELM_HP - artiHp - hpSetBonus) / rawHp) * 100) /
     ROLL_DIVISORS.HealthPercent;
   const defRolls =
-    (((heroStat.def - effBaseDef - ARMOR_DEF - artiDef - defSetBonus) /
-      rawDef) *
-      100) /
+    (((heroStat.def - effBaseDef - ARMOR_DEF - artiDef - defSetBonus) / rawDef) * 100) /
     ROLL_DIVISORS.DefensePercent;
-  const spdRolls =
-    (heroStat.spd - effBaseSpd - spdSetBonus) / ROLL_DIVISORS.Speed;
+  const spdRolls = (heroStat.spd - effBaseSpd - spdSetBonus) / ROLL_DIVISORS.Speed;
   // Cap CR at 100 — matches grid display; over-cap CR provides no additional column value.
   const crRolls =
-    (Math.min(100, heroStat.cr) - effBaseCr - crSetBonus) /
-    ROLL_DIVISORS.CriticalHitChancePercent;
+    (Math.min(100, heroStat.cr) - effBaseCr - crSetBonus) / ROLL_DIVISORS.CriticalHitChancePercent;
   // Cap CD at 350 + hero.cdCapBonus — some heroes raise the effective CD cap above 350.
   const cdCap = 350 + (hero.cdCapBonus || 0);
   const cdRolls =
     (Math.min(cdCap, heroStat.cd) - effBaseCd - cdSetBonus) /
     ROLL_DIVISORS.CriticalHitDamagePercent;
-  const effRolls =
-    (heroStat.eff - effBaseEff - effSetBonus) /
-    ROLL_DIVISORS.EffectivenessPercent;
+  const effRolls = (heroStat.eff - effBaseEff - effSetBonus) / ROLL_DIVISORS.EffectivenessPercent;
   const resRolls =
-    (heroStat.res - effBaseRes - resSetBonus) /
-    ROLL_DIVISORS.EffectResistancePercent;
+    (heroStat.res - effBaseRes - resSetBonus) / ROLL_DIVISORS.EffectResistancePercent;
 
   const score =
     atkRolls * (params.inputAtkPriority || 0) +
@@ -939,28 +891,17 @@ function calculateBuildScore(heroStat, params, baseStats, verbose = false) {
     // Per-stat target bonus (recompute individually for display; same statTargetBonus
     // used in the sum above).  Arg order = (stat, minT, maxT, medT, priority).
     const tb = (stat, minId, maxId, sweetId, prio) =>
-      statTargetBonus(
-        stat,
-        P[minId] || 0,
-        P[maxId] || 0,
-        P[sweetId] || 0,
-        prio || 0,
-      );
+      statTargetBonus(stat, P[minId] || 0, P[maxId] || 0, P[sweetId] || 0, prio || 0);
     // Fixed left-side gear mains (Weapon flat ATK, Helmet flat HP, Armor flat DEF) are
     // excluded from the roll math above, but the BACKEND scores them.  They're identical
     // on every build (ranking-neutral); adding them back just reconciles this total with
     // the backend bscr so the two numbers line up.
-    const fmRolls = (mainVal, base, div) =>
-      base > 0 ? ((mainVal / base) * 100) / div : 0;
+    const fmRolls = (mainVal, base, div) => (base > 0 ? ((mainVal / base) * 100) / div : 0);
     const fmAtk =
-      fmRolls(WEAPON_ATK, rawAtk, ROLL_DIVISORS.AttackPercent) *
-      (P.inputAtkPriority || 0);
-    const fmHp =
-      fmRolls(HELM_HP, rawHp, ROLL_DIVISORS.HealthPercent) *
-      (P.inputHpPriority || 0);
+      fmRolls(WEAPON_ATK, rawAtk, ROLL_DIVISORS.AttackPercent) * (P.inputAtkPriority || 0);
+    const fmHp = fmRolls(HELM_HP, rawHp, ROLL_DIVISORS.HealthPercent) * (P.inputHpPriority || 0);
     const fmDef =
-      fmRolls(ARMOR_DEF, rawDef, ROLL_DIVISORS.DefensePercent) *
-      (P.inputDefPriority || 0);
+      fmRolls(ARMOR_DEF, rawDef, ROLL_DIVISORS.DefensePercent) * (P.inputDefPriority || 0);
     const fixedMainScore = fmAtk + fmHp + fmDef;
 
     const STATS = [
@@ -1103,30 +1044,26 @@ function calculateBuildScore(heroStat, params, baseStats, verbose = false) {
       EFF: P.inputEffTargetRank,
       RES: P.inputResTargetRank,
     };
-    const table = STATS.map(
-      ([s, final, base, set, fixed, rolls, prio, tgt]) => {
-        const rank = rankByStat[s] || 0;
-        return {
-          stat: s,
-          final: Math.round(final),
-          heroBase: Math.round(base),
-          setBonus: Math.round(set),
-          fixedMain: Math.round(fixed),
-          'scored rolls': r2(rolls),
-          priority: r2(prio || 0),
-          'roll contrib': r2((rolls || 0) * (prio || 0)),
-          'tgt rank': rank || '',
-          'rank ×': r2(rankFactor(rank)),
-          'target bonus': r2(tgt * rankFactor(rank)),
-        };
-      },
-    );
+    const table = STATS.map(([s, final, base, set, fixed, rolls, prio, tgt]) => {
+      const rank = rankByStat[s] || 0;
+      return {
+        stat: s,
+        final: Math.round(final),
+        heroBase: Math.round(base),
+        setBonus: Math.round(set),
+        fixedMain: Math.round(fixed),
+        'scored rolls': r2(rolls),
+        priority: r2(prio || 0),
+        'roll contrib': r2((rolls || 0) * (prio || 0)),
+        'tgt rank': rank || '',
+        'rank ×': r2(rankFactor(rank)),
+        'target bonus': r2(tgt * rankFactor(rank)),
+      };
+    });
 
     Log.groupCollapsed(
       `%c[bscr] spd=${Math.round(heroStat.spd)} cr=${Math.round(heroStat.cr)} | backend bscr=${
-        heroStat.buildScore != null
-          ? (heroStat.buildScore / 100).toFixed(1)
-          : 'n/a'
+        heroStat.buildScore != null ? (heroStat.buildScore / 100).toFixed(1) : 'n/a'
       }`,
       'color:#59c9c9;font-weight:bold',
     );
@@ -1152,9 +1089,7 @@ function calculateBuildScore(heroStat, params, baseStats, verbose = false) {
       `TOTALS:  roll contrib (gear) ${r2(score)}  +  fixed mains W/H/A ${r2(fixedMainScore)}  +  target bonus ${r2(
         targetBonus,
       )}  =  ${r2(score + fixedMainScore + targetBonus)}   ≈ backend bscr ${
-        heroStat.buildScore != null
-          ? (heroStat.buildScore / 100).toFixed(2)
-          : 'n/a'
+        heroStat.buildScore != null ? (heroStat.buildScore / 100).toFixed(2) : 'n/a'
       }`,
     );
     Log.debug(
@@ -1188,18 +1123,15 @@ function estimatePriorityStats(params, baseStats) {
   const rawRes = 0; // E7 floor — same for every hero
 
   const effBaseAtk =
-    rawAtk *
-      (1 + ((hero.bonusAtkPercent || 0) + (hero.aeiAtkPercent || 0)) / 100) +
+    rawAtk * (1 + ((hero.bonusAtkPercent || 0) + (hero.aeiAtkPercent || 0)) / 100) +
     (hero.bonusAtk || 0) +
     (hero.aeiAtk || 0);
   const effBaseHp =
-    rawHp *
-      (1 + ((hero.bonusHpPercent || 0) + (hero.aeiHpPercent || 0)) / 100) +
+    rawHp * (1 + ((hero.bonusHpPercent || 0) + (hero.aeiHpPercent || 0)) / 100) +
     (hero.bonusHp || 0) +
     (hero.aeiHp || 0);
   const effBaseDef =
-    rawDef *
-      (1 + ((hero.bonusDefPercent || 0) + (hero.aeiDefPercent || 0)) / 100) +
+    rawDef * (1 + ((hero.bonusDefPercent || 0) + (hero.aeiDefPercent || 0)) / 100) +
     (hero.bonusDef || 0) +
     (hero.aeiDef || 0);
   const effBaseSpd = rawSpd + (hero.bonusSpeed || 0) + (hero.aeiSpeed || 0);
@@ -1264,10 +1196,7 @@ function estimatePriorityStats(params, baseStats) {
     const matchCount = (hasPct ? 1 : 0) + (hasFlat ? 1 : 0);
     const frac = matchCount / arr.length;
     if (hasPct && hasFlat) {
-      return [
-        ((pctMainVal + flatMainVal) / 2) * frac,
-        (pctSubRoll + flatSubRoll) / 2,
-      ];
+      return [((pctMainVal + flatMainVal) / 2) * frac, (pctSubRoll + flatSubRoll) / 2];
     }
     if (hasPct) {
       return [pctMainVal * frac, flatSubRoll];
@@ -1433,10 +1362,7 @@ function estimatePriorityStats(params, baseStats) {
     (6 - effMainSlots) * pEff +
     (6 - resMainSlots) * pRes;
   const SUBSTAT_ROLL_BUDGET = 54; // 6 pieces × (4 base + 5 enhance) roll-units
-  const rollScale =
-    rollsRequested > SUBSTAT_ROLL_BUDGET
-      ? SUBSTAT_ROLL_BUDGET / rollsRequested
-      : 1;
+  const rollScale = rollsRequested > SUBSTAT_ROLL_BUDGET ? SUBSTAT_ROLL_BUDGET / rollsRequested : 1;
 
   // Final-phase multipliers (certain artifacts / Exclusive Equipment, e.g. "Final ATK +X%")
   // — stored on the hero by api.js and applied by applyAllFastRejects; mirror them here so the
@@ -1482,10 +1408,7 @@ function estimatePriorityStats(params, baseStats) {
         effBaseCr +
           crSetBonus +
           mainCr * pCr +
-          ROLL_DIVISORS.CriticalHitChancePercent *
-            (6 - crMainSlots) *
-            pCr *
-            rollScale,
+          ROLL_DIVISORS.CriticalHitChancePercent * (6 - crMainSlots) * pCr * rollScale,
       ),
     ),
     cd: Math.min(
@@ -1494,29 +1417,20 @@ function estimatePriorityStats(params, baseStats) {
         effBaseCd +
           cdSetBonus +
           mainCd * pCd +
-          ROLL_DIVISORS.CriticalHitDamagePercent *
-            (6 - cdMainSlots) *
-            pCd *
-            rollScale,
+          ROLL_DIVISORS.CriticalHitDamagePercent * (6 - cdMainSlots) * pCd * rollScale,
       ),
     ),
     eff: Math.round(
       effBaseEff +
         effSetBonus +
         mainEff * pEff +
-        ROLL_DIVISORS.EffectivenessPercent *
-          (6 - effMainSlots) *
-          pEff *
-          rollScale,
+        ROLL_DIVISORS.EffectivenessPercent * (6 - effMainSlots) * pEff * rollScale,
     ),
     res: Math.round(
       effBaseRes +
         resSetBonus +
         mainRes * pRes +
-        ROLL_DIVISORS.EffectResistancePercent *
-          (6 - resMainSlots) *
-          pRes *
-          rollScale,
+        ROLL_DIVISORS.EffectResistancePercent * (6 - resMainSlots) * pRes * rollScale,
     ),
   };
 }
@@ -1592,9 +1506,7 @@ const PriorityFilter = {
     // Relevance set for the keep-originals net below — must match the one
     // ModificationFilter.apply uses to prune variants (B), so the cut protects
     // exactly the items that will yield no surviving variant.
-    const _relevantStats = inputSubstatMods
-      ? computeRelevantStats(params)
-      : null;
+    const _relevantStats = inputSubstatMods ? computeRelevantStats(params) : null;
     const _pruneActive = !!(_relevantStats && _relevantStats.size > 0);
     // True if this base item will produce at least one mod variant that B keeps
     // (i.e. a candidate whose replacement stat is relevant this run).  Such items
@@ -1616,8 +1528,7 @@ const PriorityFilter = {
       calculateScore(item, params, baseStats, reforge);
       if (useRank) calculateRankScore(item, params, baseStats, reforge, hero);
     };
-    const rankKey = (item) =>
-      useRank ? (item.rankScore ?? 0) : (item.score ?? 0);
+    const rankKey = (item) => (useRank ? (item.rankScore ?? 0) : (item.score ?? 0));
 
     if (filterDisabled(params) && scoreFloor <= 0) {
       items.forEach(scoreOne);
@@ -1632,9 +1543,7 @@ const PriorityFilter = {
         gearArr.sort((a, b) => rankKey(b) - rankKey(a));
         const slotMaxScore = gearArr[0] ? rankKey(gearArr[0]) : 0;
         const minScore = slotMaxScore * (scoreFloor / 100);
-        passed = passed.concat(
-          gearArr.filter((item) => rankKey(item) >= minScore),
-        );
+        passed = passed.concat(gearArr.filter((item) => rankKey(item) >= minScore));
       });
       return passed;
     }
@@ -1673,8 +1582,7 @@ const PriorityFilter = {
     const _SLOTS = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
     const forced = setForced(params);
     const requiredSets = forced ? getRequiredSets(params) : null;
-    const setGroupOf = (item) =>
-      requiredSets.has(item.set) ? item.set : _OTHER_SET_GROUP;
+    const setGroupOf = (item) => (requiredSets.has(item.set) ? item.set : _OTHER_SET_GROUP);
 
     // Cut one (slot × set-group) bucket; pushes a per-slot heatmap entry into agg
     // and returns the kept items (plus the non-moddable keptOriginals net).
@@ -1759,8 +1667,7 @@ const PriorityFilter = {
       const totalKept = agg.groups.reduce((a, g) => a + g.kept, 0);
       const totalAll = agg.groups.reduce((a, g) => a + g.total, 0);
       if (el) {
-        el.textContent =
-          compact.length <= 22 ? compact : `Σ${totalKept}/${totalAll}`;
+        el.textContent = compact.length <= 22 ? compact : `Σ${totalKept}/${totalAll}`;
         el.title = agg.groups
           .map((g) => `${_setGroupLabel(g.setGroup)}: ${g.kept}/${g.total}`)
           .join('\n');

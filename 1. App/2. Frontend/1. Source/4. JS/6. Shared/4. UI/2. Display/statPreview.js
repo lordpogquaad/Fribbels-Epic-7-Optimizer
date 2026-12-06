@@ -1,16 +1,11 @@
 /* global $, Constants, Assets */
 
-import {
-  FOUR_PIECE_CODES,
-  SET_CODE_TO_DISPLAY,
-} from '../../3. Services/setData';
+import { FOUR_PIECE_CODES, SET_CODE_TO_DISPLAY } from '../../3. Services/setData';
 
 // 4-piece set display-name keys, derived from setData (the single source of truth,
 // shared with rtaStats/communityBuilds) so this can't drift. Used only to sort
 // 4-piece sets first in the preview, so membership — not order — is what matters.
-const fourPieceSets = [...FOUR_PIECE_CODES].map(
-  (code) => `${SET_CODE_TO_DISPLAY[code]}Set`,
-);
+const fourPieceSets = [...FOUR_PIECE_CODES].map((code) => `${SET_CODE_TO_DISPLAY[code]}Set`);
 
 function renderSets(equipment, name, isAfter) {
   if (!equipment) return '';
@@ -51,9 +46,7 @@ function renderSets(equipment, name, isAfter) {
 
   const sets = [];
   for (let i = 0; i < setCounters.length; i += 1) {
-    const setsFound = Math.floor(
-      setCounters[i] / Constants.piecesBySetIndex[i],
-    );
+    const setsFound = Math.floor(setCounters[i] / Constants.piecesBySetIndex[i]);
     for (let j = 0; j < setsFound; j += 1) {
       sets.push(Constants.setsByIndex[i]);
     }
@@ -141,11 +134,7 @@ const StatPreview = {
       ),
     );
     $('#setAfter').html(
-      renderSets(
-        afterIsCountArray ? after.sets : after.equipment,
-        'previewSet',
-        afterIsCountArray,
-      ),
+      renderSets(afterIsCountArray ? after.sets : after.equipment, 'previewSet', afterIsCountArray),
     );
   },
 };

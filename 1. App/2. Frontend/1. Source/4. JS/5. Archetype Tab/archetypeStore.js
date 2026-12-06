@@ -34,12 +34,7 @@ function _dispatch() {
 
 function _save(archetypes) {
   _cache = archetypes; // always update in-memory cache first
-  Log.debug(
-    '[ArchetypeStore] _save → writing',
-    archetypes.length,
-    'archetypes to:',
-    _FILE_PATH,
-  );
+  Log.debug('[ArchetypeStore] _save → writing', archetypes.length, 'archetypes to:', _FILE_PATH);
   try {
     if (!_fs.existsSync(_SAVES_DIR)) {
       _fs.mkdirSync(_SAVES_DIR, { recursive: true });
@@ -61,12 +56,7 @@ const ArchetypeStore = {
     const _isValid = (parsed) =>
       Array.isArray(parsed) &&
       parsed.length > 0 &&
-      parsed.every(
-        (a) =>
-          typeof a.id === 'string' &&
-          a.id.length > 0 &&
-          Array.isArray(a.substats),
-      );
+      parsed.every((a) => typeof a.id === 'string' && a.id.length > 0 && Array.isArray(a.substats));
 
     // Try the save file (same folder as autosave.json)
     try {
@@ -130,9 +120,7 @@ const ArchetypeStore = {
         archetypes,
       );
     }
-    const toSave = isValidInput
-      ? archetypes
-      : DEFAULT_ARCHETYPES.map((a) => structuredClone(a));
+    const toSave = isValidInput ? archetypes : DEFAULT_ARCHETYPES.map((a) => structuredClone(a));
     _save(toSave);
     _dispatch();
   },
@@ -147,15 +135,9 @@ const ArchetypeStore = {
     if (_cache && _cache.length > 0) {
       try {
         const ts = new Date().toISOString().replace(/[:.]/g, '-');
-        const backupPath = _path.join(
-          _SAVES_DIR,
-          `e7-archetypes-backup-${ts}.json`,
-        );
+        const backupPath = _path.join(_SAVES_DIR, `e7-archetypes-backup-${ts}.json`);
         _fs.writeFileSync(backupPath, JSON.stringify(_cache), 'utf8');
-        Log.debug(
-          '[ArchetypeStore] resetToDefaults → backup written to:',
-          backupPath,
-        );
+        Log.debug('[ArchetypeStore] resetToDefaults → backup written to:', backupPath);
       } catch (e) {
         Log.warn('[ArchetypeStore] resetToDefaults → backup FAILED:', e);
       }
@@ -181,9 +163,7 @@ const ArchetypeStore = {
    * @param {object} changes - Partial object merged into the archetype
    */
   updateArchetype(id, changes) {
-    const archetypes = this.getArchetypes().map((a) =>
-      a.id === id ? { ...a, ...changes } : a,
-    );
+    const archetypes = this.getArchetypes().map((a) => (a.id === id ? { ...a, ...changes } : a));
     _save(archetypes);
     _dispatch();
   },

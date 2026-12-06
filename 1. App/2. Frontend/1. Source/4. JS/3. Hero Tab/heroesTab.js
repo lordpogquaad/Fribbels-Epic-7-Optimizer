@@ -24,10 +24,7 @@ const HeroesTab = {
     setupEventListeners();
     const selector = document.getElementById('addHeroesSelector');
     const allHeroData = HeroData.getAllHeroData();
-    Log.debug(
-      '[HeroesTab] allHeroData loaded, hero count:',
-      Object.keys(allHeroData).length,
-    );
+    Log.debug('[HeroesTab] allHeroData loaded, hero count:', Object.keys(allHeroData).length);
     const names = Object.keys(allHeroData).sort((a, b) => a.localeCompare(b));
 
     Log.debug('[HeroesTab] hero names:', names);
@@ -41,284 +38,232 @@ const HeroesTab = {
       selector.add(option);
     });
 
-    document
-      .getElementById('heroPreviewSelectAll')
-      .addEventListener('click', () => {
-        $('#heroesGridWeapon').prop('checked', true);
-        $('#heroesGridHelmet').prop('checked', true);
-        $('#heroesGridArmor').prop('checked', true);
-        $('#heroesGridNecklace').prop('checked', true);
-        $('#heroesGridRing').prop('checked', true);
-        $('#heroesGridBoots').prop('checked', true);
-      });
-    document
-      .getElementById('heroPreviewDeselectAll')
-      .addEventListener('click', () => {
-        $('#heroesGridWeapon').prop('checked', false);
-        $('#heroesGridHelmet').prop('checked', false);
-        $('#heroesGridArmor').prop('checked', false);
-        $('#heroesGridNecklace').prop('checked', false);
-        $('#heroesGridRing').prop('checked', false);
-        $('#heroesGridBoots').prop('checked', false);
-      });
+    document.getElementById('heroPreviewSelectAll').addEventListener('click', () => {
+      $('#heroesGridWeapon').prop('checked', true);
+      $('#heroesGridHelmet').prop('checked', true);
+      $('#heroesGridArmor').prop('checked', true);
+      $('#heroesGridNecklace').prop('checked', true);
+      $('#heroesGridRing').prop('checked', true);
+      $('#heroesGridBoots').prop('checked', true);
+    });
+    document.getElementById('heroPreviewDeselectAll').addEventListener('click', () => {
+      $('#heroesGridWeapon').prop('checked', false);
+      $('#heroesGridHelmet').prop('checked', false);
+      $('#heroesGridArmor').prop('checked', false);
+      $('#heroesGridNecklace').prop('checked', false);
+      $('#heroesGridRing').prop('checked', false);
+      $('#heroesGridBoots').prop('checked', false);
+    });
 
-    document
-      .getElementById('addHeroesSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('[HeroesTab] addHeroesSubmit:', selector.value);
-        const id = selector.value;
-        addHero(id);
-        HeroesGrid.redrawPreview();
-      });
+    document.getElementById('addHeroesSubmit').addEventListener('click', async () => {
+      Log.debug('[HeroesTab] addHeroesSubmit:', selector.value);
+      const id = selector.value;
+      addHero(id);
+      HeroesGrid.redrawPreview();
+    });
 
-    document
-      .getElementById('heroesTabUseReforgedStats')
-      .addEventListener('change', async () => {
-        useReforgedStats = document.getElementById(
-          'heroesTabUseReforgedStats',
-        ).checked;
-        Log.debug(
-          `[HeroesTab] reforgedStats changed to: ${useReforgedStats}`,
-        );
-        await redrawGrid();
-        clearPreview();
-        HeroesGrid.refreshBuilds();
-        HeroesGrid.redrawPreview();
-      });
+    document.getElementById('heroesTabUseReforgedStats').addEventListener('change', async () => {
+      useReforgedStats = document.getElementById('heroesTabUseReforgedStats').checked;
+      Log.debug(`[HeroesTab] reforgedStats changed to: ${useReforgedStats}`);
+      await redrawGrid();
+      clearPreview();
+      HeroesGrid.refreshBuilds();
+      HeroesGrid.redrawPreview();
+    });
 
-    document
-      .getElementById('heroesTabSeparateLowPick')
-      ?.addEventListener('change', (e) => {
-        HeroesGrid.setSeparateLowPick(e.target.checked);
-      });
+    document.getElementById('heroesTabSeparateLowPick')?.addEventListener('change', (e) => {
+      HeroesGrid.setSeparateLowPick(e.target.checked);
+    });
 
-    document
-      .getElementById('heroesTabAutoRank')
-      ?.addEventListener('click', () => {
-        HeroesGrid.autoRank();
-      });
+    document.getElementById('heroesTabAutoRank')?.addEventListener('click', () => {
+      HeroesGrid.autoRank();
+    });
 
-    document
-      .getElementById('editBuildSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('[HeroesTab] editBuildSubmit');
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) { Notifier.warn('Select a hero first.'); return; }
+    document.getElementById('editBuildSubmit').addEventListener('click', async () => {
+      Log.debug('[HeroesTab] editBuildSubmit');
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) {
+        Notifier.warn('Select a hero first.');
+        return;
+      }
 
-        const existingBuild = HeroesGrid.getSelectedBuildRow();
-        if (!existingBuild) {
-          Notifier.warn('Select a build to edit.');
-          return;
-        }
+      const existingBuild = HeroesGrid.getSelectedBuildRow();
+      if (!existingBuild) {
+        Notifier.warn('Select a build to edit.');
+        return;
+      }
 
-        const editedBuild = await Dialog.editBuildDialog(existingBuild.name);
-        Log.debug(
-          '[HeroesTab] editBuildSubmit result:',
-          editedBuild,
-          existingBuild,
-        );
+      const editedBuild = await Dialog.editBuildDialog(existingBuild.name);
+      Log.debug('[HeroesTab] editBuildSubmit result:', editedBuild, existingBuild);
 
-        const { buildName } = editedBuild;
+      const { buildName } = editedBuild;
 
-        existingBuild.name = buildName;
+      existingBuild.name = buildName;
 
-        await Api.editBuild(row.id, existingBuild);
-        HeroesGrid.refreshBuilds();
-        Saves.autoSave();
-      });
+      await Api.editBuild(row.id, existingBuild);
+      HeroesGrid.refreshBuilds();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('removeBuildSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('[HeroesTab] removeBuildSubmit');
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
-        const existingBuild = HeroesGrid.getSelectedBuildRow();
+    document.getElementById('removeBuildSubmit').addEventListener('click', async () => {
+      Log.debug('[HeroesTab] removeBuildSubmit');
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
+      const existingBuild = HeroesGrid.getSelectedBuildRow();
 
-        Log.debug(
-          '[HeroesTab] removeBuildSubmit row/build:',
-          row,
-          existingBuild,
-        );
+      Log.debug('[HeroesTab] removeBuildSubmit row/build:', row, existingBuild);
 
-        await Api.removeBuild(row.id, existingBuild);
-        HeroesGrid.refreshBuilds();
-        Saves.autoSave();
-      });
+      await Api.removeBuild(row.id, existingBuild);
+      HeroesGrid.refreshBuilds();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('saveAsBuildSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('saveAsBuildSubmit');
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
+    document.getElementById('saveAsBuildSubmit').addEventListener('click', async () => {
+      Log.debug('saveAsBuildSubmit');
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
 
-        const eq = row.equipment;
-        if (
-          !eq?.Weapon ||
-          !eq.Helmet ||
-          !eq.Armor ||
-          !eq.Necklace ||
-          !eq.Ring ||
-          !eq.Boots
-        ) {
-          Notifier.warn('Hero needs a 6 item build before it can be saved');
-          return;
-        }
+      const eq = row.equipment;
+      if (!eq?.Weapon || !eq.Helmet || !eq.Armor || !eq.Necklace || !eq.Ring || !eq.Boots) {
+        Notifier.warn('Hero needs a 6 item build before it can be saved');
+        return;
+      }
 
-        row.items = [
-          eq.Weapon.id,
-          eq.Helmet.id,
-          eq.Armor.id,
-          eq.Necklace.id,
-          eq.Ring.id,
-          eq.Boots.id,
-        ];
+      row.items = [
+        eq.Weapon.id,
+        eq.Helmet.id,
+        eq.Armor.id,
+        eq.Necklace.id,
+        eq.Ring.id,
+        eq.Boots.id,
+      ];
 
-        await Api.addBuild(row.id, row);
-        await HeroesGrid.refreshBuilds();
-        Saves.autoSave();
-      });
+      await Api.addBuild(row.id, row);
+      await HeroesGrid.refreshBuilds();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('equipBuildSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('equipBuildSubmit');
-        const row = HeroesGrid.getSelectedRow();
-        const existingBuild = HeroesGrid.getSelectedBuildRow();
+    document.getElementById('equipBuildSubmit').addEventListener('click', async () => {
+      Log.debug('equipBuildSubmit');
+      const row = HeroesGrid.getSelectedRow();
+      const existingBuild = HeroesGrid.getSelectedBuildRow();
 
-        if (
-          !existingBuild?.items ||
-          !row ||
-          existingBuild.items.includes(undefined) ||
-          existingBuild.items.includes(null)
-        ) {
-          return;
-        }
+      if (
+        !existingBuild?.items ||
+        !row ||
+        existingBuild.items.includes(undefined) ||
+        existingBuild.items.includes(null)
+      ) {
+        return;
+      }
 
-        await Api.equipItemsOnHero(row.id, existingBuild.items, useReforgedStats);
-        HeroesGrid.refreshBuilds();
-        HeroesTab.redraw();
-        HeroesGrid.redrawPreview();
-        Saves.autoSave();
-      });
+      await Api.equipItemsOnHero(row.id, existingBuild.items, useReforgedStats);
+      HeroesGrid.refreshBuilds();
+      HeroesTab.redraw();
+      HeroesGrid.redrawPreview();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('addSubstatModsSubmit')
-      .addEventListener('click', async () => {
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
-        Log.debug('addSubstatModsSubmit', row);
+    document.getElementById('addSubstatModsSubmit').addEventListener('click', async () => {
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
+      Log.debug('addSubstatModsSubmit', row);
 
-        // Fetch fresh hero data so the dialog always shows the latest
-        // saved settings, not whatever is cached in the grid row.
-        const { hero: freshHero } = await Api.getHeroById(row.id);
-        const modStats = await Dialog.editModStatsDialog(freshHero || row);
+      // Fetch fresh hero data so the dialog always shows the latest
+      // saved settings, not whatever is cached in the grid row.
+      const { hero: freshHero } = await Api.getHeroById(row.id);
+      const modStats = await Dialog.editModStatsDialog(freshHero || row);
 
-        // mods — if OK was clicked, do a final save with the latest state;
-        // always redraw & autosave so in-dialog saves are reflected in the grid.
-        if (modStats) {
-          await Api.setModStats(modStats, row.id);
-          Notifier.success('Saved mod stats');
-        }
-        await HeroesTab.redraw();
-        Saves.autoSave();
-      });
+      // mods — if OK was clicked, do a final save with the latest state;
+      // always redraw & autosave so in-dialog saves are reflected in the grid.
+      if (modStats) {
+        await Api.setModStats(modStats, row.id);
+        Notifier.success('Saved mod stats');
+      }
+      await HeroesTab.redraw();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('setHeroRankSubmit')
-      .addEventListener('click', async () => {
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
-        Log.debug('setHeroRankSubmit', row);
+    document.getElementById('setHeroRankSubmit').addEventListener('click', async () => {
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
+      Log.debug('setHeroRankSubmit', row);
 
-        const rankInfo = await Dialog.editRankDialog(
-          lastRankEntry.rank ?? row.index + 1,
-        );
-        if (!rankInfo) return;
+      const rankInfo = await Dialog.editRankDialog(lastRankEntry.rank ?? row.index + 1);
+      if (!rankInfo) return;
 
-        await Api.reorderHeroes(row.id, rankInfo.rank).then(HeroesTab.redraw);
+      await Api.reorderHeroes(row.id, rankInfo.rank).then(HeroesTab.redraw);
 
-        // Remember last rank entered
-        lastRankEntry = {
-          rank: rankInfo.rank,
-          name: row.label || row.name || '',
-        };
-        updateLastRankDisplay();
+      // Remember last rank entered
+      lastRankEntry = {
+        rank: rankInfo.rank,
+        name: row.label || row.name || '',
+      };
+      updateLastRankDisplay();
 
-        Saves.autoSave();
-      });
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('addHeroStatsSubmit')
-      .addEventListener('click', async () => {
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
-        Log.debug('addHeroStatsSubmit', row);
+    document.getElementById('addHeroStatsSubmit').addEventListener('click', async () => {
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
+      Log.debug('addHeroStatsSubmit', row);
 
-        await HeroesTab.showBonusStatsWindow(row);
-        Saves.autoSave();
-      });
+      await HeroesTab.showBonusStatsWindow(row);
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('removeHeroesSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('[HeroesTab] removeHeroesSubmit');
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
+    document.getElementById('removeHeroesSubmit').addEventListener('click', async () => {
+      Log.debug('[HeroesTab] removeHeroesSubmit');
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
 
-        const removeResponse = await Api.removeHeroById(row.id);
-        Log.debug('[HeroesTab] removeHero response:', removeResponse);
-        HeroesTab.redrawHeroInputSelector();
-        await redrawGrid();
-        HeroesGrid.redrawPreview();
-        Saves.autoSave();
-      });
+      const removeResponse = await Api.removeHeroById(row.id);
+      Log.debug('[HeroesTab] removeHero response:', removeResponse);
+      HeroesTab.redrawHeroInputSelector();
+      await redrawGrid();
+      HeroesGrid.redrawPreview();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('unequipHeroesSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('unequipHeroesSubmit', HeroesGrid.getSelectedRow());
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
+    document.getElementById('unequipHeroesSubmit').addEventListener('click', async () => {
+      Log.debug('unequipHeroesSubmit', HeroesGrid.getSelectedRow());
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
 
-        const unequipResponse = await Api.unequipItems(getSelectedGearIds());
-        Log.debug('RESPONSE', unequipResponse);
-        await redrawGrid();
-        clearPreview();
-        HeroesGrid.redrawPreview();
-        Saves.autoSave();
-      });
+      const unequipResponse = await Api.unequipItems(getSelectedGearIds());
+      Log.debug('RESPONSE', unequipResponse);
+      await redrawGrid();
+      clearPreview();
+      HeroesGrid.redrawPreview();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('unlockHeroesSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('unlockHeroesSubmit', HeroesGrid.getSelectedRow());
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
+    document.getElementById('unlockHeroesSubmit').addEventListener('click', async () => {
+      Log.debug('unlockHeroesSubmit', HeroesGrid.getSelectedRow());
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
 
-        const unlockResponse = await Api.unlockItems(getSelectedGearIds());
-        Log.debug('RESPONSE', unlockResponse);
-        await redrawGrid();
-        clearPreview();
-        HeroesGrid.redrawPreview();
-        Saves.autoSave();
-      });
+      const unlockResponse = await Api.unlockItems(getSelectedGearIds());
+      Log.debug('RESPONSE', unlockResponse);
+      await redrawGrid();
+      clearPreview();
+      HeroesGrid.redrawPreview();
+      Saves.autoSave();
+    });
 
-    document
-      .getElementById('lockHeroesSubmit')
-      .addEventListener('click', async () => {
-        Log.debug('lockHeroesSubmit', HeroesGrid.getSelectedRow());
-        const row = HeroesGrid.getSelectedRow();
-        if (!row) return;
+    document.getElementById('lockHeroesSubmit').addEventListener('click', async () => {
+      Log.debug('lockHeroesSubmit', HeroesGrid.getSelectedRow());
+      const row = HeroesGrid.getSelectedRow();
+      if (!row) return;
 
-        const lockResponse = await Api.lockItems(getSelectedGearIds());
-        Log.debug('RESPONSE', lockResponse);
-        await redrawGrid();
-        clearPreview();
-        HeroesGrid.redrawPreview();
-        Saves.autoSave();
-      });
+      const lockResponse = await Api.lockItems(getSelectedGearIds());
+      Log.debug('RESPONSE', lockResponse);
+      await redrawGrid();
+      clearPreview();
+      HeroesGrid.redrawPreview();
+      Saves.autoSave();
+    });
 
     document.getElementById('tab4label').addEventListener('click', () => {
       HeroesTab.redraw();
@@ -358,16 +303,10 @@ const HeroesTab = {
   doesExternalFilterPass: (rowData) => {
     const hero = rowData.data;
 
-    if (
-      filters.classFilter.length > 0 &&
-      !filters.classFilter.includes(hero.role)
-    ) {
+    if (filters.classFilter.length > 0 && !filters.classFilter.includes(hero.role)) {
       return false;
     }
-    if (
-      filters.elementFilter.length > 0 &&
-      !filters.elementFilter.includes(hero.attribute)
-    ) {
+    if (filters.elementFilter.length > 0 && !filters.elementFilter.includes(hero.attribute)) {
       return false;
     }
     if (filters.nameFilter.length > 0) {
@@ -488,19 +427,13 @@ const HeroesTab = {
 
 function showEditHeroInfoPopups(name) {
   if (name === 'Eaton') {
-    Notifier.info(
-      "Eaton's 20% total Health bonus from S2 is already automatically added.",
-    );
+    Notifier.info("Eaton's 20% total Health bonus from S2 is already automatically added.");
   }
   if (name === 'Gunther') {
-    Notifier.info(
-      "Gunther's 75% total Attack bonus from S2 is already automatically added.",
-    );
+    Notifier.info("Gunther's 75% total Attack bonus from S2 is already automatically added.");
   }
   if (name === 'Lena') {
-    Notifier.info(
-      "Lena's 50% Crit Chance bonus from S2 is already automatically added.",
-    );
+    Notifier.info("Lena's 50% Crit Chance bonus from S2 is already automatically added.");
   }
   if (name === 'Apocalypse Ravi') {
     Notifier.info(
@@ -508,9 +441,7 @@ function showEditHeroInfoPopups(name) {
     );
   }
   if (name === 'Senya') {
-    Notifier.info(
-      "Senya's 30% total Attack bonus from S2 is already automatically added.",
-    );
+    Notifier.info("Senya's 30% total Attack bonus from S2 is already automatically added.");
   }
 }
 
@@ -536,8 +467,7 @@ function getSelectedGear() {
     results.push(row.equipment.Armor);
   if (row.equipment.Necklace && $('#heroesGridNecklace').prop('checked'))
     results.push(row.equipment.Necklace);
-  if (row.equipment.Ring && $('#heroesGridRing').prop('checked'))
-    results.push(row.equipment.Ring);
+  if (row.equipment.Ring && $('#heroesGridRing').prop('checked')) results.push(row.equipment.Ring);
   if (row.equipment.Boots && $('#heroesGridBoots').prop('checked'))
     results.push(row.equipment.Boots);
 
@@ -698,10 +628,7 @@ function setupEventListeners() {
       const item = document.createElement('div');
       item.className = 'heroSearchDropdownItem';
       item.textContent = `${hero.label || hero.name} (Rank ${hero.index})`;
-      item.addEventListener(
-        'mousedown',
-        onDropdownItemMousedown.bind(null, hero),
-      );
+      item.addEventListener('mousedown', onDropdownItemMousedown.bind(null, hero));
 
       searchDropdown.appendChild(item);
     });

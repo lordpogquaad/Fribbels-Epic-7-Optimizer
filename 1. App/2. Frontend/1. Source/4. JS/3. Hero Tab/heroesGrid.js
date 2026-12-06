@@ -123,10 +123,7 @@ export const refreshBuilds = async (response) => {
 
   updateCurrentAggregate(hero);
   Log.debug('Refresh build selected hero row', hero);
-  buildsGrid.gridOptions.api.setGridOption(
-    'rowData',
-    hero.builds === null ? [] : hero.builds,
-  );
+  buildsGrid.gridOptions.api.setGridOption('rowData', hero.builds === null ? [] : hero.builds);
 
   const getMaybeSelectedRows = buildsGrid.gridOptions.api.getSelectedNodes()[0];
   if (getMaybeSelectedRows) {
@@ -138,10 +135,7 @@ export const refreshBuilds = async (response) => {
   }
 
   buildsGrid.gridOptions.api.forEachNode((node) => {
-    if (
-      JSON.stringify(node.data.items) ===
-      JSON.stringify(selectedBuildNode.data.items)
-    ) {
+    if (JSON.stringify(node.data.items) === JSON.stringify(selectedBuildNode.data.items)) {
       node.setSelected(true, false);
     }
   });
@@ -549,9 +543,7 @@ function renderSets(equipment) {
 
   const sets = [];
   for (let i = 0; i < setCounters.length; i += 1) {
-    const setsFound = Math.floor(
-      setCounters[i] / Constants.piecesBySetIndex[i],
-    );
+    const setsFound = Math.floor(setCounters[i] / Constants.piecesBySetIndex[i]);
     for (let j = 0; j < setsFound; j += 1) {
       sets.push(Constants.setsByIndex[i]);
     }
@@ -705,12 +697,7 @@ async function onBuildRowSelected(event) {
       }
 
       const displayId = Constants.gearDisplayIdByIndex[i];
-      const html = HtmlGenerator.buildItemPanel(
-        item,
-        'heroesGrid',
-        baseStats,
-        mods,
-      );
+      const html = HtmlGenerator.buildItemPanel(item, 'heroesGrid', baseStats, mods);
       document.getElementById(displayId).innerHTML = html;
     }
   }
@@ -736,10 +723,7 @@ function redrawPreviewHero(heroId) {
       const { hero } = response;
 
       updateCurrentAggregate(hero);
-      buildsGrid.gridOptions.api.setGridOption(
-        'rowData',
-        hero.builds === null ? [] : hero.builds,
-      );
+      buildsGrid.gridOptions.api.setGridOption('rowData', hero.builds === null ? [] : hero.builds);
 
       const equipmentMap = hero.equipment ? hero.equipment : {};
       const equipment = [
@@ -759,11 +743,7 @@ function redrawPreviewHero(heroId) {
         const gear = equipment[i];
         const displayId = Constants.gearDisplayIdByIndex[i];
 
-        const html = HtmlGenerator.buildItemPanel(
-          gear,
-          'heroesGrid',
-          baseStats,
-        );
+        const html = HtmlGenerator.buildItemPanel(gear, 'heroesGrid', baseStats);
         document.getElementById(displayId).innerHTML = html;
       }
       return response;
@@ -888,20 +868,14 @@ function plannerNumberCell(params, key, title, save) {
 }
 
 function renderTargetSpeedInput(params) {
-  return plannerNumberCell(
-    params,
-    'targetSpeed',
-    'Target speed (saved automatically)',
-    (id, v) => Api.setTargetSpeed(id, v),
+  return plannerNumberCell(params, 'targetSpeed', 'Target speed (saved automatically)', (id, v) =>
+    Api.setTargetSpeed(id, v),
   );
 }
 
 function renderUsageInput(params) {
-  return plannerNumberCell(
-    params,
-    'usageRate',
-    'Usage % (saved automatically)',
-    (id, v) => Api.setBuildPlanner(id, { usageRate: v }),
+  return plannerNumberCell(params, 'usageRate', 'Usage % (saved automatically)', (id, v) =>
+    Api.setBuildPlanner(id, { usageRate: v }),
   );
 }
 
@@ -998,10 +972,37 @@ export const autoRank = async () => {
 
 function updateHeroesAggregate(heroList) {
   const statsToAggregate = [
-    'atk', 'hp', 'def', 'spd', 'pSpd', 'cr', 'cd', 'eff', 'res', 'dac', 'cp',
-    'hpps', 'ehp', 'ehpps', 'dmg', 'dmgps', 'mcdmg', 'mcdmgps',
-    'dmgh', 'dmgd', 'hmcdmgs', 'dmcdmgs', 'hdmg', 'hdmgs', 'ddmg', 'ddmgs',
-    's1', 's2', 's3', 'score', 'bs',
+    'atk',
+    'hp',
+    'def',
+    'spd',
+    'pSpd',
+    'cr',
+    'cd',
+    'eff',
+    'res',
+    'dac',
+    'cp',
+    'hpps',
+    'ehp',
+    'ehpps',
+    'dmg',
+    'dmgps',
+    'mcdmg',
+    'mcdmgps',
+    'dmgh',
+    'dmgd',
+    'hmcdmgs',
+    'dmcdmgs',
+    'hdmg',
+    'hdmgs',
+    'ddmg',
+    'ddmgs',
+    's1',
+    's2',
+    's3',
+    'score',
+    'bs',
   ];
 
   statsToAggregate.forEach((stat) => {
@@ -1014,7 +1015,10 @@ function updateHeroesAggregate(heroList) {
     let min = values.reduce((m, v) => (v < m ? v : m), Infinity);
     const avg = values.reduce((a, b) => a + b, 0) / values.length;
 
-    if (stat === 'cr') { max = Math.min(100, max); min = Math.min(100, min); }
+    if (stat === 'cr') {
+      max = Math.min(100, max);
+      min = Math.min(100, min);
+    }
     // No hard CD cap — heroes with cdCapBonus can legitimately exceed 350
 
     heroesAggregate[stat] = {
@@ -1048,8 +1052,7 @@ function onRowDragMove(event) {
   const { overNode } = event;
 
   const rowNeedsToMove =
-    overNode.data.id !== lastOverNode?.data.id &&
-    overNode.data.id !== movingNode.data.id;
+    overNode.data.id !== lastOverNode?.data.id && overNode.data.id !== movingNode.data.id;
 
   if (rowNeedsToMove) {
     Log.debug(

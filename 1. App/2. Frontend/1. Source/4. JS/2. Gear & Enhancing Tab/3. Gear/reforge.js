@@ -161,11 +161,11 @@ const nameBySetByGear = {
     InjurySet: 'Demons Cursed Double Edged Sword',
     PenetrationSet: 'Demons Cursed Double Edged Sword',
     TorrentSet: 'Demons Cursed Double Edged Sword',
-    ReversalSet:  'Bow of Agony',
-    RiposteSet:   'Bow of Agony',
-    WarfareSet:   'Bow of Agony',
-    PursuitSet:   'Bow of Agony',
-    FervorSet:    'Bow of Agony',
+    ReversalSet: 'Bow of Agony',
+    RiposteSet: 'Bow of Agony',
+    WarfareSet: 'Bow of Agony',
+    PursuitSet: 'Bow of Agony',
+    FervorSet: 'Bow of Agony',
     WeakeningSet: 'Bow of Agony',
   },
   Helmet: {
@@ -187,11 +187,11 @@ const nameBySetByGear = {
     InjurySet: "Demon's Cursed Horned Helm",
     PenetrationSet: "Demon's Cursed Horned Helm",
     TorrentSet: "Demon's Cursed Horned Helm",
-    ReversalSet:  'Helmet of Agony',
-    RiposteSet:   'Helmet of Agony',
-    WarfareSet:   'Helmet of Agony',
-    PursuitSet:   'Helmet of Agony',
-    FervorSet:    'Helmet of Agony',
+    ReversalSet: 'Helmet of Agony',
+    RiposteSet: 'Helmet of Agony',
+    WarfareSet: 'Helmet of Agony',
+    PursuitSet: 'Helmet of Agony',
+    FervorSet: 'Helmet of Agony',
     WeakeningSet: 'Helmet of Agony',
   },
   Armor: {
@@ -213,11 +213,11 @@ const nameBySetByGear = {
     InjurySet: 'Demons Cursed Heavy Armor',
     PenetrationSet: 'Demons Cursed Heavy Armor',
     TorrentSet: 'Demons Cursed Heavy Armor',
-    ReversalSet:  'Armor of Agony',
-    RiposteSet:   'Armor of Agony',
-    WarfareSet:   'Armor of Agony',
-    PursuitSet:   'Armor of Agony',
-    FervorSet:    'Armor of Agony',
+    ReversalSet: 'Armor of Agony',
+    RiposteSet: 'Armor of Agony',
+    WarfareSet: 'Armor of Agony',
+    PursuitSet: 'Armor of Agony',
+    FervorSet: 'Armor of Agony',
     WeakeningSet: 'Armor of Agony',
   },
   Necklace: {
@@ -239,11 +239,11 @@ const nameBySetByGear = {
     InjurySet: 'Demons Cursed Necklace',
     PenetrationSet: 'Demons Cursed Necklace',
     TorrentSet: 'Demons Cursed Necklace',
-    ReversalSet:  'Shackles of Agony',
-    RiposteSet:   'Shackles of Agony',
-    WarfareSet:   'Restraints of Agony',
-    PursuitSet:   'Restraints of Agony',
-    FervorSet:    'Restraints of Agony',
+    ReversalSet: 'Shackles of Agony',
+    RiposteSet: 'Shackles of Agony',
+    WarfareSet: 'Restraints of Agony',
+    PursuitSet: 'Restraints of Agony',
+    FervorSet: 'Restraints of Agony',
     WeakeningSet: 'Restraints of Agony',
   },
   Ring: {
@@ -265,11 +265,11 @@ const nameBySetByGear = {
     InjurySet: 'Demons Cursed Ring',
     PenetrationSet: 'Demons Cursed Ring',
     TorrentSet: 'Demons Cursed Ring',
-    ReversalSet:  'Ring of Agony',
-    RiposteSet:   'Ring of Agony',
-    WarfareSet:   'Ring of Agony',
-    PursuitSet:   'Ring of Agony',
-    FervorSet:    'Ring of Agony',
+    ReversalSet: 'Ring of Agony',
+    RiposteSet: 'Ring of Agony',
+    WarfareSet: 'Ring of Agony',
+    PursuitSet: 'Ring of Agony',
+    FervorSet: 'Ring of Agony',
     WeakeningSet: 'Ring of Agony',
   },
   Boots: {
@@ -291,11 +291,11 @@ const nameBySetByGear = {
     InjurySet: 'Demons Cursed Fine Boots',
     PenetrationSet: 'Demons Cursed Fine Boots',
     TorrentSet: 'Demons Cursed Fine Boots',
-    ReversalSet:  'Boots of Agony',
-    RiposteSet:   'Boots of Agony',
-    WarfareSet:   'Boots of Agony',
-    PursuitSet:   'Boots of Agony',
-    FervorSet:    'Boots of Agony',
+    ReversalSet: 'Boots of Agony',
+    RiposteSet: 'Boots of Agony',
+    WarfareSet: 'Boots of Agony',
+    PursuitSet: 'Boots of Agony',
+    FervorSet: 'Boots of Agony',
     WeakeningSet: 'Boots of Agony',
   },
 };
@@ -320,11 +320,11 @@ const reforgedNameBySetByGear = {
     InjurySet: "Dark Soul's Double-Edged Sword",
     PenetrationSet: "Dark Soul's Double-Edged Sword",
     TorrentSet: "Dark Soul's Double-Edged Sword",
-    ReversalSet:  'Bow of Grudges',
-    RiposteSet:   'Bow of Grudges',
-    WarfareSet:   'Bow of Grudges',
-    PursuitSet:   'Bow of Grudges',
-    FervorSet:    'Bow of Grudges',
+    ReversalSet: 'Bow of Grudges',
+    RiposteSet: 'Bow of Grudges',
+    WarfareSet: 'Bow of Grudges',
+    PursuitSet: 'Bow of Grudges',
+    FervorSet: 'Bow of Grudges',
     WeakeningSet: 'Bow of Grudges',
   },
   Helmet: {
@@ -346,11 +346,11 @@ const reforgedNameBySetByGear = {
     InjurySet: "Dark Soul's Horned Helm",
     PenetrationSet: "Dark Soul's Horned Helm",
     TorrentSet: "Dark Soul's Horned Helm",
-    ReversalSet:  'Helmet of Grudges',
-    RiposteSet:   'Helmet of Grudges',
-    WarfareSet:   'Helmet of Grudges',
-    PursuitSet:   'Helmet of Grudges',
-    FervorSet:    'Helmet of Grudges',
+    ReversalSet: 'Helmet of Grudges',
+    RiposteSet: 'Helmet of Grudges',
+    WarfareSet: 'Helmet of Grudges',
+    PursuitSet: 'Helmet of Grudges',
+    FervorSet: 'Helmet of Grudges',
     WeakeningSet: 'Helmet of Grudges',
   },
   Armor: {
@@ -372,11 +372,11 @@ const reforgedNameBySetByGear = {
     InjurySet: "Dark Soul's Heavy Armor",
     PenetrationSet: "Dark Soul's Heavy Armor",
     TorrentSet: "Dark Soul's Heavy Armor",
-    ReversalSet:  'Armor of Grudges',
-    RiposteSet:   'Armor of Grudges',
-    WarfareSet:   'Armor of Grudges',
-    PursuitSet:   'Armor of Grudges',
-    FervorSet:    'Armor of Grudges',
+    ReversalSet: 'Armor of Grudges',
+    RiposteSet: 'Armor of Grudges',
+    WarfareSet: 'Armor of Grudges',
+    PursuitSet: 'Armor of Grudges',
+    FervorSet: 'Armor of Grudges',
     WeakeningSet: 'Armor of Grudges',
   },
   Necklace: {
@@ -398,11 +398,11 @@ const reforgedNameBySetByGear = {
     InjurySet: "Dark Soul's Necklace",
     PenetrationSet: "Dark Soul's Necklace",
     TorrentSet: "Dark Soul's Necklace",
-    ReversalSet:  'Shackles of Grudges',
-    RiposteSet:   'Shackles of Grudges',
-    WarfareSet:   'Cross of Grudges',
-    PursuitSet:   'Cross of Grudges',
-    FervorSet:    'Cross of Grudges',
+    ReversalSet: 'Shackles of Grudges',
+    RiposteSet: 'Shackles of Grudges',
+    WarfareSet: 'Cross of Grudges',
+    PursuitSet: 'Cross of Grudges',
+    FervorSet: 'Cross of Grudges',
     WeakeningSet: 'Cross of Grudges',
   },
   Ring: {
@@ -424,11 +424,11 @@ const reforgedNameBySetByGear = {
     InjurySet: "Dark Soul's Ring",
     PenetrationSet: "Dark Soul's Ring",
     TorrentSet: "Dark Soul's Ring",
-    ReversalSet:  'Ring of Grudges',
-    RiposteSet:   'Ring of Grudges',
-    WarfareSet:   'Curse of Grudges',
-    PursuitSet:   'Curse of Grudges',
-    FervorSet:    'Curse of Grudges',
+    ReversalSet: 'Ring of Grudges',
+    RiposteSet: 'Ring of Grudges',
+    WarfareSet: 'Curse of Grudges',
+    PursuitSet: 'Curse of Grudges',
+    FervorSet: 'Curse of Grudges',
     WeakeningSet: 'Curse of Grudges',
   },
   Boots: {
@@ -450,11 +450,11 @@ const reforgedNameBySetByGear = {
     InjurySet: "Dark Soul's Fine Boots",
     PenetrationSet: "Dark Soul's Fine Boots",
     TorrentSet: "Dark Soul's Fine Boots",
-    ReversalSet:  'Boots of Grudges',
-    RiposteSet:   'Boots of Grudges',
-    WarfareSet:   'Boots of Grudges',
-    PursuitSet:   'Boots of Grudges',
-    FervorSet:    'Boots of Grudges',
+    ReversalSet: 'Boots of Grudges',
+    RiposteSet: 'Boots of Grudges',
+    WarfareSet: 'Boots of Grudges',
+    PursuitSet: 'Boots of Grudges',
+    FervorSet: 'Boots of Grudges',
     WeakeningSet: 'Boots of Grudges',
   },
 };
@@ -464,9 +464,7 @@ function isGaveleets(gear) {
     return false;
   }
 
-  return (
-    Utils.stringDistance("Gaveleet's", gear.name) > 0.45 && gear.level === 85
-  );
+  return Utils.stringDistance("Gaveleet's", gear.name) > 0.45 && gear.level === 85;
 }
 
 function isReforgeable(gear) {
@@ -498,13 +496,11 @@ function getMaxRolls(rank, enhance) {
 
 function calculateReforgeValues(substat) {
   if (plainStats.includes(substat.type)) {
-    substat.reforgedValue =
-      substat.value + (plainStatRollsToValue[substat.rolls] ?? 0);
+    substat.reforgedValue = substat.value + (plainStatRollsToValue[substat.rolls] ?? 0);
   } else if (substat.type === 'CriticalHitChancePercent') {
     substat.reforgedValue = substat.value + (substat.rolls ?? 0);
   } else if (substat.type === 'CriticalHitDamagePercent') {
-    substat.reforgedValue =
-      substat.value + (critDamageRollsToValue[substat.rolls] ?? 0);
+    substat.reforgedValue = substat.value + (critDamageRollsToValue[substat.rolls] ?? 0);
   } else if (substat.type === 'Attack') {
     substat.reforgedValue = substat.value + 11 * (substat.rolls ?? 0);
   } else if (substat.type === 'Defense') {
@@ -516,13 +512,7 @@ function calculateReforgeValues(substat) {
   }
 }
 
-function calculateReforgeValuesTypeValueAndRolls(
-  gaveleets,
-  type,
-  value,
-  rolls,
-  level,
-) {
+function calculateReforgeValuesTypeValueAndRolls(gaveleets, type, value, rolls, level) {
   if (level !== 85 && level !== 90) {
     return value;
   }
@@ -594,10 +584,8 @@ function calculateSingleSubstatRollBounds(substat, gearLevel) {
   }
 
   const statCalculators = {
-    CriticalHitChancePercent: () =>
-      applyCritChanceRollBounds(substat, value, is88),
-    CriticalHitDamagePercent: () =>
-      applyCritDamageRollBounds(substat, value, is88),
+    CriticalHitChancePercent: () => applyCritChanceRollBounds(substat, value, is88),
+    CriticalHitDamagePercent: () => applyCritDamageRollBounds(substat, value, is88),
     Attack: () => applyFlatStatRollBounds(substat, value, is88 ? 45 : 39),
     Defense: () => applyFlatStatRollBounds(substat, value, is88 ? 36 : 31),
     Health: () => applyFlatStatRollBounds(substat, value, is88 ? 203 : 174),
@@ -649,10 +637,7 @@ function applyEnhanceRollCaps(gear) {
 
   substatsToCapIndexes.forEach((index) => {
     if (gear.substats[index]) {
-      gear.substats[index].max = Math.min(
-        maxRollValue,
-        gear.substats[index].max,
-      );
+      gear.substats[index].max = Math.min(maxRollValue, gear.substats[index].max);
     }
   });
 }
@@ -780,9 +765,7 @@ const Reforge = {
     }
 
     const huntNameBySet =
-      gear.level === 90
-        ? reforgedNameBySetByGear[gear.gear]
-        : nameBySetByGear[gear.gear];
+      gear.level === 90 ? reforgedNameBySetByGear[gear.gear] : nameBySetByGear[gear.gear];
 
     const huntName = huntNameBySet[gear.set];
     if (!huntName) {
@@ -796,15 +779,11 @@ const Reforge = {
 
     if (conversionDistance > huntDistance && conversionDistance > 0.85) {
       gear.material = 'Conversion';
-      gear.mconfidence = `${Math.round(
-        100 * Utils.stringDistance(name, conversionName),
-      )}`;
+      gear.mconfidence = `${Math.round(100 * Utils.stringDistance(name, conversionName))}`;
       gear.convertable = 1;
     } else if (huntDistance > conversionDistance && huntDistance > 0.85) {
       gear.material = 'Hunt';
-      gear.mconfidence = `${Math.round(
-        100 * Utils.stringDistance(name, huntName),
-      )}`;
+      gear.mconfidence = `${Math.round(100 * Utils.stringDistance(name, huntName))}`;
     } else {
       gear.material = 'Unknown';
     }
@@ -815,9 +794,7 @@ const Reforge = {
 
     if (gear.level === 90) {
       substats.forEach((substat) => {
-        const statTypeChanged = plainStats.includes(substat.type)
-          ? 'Plain'
-          : substat.type;
+        const statTypeChanged = plainStats.includes(substat.type) ? 'Plain' : substat.type;
 
         if (statTypeChanged === 'Plain') {
           const added = plainStatRollsToValue[substat.rolls] ?? 0;
@@ -849,9 +826,7 @@ const Reforge = {
     const statRanges = plainStatsByLevel[gear.level === 88 ? 88 : 85];
 
     substats.forEach((substat) => {
-      const statTypeChanged = plainStats.includes(substat.type)
-        ? 'Plain'
-        : substat.type;
+      const statTypeChanged = plainStats.includes(substat.type) ? 'Plain' : substat.type;
 
       if (gear.level !== 90) {
         substat.unreforgedValue = substat.value;
@@ -862,34 +837,24 @@ const Reforge = {
         substat.unreforgedMax = substat.rolls * statRanges.Plain.max;
       }
       if (substat.type === 'CriticalHitChancePercent') {
-        substat.unreforgedMin =
-          substat.rolls * statRanges.CriticalHitChancePercent.min;
-        substat.unreforgedMax =
-          substat.rolls * statRanges.CriticalHitChancePercent.max;
+        substat.unreforgedMin = substat.rolls * statRanges.CriticalHitChancePercent.min;
+        substat.unreforgedMax = substat.rolls * statRanges.CriticalHitChancePercent.max;
       }
       if (substat.type === 'CriticalHitDamagePercent') {
-        substat.unreforgedMin =
-          substat.rolls * statRanges.CriticalHitDamagePercent.min;
-        substat.unreforgedMax =
-          substat.rolls * statRanges.CriticalHitDamagePercent.max;
+        substat.unreforgedMin = substat.rolls * statRanges.CriticalHitDamagePercent.min;
+        substat.unreforgedMax = substat.rolls * statRanges.CriticalHitDamagePercent.max;
       }
       if (substat.type === 'Attack') {
-        substat.unreforgedMin =
-          substat.rolls * flats.Attack.min * modifiers.Attack.min * power;
-        substat.unreforgedMax =
-          substat.rolls * flats.Attack.max * modifiers.Attack.max * power;
+        substat.unreforgedMin = substat.rolls * flats.Attack.min * modifiers.Attack.min * power;
+        substat.unreforgedMax = substat.rolls * flats.Attack.max * modifiers.Attack.max * power;
       }
       if (substat.type === 'Defense') {
-        substat.unreforgedMin =
-          substat.rolls * flats.Defense.min * modifiers.Defense.min * power;
-        substat.unreforgedMax =
-          substat.rolls * flats.Defense.max * modifiers.Defense.max * power;
+        substat.unreforgedMin = substat.rolls * flats.Defense.min * modifiers.Defense.min * power;
+        substat.unreforgedMax = substat.rolls * flats.Defense.max * modifiers.Defense.max * power;
       }
       if (substat.type === 'Health') {
-        substat.unreforgedMin =
-          substat.rolls * flats.Health.min * modifiers.Health.min * power;
-        substat.unreforgedMax =
-          substat.rolls * flats.Health.max * modifiers.Health.max * power;
+        substat.unreforgedMin = substat.rolls * flats.Health.min * modifiers.Health.min * power;
+        substat.unreforgedMax = substat.rolls * flats.Health.max * modifiers.Health.max * power;
       }
       if (substat.type === 'Speed') {
         substat.unreforgedMin = substat.rolls * statRanges.Speed.min;
@@ -975,9 +940,7 @@ hp range: 178 - 229 (203.5)
     const statRanges = plainStatsByLevel[gear.level === 88 ? 88 : 85];
 
     substats.forEach((substat) => {
-      const statTypeChanged = plainStats.includes(substat.type)
-        ? 'Plain'
-        : substat.type;
+      const statTypeChanged = plainStats.includes(substat.type) ? 'Plain' : substat.type;
 
       if (statTypeChanged === 'Plain') {
         substat.min = substat.rolls * statRanges.Plain.min;
@@ -992,22 +955,16 @@ hp range: 178 - 229 (203.5)
         substat.max = substat.rolls * statRanges.CriticalHitDamagePercent.max;
       }
       if (substat.type === 'Attack') {
-        substat.min =
-          substat.rolls * flats.Attack.min * modifiers.Attack.min * power;
-        substat.max =
-          substat.rolls * flats.Attack.max * modifiers.Attack.max * power;
+        substat.min = substat.rolls * flats.Attack.min * modifiers.Attack.min * power;
+        substat.max = substat.rolls * flats.Attack.max * modifiers.Attack.max * power;
       }
       if (substat.type === 'Defense') {
-        substat.min =
-          substat.rolls * flats.Defense.min * modifiers.Defense.min * power;
-        substat.max =
-          substat.rolls * flats.Defense.max * modifiers.Defense.max * power;
+        substat.min = substat.rolls * flats.Defense.min * modifiers.Defense.min * power;
+        substat.max = substat.rolls * flats.Defense.max * modifiers.Defense.max * power;
       }
       if (substat.type === 'Health') {
-        substat.min =
-          substat.rolls * flats.Health.min * modifiers.Health.min * power;
-        substat.max =
-          substat.rolls * flats.Health.max * modifiers.Health.max * power;
+        substat.min = substat.rolls * flats.Health.min * modifiers.Health.min * power;
+        substat.max = substat.rolls * flats.Health.max * modifiers.Health.max * power;
       }
       if (substat.type === 'Speed') {
         substat.min = substat.rolls * statRanges.Speed.min;

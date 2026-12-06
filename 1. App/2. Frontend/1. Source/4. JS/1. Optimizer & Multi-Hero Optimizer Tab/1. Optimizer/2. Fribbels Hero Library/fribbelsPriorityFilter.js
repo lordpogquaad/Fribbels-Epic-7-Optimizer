@@ -26,8 +26,7 @@ export function computeSetBonuses(sets, baseSpd) {
     bonusSetRes: 20 * Math.floor((sets.set_res || 0) / 2), // +20 RES per 2pc
     bonusSetSpeed: (sets.set_speed || 0) >= 4 ? Math.floor(0.25 * spd) : 0,
     bonusSetRevenge: (sets.set_revenge || 0) >= 4 ? Math.floor(0.12 * spd) : 0,
-    bonusSetRevenant:
-      (sets.set_revenant || 0) >= 4 ? Math.floor(0.15 * spd) : 0,
+    bonusSetRevenant: (sets.set_revenant || 0) >= 4 ? Math.floor(0.15 * spd) : 0,
     bonusSetWeak: (sets.set_weak || 0) >= 4 ? Math.floor(0.15 * spd) : 0, // +15% SPD 4pc
     // Fervor 2pc grants +20% damage, not a stat bonus — that term lives in
     // computeSkillValue's pctDmgMultiplier (fervorOn), not here.
@@ -82,19 +81,11 @@ export function computeBsStats(row, baseStats, sets, artiStats) {
 
   return {
     atk:
-      ((row.atk -
-        baseAtk -
-        artiAtk -
-        GEAR_CONSTANTS.WEAPON_ATK -
-        (bonusSetAtt / 100) * baseAtk) /
+      ((row.atk - baseAtk - artiAtk - GEAR_CONSTANTS.WEAPON_ATK - (bonusSetAtt / 100) * baseAtk) /
         baseAtk) *
       100,
     def:
-      ((row.def -
-        baseDef -
-        artiDef -
-        GEAR_CONSTANTS.ARMOR_DEF -
-        (bonusSetDef / 100) * baseDef) /
+      ((row.def - baseDef - artiDef - GEAR_CONSTANTS.ARMOR_DEF - (bonusSetDef / 100) * baseDef) /
         baseDef) *
       100,
     hp:
@@ -117,23 +108,9 @@ export function computeBsStats(row, baseStats, sets, artiStats) {
       (baseStats.cd || 0) -
       (bonusStats.overrideAdditionalCd || 0) -
       bonusSetCriDmg,
-    eff:
-      row.eff -
-      (baseStats.eff || 0) -
-      (bonusStats.overrideAdditionalEff || 0) -
-      bonusSetAcc,
-    res:
-      efr -
-      (baseStats.res || 0) -
-      (bonusStats.overrideAdditionalRes || 0) -
-      bonusSetRes,
-    spd:
-      row.spd -
-      baseSpd -
-      bonusSetSpeed -
-      bonusSetRevenge -
-      bonusSetRevenant -
-      bonusSetWeak,
+    eff: row.eff - (baseStats.eff || 0) - (bonusStats.overrideAdditionalEff || 0) - bonusSetAcc,
+    res: efr - (baseStats.res || 0) - (bonusStats.overrideAdditionalRes || 0) - bonusSetRes,
+    spd: row.spd - baseSpd - bonusSetSpeed - bonusSetRevenge - bonusSetRevenant - bonusSetWeak,
   };
 }
 
@@ -172,18 +149,10 @@ export function calculateBuildScore(row, baseStats, artiStats) {
 
   const gearStats = computeBsStats(row, baseStats, row.sets || {}, artiStats);
 
-  row['atk (Rolls)'] = parseFloat(
-    (gearStats.atk / ROLL_DIVISORS.AttackPercent / 6).toFixed(3),
-  );
-  row['def (Rolls)'] = parseFloat(
-    (gearStats.def / ROLL_DIVISORS.DefensePercent / 6).toFixed(3),
-  );
-  row['hp (Rolls)'] = parseFloat(
-    (gearStats.hp / ROLL_DIVISORS.HealthPercent / 6).toFixed(3),
-  );
-  row['spd (Rolls)'] = parseFloat(
-    (gearStats.spd / ROLL_DIVISORS.Speed / 6).toFixed(3),
-  );
+  row['atk (Rolls)'] = parseFloat((gearStats.atk / ROLL_DIVISORS.AttackPercent / 6).toFixed(3));
+  row['def (Rolls)'] = parseFloat((gearStats.def / ROLL_DIVISORS.DefensePercent / 6).toFixed(3));
+  row['hp (Rolls)'] = parseFloat((gearStats.hp / ROLL_DIVISORS.HealthPercent / 6).toFixed(3));
+  row['spd (Rolls)'] = parseFloat((gearStats.spd / ROLL_DIVISORS.Speed / 6).toFixed(3));
   row['chc (Rolls)'] = parseFloat(
     (gearStats.chc / ROLL_DIVISORS.CriticalHitChancePercent / 6).toFixed(3),
   );
@@ -215,8 +184,7 @@ export function computePrioritiesFromRow(row, baseStats, sets, artiStats) {
   const rowSets = sets || row.sets || {};
   const gearStats = computeBsStats(row, baseStats, rowSets, artiStats);
 
-  const toPriority = (stat, divisor) =>
-    Math.round(Math.min(6, Math.max(0, stat / divisor / 6)));
+  const toPriority = (stat, divisor) => Math.round(Math.min(6, Math.max(0, stat / divisor / 6)));
 
   return {
     atk: toPriority(gearStats.atk, ROLL_DIVISORS.AttackPercent),
@@ -232,14 +200,7 @@ export function computePrioritiesFromRow(row, baseStats, sets, artiStats) {
 
 // ── Skill damage ──────────────────────────────────────────────────────────────
 
-export function computeSkillValue(
-  mults,
-  s,
-  row,
-  targetDef,
-  rageSetEnabled,
-  fervorSetEnabled,
-) {
+export function computeSkillValue(mults, s, row, targetDef, rageSetEnabled, fervorSetEnabled) {
   if (mults?.targets[s] == null) return 0;
 
   const penSetOn = (row.sets?.set_penetrate || 0) >= 2 ? 1 : 0;
@@ -247,23 +208,19 @@ export function computeSkillValue(
   const critDamage = Math.min(row.chd, 350 + (row.cdCapBonus || 0)) / 100;
   const rageOn = rageSetEnabled && (row.sets?.set_rage || 0) >= 4 ? 0.3 : 0;
   const torrentBonus =
-    (row.sets?.set_torrent || 0) >= 2
-      ? Math.floor(row.sets.set_torrent / 2) * 0.1
-      : 0;
+    (row.sets?.set_torrent || 0) >= 2 ? Math.floor(row.sets.set_torrent / 2) * 0.1 : 0;
   // Fervor 2pc: +20% damage on the next attack after an extra turn. Does not stack
   // (set_might is 0/1/2, never counted twice — matches the backend's sets[22] > 1).
   const fervorOn = fervorSetEnabled && (row.sets?.set_might || 0) >= 2 ? 0.2 : 0;
   const pctDmgMultiplier = 1 + rageOn + torrentBonus + fervorOn;
 
-  const realPenetration =
-    (1 - mults.penetration[s]) * (1 - penSetOn * 0.15 * targets);
+  const realPenetration = (1 - mults.penetration[s]) * (1 - penSetOn * 0.15 * targets);
   const statScalings =
     mults.selfHpScaling[s] * row.hp +
     mults.selfAtkScaling[s] * row.atk +
     mults.selfDefScaling[s] * row.def +
     mults.selfSpdScaling[s] * row.spd;
-  const hitTypeMultis =
-    mults.crit[s] * (critDamage + mults.cdmgIncrease[s]) + mults.hitMulti[s];
+  const hitTypeMultis = mults.crit[s] * (critDamage + mults.cdmgIncrease[s]) + mults.hitMulti[s];
   const increasedValue = 1 + mults.increasedValue[s];
   const dmgUpMod = 1 + mults.selfSpdScaling[s] * row.spd;
   const extraDamage =
@@ -294,13 +251,7 @@ export function computeSkillValue(
  * Fills all derived combat columns on a row in-place.
  * Requires row.atk, def, hp, spd, chc, chd, sets to already be set.
  */
-export function computeRowStats(
-  row,
-  mults,
-  targetDef,
-  rageSetEnabled,
-  fervorSetEnabled,
-) {
+export function computeRowStats(row, mults, targetDef, rageSetEnabled, fervorSetEnabled) {
   const penMult = (row.sets?.set_penetrate || 0) >= 2 ? 1.14 : 1;
   const torrentMult = 1 + Math.floor((row.sets?.set_torrent || 0) / 2) * 0.1;
   const cr = Math.min(row.chc, 100) / 100;
@@ -309,9 +260,7 @@ export function computeRowStats(
   row.ehp = Math.floor(row.hp * (row.def / 300 + 1));
   row.hps = Math.floor((row.hp * row.spd) / 1000);
   row.ehps = Math.floor((row.ehp * row.spd) / 1000);
-  row.dmg = Math.floor(
-    (cr * row.atk * cd + (1 - cr) * row.atk) * penMult * torrentMult,
-  );
+  row.dmg = Math.floor((cr * row.atk * cd + (1 - cr) * row.atk) * penMult * torrentMult);
   row.dmgs = Math.floor((row.dmg * row.spd) / 1000);
   row.mcd = Math.floor(row.atk * cd) * penMult * torrentMult;
   row.mcds = Math.floor((row.mcd * row.spd) / 1000);
@@ -320,39 +269,14 @@ export function computeRowStats(
   row.hmcdmgs = Math.floor((row.dmgh * row.spd) / 1000); // dmgh per speed
   row.dmcdmgs = Math.floor((row.dmgd * row.spd) / 1000); // dmgd per speed
   row.hdmg = Math.floor(
-    (((cr * row.hp) / 10) * cd + ((1 - cr) * row.hp) / 10) *
-      penMult *
-      torrentMult,
+    (((cr * row.hp) / 10) * cd + ((1 - cr) * row.hp) / 10) * penMult * torrentMult,
   ); // avg HP dmg
   row.hdmgs = Math.floor((row.hdmg * row.spd) / 1000);
-  row.ddmg = Math.floor(
-    (cr * row.def * cd + (1 - cr) * row.def) * penMult * torrentMult,
-  ); // avg DEF dmg
+  row.ddmg = Math.floor((cr * row.def * cd + (1 - cr) * row.def) * penMult * torrentMult); // avg DEF dmg
   row.ddmgs = Math.floor((row.ddmg * row.spd) / 1000);
-  row.s1 = computeSkillValue(
-    mults,
-    0,
-    row,
-    targetDef,
-    rageSetEnabled,
-    fervorSetEnabled,
-  );
-  row.s2 = computeSkillValue(
-    mults,
-    1,
-    row,
-    targetDef,
-    rageSetEnabled,
-    fervorSetEnabled,
-  );
-  row.s3 = computeSkillValue(
-    mults,
-    2,
-    row,
-    targetDef,
-    rageSetEnabled,
-    fervorSetEnabled,
-  );
+  row.s1 = computeSkillValue(mults, 0, row, targetDef, rageSetEnabled, fervorSetEnabled);
+  row.s2 = computeSkillValue(mults, 1, row, targetDef, rageSetEnabled, fervorSetEnabled);
+  row.s3 = computeSkillValue(mults, 2, row, targetDef, rageSetEnabled, fervorSetEnabled);
   return row;
 }
 
@@ -361,9 +285,7 @@ export function computeRowStats(
 export function computeMedian(sorted) {
   if (!sorted.length) return 0;
   if (sorted.length % 2 === 1) return sorted[Math.floor(sorted.length / 2)];
-  return Math.round(
-    (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2,
-  );
+  return Math.round((sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2);
 }
 
 /**

@@ -23,12 +23,8 @@
     { type: 'EffectivenessPercent', label: 'EFF%' },
     { type: 'EffectResistancePercent', label: 'ER%' },
   ];
-  const _GA_TYPE_FROM_LBL = Object.fromEntries(
-    _GA_MOD_STATS.map((s) => [s.label, s.type]),
-  );
-  const _GA_LABEL_FROM_TYPE = Object.fromEntries(
-    _GA_MOD_STATS.map((s) => [s.type, s.label]),
-  );
+  const _GA_TYPE_FROM_LBL = Object.fromEntries(_GA_MOD_STATS.map((s) => [s.label, s.type]));
+  const _GA_LABEL_FROM_TYPE = Object.fromEntries(_GA_MOD_STATS.map((s) => [s.type, s.label]));
 
   // The "focus stat" each potential archetype wants to PROTECT (disable from modding)
   const _FOCUS_STAT_BY_ARCH = {
@@ -66,14 +62,7 @@
   let _visibleArchetypes = new Set();
   let _initializedVisibleArchetypes = false;
   // Advanced filters
-  let _slotFilter = new Set([
-    'Weapon',
-    'Helmet',
-    'Armor',
-    'Necklace',
-    'Ring',
-    'Boots',
-  ]);
+  let _slotFilter = new Set(['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots']);
   let _rankFilter = new Set(['Epic', 'Heroic', 'Rare', 'Good', 'Normal']);
   let _enhanceFilter = new Set(); // empty = show all; add values to restrict to only those
   let _lockFilter = 'all'; // 'all' | 'locked' | 'storage' | 'unlocked'
@@ -142,14 +131,7 @@
   }
 
   function _resetAllFilters() {
-    const ALL_SLOTS = [
-      'Weapon',
-      'Helmet',
-      'Armor',
-      'Necklace',
-      'Ring',
-      'Boots',
-    ];
+    const ALL_SLOTS = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
     const ALL_RANKS = ['Epic', 'Heroic', 'Rare', 'Good', 'Normal'];
 
     ALL_SLOTS.forEach((s) => _slotFilter.add(s));
@@ -197,8 +179,7 @@
 
   function getMainStatDisplay(item) {
     if (!item.main) return '';
-    const type =
-      typeof item.main === 'object' ? (item.main.type ?? '') : item.main;
+    const type = typeof item.main === 'object' ? (item.main.type ?? '') : item.main;
     return type
       .replace('AttackPercent', 'Atk%')
       .replace('DefensePercent', 'Def%')
@@ -363,10 +344,8 @@
 
   /** Returns the active archetype keys for the current set tab. */
   function getActiveKeys() {
-    if (_archetypeSet === 'official')
-      return getGearScorer().OFFICIAL_ARCHETYPE_KEYS;
-    if (_archetypeSet === 'unofficial')
-      return getGearScorer().UNOFFICIAL_ARCHETYPE_KEYS;
+    if (_archetypeSet === 'official') return getGearScorer().OFFICIAL_ARCHETYPE_KEYS;
+    if (_archetypeSet === 'unofficial') return getGearScorer().UNOFFICIAL_ARCHETYPE_KEYS;
     return getGearScorer().ALL_ARCHETYPE_KEYS;
   }
 
@@ -376,10 +355,7 @@
     if (_archetypeSet === 'unofficial') return score.unofficial;
     // 'all': Future is official-only; Focus archetypes are unofficial-only; rest use unofficial
     const gs = getGearScorer();
-    if (
-      gs.OFFICIAL_ARCHETYPE_KEYS.includes(arch) &&
-      !gs.UNOFFICIAL_ARCHETYPE_KEYS.includes(arch)
-    ) {
+    if (gs.OFFICIAL_ARCHETYPE_KEYS.includes(arch) && !gs.UNOFFICIAL_ARCHETYPE_KEYS.includes(arch)) {
       return score.official;
     }
     return score.unofficial;
@@ -415,9 +391,7 @@
     if (_archFilter) {
       rows = rows.filter(({ score }) => {
         const s = getArchScore(score, _archFilter);
-        return (
-          s.valid[_archFilter] === true && (s.nonModGS[_archFilter] ?? 0) > 0
-        );
+        return s.valid[_archFilter] === true && (s.nonModGS[_archFilter] ?? 0) > 0;
       });
     }
 
@@ -428,12 +402,7 @@
         const set = getSetDisplay(item).toLowerCase();
         const hero = (item.heroName ?? '').toLowerCase();
         const main = getMainStatDisplay(item).toLowerCase();
-        return (
-          slot.includes(q) ||
-          set.includes(q) ||
-          hero.includes(q) ||
-          main.includes(q)
-        );
+        return slot.includes(q) || set.includes(q) || hero.includes(q) || main.includes(q);
       });
     }
 
@@ -482,14 +451,8 @@
         va = RANK_ORDER[a.item.rank ?? 'Epic'] ?? 0;
         vb = RANK_ORDER[b.item.rank ?? 'Epic'] ?? 0;
       } else if (_sortCol === 'totalRolls') {
-        va = (a.item.substats ?? []).reduce(
-          (s, sub) => s + (sub?.rolls ?? 0),
-          0,
-        );
-        vb = (b.item.substats ?? []).reduce(
-          (s, sub) => s + (sub?.rolls ?? 0),
-          0,
-        );
+        va = (a.item.substats ?? []).reduce((s, sub) => s + (sub?.rolls ?? 0), 0);
+        vb = (b.item.substats ?? []).reduce((s, sub) => s + (sub?.rolls ?? 0), 0);
       } else if (_sortCol === 'speedPot') {
         va = a.score.speedPotential ?? 0;
         vb = b.score.speedPotential ?? 0;
@@ -543,8 +506,7 @@
       const th = document.createElement('th');
       th.dataset.col = col;
       th.dataset.power = '1';
-      th.style.cssText =
-        thStyle + 'border-left:1px solid var(--inactive-color,#aaa);';
+      th.style.cssText = thStyle + 'border-left:1px solid var(--inactive-color,#aaa);';
       th.textContent = label;
       th.title = `Sort by ${label} | Estimated — best individual mod improvement per archetype`;
       th.addEventListener('click', () => handleSort(col));
@@ -579,8 +541,7 @@
       const th = document.createElement('th');
       th.dataset.col = arch;
       th.dataset.arch = '1';
-      th.style.cssText =
-        thStyle + (borderColor ? `border-top:3px solid ${borderColor};` : '');
+      th.style.cssText = thStyle + (borderColor ? `border-top:3px solid ${borderColor};` : '');
       th.textContent = arch + badge;
       th.title = showAllBadge
         ? `${arch} — ${inOff && !inUnoff ? 'Official only' : !inOff && inUnoff ? 'Unofficial only' : 'Both rule sets'} | Sort by Mod GS`
@@ -593,8 +554,7 @@
     heroTh.dataset.col = 'hero';
     heroTh.dataset.hero = '1';
     heroTh.style.cssText =
-      thStyle +
-      'text-align:left;border-left:1px solid var(--inactive-color,#aaa);';
+      thStyle + 'text-align:left;border-left:1px solid var(--inactive-color,#aaa);';
     heroTh.textContent = 'Equipped';
     heroTh.title = 'Sort by Equipped';
     heroTh.addEventListener('click', () => handleSort('hero'));
@@ -604,16 +564,13 @@
   // ── innerHTML row-cell helpers ─────────────────────────────────────────────
 
   function _substatsCellHtml(item, useReforged) {
-    let h =
-      '<td style="padding:5px 10px;vertical-align:top;white-space:nowrap;">';
+    let h = '<td style="padding:5px 10px;vertical-align:top;white-space:nowrap;">';
     for (const sub of item.substats ?? []) {
       if (!sub || !sub.type) continue;
       const icon = STAT_ICON_BY_TYPE[sub.type];
       const lbl = statLabel(sub.type);
       const val = statValStr(item, sub, useReforged);
-      const isRf =
-        useReforged &&
-        getDisplayedSubstatValue(item, sub, useReforged) !== sub.value;
+      const isRf = useReforged && getDisplayedSubstatValue(item, sub, useReforged) !== sub.value;
       const imgH = icon
         ? `<img src="${_esc(icon)}" alt="${_esc(lbl)}" style="width:12px;height:12px;object-fit:contain;vertical-align:middle;" />`
         : '';
@@ -629,8 +586,7 @@
   function _powerColHtml(pwrData, label) {
     const base =
       'text-align:center;padding:5px 8px;vertical-align:middle;min-width:70px;border-left:1px solid var(--border-color,#444);';
-    if (!pwrData || pwrData.score <= 0)
-      return `<td style="${base}" class="ga-arch-invalid">—</td>`;
+    if (!pwrData || pwrData.score <= 0) return `<td style="${base}" class="ga-arch-invalid">—</td>`;
     const modH = pwrData.hasMod
       ? `<div class="ga-mod-gain" style="line-height:1.3;">${pwrData.modScore} (+${pwrData.gain})</div>`
       : `<div class="ga-mod-none" style="line-height:1.3;">—</div>`;
@@ -640,13 +596,7 @@
     return `<td style="${base}" title="${_esc(tip)}"><div style="font-weight:bold;color:${gsColor(pwrData.score)};font-size:14px;line-height:1.4;">${pwrData.score}</div>${modH}</td>`;
   }
 
-  function _archColHtml(
-    arch,
-    archScore,
-    potentialArchs,
-    substatCount,
-    extraNote = '',
-  ) {
+  function _archColHtml(arch, archScore, potentialArchs, substatCount, extraNote = '') {
     const base = 'text-align:center;padding:5px 8px;vertical-align:middle;';
     if (!archScore || !archScore.valid[arch])
       return `<td style="${base}" class="ga-arch-invalid">—</td>`;
@@ -658,8 +608,7 @@
     const mod = archScore.modGS[arch] ?? 0;
     const hint = archScore.modHint[arch] ?? '';
     const gain = mod - nm;
-    if (nm <= 0 && gain <= 0)
-      return `<td style="${base}" class="ga-arch-invalid">—</td>`;
+    if (nm <= 0 && gain <= 0) return `<td style="${base}" class="ga-arch-invalid">—</td>`;
     const mc = archScore.matchCount?.[arch] ?? 0;
     const modH =
       gain > 0
@@ -669,8 +618,7 @@
       hint && gain > 0
         ? `<div class="ga-mod-hint" style="line-height:1.2;white-space:pre-line;">${_esc(hint)}</div>`
         : '';
-    const matchLine =
-      substatCount != null ? `${mc}/${substatCount} matching substats\n` : '';
+    const matchLine = substatCount != null ? `${mc}/${substatCount} matching substats\n` : '';
     const tip =
       gain > 0
         ? `${matchLine}NM: ${nm} | Mod: ${mod} (+${gain})${hint ? '\n' + hint : ''}${extraNote}`
@@ -699,10 +647,7 @@
     if (!tbody) return;
 
     const allRows = filterAndSort();
-    const rows =
-      allRows.length > ROW_RENDER_LIMIT
-        ? allRows.slice(0, ROW_RENDER_LIMIT)
-        : allRows;
+    const rows = allRows.length > ROW_RENDER_LIMIT ? allRows.slice(0, ROW_RENDER_LIMIT) : allRows;
 
     // Store for delegated click handler
     _lastRenderedRows = rows;
@@ -724,8 +669,7 @@
           (k) => !(gs.UNOFFICIAL_ARCHETYPE_KEYS ?? []).includes(k),
         ),
       );
-      _archScoreFn = (s, arch) =>
-        _officialOnlyKeys.has(arch) ? s.official : s.unofficial;
+      _archScoreFn = (s, arch) => (_officialOnlyKeys.has(arch) ? s.official : s.unofficial);
     }
 
     // Build entire tbody as an HTML string — ~50× faster than createElement per cell
@@ -738,24 +682,17 @@
       const rankVal = item.rank ?? 'Epic';
       const slot = item.gear ?? '';
       const mainType =
-        typeof item.main === 'object' && item.main
-          ? (item.main.type ?? '')
-          : (item.main ?? '');
+        typeof item.main === 'object' && item.main ? (item.main.type ?? '') : (item.main ?? '');
       const mainText = getMainStatDisplay(item);
       const setDisp = getSetDisplay(item);
       const speedPot = score.speedPotential ?? 0;
-      const totalRolls = (item.substats ?? []).reduce(
-        (s, sub) => s + (sub?.rolls ?? 0),
-        0,
-      );
+      const totalRolls = (item.substats ?? []).reduce((s, sub) => s + (sub?.rolls ?? 0), 0);
       const modSub = (item.substats ?? []).find((s) => s?.modified === true);
       const rowCls = (score.gs ?? 0) > 0 ? 'ga-row-scored' : 'ga-row-unscored';
 
       // Slot cell icons
       const slotImg = GEAR_ICON_BY_SLOT[slot] ?? '';
-      const lockImg = item.locked
-        ? getThemeIcon('./assets/lock.png', './assets/lock_dt.png')
-        : '';
+      const lockImg = item.locked ? getThemeIcon('./assets/lock.png', './assets/lock_dt.png') : '';
       const lockH = lockImg
         ? `<img src="${_esc(lockImg)}" alt="Locked" style="width:12px;height:12px;object-fit:contain;vertical-align:middle;margin-right:3px;">`
         : '';
@@ -792,8 +729,7 @@
       const _mainType = item.main?.type ?? item.main ?? '';
       const _isRingFocusSub =
         item.gear === 'Ring' &&
-        (_mainType === 'EffectivenessPercent' ||
-          _mainType === 'EffectResistancePercent');
+        (_mainType === 'EffectivenessPercent' || _mainType === 'EffectResistancePercent');
       const substatCount = (item.substats ?? []).length;
       const archColParts = [];
       for (const arch of activeKeys) {
@@ -803,13 +739,7 @@
             ? '\n⚠ Ring EFF%/ER% main — scored as Atk% Focus'
             : '';
         archColParts.push(
-          _archColHtml(
-            arch,
-            _archScoreFn(score, arch),
-            potentialArchs,
-            substatCount,
-            focusNote,
-          ),
+          _archColHtml(arch, _archScoreFn(score, arch), potentialArchs, substatCount, focusNote),
         );
       }
       const archCols = archColParts.join('');
@@ -880,17 +810,9 @@
       let baseStats = null;
       try {
         if (item.equippedByName && globalThis.HeroData?.getBaseStatsByStars) {
-          baseStats = globalThis.HeroData.getBaseStatsByStars(
-            item.equippedByName,
-            6,
-          );
+          baseStats = globalThis.HeroData.getBaseStatsByStars(item.equippedByName, 6);
         }
-        preview.innerHTML = HG.buildItemPanel(
-          item,
-          'gaPopup',
-          baseStats,
-          'Speed',
-        );
+        preview.innerHTML = HG.buildItemPanel(item, 'gaPopup', baseStats, 'Speed');
       } catch (e) {
         Log.warn('[GearAnalysis] HtmlGenerator.buildItemPanel failed:', e);
         preview.innerHTML =
@@ -924,8 +846,7 @@
     const enhance = item.enhance ?? 0;
     const level = item.level ?? 0;
 
-    const rowStyle =
-      'display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;';
+    const rowStyle = 'display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;';
     const labelStyle = 'color:rgba(255,255,255,0.6);';
     const valueStyle = 'font-weight:600;';
 
@@ -945,15 +866,8 @@
       ? globalThis.Reforge.isReforgeable(item)
       : level === 85;
     const _reforgeStatus =
-      level >= 88
-        ? 'Reforged'
-        : _reforgeReforgeable
-          ? 'Reforgeable'
-          : 'Not Reforgeable';
-    const _reforgeIcon = getThemeIcon(
-      './assets/reforge.png',
-      './assets/reforge_dt.png',
-    );
+      level >= 88 ? 'Reforged' : _reforgeReforgeable ? 'Reforgeable' : 'Not Reforgeable';
+    const _reforgeIcon = getThemeIcon('./assets/reforge.png', './assets/reforge_dt.png');
 
     let html = `
       <div style="background:var(--btn-color,#2d2d2d);border-radius:6px;padding:12px;margin-bottom:14px;border:1px solid var(--border-color,#444);">
@@ -979,9 +893,7 @@
     // Substats
     html += `<div style="background:var(--btn-color,#2d2d2d);border-radius:6px;padding:12px;margin-bottom:14px;border:1px solid var(--border-color,#444);">
       <div style="color:#00fff2;font-weight:600;margin-bottom:8px;font-size:14px;">🎲 Substats</div>`;
-    const _hasPinnedSubs = (item.substats ?? []).some(
-      (s) => s?.pinMod === true,
-    );
+    const _hasPinnedSubs = (item.substats ?? []).some((s) => s?.pinMod === true);
     (item.substats ?? []).forEach((sub) => {
       if (!sub || !sub.type) return;
       const baseVal = sub.value ?? 0;
@@ -994,13 +906,9 @@
         : '';
       let modTargetBadge = '';
       if (sub.pinMod === true) {
-        const targets = Array.isArray(sub.allowedTargetStats)
-          ? sub.allowedTargetStats
-          : [];
+        const targets = Array.isArray(sub.allowedTargetStats) ? sub.allowedTargetStats : [];
         if (targets.length > 0) {
-          const labels = targets
-            .map((t) => _GA_LABEL_FROM_TYPE[t] ?? STAT_SHORT[t] ?? t)
-            .join('/');
+          const labels = targets.map((t) => _GA_LABEL_FROM_TYPE[t] ?? STAT_SHORT[t] ?? t).join('/');
           modTargetBadge = `<span style="color:#4caf50;font-size:10px;font-weight:600;margin-left:4px;background:rgba(76,175,80,0.12);padding:1px 4px;border-radius:3px;">→${labels}</span>`;
         } else {
           modTargetBadge = `<span style="color:#4caf50;font-size:10px;font-weight:600;margin-left:4px;background:rgba(76,175,80,0.12);padding:1px 4px;border-radius:3px;">→any</span>`;
@@ -1156,8 +1064,7 @@
                 : cnt <= 2
                   ? 'rgba(255,193,7,0.2)'
                   : 'rgba(76,175,80,0.2)';
-            const color =
-              cnt === 0 ? '#f44336' : cnt <= 2 ? '#ffc107' : '#4caf50';
+            const color = cnt === 0 ? '#f44336' : cnt <= 2 ? '#ffc107' : '#4caf50';
             html += `<td style="padding:4px 6px;border:1px solid var(--border-color,#444);text-align:center;background:${bg};color:${color};font-weight:700;">${cnt || '·'}</td>`;
           });
           html += '</tr>';
@@ -1180,9 +1087,7 @@
       .sort((a, b) => SLOT_ORDER.indexOf(a) - SLOT_ORDER.indexOf(b));
 
     const csvRows = [];
-    csvRows.push(
-      ['Slot', 'Set / Main', '#', ...archKeys].map(csvCell).join(','),
-    );
+    csvRows.push(['Slot', 'Set / Main', '#', ...archKeys].map(csvCell).join(','));
 
     slots.forEach((slot) => {
       const slotRows = rows.filter(({ item }) => (item.gear ?? '') === slot);
@@ -1206,12 +1111,7 @@
         .sort((a, b) => b[1].total - a[1].total)
         .forEach(([combo, entry]) => {
           csvRows.push(
-            [
-              slot,
-              combo,
-              entry.total,
-              ...archKeys.map((arch) => entry.counts[arch] ?? 0),
-            ]
+            [slot, combo, entry.total, ...archKeys.map((arch) => entry.counts[arch] ?? 0)]
               .map(csvCell)
               .join(','),
           );
@@ -1248,13 +1148,11 @@
   }
 
   function updateSortIndicators() {
-    document
-      .querySelectorAll('#gear-analysis-table th[data-col]')
-      .forEach((th) => {
-        const col = th.dataset.col;
-        const arrow = _sortCol === col ? (_sortAsc ? ' ▲' : ' ▼') : '';
-        th.textContent = th.textContent.replace(/ [▲▼]$/, '') + arrow;
-      });
+    document.querySelectorAll('#gear-analysis-table th[data-col]').forEach((th) => {
+      const col = th.dataset.col;
+      const arrow = _sortCol === col ? (_sortAsc ? ' ▲' : ' ▼') : '';
+      th.textContent = th.textContent.replace(/ [▲▼]$/, '') + arrow;
+    });
   }
 
   // ── Column-visibility menu ────────────────────────────────────────────────
@@ -1275,8 +1173,7 @@
 
     getActiveKeys().forEach((arch) => {
       const label = document.createElement('label');
-      label.style.cssText =
-        'display:block;padding:2px 8px;cursor:pointer;white-space:nowrap;';
+      label.style.cssText = 'display:block;padding:2px 8px;cursor:pointer;white-space:nowrap;';
       const cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = _visibleArchetypes.has(arch);
@@ -1321,8 +1218,7 @@
       }
       const response = await api.getAllItems();
       const items = response?.items ?? [];
-      _useReforged =
-        document.getElementById('gearAnalysisReforged')?.checked ?? true;
+      _useReforged = document.getElementById('gearAnalysisReforged')?.checked ?? true;
       _scored = getGearScorer().scoreAllItems(items, _useReforged);
       renderTable();
       if (_dom.totalEl) _dom.totalEl.textContent = `${items.length} total`;
@@ -1349,8 +1245,7 @@
       for (const [arch, hint] of Object.entries(result.modHint ?? {})) {
         if (!hint) continue;
         if (positiveGainOnly) {
-          const diff =
-            (result.modGS?.[arch] ?? 0) - (result.nonModGS?.[arch] ?? 0);
+          const diff = (result.modGS?.[arch] ?? 0) - (result.nonModGS?.[arch] ?? 0);
           if (diff <= 0) continue;
         }
         for (const line of hint.split('\n')) {
@@ -1397,9 +1292,7 @@
       // Hint slots: pinMod=true + allowedTargetStats. Non-hint: excluded via hasPinnedSubstats.
       const gearType = item.gear ?? '';
       const mainType = item.main?.type ?? '';
-      const existingTypes = new Set(
-        item.substats.map((s) => s?.type).filter(Boolean),
-      );
+      const existingTypes = new Set(item.substats.map((s) => s?.type).filter(Boolean));
       item.substats.forEach((sub) => {
         if (!sub?.type || sub.type === 'None') return;
         const fromLbl = _GA_LABEL_FROM_TYPE[sub.type];
@@ -1407,13 +1300,8 @@
         targets = targets.filter((t) => {
           if (t === mainType) return false;
           if (existingTypes.has(t) && t !== sub.type) return false;
-          if (
-            gearType === 'Weapon' &&
-            (t === 'Defense' || t === 'DefensePercent')
-          )
-            return false;
-          if (gearType === 'Armor' && (t === 'Attack' || t === 'AttackPercent'))
-            return false;
+          if (gearType === 'Weapon' && (t === 'Defense' || t === 'DefensePercent')) return false;
+          if (gearType === 'Armor' && (t === 'Attack' || t === 'AttackPercent')) return false;
           return true;
         });
         if (targets.length > 0) {
@@ -1487,8 +1375,7 @@
     } else {
       const positiveGainOnly = action === 'auto';
       _scored.forEach(({ item, score }) => {
-        if (_applyAutoConfigToItem(item, score, positiveGainOnly))
-          modified.push(item);
+        if (_applyAutoConfigToItem(item, score, positiveGainOnly)) modified.push(item);
       });
     }
 
@@ -1533,15 +1420,11 @@
     // Cache button/checkbox collections used in repeated handlers
     _slotBtns = Array.from(document.querySelectorAll('.ga-slot-btn'));
     // Exclude the reset button (no data-enhance) from the toggle collection
-    _enhBtns = Array.from(
-      document.querySelectorAll('.ga-enh-btn[data-enhance]'),
-    );
+    _enhBtns = Array.from(document.querySelectorAll('.ga-enh-btn[data-enhance]'));
 
     // Static header sort
     document
-      .querySelectorAll(
-        '#gear-analysis-table thead th[data-col]:not([data-arch])',
-      )
+      .querySelectorAll('#gear-analysis-table thead th[data-col]:not([data-arch])')
       .forEach((th) => {
         th.style.cursor = 'pointer';
         th.addEventListener('click', () => handleSort(th.dataset.col));
@@ -1587,8 +1470,7 @@
       buildArchetypeToggleMenu();
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        toggleMenu.style.display =
-          toggleMenu.style.display !== 'none' ? 'none' : 'block';
+        toggleMenu.style.display = toggleMenu.style.display !== 'none' ? 'none' : 'block';
       });
       document.addEventListener('click', () => {
         if (toggleMenu) toggleMenu.style.display = 'none';
@@ -1615,14 +1497,7 @@
       btn.addEventListener('click', () => {
         const slot = btn.dataset.slot;
         if (slot === 'All') {
-          const allSlots = [
-            'Weapon',
-            'Helmet',
-            'Armor',
-            'Necklace',
-            'Ring',
-            'Boots',
-          ];
+          const allSlots = ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots'];
           if (_slotFilter.size === allSlots.length) {
             _slotFilter.clear();
           } else {
@@ -1634,10 +1509,7 @@
         }
         _slotBtns.forEach((b) => {
           const s = b.dataset.slot;
-          b.classList.toggle(
-            'active',
-            s === 'All' ? _slotFilter.size === 6 : _slotFilter.has(s),
-          );
+          b.classList.toggle('active', s === 'All' ? _slotFilter.size === 6 : _slotFilter.has(s));
         });
         scheduleRender();
       });
@@ -1672,17 +1544,13 @@
     });
 
     // Reset all filters button
-    document
-      .getElementById('ga-reset-all-filters')
-      ?.addEventListener('click', _resetAllFilters);
+    document.getElementById('ga-reset-all-filters')?.addEventListener('click', _resetAllFilters);
 
     // Bulk mod-target Apply button
-    document
-      .getElementById('ga-mod-target-apply')
-      ?.addEventListener('click', () => {
-        const sel = document.getElementById('ga-mod-target-action');
-        _bulkModTargetAction(sel?.value ?? '');
-      });
+    document.getElementById('ga-mod-target-apply')?.addEventListener('click', () => {
+      const sel = document.getElementById('ga-mod-target-action');
+      _bulkModTargetAction(sel?.value ?? '');
+    });
 
     // Delegated row click — single listener instead of one per row
     if (_dom.tbody) {
@@ -1727,9 +1595,7 @@
       });
     }
     if (exportBtn) {
-      exportBtn.addEventListener('click', () =>
-        downloadBreakdownCsv(filterAndSort()),
-      );
+      exportBtn.addEventListener('click', () => downloadBreakdownCsv(filterAndSort()));
     }
 
     // Activate on first tab show

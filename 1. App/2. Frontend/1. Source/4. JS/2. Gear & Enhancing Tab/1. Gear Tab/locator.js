@@ -47,9 +47,7 @@ function locateSingleItem(itemId, items) {
       return difference;
     });
 
-    const currentIndex = filteredItems.findIndex(
-      (x) => x.ingameId === item.ingameId,
-    );
+    const currentIndex = filteredItems.findIndex((x) => x.ingameId === item.ingameId);
     if (currentIndex < minIndex) {
       minIndex = currentIndex;
       minIndexSubstat = substat.type;
@@ -72,10 +70,7 @@ const Locator = {
 
     Array.from(elements).forEach((element) => {
       const result = locateSingleItem(element.dataset.itemid, items);
-      const width = Number.parseInt(
-        Settings.parseNumberValue('settingLocatorWidth') || 5,
-        10,
-      );
+      const width = Number.parseInt(Settings.parseNumberValue('settingLocatorWidth') || 5, 10);
 
       if (result) {
         let content;
@@ -85,9 +80,7 @@ const Locator = {
         } else if (result.storage) {
           content = 'Item in storage';
         } else {
-          content = `<div class="locatorTip">Substat: ${
-            readableSubstatByName[result.substat]
-          }</br>
+          content = `<div class="locatorTip">Substat: ${readableSubstatByName[result.substat]}</br>
                     Row: ${Math.floor(result.index / width) + 1} Column: ${
                       (result.index % width) + 1
                     }</br>

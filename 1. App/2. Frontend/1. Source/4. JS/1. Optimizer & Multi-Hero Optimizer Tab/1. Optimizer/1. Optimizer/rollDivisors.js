@@ -104,9 +104,7 @@ export const SETS_BY_INDEX = [
 ];
 
 // name → enum index (reverse of SETS_BY_INDEX).
-export const SET_INDEX = Object.fromEntries(
-  SETS_BY_INDEX.map((name, i) => [name, i]),
-);
+export const SET_INDEX = Object.fromEntries(SETS_BY_INDEX.map((name, i) => [name, i]));
 
 // The 4-piece sets; every set not listed here is 2-piece.
 export const FOUR_PIECE_SETS = new Set([
@@ -124,14 +122,10 @@ export const FOUR_PIECE_SETS = new Set([
   'WarfareSet',
   'WeakeningSet',
 ]);
-export const TWO_PIECE_SETS = new Set(
-  SETS_BY_INDEX.filter((name) => !FOUR_PIECE_SETS.has(name)),
-);
+export const TWO_PIECE_SETS = new Set(SETS_BY_INDEX.filter((name) => !FOUR_PIECE_SETS.has(name)));
 
 // Pieces needed to complete each set, parallel to SETS_BY_INDEX.
-export const SET_PIECES_BY_INDEX = SETS_BY_INDEX.map((name) =>
-  FOUR_PIECE_SETS.has(name) ? 4 : 2,
-);
+export const SET_PIECES_BY_INDEX = SETS_BY_INDEX.map((name) => (FOUR_PIECE_SETS.has(name) ? 4 : 2));
 
 // Compact 2-char labels for the slot-heatmap set groups.
 export const SET_ABBR = {
@@ -248,27 +242,21 @@ function _buildAllSlotMaxes(items, heroBaseAtk, heroBaseHp, heroBaseDef) {
 
     // ATK% + flat ATK → flat-equivalent
     const atk =
-      (((s.AttackPercent || 0) + (mType === 'AttackPercent' ? mVal : 0)) /
-        100) *
-        heroBaseAtk +
+      (((s.AttackPercent || 0) + (mType === 'AttackPercent' ? mVal : 0)) / 100) * heroBaseAtk +
       (s.Attack || 0) +
       (mType === 'Attack' ? mVal : 0);
     if (atk > slot.atk) slot.atk = atk;
 
     // HP% + flat HP → flat-equivalent
     const hp =
-      (((s.HealthPercent || 0) + (mType === 'HealthPercent' ? mVal : 0)) /
-        100) *
-        heroBaseHp +
+      (((s.HealthPercent || 0) + (mType === 'HealthPercent' ? mVal : 0)) / 100) * heroBaseHp +
       (s.Health || 0) +
       (mType === 'Health' ? mVal : 0);
     if (hp > slot.hp) slot.hp = hp;
 
     // DEF% + flat DEF → flat-equivalent
     const def =
-      (((s.DefensePercent || 0) + (mType === 'DefensePercent' ? mVal : 0)) /
-        100) *
-        heroBaseDef +
+      (((s.DefensePercent || 0) + (mType === 'DefensePercent' ? mVal : 0)) / 100) * heroBaseDef +
       (s.Defense || 0) +
       (mType === 'Defense' ? mVal : 0);
     if (def > slot.def) slot.def = def;
@@ -277,23 +265,17 @@ function _buildAllSlotMaxes(items, heroBaseAtk, heroBaseHp, heroBaseDef) {
     if (spd > slot.spd) slot.spd = spd;
 
     const cr =
-      (s.CriticalHitChancePercent || 0) +
-      (mType === 'CriticalHitChancePercent' ? mVal : 0);
+      (s.CriticalHitChancePercent || 0) + (mType === 'CriticalHitChancePercent' ? mVal : 0);
     if (cr > slot.cr) slot.cr = cr;
 
     const cd =
-      (s.CriticalHitDamagePercent || 0) +
-      (mType === 'CriticalHitDamagePercent' ? mVal : 0);
+      (s.CriticalHitDamagePercent || 0) + (mType === 'CriticalHitDamagePercent' ? mVal : 0);
     if (cd > slot.cd) slot.cd = cd;
 
-    const eff =
-      (s.EffectivenessPercent || 0) +
-      (mType === 'EffectivenessPercent' ? mVal : 0);
+    const eff = (s.EffectivenessPercent || 0) + (mType === 'EffectivenessPercent' ? mVal : 0);
     if (eff > slot.eff) slot.eff = eff;
 
-    const res =
-      (s.EffectResistancePercent || 0) +
-      (mType === 'EffectResistancePercent' ? mVal : 0);
+    const res = (s.EffectResistancePercent || 0) + (mType === 'EffectResistancePercent' ? mVal : 0);
     if (res > slot.res) slot.res = res;
 
     setCount[item.set] = (setCount[item.set] || 0) + 1;
@@ -320,16 +302,7 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
   const minEff = params.inputEffMinLimit || 0;
   const minRes = params.inputResMinLimit || 0;
 
-  if (
-    !minSpd &&
-    !minAtk &&
-    !minHp &&
-    !minDef &&
-    !minCr &&
-    !minCd &&
-    !minEff &&
-    !minRes
-  ) {
+  if (!minSpd && !minAtk && !minHp && !minDef && !minCr && !minCd && !minEff && !minRes) {
     return items;
   }
 
@@ -343,10 +316,8 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
   const heroSpd = heroRawSpd + (hero?.bonusSpeed ?? 0);
 
   // CR / CD: base + imprint bonus + AEI bonus
-  const heroBaseCr =
-    (baseStats?.cr ?? 0) + (hero?.bonusCr ?? 0) + (hero?.aeiCr ?? 0);
-  const heroBaseCd =
-    (baseStats?.cd ?? 0) + (hero?.bonusCd ?? 0) + (hero?.aeiCd ?? 0);
+  const heroBaseCr = (baseStats?.cr ?? 0) + (hero?.bonusCr ?? 0) + (hero?.aeiCr ?? 0);
+  const heroBaseCd = (baseStats?.cd ?? 0) + (hero?.bonusCd ?? 0) + (hero?.aeiCd ?? 0);
 
   // EFF / RES: normalize decimal fraction (0–1) → integer % if needed
   const rawEff = baseStats?.eff ?? 0;
@@ -363,26 +334,21 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
   // ATK / HP / DEF: bonus base (passive %, flat bonus) + final multiplier
   const bonusBaseAtk =
     heroBaseAtk +
-    (heroBaseAtk *
-      ((hero?.bonusAtkPercent ?? 0) + (hero?.aeiAtkPercent ?? 0))) /
-      100 +
+    (heroBaseAtk * ((hero?.bonusAtkPercent ?? 0) + (hero?.aeiAtkPercent ?? 0))) / 100 +
     (hero?.bonusAtk ?? 0) +
     (hero?.aeiAtk ?? 0);
   const bonusMaxAtk = 1 + (hero?.finalAtkMultiplier ?? 0) / 100;
 
   const bonusBaseHp =
     heroBaseHp +
-    (heroBaseHp * ((hero?.bonusHpPercent ?? 0) + (hero?.aeiHpPercent ?? 0))) /
-      100 +
+    (heroBaseHp * ((hero?.bonusHpPercent ?? 0) + (hero?.aeiHpPercent ?? 0))) / 100 +
     (hero?.bonusHp ?? 0) +
     (hero?.aeiHp ?? 0);
   const bonusMaxHp = 1 + (hero?.finalHpMultiplier ?? 0) / 100;
 
   const bonusBaseDef =
     heroBaseDef +
-    (heroBaseDef *
-      ((hero?.bonusDefPercent ?? 0) + (hero?.aeiDefPercent ?? 0))) /
-      100 +
+    (heroBaseDef * ((hero?.bonusDefPercent ?? 0) + (hero?.aeiDefPercent ?? 0))) / 100 +
     (hero?.bonusDef ?? 0) +
     (hero?.aeiDef ?? 0);
   const bonusMaxDef = 1 + (hero?.finalDefMultiplier ?? 0) / 100;
@@ -433,12 +399,7 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
   // SPD: main only on Boots (45); all other slots contribute substat max only.
   const spdCeil =
     GEAR_MAXES.Speed * 5 +
-    _singleCeil(
-      bootsMains,
-      'Speed',
-      MAX_MAIN_BY_SLOT.Boots.Speed,
-      GEAR_MAXES.Speed,
-    );
+    _singleCeil(bootsMains, 'Speed', MAX_MAIN_BY_SLOT.Boots.Speed, GEAR_MAXES.Speed);
 
   // ATK: Weapon→ATK% sub only; Helmet→ATK+ATK% subs; Armor→no ATK/ATK% subs.
   const atkCeil =
@@ -587,15 +548,11 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
     );
 
   if (
-    (minSpd &&
-      heroSpd &&
-      heroSpd + spdCeil + Math.floor(0.25 * heroRawSpd) < minSpd) ||
+    (minSpd && heroSpd && heroSpd + spdCeil + Math.floor(0.25 * heroRawSpd) < minSpd) ||
     (minAtk &&
       heroBaseAtk &&
       (bonusBaseAtk + atkCeil + 0.45 * heroBaseAtk) * bonusMaxAtk < minAtk) ||
-    (minHp &&
-      heroBaseHp &&
-      (bonusBaseHp + hpCeil + 0.6 * heroBaseHp) * bonusMaxHp < minHp) ||
+    (minHp && heroBaseHp && (bonusBaseHp + hpCeil + 0.6 * heroBaseHp) * bonusMaxHp < minHp) ||
     (minDef &&
       heroBaseDef &&
       (bonusBaseDef + defCeil + 0.6 * heroBaseDef) * bonusMaxDef < minDef) ||
@@ -607,12 +564,7 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
     return [];
 
   // ── Single-pass scan: per-slot max for every stat group ────────────────
-  const { bySlot, setCount } = _buildAllSlotMaxes(
-    items,
-    heroBaseAtk,
-    heroBaseHp,
-    heroBaseDef,
-  );
+  const { bySlot, setCount } = _buildAllSlotMaxes(items, heroBaseAtk, heroBaseHp, heroBaseDef);
 
   // ── Set bonuses ────────────────────────────────────────────────────────
   // SPD: pick the single best qualifying 4-piece speed set
@@ -624,8 +576,7 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
     }
   }
   // ATK: 4-piece AttackSet +45%
-  const atkSetBonus =
-    (setCount['AttackSet'] || 0) >= 4 ? Math.floor(0.45 * heroBaseAtk) : 0;
+  const atkSetBonus = (setCount['AttackSet'] || 0) >= 4 ? Math.floor(0.45 * heroBaseAtk) : 0;
   // HP: HealthSet 2pc pairs × 20%, WarfareSet 4pc +20%.
   // In a 6-slot build, WarfareSet 4pc takes 4 slots → at most 1 HealthSet pair in the
   // remaining 2.  Can't stack 3 HealthSet pairs AND WarfareSet simultaneously.
@@ -636,23 +587,18 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
   const hpSetBonus =
     Math.max(
       _healthPairs, // option A: all HealthSet
-      _hasWarfare
-        ? Math.floor(Math.min(setCount['HealthSet'] || 0, 2) / 2) + 1
-        : 0, // option B: WarfareSet 4pc + up to 1 HealthSet pair
+      _hasWarfare ? Math.floor(Math.min(setCount['HealthSet'] || 0, 2) / 2) + 1 : 0, // option B: WarfareSet 4pc + up to 1 HealthSet pair
     ) * _hpBonus;
   const defSetBonus =
-    Math.floor(Math.min(setCount['DefenseSet'] || 0, 6) / 2) *
-    Math.floor(0.2 * heroBaseDef);
+    Math.floor(Math.min(setCount['DefenseSet'] || 0, 6) / 2) * Math.floor(0.2 * heroBaseDef);
   // CR: 2-piece pairs × 12
-  const crSetBonus =
-    Math.floor(Math.min(setCount['CriticalSet'] || 0, 6) / 2) * 12;
+  const crSetBonus = Math.floor(Math.min(setCount['CriticalSet'] || 0, 6) / 2) * 12;
   // CD: 4-piece DestructionSet +60
   const cdSetBonus = (setCount['DestructionSet'] || 0) >= 4 ? 60 : 0;
   // EFF: 2-piece HitSet pairs × 20
   const effSetBonus = Math.floor(Math.min(setCount['HitSet'] || 0, 6) / 2) * 20;
   // RES: 2-piece ResistSet pairs × 20
-  const resSetBonus =
-    Math.floor(Math.min(setCount['ResistSet'] || 0, 6) / 2) * 20;
+  const resSetBonus = Math.floor(Math.min(setCount['ResistSet'] || 0, 6) / 2) * 20;
 
   // ── Pool-level bail-out (real items can't hit the limit) ───────────────
   const totSpd = SLOTS.reduce((s, sl) => s + bySlot[sl].spd, 0);
@@ -666,15 +612,9 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
 
   if (
     (minSpd && heroSpd && heroSpd + totSpd + spdSetBonus < minSpd) ||
-    (minAtk &&
-      heroBaseAtk &&
-      (bonusBaseAtk + totAtk + atkSetBonus) * bonusMaxAtk < minAtk) ||
-    (minHp &&
-      heroBaseHp &&
-      (bonusBaseHp + totHp + hpSetBonus) * bonusMaxHp < minHp) ||
-    (minDef &&
-      heroBaseDef &&
-      (bonusBaseDef + totDef + defSetBonus) * bonusMaxDef < minDef) ||
+    (minAtk && heroBaseAtk && (bonusBaseAtk + totAtk + atkSetBonus) * bonusMaxAtk < minAtk) ||
+    (minHp && heroBaseHp && (bonusBaseHp + totHp + hpSetBonus) * bonusMaxHp < minHp) ||
+    (minDef && heroBaseDef && (bonusBaseDef + totDef + defSetBonus) * bonusMaxDef < minDef) ||
     (minCr && heroBaseCr && heroBaseCr + totCr + crSetBonus < minCr) ||
     (minCd && heroBaseCd && heroBaseCd + totCd + cdSetBonus < minCd) ||
     (minEff && heroBaseEff + totEff + effSetBonus < minEff) ||
@@ -693,91 +633,63 @@ export function applyAllFastRejects(items, params, baseStats, hero) {
     // ATK% + flat ATK
     if (minAtk && heroBaseAtk) {
       const itemAtk =
-        (((s.AttackPercent || 0) + (mType === 'AttackPercent' ? mVal : 0)) /
-          100) *
-          heroBaseAtk +
+        (((s.AttackPercent || 0) + (mType === 'AttackPercent' ? mVal : 0)) / 100) * heroBaseAtk +
         (s.Attack || 0) +
         (mType === 'Attack' ? mVal : 0);
-      if (
-        (bonusBaseAtk + itemAtk + (totAtk - sl.atk) + atkSetBonus) *
-          bonusMaxAtk <
-        minAtk
-      )
+      if ((bonusBaseAtk + itemAtk + (totAtk - sl.atk) + atkSetBonus) * bonusMaxAtk < minAtk)
         return false;
     }
 
     // HP% + flat HP
     if (minHp && heroBaseHp) {
       const itemHp =
-        (((s.HealthPercent || 0) + (mType === 'HealthPercent' ? mVal : 0)) /
-          100) *
-          heroBaseHp +
+        (((s.HealthPercent || 0) + (mType === 'HealthPercent' ? mVal : 0)) / 100) * heroBaseHp +
         (s.Health || 0) +
         (mType === 'Health' ? mVal : 0);
-      if (
-        (bonusBaseHp + itemHp + (totHp - sl.hp) + hpSetBonus) * bonusMaxHp <
-        minHp
-      )
-        return false;
+      if ((bonusBaseHp + itemHp + (totHp - sl.hp) + hpSetBonus) * bonusMaxHp < minHp) return false;
     }
 
     // DEF% + flat DEF
     if (minDef && heroBaseDef) {
       const itemDef =
-        (((s.DefensePercent || 0) + (mType === 'DefensePercent' ? mVal : 0)) /
-          100) *
-          heroBaseDef +
+        (((s.DefensePercent || 0) + (mType === 'DefensePercent' ? mVal : 0)) / 100) * heroBaseDef +
         (s.Defense || 0) +
         (mType === 'Defense' ? mVal : 0);
-      if (
-        (bonusBaseDef + itemDef + (totDef - sl.def) + defSetBonus) *
-          bonusMaxDef <
-        minDef
-      )
+      if ((bonusBaseDef + itemDef + (totDef - sl.def) + defSetBonus) * bonusMaxDef < minDef)
         return false;
     }
 
     // SPD
     if (minSpd && heroSpd) {
       const itemSpd = (s.Speed || 0) + (mType === 'Speed' ? mVal : 0);
-      if (heroSpd + itemSpd + (totSpd - sl.spd) + spdSetBonus < minSpd)
-        return false;
+      if (heroSpd + itemSpd + (totSpd - sl.spd) + spdSetBonus < minSpd) return false;
     }
 
     // CR
     if (minCr && heroBaseCr) {
       const itemCr =
-        (s.CriticalHitChancePercent || 0) +
-        (mType === 'CriticalHitChancePercent' ? mVal : 0);
-      if (heroBaseCr + itemCr + (totCr - sl.cr) + crSetBonus < minCr)
-        return false;
+        (s.CriticalHitChancePercent || 0) + (mType === 'CriticalHitChancePercent' ? mVal : 0);
+      if (heroBaseCr + itemCr + (totCr - sl.cr) + crSetBonus < minCr) return false;
     }
 
     // CD
     if (minCd && heroBaseCd) {
       const itemCd =
-        (s.CriticalHitDamagePercent || 0) +
-        (mType === 'CriticalHitDamagePercent' ? mVal : 0);
-      if (heroBaseCd + itemCd + (totCd - sl.cd) + cdSetBonus < minCd)
-        return false;
+        (s.CriticalHitDamagePercent || 0) + (mType === 'CriticalHitDamagePercent' ? mVal : 0);
+      if (heroBaseCd + itemCd + (totCd - sl.cd) + cdSetBonus < minCd) return false;
     }
 
     // EFF
     if (minEff) {
-      const itemEff =
-        (s.EffectivenessPercent || 0) +
-        (mType === 'EffectivenessPercent' ? mVal : 0);
-      if (heroBaseEff + itemEff + (totEff - sl.eff) + effSetBonus < minEff)
-        return false;
+      const itemEff = (s.EffectivenessPercent || 0) + (mType === 'EffectivenessPercent' ? mVal : 0);
+      if (heroBaseEff + itemEff + (totEff - sl.eff) + effSetBonus < minEff) return false;
     }
 
     // RES
     if (minRes) {
       const itemRes =
-        (s.EffectResistancePercent || 0) +
-        (mType === 'EffectResistancePercent' ? mVal : 0);
-      if (heroBaseRes + itemRes + (totRes - sl.res) + resSetBonus < minRes)
-        return false;
+        (s.EffectResistancePercent || 0) + (mType === 'EffectResistancePercent' ? mVal : 0);
+      if (heroBaseRes + itemRes + (totRes - sl.res) + resSetBonus < minRes) return false;
     }
 
     return true;

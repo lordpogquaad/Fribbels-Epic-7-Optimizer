@@ -18,19 +18,10 @@
     <script src="../node_modules/i18next-http-backend/i18nextHttpBackend.min.js"></script>
     <script src="../node_modules/i18next-chained-backend/i18nextChainedBackend.min.js"></script>
     <script src="../node_modules/rangeslider-js/dist/rangeslider-js.min.js"></script>
-    <link
-      rel="stylesheet"
-      href="../node_modules/@fortawesome/fontawesome-free/css/all.css"
-    />
+    <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.css" />
 
-    <link
-      rel="stylesheet"
-      href="../node_modules/multiple-select/dist/multiple-select.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="../node_modules/pretty-checkbox/dist/pretty-checkbox.min.css"
-    />
+    <link rel="stylesheet" href="../node_modules/multiple-select/dist/multiple-select.min.css" />
+    <link rel="stylesheet" href="../node_modules/pretty-checkbox/dist/pretty-checkbox.min.css" />
 
     <script src="../node_modules/multiple-select/dist/multiple-select.min.js"></script>
 
@@ -54,11 +45,7 @@
       type="text/css"
       href="../node_modules/ag-grid-community/styles/ag-theme-material.min.css"
     />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="../node_modules/animate.css/animate.min.css"
-    />
+    <link rel="stylesheet" type="text/css" href="../node_modules/animate.css/animate.min.css" />
     <link rel="stylesheet" type="text/css" href="../2. CSS/style.css" />
     <link rel="stylesheet" type="text/css" href="../2. CSS/rangeslider.css" />
     <link
@@ -89,9 +76,7 @@
       <label for="tab1" class="tabLabel" id="tab1label" data-t>Optimizer</label>
 
       <input type="radio" name="tabset" id="tab2" />
-      <label for="tab2" class="tabLabel" id="tab2label" data-t
-        >Multi-Optimizer</label
-      >
+      <label for="tab2" class="tabLabel" id="tab2label" data-t>Multi-Optimizer</label>
       <!-- Tab 2 -->
       <!-- Tab 3 -->
       <input type="radio" name="tabset" id="tab3" />
@@ -112,17 +97,8 @@
       <input type="radio" name="tabset" id="tab8" />
       <label for="tab8" class="tabLabel" data-t>Information</label>
 
-      <input
-        type="radio"
-        name="tabset"
-        id="tab9"
-        disabled
-        aria-label="Hero Library"
-      />
-      <a
-        class="tabLabelLink"
-        data-t
-        href="https://fribbels.github.io/e7/hero-library.html"
+      <input type="radio" name="tabset" id="tab9" disabled aria-label="Hero Library" />
+      <a class="tabLabelLink" data-t href="https://fribbels.github.io/e7/hero-library.html"
         >Hero Library &#x29C9;</a
       >
 
@@ -132,41 +108,19 @@
       <input type="radio" name="tabset" id="tab13" />
       <label for="tab13" class="tabLabel" data-t>Gear Analysis</label>
 
-      <input
-        type="radio"
-        name="tabset"
-        id="tab11"
-        disabled
-        aria-label="Donate"
-      />
-      <a
-        class="tabLabelLink"
-        data-t
-        href="https://www.buymeacoffee.com/fribbels"
+      <input type="radio" name="tabset" id="tab11" disabled aria-label="Donate" />
+      <a class="tabLabelLink" data-t href="https://www.buymeacoffee.com/fribbels"
         >Donate &#x29C9;</a
       >
 
-      <input
-        type="radio"
-        name="tabset"
-        id="tab12"
-        disabled
-        aria-label="Discord"
-      />
-      <a class="tabLabelLink" data-t href="https://discord.gg/rDmB4Un7qg"
-        >Discord &#x29C9;</a
-      >
+      <input type="radio" name="tabset" id="tab12" disabled aria-label="Discord" />
+      <a class="tabLabelLink" data-t href="https://discord.gg/rDmB4Un7qg">Discord &#x29C9;</a>
       <!-- Tab 10 -->
       <div id="hoverDiv"></div>
       <main id="main-content" tabindex="-1" class="tab-panels">
         <div id="optimizer-section" class="tab-panel">
           <div class="optimizer-bottom-tab-bar">
-            <button
-              class="optimizer-bottom-tab-btn active"
-              id="bottomTabBtnGear"
-            >
-              Optimizer
-            </button>
+            <button class="optimizer-bottom-tab-btn active" id="bottomTabBtnGear">Optimizer</button>
             <button class="optimizer-bottom-tab-btn" id="bottomTabBtnFribbels">
               &#128202; Fribbels Library
             </button>
@@ -174,10 +128,7 @@
           <div id="optimizer-tab" class="tab">
             <div id="optimizer-panel" class="optimizer-panel">
               <div id="constraints-panel" class="constraints-panel">
-                <div
-                  id="constaints-options-panel"
-                  class="constraints-panel-col-small"
-                >
+                <div id="constaints-options-panel" class="constraints-panel-col-small">
                   <div class="panelLabel">
                     <div class="panelLabelText" data-t>Hero</div>
                     <img
@@ -359,11 +310,7 @@
 
                   <div class="statPreviewContainer">
                     <div class="statPreviewRow">
-                      <img
-                        src="./assets/statatkdark.png"
-                        class="statPreviewImg"
-                        alt="Attack"
-                      />
+                      <img src="./assets/statatkdark.png" class="statPreviewImg" alt="Attack" />
                       <div class="statPreviewBefore" id="atkStatBefore">0</div>
                       <div class="statPreviewArrow">➤</div>
                       <div class="statPreviewAfter" id="atkStatAfter"></div>
@@ -371,11 +318,7 @@
                     </div>
 
                     <div class="statPreviewRow">
-                      <img
-                        src="./assets/statdefdark.png"
-                        class="statPreviewImg"
-                        alt="Defense"
-                      />
+                      <img src="./assets/statdefdark.png" class="statPreviewImg" alt="Defense" />
                       <div class="statPreviewBefore" id="defStatBefore">0</div>
                       <div class="statPreviewArrow">➤</div>
                       <div class="statPreviewAfter" id="defStatAfter"></div>
@@ -383,11 +326,7 @@
                     </div>
 
                     <div class="statPreviewRow">
-                      <img
-                        src="./assets/stathpdark.png"
-                        class="statPreviewImg"
-                        alt="Health"
-                      />
+                      <img src="./assets/stathpdark.png" class="statPreviewImg" alt="Health" />
                       <div class="statPreviewBefore" id="hpStatBefore">0</div>
                       <div class="statPreviewArrow">➤</div>
                       <div class="statPreviewAfter" id="hpStatAfter"></div>
@@ -395,11 +334,7 @@
                     </div>
 
                     <div class="statPreviewRow">
-                      <img
-                        src="./assets/statspddark.png"
-                        class="statPreviewImg"
-                        alt="Speed"
-                      />
+                      <img src="./assets/statspddark.png" class="statPreviewImg" alt="Speed" />
                       <div class="statPreviewBefore" id="spdStatBefore">0</div>
                       <div class="statPreviewArrow">➤</div>
                       <div class="statPreviewAfter" id="spdStatAfter"></div>
@@ -455,11 +390,7 @@
                     </div>
 
                     <div class="statPreviewRow">
-                      <img
-                        src="./assets/star.png"
-                        class="statPreviewImg"
-                        alt="Gear Score"
-                      />
+                      <img src="./assets/star.png" class="statPreviewImg" alt="Gear Score" />
                       <div class="statPreviewBefore" id="gsStatBefore">0</div>
                       <div class="statPreviewArrow">➤</div>
                       <div class="statPreviewAfter" id="gsStatAfter"></div>
@@ -475,10 +406,7 @@
                       <div class="setPreviewAfter" id="setAfter"></div>
                     </div>
                   </div>
-                  <div
-                    id="heroModSummary"
-                    class="heroModSummary display-none"
-                  ></div>
+                  <div id="heroModSummary" class="heroModSummary display-none"></div>
                 </div>
 
                 <div class="vertical"></div>
@@ -491,12 +419,7 @@
                       id="optionsTooltip"
                       alt=""
                     />
-                    <div
-                      class="panelLabelText"
-                      id="optionsLabel"
-                      data-content=" (clear)"
-                      data-t
-                    >
+                    <div class="panelLabelText" id="optionsLabel" data-content=" (clear)" data-t>
                       Options
                     </div>
                   </div>
@@ -507,9 +430,7 @@
                       class="optimizer-checkbox"
                       checked
                     />
-                    <label for="inputPredictReforges" data-t
-                      >Use reforged stats</label
-                    >
+                    <label for="inputPredictReforges" data-t>Use reforged stats</label>
                   </div>
 
                   <div>
@@ -518,9 +439,7 @@
                       id="inputOrderedHeroPriority"
                       class="optimizer-checkbox"
                     />
-                    <label for="inputOrderedHeroPriority" data-t
-                      >Use hero priority</label
-                    >
+                    <label for="inputOrderedHeroPriority" data-t>Use hero priority</label>
                   </div>
 
                   <div
@@ -542,14 +461,8 @@
                   </div>
 
                   <div>
-                    <input
-                      type="checkbox"
-                      id="inputSubstatMods"
-                      class="optimizer-checkbox"
-                    />
-                    <label for="inputSubstatMods" data-t
-                      >Use substat mods</label
-                    >
+                    <input type="checkbox" id="inputSubstatMods" class="optimizer-checkbox" />
+                    <label for="inputSubstatMods" data-t>Use substat mods</label>
                   </div>
 
                   <div>
@@ -558,9 +471,7 @@
                       id="inputUsePvECritDamageCap"
                       class="optimizer-checkbox"
                     />
-                    <label for="inputUsePvECritDamageCap" data-t
-                      >400% CDmg cap</label
-                    >
+                    <label for="inputUsePvECritDamageCap" data-t>400% CDmg cap</label>
                   </div>
 
                   <div>
@@ -582,25 +493,13 @@
                   </div>
 
                   <div class="display-none">
-                    <input
-                      type="checkbox"
-                      id="inputOnlyMaxedGear"
-                      class="optimizer-checkbox"
-                    />
-                    <label for="inputOnlyMaxedGear" data-t
-                      >Only maxed gear</label
-                    >
+                    <input type="checkbox" id="inputOnlyMaxedGear" class="optimizer-checkbox" />
+                    <label for="inputOnlyMaxedGear" data-t>Only maxed gear</label>
                   </div>
 
                   <div>
-                    <input
-                      type="checkbox"
-                      id="inputAllowLockedItems"
-                      class="optimizer-checkbox"
-                    />
-                    <label for="inputAllowLockedItems" data-t
-                      >Locked items</label
-                    >
+                    <input type="checkbox" id="inputAllowLockedItems" class="optimizer-checkbox" />
+                    <label for="inputAllowLockedItems" data-t>Locked items</label>
                   </div>
 
                   <div>
@@ -609,20 +508,12 @@
                       id="inputAllowEquippedItems"
                       class="optimizer-checkbox"
                     />
-                    <label for="inputAllowEquippedItems" data-t
-                      >Equipped items</label
-                    >
+                    <label for="inputAllowEquippedItems" data-t>Equipped items</label>
                   </div>
 
                   <div>
-                    <input
-                      type="checkbox"
-                      id="inputKeepCurrentItems"
-                      class="optimizer-checkbox"
-                    />
-                    <label for="inputKeepCurrentItems" data-t
-                      >Keep current</label
-                    >
+                    <input type="checkbox" id="inputKeepCurrentItems" class="optimizer-checkbox" />
+                    <label for="inputKeepCurrentItems" data-t>Keep current</label>
                   </div>
 
                   <select
@@ -681,12 +572,7 @@
                       id="filterSkillsTooltip"
                       alt=""
                     />
-                    <div
-                      class="panelLabelText"
-                      id="skillsLabel"
-                      data-content=" (clear)"
-                      data-t
-                    >
+                    <div class="panelLabelText" id="skillsLabel" data-content=" (clear)" data-t>
                       Skill filters
                     </div>
                   </div>
@@ -744,12 +630,7 @@
                       id="filterStatsTooltip"
                       alt=""
                     />
-                    <div
-                      class="panelLabelText"
-                      id="statsLabel"
-                      data-content=" (clear)"
-                      data-t
-                    >
+                    <div class="panelLabelText" id="statsLabel" data-content=" (clear)" data-t>
                       Stat filters
                     </div>
                   </div>
@@ -1062,32 +943,14 @@
                   /><br />
 
                   <div class="horizontalSpace"></div>
-                  <div
-                    class="panelLabel"
-                    style="cursor: pointer"
-                    id="forceFilterToggle"
-                  >
-                    <div
-                      class="panelLabelText"
-                      id="forceFilterToggleLabel"
-                      data-t
-                    >
+                  <div class="panelLabel" style="cursor: pointer" id="forceFilterToggle">
+                    <div class="panelLabelText" id="forceFilterToggleLabel" data-t>
                       ▸ Force Substat Filter
                     </div>
                   </div>
                   <div id="forceFilterSection" style="display: none">
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 8px;
-                        margin-bottom: 2px;
-                      "
-                    >
-                      <span
-                        class="inputStatLabel"
-                        style="width: auto; margin-right: 4px"
-                        data-t
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px">
+                      <span class="inputStatLabel" style="width: auto; margin-right: 4px" data-t
                         >Min passes:</span
                       >
                       <select
@@ -1115,11 +978,7 @@
                         "
                         title="AND mode: item must pass ALL configured checks"
                       >
-                        <input
-                          type="checkbox"
-                          id="forceAndMode"
-                          class="optimizer-checkbox"
-                        />
+                        <input type="checkbox" id="forceAndMode" class="optimizer-checkbox" />
                         <span data-t>ALL</span>
                       </label>
                     </div>
@@ -1279,16 +1138,8 @@
                   </div>
 
                   <div class="horizontalSpace"></div>
-                  <div
-                    class="panelLabel"
-                    style="cursor: pointer"
-                    id="mustHaveSubstatToggle"
-                  >
-                    <div
-                      class="panelLabelText"
-                      id="mustHaveSubstatToggleLabel"
-                      data-t
-                    >
+                  <div class="panelLabel" style="cursor: pointer" id="mustHaveSubstatToggle">
+                    <div class="panelLabelText" id="mustHaveSubstatToggleLabel" data-t>
                       ▸ Must-Have Substat
                     </div>
                   </div>
@@ -1302,10 +1153,7 @@
                         margin-bottom: 4px;
                       "
                     >
-                      <span
-                        class="inputStatLabel"
-                        style="width: auto; margin-right: 2px"
-                        data-t
+                      <span class="inputStatLabel" style="width: auto; margin-right: 2px" data-t
                         >Stat:</span
                       >
                       <select
@@ -1327,10 +1175,7 @@
                         <option value="Health">HP</option>
                         <option value="Defense">Def</option>
                       </select>
-                      <span
-                        class="inputStatLabel"
-                        style="width: auto; margin: 0 2px"
-                        data-t
+                      <span class="inputStatLabel" style="width: auto; margin: 0 2px" data-t
                         >Min pieces:</span
                       >
                       <select
@@ -1350,11 +1195,7 @@
                   </div>
 
                   <div class="horizontalSpace"></div>
-                  <div
-                    class="panelLabel"
-                    style="cursor: pointer"
-                    id="targetPriorityToggle"
-                  >
+                  <div class="panelLabel" style="cursor: pointer" id="targetPriorityToggle">
                     <div class="panelLabelText" id="targetPriorityToggleLabel">
                       ▸ Target Priority
                     </div>
@@ -1368,17 +1209,10 @@
                         margin-bottom: 6px;
                       "
                     >
-                      Rank each stat's TARGET (1 = most important). Bonus ×[1 +
-                      (8 − rank) × scale]. Per‑hero; auto‑loads.
+                      Rank each stat's TARGET (1 = most important). Bonus ×[1 + (8 − rank) × scale].
+                      Per‑hero; auto‑loads.
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 6px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 6px">
                       <span
                         class="inputStatLabel"
                         style="width: auto; margin-right: 2px"
@@ -1397,14 +1231,7 @@
                         oninput="OptimizerTab.onTargetRankChange()"
                       />
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputSpdTargetRank"
                         class="optimizer-number-input"
@@ -1421,18 +1248,9 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >Spd</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">Spd</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputAtkTargetRank"
                         class="optimizer-number-input"
@@ -1449,18 +1267,9 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >Atk</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">Atk</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputHpTargetRank"
                         class="optimizer-number-input"
@@ -1479,14 +1288,7 @@
                       </select>
                       <span class="inputStatLabel" style="width: auto">Hp</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputDefTargetRank"
                         class="optimizer-number-input"
@@ -1503,18 +1305,9 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >Def</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">Def</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputCrTargetRank"
                         class="optimizer-number-input"
@@ -1531,18 +1324,9 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >CRate</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">CRate</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputCdTargetRank"
                         class="optimizer-number-input"
@@ -1559,18 +1343,9 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >CDmg</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">CDmg</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputEffTargetRank"
                         class="optimizer-number-input"
@@ -1587,18 +1362,9 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >Eff</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">Eff</span>
                     </div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-                        margin-bottom: 2px;
-                      "
-                    >
+                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px">
                       <select
                         id="inputResTargetRank"
                         class="optimizer-number-input"
@@ -1615,17 +1381,12 @@
                         <option>7</option>
                         <option>8</option>
                       </select>
-                      <span class="inputStatLabel" style="width: auto"
-                        >Res</span
-                      >
+                      <span class="inputStatLabel" style="width: auto">Res</span>
                     </div>
                   </div>
                 </div>
 
-                <div
-                  id="placeholder-panel-ratings"
-                  class="constraints-panel-col-small"
-                >
+                <div id="placeholder-panel-ratings" class="constraints-panel-col-small">
                   <div class="panelLabel">
                     <img
                       src="./assets/tooltip.png"
@@ -1633,12 +1394,7 @@
                       id="filterRatingsTooltip"
                       alt=""
                     />
-                    <div
-                      class="panelLabelText"
-                      id="ratingsLabel"
-                      data-content=" (clear)"
-                      data-t
-                    >
+                    <div class="panelLabelText" id="ratingsLabel" data-content=" (clear)" data-t>
                       Rating filters
                     </div>
                   </div>
@@ -1948,11 +1704,7 @@
                       id="substatPriorityTooltip"
                       alt=""
                     />
-                    <div
-                      class="panelLabelText"
-                      id="substatPriorityLabel"
-                      data-t
-                    >
+                    <div class="panelLabelText" id="substatPriorityLabel" data-t>
                       Substat priority (clear)
                     </div>
                     <input
@@ -2107,12 +1859,7 @@
 
                   <div class="sliderRow priority-spinner-row">
                     <div class="sliderLabel">
-                      <img
-                        src="./assets/stathp.png"
-                        class="slider-icon"
-                        alt="HP"
-                        title="HP"
-                      /><span
+                      <img src="./assets/stathp.png" class="slider-icon" alt="HP" title="HP" /><span
                         class="priority-target-dot display-none"
                         id="hpSliderTargetDot"
                       ></span>
@@ -2548,10 +2295,7 @@
                         step="1"
                       />
                     </div>
-                    <span
-                      id="weaponSliderHeatmap"
-                      class="slider-heatmap"
-                    ></span>
+                    <span id="weaponSliderHeatmap" class="slider-heatmap"></span>
                     <select
                       class="slot-heatmap-select"
                       data-slot="weapon"
@@ -2615,10 +2359,7 @@
                         step="1"
                       />
                     </div>
-                    <span
-                      id="helmetSliderHeatmap"
-                      class="slider-heatmap"
-                    ></span>
+                    <span id="helmetSliderHeatmap" class="slider-heatmap"></span>
                     <select
                       class="slot-heatmap-select"
                       data-slot="helmet"
@@ -2746,10 +2487,7 @@
                         step="1"
                       />
                     </div>
-                    <span
-                      id="necklaceSliderHeatmap"
-                      class="slider-heatmap"
-                    ></span>
+                    <span id="necklaceSliderHeatmap" class="slider-heatmap"></span>
                     <select
                       class="slot-heatmap-select"
                       data-slot="necklace"
@@ -2947,9 +2685,7 @@
                     >
                       Balance
                     </button>
-                    <div class="sliderLabel" style="margin-left: 6px" data-t>
-                      Floor %
-                    </div>
+                    <div class="sliderLabel" style="margin-left: 6px" data-t>Floor %</div>
                     <input
                       id="priorityScoreFloor"
                       type="number"
@@ -2963,11 +2699,7 @@
                   </div>
                   <div class="horizontalSpace"></div>
                   <div id="presetList" class="preset-list"></div>
-                  <div
-                    id="presetRenameOverlay"
-                    class="preset-rename-overlay"
-                    style="display: none"
-                  >
+                  <div id="presetRenameOverlay" class="preset-rename-overlay" style="display: none">
                     <div class="preset-rename-modal">
                       <div class="preset-rename-title">Rename preset</div>
                       <input
@@ -2978,25 +2710,15 @@
                         aria-label="New preset name"
                       />
                       <div class="preset-rename-actions">
-                        <button id="presetRenameConfirm" class="optimizer-btn">
-                          OK
-                        </button>
-                        <button id="presetRenameCancel" class="optimizer-btn">
-                          Cancel
-                        </button>
+                        <button id="presetRenameConfirm" class="optimizer-btn">OK</button>
+                        <button id="presetRenameCancel" class="optimizer-btn">Cancel</button>
                       </div>
                     </div>
                   </div>
-                  <div
-                    id="compareBuildOverlay"
-                    class="compare-build-overlay"
-                    style="display: none"
-                  >
+                  <div id="compareBuildOverlay" class="compare-build-overlay" style="display: none">
                     <div class="compare-build-modal">
                       <div class="compare-build-header">
-                        <span class="compare-build-title"
-                          >Build Comparison</span
-                        >
+                        <span class="compare-build-title">Build Comparison</span>
                         <button
                           class="compare-build-close"
                           id="compareBuildClose"
@@ -3005,10 +2727,7 @@
                           &#x2715;
                         </button>
                       </div>
-                      <div
-                        id="compareBuildContent"
-                        class="compare-build-content"
-                      ></div>
+                      <div id="compareBuildContent" class="compare-build-content"></div>
                     </div>
                   </div>
                 </div>
@@ -3038,12 +2757,8 @@
                     aria-label="Necklace main stat filter"
                     class="inputGearFilterSelect"
                   >
-                    <option value="CriticalHitChancePercent" data-t>
-                      Crit Chance
-                    </option>
-                    <option value="CriticalHitDamagePercent" data-t>
-                      Crit Damage
-                    </option>
+                    <option value="CriticalHitChancePercent" data-t>Crit Chance</option>
+                    <option value="CriticalHitDamagePercent" data-t>Crit Damage</option>
                     <option value="AttackPercent" data-t>Attack %</option>
                     <option value="Attack" data-t>Attack</option>
                     <option value="HealthPercent" data-t>Health %</option>
@@ -3058,12 +2773,8 @@
                     aria-label="Ring main stat filter"
                     class="inputGearFilterSelect"
                   >
-                    <option value="EffectivenessPercent" data-t>
-                      Effectiveness
-                    </option>
-                    <option value="EffectResistancePercent" data-t>
-                      Effect Resistance
-                    </option>
+                    <option value="EffectivenessPercent" data-t>Effectiveness</option>
+                    <option value="EffectResistancePercent" data-t>Effect Resistance</option>
                     <option value="AttackPercent" data-t>Attack %</option>
                     <option value="Attack" data-t>Attack</option>
                     <option value="HealthPercent" data-t>Health %</option>
@@ -3243,25 +2954,19 @@
                   <div id="slotScoreSummary" class="slot-score-summary">
                     <div class="slot-score-row">
                       <div class="slot-score-cell">
-                        <img
-                          src="./assets/gearweapon.png"
-                          class="slider-icon"
-                          alt="Weapon"
-                        /><span id="slotTopWeapon"></span>
+                        <img src="./assets/gearweapon.png" class="slider-icon" alt="Weapon" /><span
+                          id="slotTopWeapon"
+                        ></span>
                       </div>
                       <div class="slot-score-cell">
-                        <img
-                          src="./assets/gearhelmet.png"
-                          class="slider-icon"
-                          alt="Helmet"
-                        /><span id="slotTopHelmet"></span>
+                        <img src="./assets/gearhelmet.png" class="slider-icon" alt="Helmet" /><span
+                          id="slotTopHelmet"
+                        ></span>
                       </div>
                       <div class="slot-score-cell">
-                        <img
-                          src="./assets/geararmor.png"
-                          class="slider-icon"
-                          alt="Armor"
-                        /><span id="slotTopArmor"></span>
+                        <img src="./assets/geararmor.png" class="slider-icon" alt="Armor" /><span
+                          id="slotTopArmor"
+                        ></span>
                       </div>
                       <div class="slot-score-cell">
                         <img
@@ -3271,28 +2976,21 @@
                         /><span id="slotTopNecklace"></span>
                       </div>
                       <div class="slot-score-cell">
-                        <img
-                          src="./assets/gearring.png"
-                          class="slider-icon"
-                          alt="Ring"
-                        /><span id="slotTopRing"></span>
+                        <img src="./assets/gearring.png" class="slider-icon" alt="Ring" /><span
+                          id="slotTopRing"
+                        ></span>
                       </div>
                       <div class="slot-score-cell">
-                        <img
-                          src="./assets/gearboots.png"
-                          class="slider-icon"
-                          alt="Boots"
-                        /><span id="slotTopBoots"></span>
+                        <img src="./assets/gearboots.png" class="slider-icon" alt="Boots" /><span
+                          id="slotTopBoots"
+                        ></span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div
-                id="optimization-results-panel"
-                class="optimization-results-panel"
-              >
+              <div id="optimization-results-panel" class="optimization-results-panel">
                 <div id="myGrid" class="ag-theme-balham"></div>
                 <div id="gridRightPanel" class="gridRightPanel">
                   <div
@@ -3311,14 +3009,7 @@
                         margin-bottom: 4px;
                       "
                     >
-                      <div
-                        style="
-                          display: flex;
-                          align-items: center;
-                          gap: 3px;
-                          flex-wrap: wrap;
-                        "
-                      >
+                      <div style="display: flex; align-items: center; gap: 3px; flex-wrap: wrap">
                         <img
                           src="./assets/tooltip.png"
                           class="tooltipImageLeft"
@@ -3346,14 +3037,7 @@
                           Auto
                         </button>
                       </div>
-                      <div
-                        style="
-                          display: flex;
-                          align-items: center;
-                          gap: 3px;
-                          flex-wrap: wrap;
-                        "
-                      >
+                      <div style="display: flex; align-items: center; gap: 3px; flex-wrap: wrap">
                         <button
                           id="slotFilterAutoFromTargets"
                           class="optimizer-btn"
@@ -3386,17 +3070,12 @@
                           Apply All
                         </button>
                       </div>
-                      <div
-                        id="slotFilterEstCombo"
-                        class="slot-filter-est-combo"
-                      ></div>
+                      <div id="slotFilterEstCombo" class="slot-filter-est-combo"></div>
                     </div>
 
                     <div class="topHalfRightPanel">
                       <div class="panelLabel">
-                        <div class="panelLabelText" data-t>
-                          Filter/Search details
-                        </div>
+                        <div class="panelLabelText" data-t>Filter/Search details</div>
                         <img
                           src="./assets/tooltip.png"
                           class="tooltipImageRight"
@@ -3407,76 +3086,39 @@
 
                       <div class="leftRightText">
                         <text class="leftRightTextContent" data-t>Weapons</text>
-                        <text
-                          id="filteredWeaponsNum"
-                          class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="filteredWeaponsNum" class="leftRightTextContent">0</text>
                       </div>
                       <div class="leftRightText">
                         <text class="leftRightTextContent" data-t>Helmets</text>
-                        <text
-                          id="filteredHelmetsNum"
-                          class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="filteredHelmetsNum" class="leftRightTextContent">0</text>
                       </div>
                       <div class="leftRightText">
                         <text class="leftRightTextContent" data-t>Armors</text>
-                        <text
-                          id="filteredArmorsNum"
-                          class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="filteredArmorsNum" class="leftRightTextContent">0</text>
                       </div>
                       <div class="leftRightText">
-                        <text class="leftRightTextContent" data-t
-                          >Necklaces</text
-                        >
-                        <text
-                          id="filteredNecklacesNum"
-                          class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text class="leftRightTextContent" data-t>Necklaces</text>
+                        <text id="filteredNecklacesNum" class="leftRightTextContent">0</text>
                       </div>
                       <div class="leftRightText">
                         <text class="leftRightTextContent" data-t>Rings</text>
-                        <text id="filteredRingsNum" class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="filteredRingsNum" class="leftRightTextContent">0</text>
                       </div>
                       <div class="leftRightText">
                         <text class="leftRightTextContent" data-t>Boots</text>
-                        <text id="filteredBootsNum" class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="filteredBootsNum" class="leftRightTextContent">0</text>
                       </div>
 
                       <div class="horizontalSpace"></div>
 
                       <div class="leftRightText">
-                        <text
-                          id="permutationsText"
-                          class="leftRightTextContent"
-                          data-t
+                        <text id="permutationsText" class="leftRightTextContent" data-t
                           >Permutations</text
                         >
-                        <text
-                          id="maxPermutationsNum"
-                          class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="maxPermutationsNum" class="leftRightTextContent">0</text>
                       </div>
-                      <div
-                        class="leftRightText"
-                        id="modExpansionRow"
-                        style="display: none"
-                      >
-                        <text
-                          class="leftRightTextContent"
-                          style="color: #e8a020"
-                          >Mod expand</text
-                        >
+                      <div class="leftRightText" id="modExpansionRow" style="display: none">
+                        <text class="leftRightTextContent" style="color: #e8a020">Mod expand</text>
                         <text
                           id="modExpansionInfo"
                           class="leftRightTextContent"
@@ -3484,37 +3126,16 @@
                         ></text>
                       </div>
                       <div class="leftRightText">
-                        <text
-                          id="searchedText"
-                          class="leftRightTextContent"
-                          data-t
-                          >Searched</text
-                        >
-                        <text
-                          id="searchedPermutationsNum"
-                          class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="searchedText" class="leftRightTextContent" data-t>Searched</text>
+                        <text id="searchedPermutationsNum" class="leftRightTextContent">0</text>
                       </div>
                       <div class="leftRightText">
-                        <text
-                          id="resultsText"
-                          class="leftRightTextContent"
-                          data-t
-                          >Results</text
-                        >
-                        <text id="resultsFoundNum" class="leftRightTextContent"
-                          >0</text
-                        >
+                        <text id="resultsText" class="leftRightTextContent" data-t>Results</text>
+                        <text id="resultsFoundNum" class="leftRightTextContent">0</text>
                       </div>
                       <div
                         id="staleResultsBanner"
-                        style="
-                          display: none;
-                          font-size: 11px;
-                          color: #e6a817;
-                          padding: 2px 0 0 2px;
-                        "
+                        style="display: none; font-size: 11px; color: #e6a817; padding: 2px 0 0 2px"
                       ></div>
                     </div>
 
@@ -3529,12 +3150,7 @@
                       "
                     >
                       <div style="display: flex; align-items: center; gap: 4px">
-                        <span
-                          style="
-                            font-size: 11px;
-                            white-space: nowrap;
-                            color: #ccc;
-                          "
+                        <span style="font-size: 11px; white-space: nowrap; color: #ccc"
                           >All slots %</span
                         >
                         <button
@@ -3563,12 +3179,7 @@
                         </button>
                         <span
                           id="globalSlotFilterValue"
-                          style="
-                            font-size: 11px;
-                            min-width: 32px;
-                            text-align: right;
-                            color: #ccc;
-                          "
+                          style="font-size: 11px; min-width: 32px; text-align: right; color: #ccc"
                           >100%</span
                         >
                       </div>
@@ -3690,50 +3301,23 @@
                 </div>
               </div>
 
-              <div
-                id="optimizer-equipped-section"
-                class="optimizer-equipped-section"
-              >
-                <div
-                  id="optimizer-heroes-equipped-weapon"
-                  class="gear-preview-row"
-                ></div>
+              <div id="optimizer-equipped-section" class="optimizer-equipped-section">
+                <div id="optimizer-heroes-equipped-weapon" class="gear-preview-row"></div>
                 <div class="vertical"></div>
-                <div
-                  id="optimizer-heroes-equipped-helmet"
-                  class="gear-preview-row"
-                ></div>
+                <div id="optimizer-heroes-equipped-helmet" class="gear-preview-row"></div>
                 <div class="vertical"></div>
-                <div
-                  id="optimizer-heroes-equipped-armor"
-                  class="gear-preview-row"
-                ></div>
+                <div id="optimizer-heroes-equipped-armor" class="gear-preview-row"></div>
                 <div class="vertical"></div>
-                <div
-                  id="optimizer-heroes-equipped-necklace"
-                  class="gear-preview-row"
-                ></div>
+                <div id="optimizer-heroes-equipped-necklace" class="gear-preview-row"></div>
                 <div class="vertical"></div>
-                <div
-                  id="optimizer-heroes-equipped-ring"
-                  class="gear-preview-row"
-                ></div>
+                <div id="optimizer-heroes-equipped-ring" class="gear-preview-row"></div>
                 <div class="vertical"></div>
-                <div
-                  id="optimizer-heroes-equipped-boots"
-                  class="gear-preview-row"
-                ></div>
+                <div id="optimizer-heroes-equipped-boots" class="gear-preview-row"></div>
               </div>
-              <div
-                id="optimizerModChecklist"
-                class="optimizer-mod-checklist"
-              ></div>
+              <div id="optimizerModChecklist" class="optimizer-mod-checklist"></div>
             </div>
           </div>
-          <div
-            id="fribbels-library-panel"
-            class="fribbels-library-panel display-none"
-          >
+          <div id="fribbels-library-panel" class="fribbels-library-panel display-none">
             <div class="fribbels-header">
               <select
                 id="fribbelsHeroSelect"
@@ -3743,129 +3327,59 @@
               <button id="fribbels-fetch-btn" class="fribbels-fetch-btn">
                 &#128202; Fetch Builds
               </button>
-              <button id="fribbels-filter-btn" class="fribbels-filter-btn">
-                &#9881; Filter
-              </button>
-              <span
-                id="fribbels-filter-badge"
-                class="fribbels-filter-badge display-none"
+              <button id="fribbels-filter-btn" class="fribbels-filter-btn">&#9881; Filter</button>
+              <span id="fribbels-filter-badge" class="fribbels-filter-badge display-none"
                 >Filtered</span
               >
               <button id="fribbels-summary-btn" class="fribbels-summary-btn">
                 &#128202; Summary
               </button>
-              <div
-                id="fribbels-filter-popup"
-                class="fribbels-filter-popup display-none"
-              >
+              <div id="fribbels-filter-popup" class="fribbels-filter-popup display-none">
                 <div class="fribbels-filter-title">
                   <b>Filter Builds</b>
-                  <button
-                    id="fribbels-filter-close-btn"
-                    class="fribbels-filter-close-btn"
-                  >
+                  <button id="fribbels-filter-close-btn" class="fribbels-filter-close-btn">
                     &#10005;
                   </button>
                 </div>
                 <div class="fribbels-filter-section-label">Minimum Stats</div>
                 <div class="fribbels-filter-stats-grid">
                   <label
-                    >GS
-                    <input
-                      id="fFilter-minGS"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >GS <input id="fFilter-minGS" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >BS
-                    <input
-                      id="fFilter-minBS"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >BS <input id="fFilter-minBS" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >SPD
-                    <input
-                      id="fFilter-minSPD"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >SPD <input id="fFilter-minSPD" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >ATK
-                    <input
-                      id="fFilter-minATK"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >ATK <input id="fFilter-minATK" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >DEF
-                    <input
-                      id="fFilter-minDEF"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >DEF <input id="fFilter-minDEF" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >HP
-                    <input
-                      id="fFilter-minHP"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >HP <input id="fFilter-minHP" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >CR
-                    <input
-                      id="fFilter-minCR"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >CR <input id="fFilter-minCR" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >CD
-                    <input
-                      id="fFilter-minCD"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >CD <input id="fFilter-minCD" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >EFF
-                    <input
-                      id="fFilter-minEFF"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >EFF <input id="fFilter-minEFF" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >RES
-                    <input
-                      id="fFilter-minRES"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >RES <input id="fFilter-minRES" type="number" min="0" placeholder="0"
                   /></label>
                   <label
-                    >EHP
-                    <input
-                      id="fFilter-minEHP"
-                      type="number"
-                      min="0"
-                      placeholder="0"
+                    >EHP <input id="fFilter-minEHP" type="number" min="0" placeholder="0"
                   /></label>
                 </div>
                 <div class="fribbels-filter-section-label">Required Sets</div>
-                <div
-                  class="fribbels-filter-sets-columns"
-                  id="fribbels-filter-sets-container"
-                ></div>
-                <div class="fribbels-filter-section-label">
-                  Required Artifact
-                </div>
+                <div class="fribbels-filter-sets-columns" id="fribbels-filter-sets-container"></div>
+                <div class="fribbels-filter-section-label">Required Artifact</div>
                 <div class="fribbels-filter-artifact-wrap">
                   <input
                     type="text"
@@ -3874,31 +3388,19 @@
                     placeholder="Search artifact..."
                     class="fribbels-filter-artifact-search"
                   />
-                  <div
-                    id="fFilter-artifactList"
-                    class="fribbels-filter-artifact-list"
-                  ></div>
+                  <div id="fFilter-artifactList" class="fribbels-filter-artifact-list"></div>
                 </div>
                 <div class="fribbels-filter-actions">
-                  <button
-                    id="fribbels-filter-reset-btn"
-                    class="fribbels-filter-reset-btn"
-                  >
+                  <button id="fribbels-filter-reset-btn" class="fribbels-filter-reset-btn">
                     Reset
                   </button>
-                  <button
-                    id="fribbels-filter-apply-btn"
-                    class="fribbels-filter-apply-btn"
-                  >
+                  <button id="fribbels-filter-apply-btn" class="fribbels-filter-apply-btn">
                     Apply
                   </button>
                 </div>
               </div>
             </div>
-            <div
-              id="fribbels-summary-panel"
-              class="fribbels-summary-panel display-none"
-            >
+            <div id="fribbels-summary-panel" class="fribbels-summary-panel display-none">
               <div class="fribbels-summary-header">
                 Summary:
                 <span id="fribbels-summary-count">&#8212; builds</span>
@@ -3944,9 +3446,7 @@
             </div>
             <div id="fribbels-copy-bar" class="fribbels-copy-bar display-none">
               <span id="fribbels-copy-stats" class="fribbels-copy-stats"></span>
-              <button id="fribbelsSetTargets" class="fribbels-action-btn">
-                Set as Targets
-              </button>
+              <button id="fribbelsSetTargets" class="fribbels-action-btn">Set as Targets</button>
               <button id="fribbelsSetMinLimits" class="fribbels-action-btn">
                 Set as Min Limits
               </button>
@@ -3971,14 +3471,10 @@
               aria-live="polite"
               aria-atomic="false"
             >
-              Select a hero then click the Fribbels Library tab to load
-              community builds.
+              Select a hero then click the Fribbels Library tab to load community builds.
             </output>
             <div class="fribbels-table-wrap">
-              <div
-                id="fribbels-builds-grid"
-                class="ag-theme-balham fribbels-ag-grid"
-              ></div>
+              <div id="fribbels-builds-grid" class="ag-theme-balham fribbels-ag-grid"></div>
             </div>
           </div>
         </div>
@@ -4147,56 +3643,32 @@
                     <div class="gearTabGearFilterIconsRow">
                       <div class="gearTabSquareButton">
                         <div class="gearTabButton" id="weaponFilter">
-                          <img
-                            class="gearTabIcon"
-                            src="./assets/gearweapon.png"
-                            alt=""
-                          />
+                          <img class="gearTabIcon" src="./assets/gearweapon.png" alt="" />
                         </div>
                       </div>
                       <div class="gearTabSquareButton">
                         <div class="gearTabButton" id="helmetFilter">
-                          <img
-                            class="gearTabIcon"
-                            src="./assets/gearhelmet.png"
-                            alt=""
-                          />
+                          <img class="gearTabIcon" src="./assets/gearhelmet.png" alt="" />
                         </div>
                       </div>
                       <div class="gearTabSquareButton">
                         <div class="gearTabButton" id="armorFilter">
-                          <img
-                            class="gearTabIcon"
-                            src="./assets/geararmor.png"
-                            alt=""
-                          />
+                          <img class="gearTabIcon" src="./assets/geararmor.png" alt="" />
                         </div>
                       </div>
                       <div class="gearTabSquareButton">
                         <div class="gearTabButton" id="necklaceFilter">
-                          <img
-                            class="gearTabIcon"
-                            src="./assets/gearnecklace.png"
-                            alt=""
-                          />
+                          <img class="gearTabIcon" src="./assets/gearnecklace.png" alt="" />
                         </div>
                       </div>
                       <div class="gearTabSquareButton">
                         <div class="gearTabButton" id="ringFilter">
-                          <img
-                            class="gearTabIcon"
-                            src="./assets/gearring.png"
-                            alt=""
-                          />
+                          <img class="gearTabIcon" src="./assets/gearring.png" alt="" />
                         </div>
                       </div>
                       <div class="gearTabSquareButton">
                         <div class="gearTabButton" id="bootsFilter">
-                          <img
-                            class="gearTabIcon"
-                            src="./assets/gearboots.png"
-                            alt=""
-                          />
+                          <img class="gearTabIcon" src="./assets/gearboots.png" alt="" />
                         </div>
                       </div>
                     </div>
@@ -4438,10 +3910,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton"
-                          id="mainStatAttackPercentFilter"
-                        >
+                        <div class="gearTabButton" id="mainStatAttackPercentFilter">
                           <img
                             class="gearTabIcon"
                             id="mainStatAttackPercentFilterIcon"
@@ -4465,10 +3934,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton"
-                          id="mainStatHealthPercentFilter"
-                        >
+                        <div class="gearTabButton" id="mainStatHealthPercentFilter">
                           <img
                             class="gearTabIcon"
                             id="mainStatHealthPercentFilterIcon"
@@ -4492,10 +3958,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton"
-                          id="mainStatDefensePercentFilter"
-                        >
+                        <div class="gearTabButton" id="mainStatDefensePercentFilter">
                           <img
                             class="gearTabIcon"
                             id="mainStatDefensePercentFilterIcon"
@@ -4526,9 +3989,7 @@
                             src="./assets/statcrdark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Crit Chance
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Crit Chance</div>
                         </div>
                       </div>
                       <div class="gearTabLongButton">
@@ -4539,9 +4000,7 @@
                             src="./assets/statcddark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Crit Damage
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Crit Damage</div>
                         </div>
                       </div>
                     </div>
@@ -4554,9 +4013,7 @@
                             src="./assets/stateffdark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Effectiveness
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Effectiveness</div>
                         </div>
                       </div>
                       <div class="gearTabLongButton">
@@ -4567,9 +4024,7 @@
                             src="./assets/statresdark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Effect Resist
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Effect Resist</div>
                         </div>
                       </div>
                     </div>
@@ -4594,10 +4049,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton"
-                          id="subStatAttackPercentFilter"
-                        >
+                        <div class="gearTabButton" id="subStatAttackPercentFilter">
                           <img
                             class="gearTabIcon"
                             id="subStatAttackPercentFilterIcon"
@@ -4621,10 +4073,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton"
-                          id="subStatHealthPercentFilter"
-                        >
+                        <div class="gearTabButton" id="subStatHealthPercentFilter">
                           <img
                             class="gearTabIcon"
                             id="subStatHealthPercentFilterIcon"
@@ -4648,10 +4097,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton"
-                          id="subStatDefensePercentFilter"
-                        >
+                        <div class="gearTabButton" id="subStatDefensePercentFilter">
                           <img
                             class="gearTabIcon"
                             id="subStatDefensePercentFilterIcon"
@@ -4682,9 +4128,7 @@
                             src="./assets/statcrdark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Crit Chance
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Crit Chance</div>
                         </div>
                       </div>
                       <div class="gearTabLongButton">
@@ -4695,9 +4139,7 @@
                             src="./assets/statcddark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Crit Damage
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Crit Damage</div>
                         </div>
                       </div>
                     </div>
@@ -4710,9 +4152,7 @@
                             src="./assets/stateffdark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Effectiveness
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Effectiveness</div>
                         </div>
                       </div>
                       <div class="gearTabLongButton">
@@ -4723,9 +4163,7 @@
                             src="./assets/statresdark.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Effect Resist
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Effect Resist</div>
                         </div>
                       </div>
                     </div>
@@ -4786,9 +4224,7 @@
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="levelUnder85Filter">
-                          <div class="gearTabButtonLabel shortLabel">
-                            &lt;85
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel">&lt;85</div>
                         </div>
                       </div>
                     </div>
@@ -4849,10 +4285,7 @@
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabLongButton">
-                        <div
-                          class="gearTabButton clearAllFilterButton"
-                          id="clearAllFilter"
-                        >
+                        <div class="gearTabButton clearAllFilterButton" id="clearAllFilter">
                           <img
                             class="gearTabIcon icon-faded-high"
                             id="clearAllFilterIcon"
@@ -4872,9 +4305,7 @@
                             src="./assets/copy.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Duplicates
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Duplicates</div>
                         </div>
                       </div>
                     </div>
@@ -4900,9 +4331,7 @@
                             src="./assets/unequipped.png"
                             alt=""
                           />
-                          <div class="gearTabButtonLabel" data-t>
-                            Unequipped
-                          </div>
+                          <div class="gearTabButtonLabel" data-t>Unequipped</div>
                         </div>
                       </div>
                     </div>
@@ -4915,69 +4344,42 @@
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="rankEpicFilter">
-                          <div
-                            class="gearTabButtonLabel shortLabel rankEpic"
-                            data-t
-                          >
-                            Epic
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel rankEpic" data-t>Epic</div>
                         </div>
                       </div>
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="rankHeroicFilter">
-                          <div
-                            class="gearTabButtonLabel shortLabel rankHeroic"
-                            data-t
-                          >
-                            Heroic
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel rankHeroic" data-t>Heroic</div>
                         </div>
                       </div>
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="rankRareFilter">
-                          <div
-                            class="gearTabButtonLabel shortLabel rankRare"
-                            data-t
-                          >
-                            Rare
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel rankRare" data-t>Rare</div>
                         </div>
                       </div>
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="rankGoodFilter">
-                          <div
-                            class="gearTabButtonLabel shortLabel rankGood"
-                            data-t
-                          >
-                            Good
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel rankGood" data-t>Good</div>
                         </div>
                       </div>
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="rankNormalFilter">
-                          <div
-                            class="gearTabButtonLabel shortLabel rankNormal"
-                            data-t
-                          >
-                            Normal
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel rankNormal" data-t>Normal</div>
                         </div>
                       </div>
                     </div>
                     <div class="gearTabFilterLongRow">
                       <div class="gearTabShortButton">
                         <div class="gearTabButton" id="otherworldlyFilter">
-                          <div class="gearTabButtonLabel shortLabel" data-t>
-                            OW
-                          </div>
+                          <div class="gearTabButtonLabel shortLabel" data-t>OW</div>
                         </div>
                       </div>
                     </div>
@@ -5136,16 +4538,10 @@
                 &#9660;
               </button>
             </div>
-            <div
-              id="heroMatcherPanel"
-              class="heroMatcherPanel"
-              style="display: none"
-            >
+            <div id="heroMatcherPanel" class="heroMatcherPanel" style="display: none">
               <!-- Row 1: Hero selector + stat priorities -->
               <div class="heroMatcherRow">
-                <span class="heroMatcherLabel heroMatcherSectionLabel" data-t
-                  >Hero</span
-                >
+                <span class="heroMatcherLabel heroMatcherSectionLabel" data-t>Hero</span>
                 <select
                   id="heroMatcherHeroSelect"
                   class="heroMatcherHeroSelect"
@@ -5157,9 +4553,7 @@
                 <span class="heroMatcherLabel heroMatcherSectionLabel" data-t
                   >Priorities (0-10)</span
                 >
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >ATK</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>ATK</span>
                 <input
                   type="number"
                   id="hmPrioAtk"
@@ -5168,9 +4562,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >HP</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>HP</span>
                 <input
                   type="number"
                   id="hmPrioHp"
@@ -5179,9 +4571,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >DEF</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>DEF</span>
                 <input
                   type="number"
                   id="hmPrioDef"
@@ -5190,9 +4580,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >SPD</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>SPD</span>
                 <input
                   type="number"
                   id="hmPrioSpd"
@@ -5201,9 +4589,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >CR</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>CR</span>
                 <input
                   type="number"
                   id="hmPrioCr"
@@ -5212,9 +4598,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >CD</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>CD</span>
                 <input
                   type="number"
                   id="hmPrioCd"
@@ -5223,9 +4607,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >EFF</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>EFF</span>
                 <input
                   type="number"
                   id="hmPrioEff"
@@ -5234,9 +4616,7 @@
                   max="10"
                   value="0"
                 />
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >RES</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>RES</span>
                 <input
                   type="number"
                   id="hmPrioRes"
@@ -5248,14 +4628,8 @@
               </div>
               <!-- Row 2: Preferred sets + preferred main stats -->
               <div class="heroMatcherRow">
-                <span class="heroMatcherLabel heroMatcherSectionLabel" data-t
-                  >Preferred Sets</span
-                >
-                <select
-                  id="hmSetPreference"
-                  multiple
-                  class="heroMatcherSetSelect"
-                >
+                <span class="heroMatcherLabel heroMatcherSectionLabel" data-t>Preferred Sets</span>
+                <select id="hmSetPreference" multiple class="heroMatcherSetSelect">
                   <option value="SpeedSet" data-t>Speed</option>
                   <option value="AttackSet" data-t>Attack</option>
                   <option value="CriticalSet" data-t>Critical</option>
@@ -5282,25 +4656,15 @@
                   <option value="FervorSet" data-t>Fervor</option>
                 </select>
                 <span class="heroMatcherSpacer"></span>
-                <span class="heroMatcherLabel heroMatcherSectionLabel" data-t
-                  >Preferred Mains</span
-                >
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >Necklace</span
-                >
-                <select
-                  id="hmMainNecklace"
-                  multiple
-                  class="heroMatcherMainSelect"
-                >
+                <span class="heroMatcherLabel heroMatcherSectionLabel" data-t>Preferred Mains</span>
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>Necklace</span>
+                <select id="hmMainNecklace" multiple class="heroMatcherMainSelect">
                   <option value="AttackPercent" data-t>ATK%</option>
                   <option value="HealthPercent" data-t>HP%</option>
                   <option value="DefensePercent" data-t>DEF%</option>
                   <option value="CriticalHitChancePercent" data-t>CR%</option>
                 </select>
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >Ring</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>Ring</span>
                 <select id="hmMainRing" multiple class="heroMatcherMainSelect">
                   <option value="AttackPercent" data-t>ATK%</option>
                   <option value="HealthPercent" data-t>HP%</option>
@@ -5308,9 +4672,7 @@
                   <option value="EffectivenessPercent" data-t>EFF%</option>
                   <option value="EffectResistancePercent" data-t>RES%</option>
                 </select>
-                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t
-                  >Boots</span
-                >
+                <span class="heroMatcherLabel heroMatcherPrioLabel" data-t>Boots</span>
                 <select id="hmMainBoots" multiple class="heroMatcherMainSelect">
                   <option value="AttackPercent" data-t>ATK%</option>
                   <option value="HealthPercent" data-t>HP%</option>
@@ -5357,12 +4719,7 @@
               <div class="heroesTabTopButtonRowRight">
                 <div class="heroTabButton">
                   <div class="gearTabButton" id="clearHeroFilter">
-                    <div
-                      class="gearTabButtonLabel gearTabButtonLabel-spaced"
-                      data-t
-                    >
-                      Clear
-                    </div>
+                    <div class="gearTabButtonLabel gearTabButtonLabel-spaced" data-t>Clear</div>
                   </div>
                 </div>
               </div>
@@ -5371,47 +4728,27 @@
                 <div class="gearTabSetFilterIconsRow">
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="fireElementFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/elementfire.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/elementfire.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="iceElementFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/elementice.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/elementice.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="windElementFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/elementearth.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/elementearth.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="lightElementFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/elementlight.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/elementlight.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="darkElementFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/elementdark.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/elementdark.png" alt="" />
                     </div>
                   </div>
                 </div>
@@ -5421,56 +4758,32 @@
                 <div class="gearTabSetFilterIconsRow">
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="warriorClassFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/classwarrior.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/classwarrior.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="knightClassFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/classknight.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/classknight.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="assassinClassFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/classassassin.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/classassassin.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="rangerClassFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/classranger.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/classranger.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="mageClassFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/classmage.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/classmage.png" alt="" />
                     </div>
                   </div>
                   <div class="heroTabButton">
                     <div class="gearTabButton" id="manauserClassFilter">
-                      <img
-                        class="gearTabIcon"
-                        src="./assets/classmanauser.png"
-                        alt=""
-                      />
+                      <img class="gearTabIcon" src="./assets/classmanauser.png" alt="" />
                     </div>
                   </div>
                 </div>
@@ -5486,10 +4799,7 @@
                     class="switch-input"
                     checked
                   />
-                  <label
-                    for="heroesTabUseReforgedStats"
-                    class="switch-label"
-                  ></label>
+                  <label for="heroesTabUseReforgedStats" class="switch-label"></label>
                 </div>
               </div>
 
@@ -5508,10 +4818,7 @@
                     type="checkbox"
                     class="switch-input"
                   />
-                  <label
-                    for="heroesTabSeparateLowPick"
-                    class="switch-label"
-                  ></label>
+                  <label for="heroesTabSeparateLowPick" class="switch-label"></label>
                 </div>
               </div>
 
@@ -5519,12 +4826,7 @@
                 id="heroesTabAutoRank"
                 type="button"
                 title="Renumber the whole roster top→bottom: high pick-rate first then low pick-rate, each fastest→slowest by Target Speed."
-                style="
-                  margin-left: 10px;
-                  padding: 4px 12px;
-                  cursor: pointer;
-                  align-self: center;
-                "
+                style="margin-left: 10px; padding: 4px 12px; cursor: pointer; align-self: center"
                 data-t
               >
                 Auto-rank
@@ -5679,18 +4981,11 @@
 
         <div id="importer-section" class="tab-panel">
           <div class="importerWrapper">
-            <button
-              type="button"
-              class="collapsible active"
-              id="importCollapseButton1"
-              data-t
-            >
+            <button type="button" class="collapsible active" id="importCollapseButton1" data-t>
               Save / Load optimizer data
             </button>
             <div class="content display-block" id="importCollapseContent1">
-              <p data-t>
-                You can load/save your hero + gear configuration here.
-              </p>
+              <p data-t>You can load/save your hero + gear configuration here.</p>
 
               <input
                 type="submit"
@@ -5699,9 +4994,7 @@
                 id="saveDataSubmit"
                 data-t
               />
-              <span id="saveDataSubmitOutputText" data-t
-                >Waiting for file..</span
-              >
+              <span id="saveDataSubmitOutputText" data-t>Waiting for file..</span>
 
               <br />
               <br />
@@ -5713,25 +5006,16 @@
                 id="loadDataSubmit"
                 data-t
               />
-              <span id="loadDataSubmitOutputText" data-t
-                >Waiting for file..</span
-              >
+              <span id="loadDataSubmitOutputText" data-t>Waiting for file..</span>
               <br />
               <br />
             </div>
 
-            <button
-              type="button"
-              class="collapsible"
-              id="importCollapseButtonGear"
-              data-t
-            >
+            <button type="button" class="collapsible" id="importCollapseButtonGear" data-t>
               Import gear automatically
             </button>
             <div class="content" id="importCollapseContentGear">
-              <p data-t>
-                This importer will scan for only your gear. Instructions:
-              </p>
+              <p data-t>This importer will scan for only your gear. Instructions:</p>
               <ol>
                 <li>
                   <p data-t>
@@ -5753,8 +5037,8 @@
                 </li>
                 <li>
                   <p data-t>
-                    Optionally, if you want to load your storage items, open the
-                    storage menu after loading in the lobby
+                    Optionally, if you want to load your storage items, open the storage menu after
+                    loading in the lobby
                   </p>
                 </li>
                 <li>
@@ -5774,8 +5058,8 @@
                 </li>
                 <li>
                   <p data-t>
-                    If the message tells you to, use the Level = 0 filter to
-                    manually fix any level 0 items on the Gear tab
+                    If the message tells you to, use the Level = 0 filter to manually fix any level
+                    0 items on the Gear tab
                   </p>
                 </li>
               </ol>
@@ -5791,10 +5075,7 @@
                   name="gearImporterEnhanceRadio"
                   value="0"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="gearImporterEnhanceRadioChoice1"
-                  data-t
+                <label class="importerRadioLabel" for="gearImporterEnhanceRadioChoice1" data-t
                   >All</label
                 >
 
@@ -5804,10 +5085,7 @@
                   name="gearImporterEnhanceRadio"
                   value="3"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="gearImporterEnhanceRadioChoice2"
-                  data-t
+                <label class="importerRadioLabel" for="gearImporterEnhanceRadioChoice2" data-t
                   >+3 and up</label
                 >
 
@@ -5818,10 +5096,7 @@
                   value="6"
                   checked
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="gearImporterEnhanceRadioChoice3"
-                  data-t
+                <label class="importerRadioLabel" for="gearImporterEnhanceRadioChoice3" data-t
                   >+6 and up</label
                 >
 
@@ -5831,10 +5106,7 @@
                   name="gearImporterEnhanceRadio"
                   value="9"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="gearImporterEnhanceRadioChoice4"
-                  data-t
+                <label class="importerRadioLabel" for="gearImporterEnhanceRadioChoice4" data-t
                   >+9 and up</label
                 >
 
@@ -5844,10 +5116,7 @@
                   name="gearImporterEnhanceRadio"
                   value="12"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="gearImporterEnhanceRadioChoice5"
-                  data-t
+                <label class="importerRadioLabel" for="gearImporterEnhanceRadioChoice5" data-t
                   >+12 and up</label
                 >
 
@@ -5857,10 +5126,7 @@
                   name="gearImporterEnhanceRadio"
                   value="15"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="gearImporterEnhanceRadioChoice6"
-                  data-t
+                <label class="importerRadioLabel" for="gearImporterEnhanceRadioChoice6" data-t
                   >+15 and up</label
                 >
               </div>
@@ -5909,8 +5175,7 @@
               />
 
               <span data-t>
-                Use <b>merge</b> to update all your gear after using the scanner
-                or screenshot tool.
+                Use <b>merge</b> to update all your gear after using the scanner or screenshot tool.
               </span>
 
               <br />
@@ -5926,19 +5191,13 @@
               <span id="importMergeOutputText" data-t>Waiting for file..</span>
             </div>
 
-            <button
-              type="button"
-              class="collapsible"
-              id="importCollapseButtonHeroes"
-              data-t
-            >
+            <button type="button" class="collapsible" id="importCollapseButtonHeroes" data-t>
               Import heroes and gear automatically
             </button>
             <div class="content" id="importCollapseContentHeroes">
               <p data-t>
-                This importer will scan for your gears and the heroes that
-                they're equipped on. Your build in the optimizer will be
-                replaced with your ingame build. Instructions:
+                This importer will scan for your gears and the heroes that they're equipped on. Your
+                build in the optimizer will be replaced with your ingame build. Instructions:
               </p>
               <ol>
                 <li>
@@ -5961,8 +5220,8 @@
                 </li>
                 <li>
                   <p data-t>
-                    Optionally, if you want to load your storage items, open the
-                    storage menu after loading in the lobby
+                    Optionally, if you want to load your storage items, open the storage menu after
+                    loading in the lobby
                   </p>
                 </li>
                 <li>
@@ -5982,8 +5241,8 @@
                 </li>
                 <li>
                   <p data-t>
-                    If the message tells you to, use the Level = 0 filter to
-                    manually fix any level 0 items on the Gear tab
+                    If the message tells you to, use the Level = 0 filter to manually fix any level
+                    0 items on the Gear tab
                   </p>
                 </li>
               </ol>
@@ -5999,10 +5258,7 @@
                   name="heroImporterEnhanceRadio"
                   value="0"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterEnhanceRadioChoice1"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterEnhanceRadioChoice1" data-t
                   >All</label
                 >
 
@@ -6012,10 +5268,7 @@
                   name="heroImporterEnhanceRadio"
                   value="3"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterEnhanceRadioChoice2"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterEnhanceRadioChoice2" data-t
                   >+3 and up</label
                 >
 
@@ -6026,10 +5279,7 @@
                   value="6"
                   checked
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterEnhanceRadioChoice3"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterEnhanceRadioChoice3" data-t
                   >+6 and up</label
                 >
 
@@ -6039,10 +5289,7 @@
                   name="heroImporterEnhanceRadio"
                   value="9"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterEnhanceRadioChoice4"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterEnhanceRadioChoice4" data-t
                   >+9 and up</label
                 >
 
@@ -6052,10 +5299,7 @@
                   name="heroImporterEnhanceRadio"
                   value="12"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterEnhanceRadioChoice5"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterEnhanceRadioChoice5" data-t
                   >+12 and up</label
                 >
 
@@ -6065,10 +5309,7 @@
                   name="heroImporterEnhanceRadio"
                   value="15"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterEnhanceRadioChoice6"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterEnhanceRadioChoice6" data-t
                   >+15 and up</label
                 >
               </div>
@@ -6083,10 +5324,7 @@
                   value="optimizer"
                   checked
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterHeroRadioChoice1"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterHeroRadioChoice1" data-t
                   >Only import heroes already in optimizer</label
                 >
 
@@ -6096,10 +5334,7 @@
                   name="heroImporterHeroRadio"
                   value="sixstar"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterHeroRadioChoice2"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterHeroRadioChoice2" data-t
                   >Import all 6 star heroes</label
                 >
 
@@ -6109,10 +5344,7 @@
                   name="heroImporterHeroRadio"
                   value="fivestar"
                 />
-                <label
-                  class="importerRadioLabel"
-                  for="heroImporterHeroRadioChoice3"
-                  data-t
+                <label class="importerRadioLabel" for="heroImporterHeroRadioChoice3" data-t
                   >Import all 5+ star heroes</label
                 >
               </div>
@@ -6161,8 +5393,7 @@
               />
 
               <span data-t>
-                Use <b>merge</b> to update all your gear after using the scanner
-                or screenshot tool.
+                Use <b>merge</b> to update all your gear after using the scanner or screenshot tool.
               </span>
 
               <br />
@@ -6175,9 +5406,7 @@
                 id="importMergeHeroesFileSelect"
                 data-t
               />
-              <span id="importMergeHeroesOutputText" data-t
-                >Waiting for file..</span
-              >
+              <span id="importMergeHeroesOutputText" data-t>Waiting for file..</span>
             </div>
 
             <button
@@ -6191,16 +5420,14 @@
             <div class="content" id="importCollapseContentScreenshots">
               <div>
                 <h2 data-t>
-                  NOTE: The screenshot tool has some issues importing data
-                  accurately since the item backgrounds were changed. The
-                  automatic importer is recommended.
+                  NOTE: The screenshot tool has some issues importing data accurately since the item
+                  backgrounds were changed. The automatic importer is recommended.
                 </h2>
               </div>
 
               <p data-t>
-                Hit 'Choose Folder', navigate into the folder where your
-                screenshots are located, then hit 'Submit'. (The folder should
-                show as empty, just select it)
+                Hit 'Choose Folder', navigate into the folder where your screenshots are located,
+                then hit 'Submit'. (The folder should show as empty, just select it)
               </p>
 
               <input
@@ -6210,9 +5437,7 @@
                 id="fileReadSubmit"
                 data-t
               />
-              <span id="fileReadSubmitOutputText" data-t
-                >Waiting for folder..</span
-              >
+              <span id="fileReadSubmitOutputText" data-t>Waiting for folder..</span>
 
               <br />
               <br />
@@ -6227,8 +5452,8 @@
               <br />
 
               <p data-t>
-                Once results are printed, hit 'Export'. This will output a
-                'gear.txt' in the folder where you installed this app.
+                Once results are printed, hit 'Export'. This will output a 'gear.txt' in the folder
+                where you installed this app.
               </p>
 
               <input
@@ -6244,8 +5469,7 @@
               <br />
 
               <span id="screenshotImportInstruction2" data-t
-                >Use <b>merge</b> to update all your gear with new
-                screenshots.</span
+                >Use <b>merge</b> to update all your gear with new screenshots.</span
               >
 
               <br />
@@ -6258,17 +5482,14 @@
                 id="importScreenshotsFileSelect"
                 data-t
               />
-              <span id="importScreenshotsOutputText" data-t
-                >Waiting for file..</span
-              >
+              <span id="importScreenshotsOutputText" data-t>Waiting for file..</span>
 
               <br />
               <br />
 
               <span id="screenshotImportInstruction3" data-t
-                >Use <b>add</b> only if you're using screenshots and want to
-                update a small number of gears. Can cause duplicate gear if the
-                screenshots include existing gear.</span
+                >Use <b>add</b> only if you're using screenshots and want to update a small number
+                of gears. Can cause duplicate gear if the screenshots include existing gear.</span
               >
               <br />
 
@@ -6300,17 +5521,10 @@
                 id="importZarrocSaveFileSelect"
                 data-t
               />
-              <span id="importZarrocSaveFileSelectOutputText" data-t
-                >Waiting for file..</span
-              >
+              <span id="importZarrocSaveFileSelectOutputText" data-t>Waiting for file..</span>
             </div>
 
-            <button
-              type="button"
-              class="collapsible"
-              id="importCollapseButton3"
-              data-t
-            >
+            <button type="button" class="collapsible" id="importCollapseButton3" data-t>
               Erase all optimizer hero and gear data
             </button>
             <div class="content" id="importCollapseContent3">
@@ -6345,9 +5559,8 @@
               class="settingsNumber"
             />
             <div class="switchText" data-t>
-              Locator width setting: # of columns per row on the Manage
-              Equipment page for equipping heroes. Rescan items to update
-              locator
+              Locator width setting: # of columns per row on the Manage Equipment page for equipping
+              heroes. Rescan items to update locator
             </div>
           </div>
 
@@ -6362,8 +5575,8 @@
               <label for="settingGpu" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>
-              GPU accelerated optimization (Disable this option if you notice
-              errors or decreased performance)
+              GPU accelerated optimization (Disable this option if you notice errors or decreased
+              performance)
             </div>
           </div>
 
@@ -6377,9 +5590,7 @@
               />
               <label for="settingUnlockOnUnequip" class="switch-label"></label>
             </div>
-            <div class="switchText" data-t>
-              Automatically unlock equipment after unequipping
-            </div>
+            <div class="switchText" data-t>Automatically unlock equipment after unequipping</div>
           </div>
 
           <div class="toggleRow">
@@ -6392,9 +5603,7 @@
               />
               <label for="settingRageSet" class="switch-label"></label>
             </div>
-            <div class="switchText" data-t>
-              Use rage set bonus for damage optimization
-            </div>
+            <div class="switchText" data-t>Use rage set bonus for damage optimization</div>
           </div>
 
           <div class="toggleRow">
@@ -6407,9 +5616,7 @@
               />
               <label for="settingPenSet" class="switch-label"></label>
             </div>
-            <div class="switchText" data-t>
-              Use penetration set bonus for damage optimization
-            </div>
+            <div class="switchText" data-t>Use penetration set bonus for damage optimization</div>
           </div>
 
           <div class="toggleRow">
@@ -6422,9 +5629,7 @@
               />
               <label for="settingFervorSet" class="switch-label"></label>
             </div>
-            <div class="switchText" data-t>
-              Use Fervor set bonus for damage optimization
-            </div>
+            <div class="switchText" data-t>Use Fervor set bonus for damage optimization</div>
           </div>
 
           <div class="toggleRow">
@@ -6435,8 +5640,7 @@
               class="settingsNumber"
             />
             <div class="switchText" data-t>
-              Target's defense for penetration set (Recommended: 1,500, Min 0,
-              Max 10k)
+              Target's defense for penetration set (Recommended: 1,500, Min 0, Max 10k)
             </div>
           </div>
 
@@ -6460,8 +5664,7 @@
               class="settingsNumber"
             />
             <div class="switchText" data-t>
-              Maximum optimization results (Recommended: 5,000,000, Min 10k, Max
-              100m)
+              Maximum optimization results (Recommended: 5,000,000, Min 10k, Max 100m)
             </div>
           </div>
 
@@ -6476,9 +5679,8 @@
               <label for="settingKeepBestN" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>
-              Scan all — keep best N by priority (never crashes on huge runs;
-              slower; Cancel keeps the best found so far). OFF = stop at the
-              limit.
+              Scan all — keep best N by priority (never crashes on huge runs; slower; Cancel keeps
+              the best found so far). OFF = stop at the limit.
             </div>
           </div>
 
@@ -6490,9 +5692,8 @@
               class="settingsNumber"
             />
             <div class="switchText" data-t>
-              Maximum kept results when "Scan all" is ON (its own limit,
-              separate from the box above; Recommended: 5,000,000, Min 10k, Max
-              100m)
+              Maximum kept results when "Scan all" is ON (its own limit, separate from the box
+              above; Recommended: 5,000,000, Min 10k, Max 100m)
             </div>
           </div>
 
@@ -6505,9 +5706,7 @@
               data-t
             />
             <div class="toggleRowSpace"></div>
-            <text id="selectDefaultFolderSubmitOutputText" data-t
-              >Select default folder</text
-            >
+            <text id="selectDefaultFolderSubmitOutputText" data-t>Select default folder</text>
           </div>
 
           <div>
@@ -6524,10 +5723,7 @@
                 type="checkbox"
                 class="switch-input"
               />
-              <label
-                for="settingDefaultUseReforgedStats"
-                class="switch-label"
-              ></label>
+              <label for="settingDefaultUseReforgedStats" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>Use reforged stats</div>
           </div>
@@ -6539,10 +5735,7 @@
                 type="checkbox"
                 class="switch-input"
               />
-              <label
-                for="settingDefaultUseHeroPriority"
-                class="switch-label"
-              ></label>
+              <label for="settingDefaultUseHeroPriority" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>Use hero priority</div>
           </div>
@@ -6554,10 +5747,7 @@
                 type="checkbox"
                 class="switch-input"
               />
-              <label
-                for="settingDefaultUseSubstatMods"
-                class="switch-label"
-              ></label>
+              <label for="settingDefaultUseSubstatMods" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>Use substat mods</div>
           </div>
@@ -6569,10 +5759,7 @@
                 type="checkbox"
                 class="switch-input"
               />
-              <label
-                for="settingDefaultLockedItems"
-                class="switch-label"
-              ></label>
+              <label for="settingDefaultLockedItems" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>Locked items</div>
           </div>
@@ -6584,10 +5771,7 @@
                 type="checkbox"
                 class="switch-input"
               />
-              <label
-                for="settingDefaultEquippedItems"
-                class="switch-label"
-              ></label>
+              <label for="settingDefaultEquippedItems" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>Equipped items</div>
           </div>
@@ -6599,10 +5783,7 @@
                 type="checkbox"
                 class="switch-input"
               />
-              <label
-                for="settingDefaultKeepCurrent"
-                class="switch-label"
-              ></label>
+              <label for="settingDefaultKeepCurrent" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>Keep current</div>
           </div>
@@ -6612,33 +5793,19 @@
           </div>
 
           <div class="toggleRow">
-            <a class="switchText languageToggle" href="app.html?lng=en">
-              English
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=en"> English </a>
             <span class="switchText"> | </span>
-            <a class="switchText languageToggle" href="app.html?lng=zh">
-              简体中文
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=zh"> 简体中文 </a>
             <span class="switchText"> | </span>
-            <a class="switchText languageToggle" href="app.html?lng=zh-TW">
-              繁體中文
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=zh-TW"> 繁體中文 </a>
             <span class="switchText"> | </span>
-            <a class="switchText languageToggle" href="app.html?lng=fr">
-              Français
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=fr"> Français </a>
             <span class="switchText"> | </span>
-            <a class="switchText languageToggle" href="app.html?lng=ja">
-              日本語
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=ja"> 日本語 </a>
             <span class="switchText"> | </span>
-            <a class="switchText languageToggle" href="app.html?lng=ko">
-              한국어
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=ko"> 한국어 </a>
             <span class="switchText"> | </span>
-            <a class="switchText languageToggle" href="app.html?lng=ru">
-              Русский язык
-            </a>
+            <a class="switchText languageToggle" href="app.html?lng=ru"> Русский язык </a>
             <br /><br />
           </div>
 
@@ -6805,18 +5972,10 @@
             <button class="gearPreviewButton" id="calibrateFlatStatsBtn">
               Calibrate from Hero Data
             </button>
-            <button
-              class="gearPreviewButton"
-              id="resetFlatStatsBtn"
-              style="margin-left: 4px"
-            >
+            <button class="gearPreviewButton" id="resetFlatStatsBtn" style="margin-left: 4px">
               Reset to Default
             </button>
-            <span
-              id="calibrateFlatStatsResult"
-              class="switchText"
-              style="margin-left: 12px"
-            ></span>
+            <span id="calibrateFlatStatsResult" class="switchText" style="margin-left: 12px"></span>
           </div>
 
           <br />
@@ -6825,104 +5984,78 @@
 
         <div id="aboutTab" class="tab-panel">
           <h1 data-t>Links</h1>
-          <img
-            class="badgeIcon"
-            id="discordBadge"
-            src="./assets/badgediscord.png"
-            alt=""
-          />
+          <img class="badgeIcon" id="discordBadge" src="./assets/badgediscord.png" alt="" />
           <p data-t>
-            Join the optimizer Discord server for tech support, suggestions, and
-            announcements.
+            Join the optimizer Discord server for tech support, suggestions, and announcements.
           </p>
 
           <div class="horizontalSpace"></div>
           <div class="horizontalSpace"></div>
           <div class="horizontalSpace"></div>
           <div class="horizontalSpace"></div>
-          <img
-            class="badgeIcon"
-            id="githubBadge"
-            src="./assets/badgegithub.png"
-            alt=""
-          />
+          <img class="badgeIcon" id="githubBadge" src="./assets/badgegithub.png" alt="" />
           <p data-t>
-            Instructions and guides can be found on the GitHub page, along with
-            new version downloads.
+            Instructions and guides can be found on the GitHub page, along with new version
+            downloads.
           </p>
           <div class="horizontalSpace"></div>
           <div class="horizontalSpace"></div>
           <div class="horizontalSpace"></div>
           <div class="horizontalSpace"></div>
-          <img
-            class="badgeIcon"
-            id="donateBadge"
-            src="./assets/badgedonate_dt.png"
-            alt=""
-          />
+          <img class="badgeIcon" id="donateBadge" src="./assets/badgedonate_dt.png" alt="" />
           <p data-t>Support the optimizer and future updates!</p>
 
           <h1 data-t>Thank you</h1>
           <p class="thankYouContainer" data-t>
-            I want to thank the entire community for all the love and support
-            that you've shown for the optimizer. This project has been a bunch
-            of fun to build, and I hope you find it just as enjoyable to
-            optimize and gear your favorite characters. Please feel free to
-            reach out to me on the Discord server for setup help, ideas and
-            suggestions, signing up as beta tester, or just come by to chat!
+            I want to thank the entire community for all the love and support that you've shown for
+            the optimizer. This project has been a bunch of fun to build, and I hope you find it
+            just as enjoyable to optimize and gear your favorite characters. Please feel free to
+            reach out to me on the Discord server for setup help, ideas and suggestions, signing up
+            as beta tester, or just come by to chat!
           </p>
           <p data-t>
-            A special thank you to the wonderful people that have contributed
-            and helped make the optimizer possible:
+            A special thank you to the wonderful people that have contributed and helped make the
+            optimizer possible:
           </p>
           <ul class="thankList">
             <li>
               <p data-t>
-                Marioth - for helping the discord community & keeping the
-                optimizer updated
+                Marioth - for helping the discord community & keeping the optimizer updated
               </p>
             </li>
             <li>
               <p data-t>
-                Taokonn - for the user interface design and user experience
-                research and guidance
+                Taokonn - for the user interface design and user experience research and guidance
               </p>
             </li>
             <li>
               <p data-t>
-                TriATK - for all your contributions to the codebase and making
-                translations possible
+                TriATK - for all your contributions to the codebase and making translations possible
               </p>
             </li>
             <li>
               <p data-t>
-                Somax - for creating the dark mode and making the optimizer
-                usable at night
+                Somax - for creating the dark mode and making the optimizer usable at night
               </p>
             </li>
             <li>
               <p data-t>
-                Translation team - for helping to make the optimizer accessible
-                for multiple languages
+                Translation team - for helping to make the optimizer accessible for multiple
+                languages
               </p>
             </li>
             <li>
-              <p data-t>
-                Beta testers - for helping to find bugs and providing valuable
-                feedback
-              </p>
+              <p data-t>Beta testers - for helping to find bugs and providing valuable feedback</p>
             </li>
             <li>
               <p data-t>
-                Gio and Moriyaism (ceciliabot.github.io) - for sharing game
-                assets and information on buffs and debuffs
+                Gio and Moriyaism (ceciliabot.github.io) - for sharing game assets and information
+                on buffs and debuffs
               </p>
             </li>
           </ul>
 
-          <h1 id="version_label" class="version-label" data-t>
-            Current version
-          </h1>
+          <h1 id="version_label" class="version-label" data-t>Current version</h1>
           <h1 id="version" class="version-label" data-t>Loading...</h1>
           <hr class="version-divider" />
           <br />
@@ -6938,8 +6071,8 @@
               <label for="settingUseLocalCache" class="switch-label"></label>
             </div>
             <div class="switchText" data-t>
-              Use local hero/artifact cache (skip network fetch — use this when
-              Rex has pushed new data you've uploaded below)
+              Use local hero/artifact cache (skip network fetch — use this when Rex has pushed new
+              data you've uploaded below)
             </div>
           </div>
 
@@ -6960,34 +6093,22 @@
               data-t
             />
           </div>
-
         </div>
 
         <div id="archetype-section" class="tab-panel">
           <div class="archetypeToolbar">
-            <button class="gearPreviewButton" id="archetypeResetDefaults">
-              Reset Defaults
-            </button>
+            <button class="gearPreviewButton" id="archetypeResetDefaults">Reset Defaults</button>
             <button class="gearPreviewButton" id="archetypeSave">Save</button>
-            <button class="gearPreviewButton" id="archetypeExportJson">
-              Export JSON
-            </button>
-            <button class="gearPreviewButton" id="archetypeImportJson">
-              Import JSON
-            </button>
-            <button class="gearPreviewButton" id="archetypeAddRow">
-              + Add Archetype
-            </button>
+            <button class="gearPreviewButton" id="archetypeExportJson">Export JSON</button>
+            <button class="gearPreviewButton" id="archetypeImportJson">Import JSON</button>
+            <button class="gearPreviewButton" id="archetypeAddRow">+ Add Archetype</button>
             <span class="archetypeHint">
               Scoring: gear earns points if it matches the archetype's
-              <strong>Sets</strong> (4pc/2pc) and
-              <strong>Main stats</strong> (Necklace/Ring/Boots), then substats
-              are ranked by priority
-              <strong>S1 &gt; S2 &gt; … &gt; S6</strong> — earlier slots carry
-              higher weight. Use <strong>Slots</strong> to override S1–S6
-              priorities per gear slot. Use <strong>Wts</strong> to assign
-              custom multipliers per stat type. Leave a dropdown at
-              <strong>Any</strong> to match any value for that slot.
+              <strong>Sets</strong> (4pc/2pc) and <strong>Main stats</strong> (Necklace/Ring/Boots),
+              then substats are ranked by priority <strong>S1 &gt; S2 &gt; … &gt; S6</strong> —
+              earlier slots carry higher weight. Use <strong>Slots</strong> to override S1–S6
+              priorities per gear slot. Use <strong>Wts</strong> to assign custom multipliers per
+              stat type. Leave a dropdown at <strong>Any</strong> to match any value for that slot.
             </span>
           </div>
           <div id="archetypeTableContainer">
@@ -7023,12 +6144,7 @@
               </tbody>
             </table>
           </div>
-          <input
-            type="file"
-            id="archetypeImportFile"
-            accept=".json"
-            style="display: none"
-          />
+          <input type="file" id="archetypeImportFile" accept=".json" style="display: none" />
         </div>
 
         <!-- Gear Analysis Tab -->
@@ -7036,24 +6152,13 @@
           <!-- Top controls row -->
           <div
             id="gear-analysis-controls"
-            style="
-              display: flex;
-              align-items: center;
-              gap: 8px;
-              padding: 6px 10px;
-              flex-wrap: wrap;
-            "
+            style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; flex-wrap: wrap"
           >
             <input
               id="gearAnalysisSearch"
               type="text"
               placeholder="Filter by slot, set, main, hero..."
-              style="
-                padding: 4px 8px;
-                min-width: 200px;
-                border-radius: 3px;
-                font-size: 0.88em;
-              "
+              style="padding: 4px 8px; min-width: 200px; border-radius: 3px; font-size: 0.88em"
             />
             <button
               id="gearAnalysisRefresh"
@@ -7077,12 +6182,7 @@
               <button
                 class="optimizer-btn ga-set-btn"
                 data-set="unofficial"
-                style="
-                  border-radius: 0;
-                  margin: 0;
-                  padding: 4px 9px;
-                  font-size: 0.85em;
-                "
+                style="border-radius: 0; margin: 0; padding: 4px 9px; font-size: 0.85em"
                 title="Score using personal/unofficial archetype rules (includes Focus archetypes)"
               >
                 Unofficial
@@ -7139,14 +6239,8 @@
                 gap: 8px;
               "
             >
-              <span
-                id="gear-analysis-count"
-                style="font-size: 0.82em; opacity: 0.6"
-              ></span>
-              <span
-                id="gear-analysis-total"
-                style="font-size: 0.78em; opacity: 0.4"
-              ></span>
+              <span id="gear-analysis-count" style="font-size: 0.82em; opacity: 0.6"></span>
+              <span id="gear-analysis-total" style="font-size: 0.78em; opacity: 0.4"></span>
               <button
                 id="ga-breakdown-toggle"
                 class="optimizer-btn"
@@ -7203,9 +6297,7 @@
           >
             <!-- Slot toggles with gear icons -->
             <div style="display: flex; gap: 3px; align-items: center">
-              <span style="font-size: 0.85em; opacity: 0.55; margin-right: 2px"
-                >Slot:</span
-              >
+              <span style="font-size: 0.85em; opacity: 0.55; margin-right: 2px">Slot:</span>
               <button
                 class="optimizer-btn ga-slot-btn active"
                 data-slot="All"
@@ -7223,12 +6315,7 @@
                 <img
                   src="./assets/gearweapon.png"
                   class="gearTabIcon"
-                  style="
-                    width: 22px;
-                    height: 22px;
-                    object-fit: contain;
-                    display: block;
-                  "
+                  style="width: 22px; height: 22px; object-fit: contain; display: block"
                   alt="Weapon"
                 />
               </button>
@@ -7241,12 +6328,7 @@
                 <img
                   src="./assets/gearhelmet.png"
                   class="gearTabIcon"
-                  style="
-                    width: 22px;
-                    height: 22px;
-                    object-fit: contain;
-                    display: block;
-                  "
+                  style="width: 22px; height: 22px; object-fit: contain; display: block"
                   alt="Helmet"
                 />
               </button>
@@ -7259,12 +6341,7 @@
                 <img
                   src="./assets/geararmor.png"
                   class="gearTabIcon"
-                  style="
-                    width: 22px;
-                    height: 22px;
-                    object-fit: contain;
-                    display: block;
-                  "
+                  style="width: 22px; height: 22px; object-fit: contain; display: block"
                   alt="Armor"
                 />
               </button>
@@ -7277,12 +6354,7 @@
                 <img
                   src="./assets/gearnecklace.png"
                   class="gearTabIcon"
-                  style="
-                    width: 22px;
-                    height: 22px;
-                    object-fit: contain;
-                    display: block;
-                  "
+                  style="width: 22px; height: 22px; object-fit: contain; display: block"
                   alt="Necklace"
                 />
               </button>
@@ -7295,12 +6367,7 @@
                 <img
                   src="./assets/gearring.png"
                   class="gearTabIcon"
-                  style="
-                    width: 22px;
-                    height: 22px;
-                    object-fit: contain;
-                    display: block;
-                  "
+                  style="width: 22px; height: 22px; object-fit: contain; display: block"
                   alt="Ring"
                 />
               </button>
@@ -7313,12 +6380,7 @@
                 <img
                   src="./assets/gearboots.png"
                   class="gearTabIcon"
-                  style="
-                    width: 22px;
-                    height: 22px;
-                    object-fit: contain;
-                    display: block;
-                  "
+                  style="width: 22px; height: 22px; object-fit: contain; display: block"
                   alt="Boots"
                 />
               </button>
@@ -7439,12 +6501,8 @@
               <button class="ga-enh-btn" data-enhance="3" title="+3">+3</button>
               <button class="ga-enh-btn" data-enhance="6" title="+6">+6</button>
               <button class="ga-enh-btn" data-enhance="9" title="+9">+9</button>
-              <button class="ga-enh-btn" data-enhance="12" title="+12">
-                +12
-              </button>
-              <button class="ga-enh-btn" data-enhance="15" title="+15">
-                +15
-              </button>
+              <button class="ga-enh-btn" data-enhance="12" title="+12">+12</button>
+              <button class="ga-enh-btn" data-enhance="15" title="+15">+15</button>
               <button
                 id="ga-enh-reset"
                 class="ga-enh-btn"
@@ -7488,9 +6546,7 @@
               >
                 <option value="">— bulk mod targets —</option>
                 <option value="auto">Auto Config</option>
-                <option value="auto-all-arch">
-                  Auto Config (all archetypes)
-                </option>
+                <option value="auto-all-arch">Auto Config (all archetypes)</option>
                 <option value="reset">Reset Mod Targets</option>
               </select>
               <button
@@ -7516,16 +6572,10 @@
           <!-- Legend row -->
           <div
             id="gear-analysis-legend"
-            style="
-              padding: 3px 10px;
-              font-size: 0.75em;
-              display: flex;
-              gap: 16px;
-            "
+            style="padding: 3px 10px; font-size: 0.75em; display: flex; gap: 16px"
           >
             <span
-              >Each cell: NM GS (top) /
-              <span class="ga-mod-gain">Mod GS +gain</span> (below) / swap
+              >Each cell: NM GS (top) / <span class="ga-mod-gain">Mod GS +gain</span> (below) / swap
               hint</span
             >
             <span style="color: #4caf50">■</span><span>≥20</span>
@@ -7577,9 +6627,7 @@
                   flex-shrink: 0;
                 "
               >
-                <span
-                  id="ga-modal-title"
-                  style="color: #fff; font-weight: 700; font-size: 15px"
+                <span id="ga-modal-title" style="color: #fff; font-weight: 700; font-size: 15px"
                   >&#x2694;&#xFE0F; Gear Details</span
                 >
                 <button
@@ -7604,9 +6652,7 @@
               </div>
 
               <!-- Modal body: item card (left) + analysis scores (right) -->
-              <div
-                style="display: flex; flex: 1; min-height: 0; overflow: hidden"
-              >
+              <div style="display: flex; flex: 1; min-height: 0; overflow: hidden">
                 <!-- Left: native item card from gear tab (scrollable) -->
                 <div
                   style="
@@ -7622,13 +6668,7 @@
                 <!-- Right: analysis scores (scrollable independently) -->
                 <div
                   id="ga-modal-analysis"
-                  style="
-                    flex: 1;
-                    overflow-y: auto;
-                    padding: 14px;
-                    min-width: 0;
-                    min-height: 0;
-                  "
+                  style="flex: 1; overflow-y: auto; padding: 14px; min-width: 0; min-height: 0"
                 ></div>
               </div>
             </div>
@@ -7637,19 +6677,11 @@
           <!-- Breakdown pivot view (toggled by JS) -->
           <div
             id="ga-breakdown"
-            style="
-              display: none;
-              overflow: auto;
-              height: calc(100vh - 170px);
-              padding: 10px;
-            "
+            style="display: none; overflow: auto; height: calc(100vh - 170px); padding: 10px"
           ></div>
 
           <!-- Scrollable grid table -->
-          <div
-            id="ga-table-wrap"
-            style="overflow: auto; height: calc(100vh - 170px)"
-          >
+          <div id="ga-table-wrap" style="overflow: auto; height: calc(100vh - 170px)">
             <table
               id="gear-analysis-table"
               style="border-collapse: collapse; width: 100%; font-size: 14px"
@@ -7744,9 +6776,7 @@
                     "
                   >
                     Substats
-                    <span
-                      class="ga-stat-name"
-                      style="font-weight: normal; font-size: 11px"
+                    <span class="ga-stat-name" style="font-weight: normal; font-size: 11px"
                       >[rolls]</span
                     >
                   </th>

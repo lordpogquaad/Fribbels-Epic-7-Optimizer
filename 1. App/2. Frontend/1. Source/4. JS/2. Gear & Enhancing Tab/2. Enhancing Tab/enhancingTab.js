@@ -252,20 +252,10 @@ const EnhancingTab = {
     setTheme();
     Reforge.calculateMaxes(item);
     Log.debug('redraw', item);
-    Log.debug(
-      '[EnhancingTab] redrawEnhanceGuide item:',
-      item?.id,
-      item?.gear,
-      item?.set,
-    );
+    Log.debug('[EnhancingTab] redrawEnhanceGuide item:', item?.id, item?.gear, item?.set);
 
     const baseStats = null;
-    const html = HtmlGenerator.buildItemPanel(
-      item,
-      'enhanceTab',
-      baseStats,
-      true,
-    );
+    const html = HtmlGenerator.buildItemPanel(item, 'enhanceTab', baseStats, true);
     document.getElementById('enhanceTabPreview').innerHTML = html;
 
     // Guage
@@ -463,17 +453,13 @@ const EnhancingTab = {
 
       const min = Utils.round10ths(Math.floor(stat.reforgedMin));
       const rolled = Utils.round10ths(
-        (item.level === 85 ? stat.reforgedValue : stat.value) -
-          Math.floor(stat.reforgedMin),
+        (item.level === 85 ? stat.reforgedValue : stat.value) - Math.floor(stat.reforgedMin),
       );
       const missing = Utils.round10ths(
-        Math.floor(stat.reforgedMax) -
-          (item.level === 85 ? stat.reforgedValue : stat.value),
+        Math.floor(stat.reforgedMax) - (item.level === 85 ? stat.reforgedValue : stat.value),
       );
 
-      const barLabel = `    ${min + rolled} / ${
-        min + rolled + missing
-      }   (${Utils.round100ths(
+      const barLabel = `    ${min + rolled} / ${min + rolled + missing}   (${Utils.round100ths(
         ((min + rolled) / (min + rolled + missing)) * 100,
       )} %)`;
 

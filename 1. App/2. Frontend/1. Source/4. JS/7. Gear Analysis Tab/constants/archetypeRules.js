@@ -203,28 +203,9 @@ var BRUISER_B_DMG_SETS = Object.freeze([
 // ============================================================================
 
 // --- Boots-specific sets (for Speed main stat) ---
-var BOOT_EFF_SETS = Object.freeze([
-  'Speed',
-  'Hit',
-  'Immunity',
-  'Torrent',
-  'Pursuit',
-  'Weakening',
-]);
-var BOOT_ER_SETS = Object.freeze([
-  'Speed',
-  'Resist',
-  'Immunity',
-  'Defense',
-  'Health',
-]);
-var BOOT_CC_SETS = Object.freeze([
-  'Speed',
-  'Critical',
-  'Immunity',
-  'Torrent',
-  'Penetration',
-]);
+var BOOT_EFF_SETS = Object.freeze(['Speed', 'Hit', 'Immunity', 'Torrent', 'Pursuit', 'Weakening']);
+var BOOT_ER_SETS = Object.freeze(['Speed', 'Resist', 'Immunity', 'Defense', 'Health']);
+var BOOT_CC_SETS = Object.freeze(['Speed', 'Critical', 'Immunity', 'Torrent', 'Penetration']);
 var BOOT_ATK_SETS = Object.freeze([
   'Pursuit',
   'Speed',
@@ -343,13 +324,7 @@ var BOOT_HP_FOCUS_ALL_SETS = Object.freeze([
 ]);
 
 // --- HP Focus sets (all slots) ---
-var HP_FOCUS_SETS = Object.freeze([
-  'Protection',
-  'Health',
-  'Counter',
-  'Immunity',
-  'Pursuit',
-]);
+var HP_FOCUS_SETS = Object.freeze(['Protection', 'Health', 'Counter', 'Immunity', 'Pursuit']);
 
 // ============================================================================
 
@@ -556,11 +531,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'DPS (No CC%)',
         sets: OFFICIAL_DPS_NO_CC_SETS,
         Item_Main: globalThis.ITEM_MAIN.WEAPON.main_stats,
-        Item_Substats: Object.freeze([
-          'AttackPercent',
-          'CriticalHitDamagePercent',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['AttackPercent', 'CriticalHitDamagePercent', 'Speed']),
       }),
       Object.freeze({
         archetype: 'Res Tank',
@@ -588,12 +559,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'EFF. Tank',
         sets: OFFICIAL_EFF_TANK_SETS,
         Item_Main: globalThis.ITEM_MAIN.WEAPON.main_stats,
-        Item_Substats: Object.freeze([
-          'HealthPercent',
-          'Health',
-          'Speed',
-          'EffectivenessPercent',
-        ]),
+        Item_Substats: Object.freeze(['HealthPercent', 'Health', 'Speed', 'EffectivenessPercent']),
       }),
       Object.freeze({
         archetype: 'Atk + ER',
@@ -660,12 +626,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'Bruiser (B. Dmg)',
         sets: OFFICIAL_BRUISER_B_DMG_SETS,
         Item_Main: globalThis.ITEM_MAIN.WEAPON.main_stats,
-        Item_Substats: Object.freeze([
-          'AttackPercent',
-          'Speed',
-          'HealthPercent',
-          'Health',
-        ]),
+        Item_Substats: Object.freeze(['AttackPercent', 'Speed', 'HealthPercent', 'Health']),
       }),
       Object.freeze({
         archetype: 'Future',
@@ -759,12 +720,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'Pure Tank',
         sets: OFFICIAL_PURE_TANK_SETS,
         Item_Main: globalThis.ITEM_MAIN.HELMET.main_stats,
-        Item_Substats: Object.freeze([
-          'HealthPercent',
-          'DefensePercent',
-          'Defense',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['HealthPercent', 'DefensePercent', 'Defense', 'Speed']),
       }),
       Object.freeze({
         archetype: 'EFF. Tank',
@@ -947,12 +903,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'Pure Tank',
         sets: OFFICIAL_PURE_TANK_SETS,
         Item_Main: globalThis.ITEM_MAIN.ARMOR.main_stats,
-        Item_Substats: Object.freeze([
-          'HealthPercent',
-          'Health',
-          'DefensePercent',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['HealthPercent', 'Health', 'DefensePercent', 'Speed']),
       }),
       Object.freeze({
         archetype: 'EFF. Tank',
@@ -1033,12 +984,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'Bruiser (B. Dmg)',
         sets: OFFICIAL_BRUISER_B_DMG_SETS,
         Item_Main: globalThis.ITEM_MAIN.ARMOR.main_stats,
-        Item_Substats: Object.freeze([
-          'Speed',
-          'HealthPercent',
-          'Health',
-          'DefensePercent',
-        ]),
+        Item_Substats: Object.freeze(['Speed', 'HealthPercent', 'Health', 'DefensePercent']),
       }),
       Object.freeze({
         archetype: 'Future',
@@ -1104,10 +1050,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'DPS',
         sets: OFFICIAL_DPS_SETS,
-        Item_Main: Object.freeze([
-          'CriticalHitDamagePercent',
-          'CriticalHitChancePercent',
-        ]),
+        Item_Main: Object.freeze(['CriticalHitDamagePercent', 'CriticalHitChancePercent']),
         Item_Substats: Object.freeze([
           'AttackPercent',
           'Attack',
@@ -1139,12 +1082,7 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'Pure Tank',
         sets: OFFICIAL_PURE_TANK_SETS,
         Item_Main: Object.freeze(['HealthPercent']),
-        Item_Substats: Object.freeze([
-          'Health',
-          'DefensePercent',
-          'Defense',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['Health', 'DefensePercent', 'Defense', 'Speed']),
       }),
       Object.freeze({
         archetype: 'EFF. Tank',
@@ -1162,11 +1100,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Atk + ER',
         sets: OFFICIAL_ATK_ER_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'Speed',
           'HealthPercent',
@@ -1181,11 +1115,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Atk + EFF',
         sets: OFFICIAL_ATK_EFF_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'Speed',
           'HealthPercent',
@@ -1214,10 +1144,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser(Hp/Def)',
         sets: OFFICIAL_BRUISER_HP_DEF_SETS,
-        Item_Main: Object.freeze([
-          'CriticalHitDamagePercent',
-          'CriticalHitChancePercent',
-        ]),
+        Item_Main: Object.freeze(['CriticalHitDamagePercent', 'CriticalHitChancePercent']),
         Item_Substats: Object.freeze([
           'CriticalHitChancePercent',
           'CriticalHitDamagePercent',
@@ -1231,10 +1158,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser',
         sets: OFFICIAL_BRUISER_SETS,
-        Item_Main: Object.freeze([
-          'CriticalHitDamagePercent',
-          'CriticalHitChancePercent',
-        ]),
+        Item_Main: Object.freeze(['CriticalHitDamagePercent', 'CriticalHitChancePercent']),
         Item_Substats: Object.freeze([
           'AttackPercent',
           'Attack',
@@ -1250,11 +1174,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser (B. Dmg)',
         sets: OFFICIAL_BRUISER_B_DMG_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'AttackPercent',
           'Attack',
@@ -1350,20 +1270,12 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'DPS (No CC%)',
         sets: OFFICIAL_DPS_NO_CC_SETS,
         Item_Main: Object.freeze(['AttackPercent']),
-        Item_Substats: Object.freeze([
-          'Attack',
-          'CriticalHitDamagePercent',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['Attack', 'CriticalHitDamagePercent', 'Speed']),
       }),
       Object.freeze({
         archetype: 'Res Tank',
         sets: OFFICIAL_RES_TANK_SETS,
-        Item_Main: Object.freeze([
-          'DefensePercent',
-          'HealthPercent',
-          'EffectResistancePercent',
-        ]),
+        Item_Main: Object.freeze(['DefensePercent', 'HealthPercent', 'EffectResistancePercent']),
         Item_Substats: Object.freeze([
           'HealthPercent',
           'Health',
@@ -1377,21 +1289,12 @@ var OFFICIAL_ARCHETYPE_RULES =
         archetype: 'Pure Tank',
         sets: OFFICIAL_PURE_TANK_SETS,
         Item_Main: Object.freeze(['HealthPercent']),
-        Item_Substats: Object.freeze([
-          'Health',
-          'DefensePercent',
-          'Defense',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['Health', 'DefensePercent', 'Defense', 'Speed']),
       }),
       Object.freeze({
         archetype: 'EFF. Tank',
         sets: OFFICIAL_EFF_TANK_SETS,
-        Item_Main: Object.freeze([
-          'DefensePercent',
-          'HealthPercent',
-          'EffectivenessPercent',
-        ]),
+        Item_Main: Object.freeze(['DefensePercent', 'HealthPercent', 'EffectivenessPercent']),
         Item_Substats: Object.freeze([
           'HealthPercent',
           'Health',
@@ -1477,11 +1380,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser',
         sets: OFFICIAL_BRUISER_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'Attack',
           'AttackPercent',
@@ -1497,11 +1396,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser (B. Dmg)',
         sets: OFFICIAL_BRUISER_B_DMG_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'Attack',
           'AttackPercent',
@@ -1683,12 +1578,7 @@ var OFFICIAL_ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Future',
         sets: OFFICIAL_ALL_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-          'Speed',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent', 'Speed']),
         Item_Substats: Object.freeze([
           'Attack',
           'AttackPercent',
@@ -1763,11 +1653,7 @@ var ARCHETYPE_RULES =
         archetype: 'DPS (No CC%)',
         sets: DPS_NO_CC_SETS,
         Item_Main: globalThis.ITEM_MAIN.WEAPON.main_stats,
-        Item_Substats: Object.freeze([
-          'AttackPercent',
-          'CriticalHitDamagePercent',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['AttackPercent', 'CriticalHitDamagePercent', 'Speed']),
       }),
       Object.freeze({
         archetype: 'Res Tank',
@@ -1795,12 +1681,7 @@ var ARCHETYPE_RULES =
         archetype: 'EFF. Tank',
         sets: EFF_TANK_SETS,
         Item_Main: globalThis.ITEM_MAIN.WEAPON.main_stats,
-        Item_Substats: Object.freeze([
-          'HealthPercent',
-          'Health',
-          'Speed',
-          'EffectivenessPercent',
-        ]),
+        Item_Substats: Object.freeze(['HealthPercent', 'Health', 'Speed', 'EffectivenessPercent']),
       }),
       Object.freeze({
         archetype: 'Atk + ER',
@@ -1870,12 +1751,7 @@ var ARCHETYPE_RULES =
         archetype: 'Bruiser (B. Dmg)',
         sets: BRUISER_B_DMG_SETS,
         Item_Main: globalThis.ITEM_MAIN.WEAPON.main_stats,
-        Item_Substats: Object.freeze([
-          'AttackPercent',
-          'Speed',
-          'HealthPercent',
-          'Health',
-        ]),
+        Item_Substats: Object.freeze(['AttackPercent', 'Speed', 'HealthPercent', 'Health']),
       }),
       Object.freeze({
         archetype: 'HP Focus',
@@ -1975,12 +1851,7 @@ var ARCHETYPE_RULES =
         archetype: 'Pure Tank',
         sets: PURE_TANK_SETS,
         Item_Main: globalThis.ITEM_MAIN.HELMET.main_stats,
-        Item_Substats: Object.freeze([
-          'HealthPercent',
-          'DefensePercent',
-          'Defense',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['HealthPercent', 'DefensePercent', 'Defense', 'Speed']),
       }),
       Object.freeze({
         archetype: 'EFF. Tank',
@@ -2170,12 +2041,7 @@ var ARCHETYPE_RULES =
         archetype: 'Pure Tank',
         sets: PURE_TANK_SETS,
         Item_Main: globalThis.ITEM_MAIN.ARMOR.main_stats,
-        Item_Substats: Object.freeze([
-          'HealthPercent',
-          'Health',
-          'DefensePercent',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['HealthPercent', 'Health', 'DefensePercent', 'Speed']),
       }),
       Object.freeze({
         archetype: 'EFF. Tank',
@@ -2259,12 +2125,7 @@ var ARCHETYPE_RULES =
         archetype: 'Bruiser (B. Dmg)',
         sets: BRUISER_B_DMG_SETS,
         Item_Main: globalThis.ITEM_MAIN.ARMOR.main_stats,
-        Item_Substats: Object.freeze([
-          'Speed',
-          'HealthPercent',
-          'Health',
-          'DefensePercent',
-        ]),
+        Item_Substats: Object.freeze(['Speed', 'HealthPercent', 'Health', 'DefensePercent']),
       }),
       Object.freeze({
         archetype: 'Effect Resist Focus',
@@ -2343,10 +2204,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'DPS',
         sets: DPS_SETS,
-        Item_Main: Object.freeze([
-          'CriticalHitDamagePercent',
-          'CriticalHitChancePercent',
-        ]),
+        Item_Main: Object.freeze(['CriticalHitDamagePercent', 'CriticalHitChancePercent']),
         Item_Substats: Object.freeze([
           'AttackPercent',
           'Attack',
@@ -2402,11 +2260,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Atk + ER',
         sets: ATK_ER_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'Speed',
           'HealthPercent',
@@ -2458,10 +2312,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser(Hp/Def)',
         sets: BRUISER_HP_DEF_SETS,
-        Item_Main: Object.freeze([
-          'CriticalHitDamagePercent',
-          'CriticalHitChancePercent',
-        ]),
+        Item_Main: Object.freeze(['CriticalHitDamagePercent', 'CriticalHitChancePercent']),
         Item_Substats: Object.freeze([
           'CriticalHitChancePercent',
           'CriticalHitDamagePercent',
@@ -2498,11 +2349,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser (B. Dmg)',
         sets: BRUISER_B_DMG_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'AttackPercent',
           'Attack',
@@ -2602,20 +2449,12 @@ var ARCHETYPE_RULES =
         archetype: 'DPS (No CC%)',
         sets: DPS_NO_CC_SETS,
         Item_Main: Object.freeze(['AttackPercent']),
-        Item_Substats: Object.freeze([
-          'Attack',
-          'CriticalHitDamagePercent',
-          'Speed',
-        ]),
+        Item_Substats: Object.freeze(['Attack', 'CriticalHitDamagePercent', 'Speed']),
       }),
       Object.freeze({
         archetype: 'Res Tank',
         sets: RES_TANK_SETS,
-        Item_Main: Object.freeze([
-          'DefensePercent',
-          'HealthPercent',
-          'EffectResistancePercent',
-        ]),
+        Item_Main: Object.freeze(['DefensePercent', 'HealthPercent', 'EffectResistancePercent']),
         Item_Substats: Object.freeze([
           'HealthPercent',
           'Health',
@@ -2640,11 +2479,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'EFF. Tank',
         sets: EFF_TANK_SETS,
-        Item_Main: Object.freeze([
-          'DefensePercent',
-          'HealthPercent',
-          'EffectivenessPercent',
-        ]),
+        Item_Main: Object.freeze(['DefensePercent', 'HealthPercent', 'EffectivenessPercent']),
         Item_Substats: Object.freeze([
           'HealthPercent',
           'Health',
@@ -2754,11 +2589,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser (B. Dmg)',
         sets: BRUISER_B_DMG_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent']),
         Item_Substats: Object.freeze([
           'Attack',
           'AttackPercent',
@@ -2780,10 +2611,7 @@ var ARCHETYPE_RULES =
         archetype: 'Effect Resist Focus',
         sets: ER_FOCUS_ATTACK_SETS,
         Item_Main: Object.freeze(['AttackPercent', 'EffectResistancePercent']),
-        Item_Substats: Object.freeze([
-          'EffectResistancePercent',
-          'AttackPercent',
-        ]),
+        Item_Substats: Object.freeze(['EffectResistancePercent', 'AttackPercent']),
         // Note: No requiredSubstats - main stat determines which substat is required (handled in scoring)
       }),
       Object.freeze({
@@ -2925,12 +2753,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser',
         sets: BRUISER_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-          'Speed',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent', 'Speed']),
         Item_Substats: Object.freeze([
           'AttackPercent',
           'CriticalHitChancePercent',
@@ -2947,12 +2770,7 @@ var ARCHETYPE_RULES =
       Object.freeze({
         archetype: 'Bruiser (B. Dmg)',
         sets: BRUISER_B_DMG_SETS,
-        Item_Main: Object.freeze([
-          'AttackPercent',
-          'DefensePercent',
-          'HealthPercent',
-          'Speed',
-        ]),
+        Item_Main: Object.freeze(['AttackPercent', 'DefensePercent', 'HealthPercent', 'Speed']),
         Item_Substats: Object.freeze([
           'Attack',
           'AttackPercent',
@@ -3104,9 +2922,7 @@ var SpeedSets = Object.freeze({
 // ORGANIZED BY ARCHETYPE (for easier verification and comparison)
 // ============================================================================
 
-var CUSTOM_PLACEHOLDER = Object.freeze([
-  { min: 0, formula: 'custom', multiplier: 0 },
-]);
+var CUSTOM_PLACEHOLDER = Object.freeze([{ min: 0, formula: 'custom', multiplier: 0 }]);
 
 // ============================================================================
 // DPS ARCHETYPE TIERS
@@ -3473,9 +3289,7 @@ var OFFICIAL_SpeedSets = Object.freeze({
   ]),
 });
 
-var OFFICIAL_CUSTOM_PLACEHOLDER = Object.freeze([
-  { min: 0, formula: 'custom', multiplier: 0 },
-]);
+var OFFICIAL_CUSTOM_PLACEHOLDER = Object.freeze([{ min: 0, formula: 'custom', multiplier: 0 }]);
 
 // DPS ARCHETYPE TIERS
 var OFFICIAL_DPS_WEAPON_HELMET_TIERS = Object.freeze([
@@ -3913,17 +3727,14 @@ globalThis.EFF_TANK_HELMET_ARMOR_TIERS = EFF_TANK_HELMET_ARMOR_TIERS;
 globalThis.EFF_TANK_NECKLACE_RING_TIERS = EFF_TANK_NECKLACE_RING_TIERS;
 globalThis.EFF_TANK_BOOTS_TIERS = EFF_TANK_BOOTS_TIERS;
 globalThis.BRUISER_HP_DEF_COMMON_TIERS = BRUISER_HP_DEF_COMMON_TIERS;
-globalThis.BRUISER_HP_DEF_NECKLACE_RING_BOOTS_TIERS =
-  BRUISER_HP_DEF_NECKLACE_RING_BOOTS_TIERS;
+globalThis.BRUISER_HP_DEF_NECKLACE_RING_BOOTS_TIERS = BRUISER_HP_DEF_NECKLACE_RING_BOOTS_TIERS;
 globalThis.BRUISER_COMMON_TIERS = BRUISER_COMMON_TIERS;
 globalThis.DPS_NO_CC_WEAPON_TIERS = DPS_NO_CC_WEAPON_TIERS;
 globalThis.DPS_NO_CC_HELMET_TIERS = DPS_NO_CC_HELMET_TIERS;
-globalThis.DPS_NO_CC_NECKLACE_RING_BOOTS_TIERS =
-  DPS_NO_CC_NECKLACE_RING_BOOTS_TIERS;
+globalThis.DPS_NO_CC_NECKLACE_RING_BOOTS_TIERS = DPS_NO_CC_NECKLACE_RING_BOOTS_TIERS;
 globalThis.BRUISER_B_DMG_WEAPON_ARMOR_TIERS = BRUISER_B_DMG_WEAPON_ARMOR_TIERS;
 globalThis.BRUISER_B_DMG_HELMET_TIERS = BRUISER_B_DMG_HELMET_TIERS;
-globalThis.BRUISER_B_DMG_NECKLACE_RING_BOOTS_TIERS =
-  BRUISER_B_DMG_NECKLACE_RING_BOOTS_TIERS;
+globalThis.BRUISER_B_DMG_NECKLACE_RING_BOOTS_TIERS = BRUISER_B_DMG_NECKLACE_RING_BOOTS_TIERS;
 globalThis.ATK_ER_EFF_COMMON_TIERS = ATK_ER_EFF_COMMON_TIERS;
 
 // Boot-specific personal sets and tiers
@@ -3988,25 +3799,17 @@ globalThis.OFFICIAL_DPS_ARMOR_TIERS = OFFICIAL_DPS_ARMOR_TIERS;
 globalThis.OFFICIAL_DPS_NECKLACE_RING_TIERS = OFFICIAL_DPS_NECKLACE_RING_TIERS;
 globalThis.OFFICIAL_DPS_BOOTS_TIERS = OFFICIAL_DPS_BOOTS_TIERS;
 globalThis.OFFICIAL_RES_TANK_WEAPON_TIERS = OFFICIAL_RES_TANK_WEAPON_TIERS;
-globalThis.OFFICIAL_RES_TANK_HELMET_ARMOR_TIERS =
-  OFFICIAL_RES_TANK_HELMET_ARMOR_TIERS;
-globalThis.OFFICIAL_RES_TANK_NECKLACE_RING_TIERS =
-  OFFICIAL_RES_TANK_NECKLACE_RING_TIERS;
+globalThis.OFFICIAL_RES_TANK_HELMET_ARMOR_TIERS = OFFICIAL_RES_TANK_HELMET_ARMOR_TIERS;
+globalThis.OFFICIAL_RES_TANK_NECKLACE_RING_TIERS = OFFICIAL_RES_TANK_NECKLACE_RING_TIERS;
 globalThis.OFFICIAL_PURE_TANK_WEAPON_TIERS = OFFICIAL_PURE_TANK_WEAPON_TIERS;
-globalThis.OFFICIAL_PURE_TANK_HELMET_ARMOR_TIERS =
-  OFFICIAL_PURE_TANK_HELMET_ARMOR_TIERS;
-globalThis.OFFICIAL_PURE_TANK_NECKLACE_TIERS =
-  OFFICIAL_PURE_TANK_NECKLACE_TIERS;
-globalThis.OFFICIAL_PURE_TANK_RING_BOOTS_TIERS =
-  OFFICIAL_PURE_TANK_RING_BOOTS_TIERS;
+globalThis.OFFICIAL_PURE_TANK_HELMET_ARMOR_TIERS = OFFICIAL_PURE_TANK_HELMET_ARMOR_TIERS;
+globalThis.OFFICIAL_PURE_TANK_NECKLACE_TIERS = OFFICIAL_PURE_TANK_NECKLACE_TIERS;
+globalThis.OFFICIAL_PURE_TANK_RING_BOOTS_TIERS = OFFICIAL_PURE_TANK_RING_BOOTS_TIERS;
 globalThis.OFFICIAL_EFF_TANK_WEAPON_TIERS = OFFICIAL_EFF_TANK_WEAPON_TIERS;
-globalThis.OFFICIAL_EFF_TANK_HELMET_ARMOR_TIERS =
-  OFFICIAL_EFF_TANK_HELMET_ARMOR_TIERS;
-globalThis.OFFICIAL_EFF_TANK_NECKLACE_RING_TIERS =
-  OFFICIAL_EFF_TANK_NECKLACE_RING_TIERS;
+globalThis.OFFICIAL_EFF_TANK_HELMET_ARMOR_TIERS = OFFICIAL_EFF_TANK_HELMET_ARMOR_TIERS;
+globalThis.OFFICIAL_EFF_TANK_NECKLACE_RING_TIERS = OFFICIAL_EFF_TANK_NECKLACE_RING_TIERS;
 globalThis.OFFICIAL_EFF_TANK_BOOTS_TIERS = OFFICIAL_EFF_TANK_BOOTS_TIERS;
-globalThis.OFFICIAL_BRUISER_HP_DEF_COMMON_TIERS =
-  OFFICIAL_BRUISER_HP_DEF_COMMON_TIERS;
+globalThis.OFFICIAL_BRUISER_HP_DEF_COMMON_TIERS = OFFICIAL_BRUISER_HP_DEF_COMMON_TIERS;
 globalThis.OFFICIAL_BRUISER_HP_DEF_NECKLACE_RING_BOOTS_TIERS =
   OFFICIAL_BRUISER_HP_DEF_NECKLACE_RING_BOOTS_TIERS;
 globalThis.OFFICIAL_BRUISER_COMMON_TIERS = OFFICIAL_BRUISER_COMMON_TIERS;
@@ -4014,10 +3817,8 @@ globalThis.OFFICIAL_DPS_NO_CC_WEAPON_TIERS = OFFICIAL_DPS_NO_CC_WEAPON_TIERS;
 globalThis.OFFICIAL_DPS_NO_CC_HELMET_TIERS = OFFICIAL_DPS_NO_CC_HELMET_TIERS;
 globalThis.OFFICIAL_DPS_NO_CC_NECKLACE_RING_BOOTS_TIERS =
   OFFICIAL_DPS_NO_CC_NECKLACE_RING_BOOTS_TIERS;
-globalThis.OFFICIAL_BRUISER_B_DMG_WEAPON_ARMOR_TIERS =
-  OFFICIAL_BRUISER_B_DMG_WEAPON_ARMOR_TIERS;
-globalThis.OFFICIAL_BRUISER_B_DMG_HELMET_TIERS =
-  OFFICIAL_BRUISER_B_DMG_HELMET_TIERS;
+globalThis.OFFICIAL_BRUISER_B_DMG_WEAPON_ARMOR_TIERS = OFFICIAL_BRUISER_B_DMG_WEAPON_ARMOR_TIERS;
+globalThis.OFFICIAL_BRUISER_B_DMG_HELMET_TIERS = OFFICIAL_BRUISER_B_DMG_HELMET_TIERS;
 globalThis.OFFICIAL_BRUISER_B_DMG_NECKLACE_RING_BOOTS_TIERS =
   OFFICIAL_BRUISER_B_DMG_NECKLACE_RING_BOOTS_TIERS;
 globalThis.OFFICIAL_ATK_ER_EFF_COMMON_TIERS = OFFICIAL_ATK_ER_EFF_COMMON_TIERS;

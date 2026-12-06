@@ -1,14 +1,8 @@
 const path = require('node:path');
 const fs = require('node:fs');
 
-const srcDir = path.join(
-  __dirname,
-  '../../../2. Frontend/1. Source/3. ASSETS/1. PNG',
-);
-const destDir = path.join(
-  __dirname,
-  '../../../2. Frontend/1. Source/1. HTML/assets',
-);
+const srcDir = path.join(__dirname, '../../../2. Frontend/1. Source/3. ASSETS/1. PNG');
+const destDir = path.join(__dirname, '../../../2. Frontend/1. Source/1. HTML/assets');
 
 if (!fs.existsSync(destDir)) {
   fs.mkdirSync(destDir, { recursive: true });

@@ -26,17 +26,13 @@ if (dependencies) {
     if (filteredRootDependencies.length > 0) {
       const plural = filteredRootDependencies.length > 1;
       console.log(`
- ${chalk.whiteBright.bgYellow.bold(
-   'Webpack does not work with native dependencies.',
- )}
+ ${chalk.whiteBright.bgYellow.bold('Webpack does not work with native dependencies.')}
 ${chalk.bold(filteredRootDependencies.join(', '))} ${
         plural ? 'are native dependencies' : 'is a native dependency'
       } and must NOT live in the root manifest (webpack can't bundle native deps).
  Remove it from the root "1. App/package.json":
 ${chalk.whiteBright.bgGreen.bold('yarn remove your-package')}
- ${chalk.bold(
-   'Add it to the renderer manifest instead — 2. Frontend/1. Source/package.json —',
- )}
+ ${chalk.bold('Add it to the renderer manifest instead — 2. Frontend/1. Source/package.json —')}
  ${chalk.bold('then reinstall via 1. Master/2. PS1/install_frontend.ps1.')}
  `);
       process.exit(1);

@@ -26,8 +26,7 @@ const Artifact = {
     const levelRatio = level / MAX_ARTIFACT_LEVEL;
     const leveledHealth = (maxHealth - baseHealth) * levelRatio + baseHealth;
     const leveledAttack = (maxAttack - baseAttack) * levelRatio + baseAttack;
-    const leveledDefense =
-      (maxDefense - baseDefense) * levelRatio + baseDefense;
+    const leveledDefense = (maxDefense - baseDefense) * levelRatio + baseDefense;
 
     return {
       health: Utils.round10ths(leveledHealth),

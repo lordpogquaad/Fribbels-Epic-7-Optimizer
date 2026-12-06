@@ -31,14 +31,7 @@ const offsetByRank = {
 // Constants.ingameStatToStatType (constants.js); referenced at call time (during a
 // scan, after the Constants global is registered) to keep one source of truth.
 
-const rankByIngameGrade = [
-  'Unknown',
-  'Normal',
-  'Good',
-  'Rare',
-  'Heroic',
-  'Epic',
-];
+const rankByIngameGrade = ['Unknown', 'Normal', 'Good', 'Rare', 'Heroic', 'Epic'];
 
 const gearByIngameType = {
   weapon: 'Weapon',
@@ -104,9 +97,7 @@ async function postData(url = '', requestData = {}) {
 }
 
 function isFlat(text) {
-  return (
-    text === 'max_hp' || text === 'speed' || text === 'att' || text === 'def'
-  );
+  return text === 'max_hp' || text === 'speed' || text === 'att' || text === 'def';
 }
 
 function convertId(item) {
@@ -164,9 +155,7 @@ function convertMainStat(item) {
   const mainOpType = mainOp[0];
   const mainOpValue = item.mainStatValue;
   const mainType = Constants.ingameStatToStatType[mainOpType];
-  let mainValue = isFlat(mainOpType)
-    ? mainOpValue
-    : Utils.round10ths(mainOpValue * 100);
+  let mainValue = isFlat(mainOpType) ? mainOpValue : Utils.round10ths(mainOpValue * 100);
   if (mainValue == null || Number.isNaN(mainValue)) {
     mainValue = 0;
   }
@@ -227,14 +216,12 @@ function filterItems(rawItems, scanType) {
   let enhanceLimit = 6;
   if (scanType === 'heroes') {
     enhanceLimit = Number.parseInt(
-      document.querySelector('input[name="heroImporterEnhanceRadio"]:checked')
-        ?.value ?? '6',
+      document.querySelector('input[name="heroImporterEnhanceRadio"]:checked')?.value ?? '6',
       10,
     );
   } else if (scanType === 'items') {
     enhanceLimit = Number.parseInt(
-      document.querySelector('input[name="gearImporterEnhanceRadio"]:checked')
-        ?.value ?? '6',
+      document.querySelector('input[name="gearImporterEnhanceRadio"]:checked')?.value ?? '6',
       10,
     );
   }
@@ -346,9 +333,7 @@ async function finishedReading(scanData, scanType) {
         document.querySelectorAll('.scanExportOutputText').forEach((x) => {
           x.value = i18next.t('Item reading failed, please try again.');
         });
-        Notifier.error(
-          'Failed reading items, please try again. No items were found.',
-        );
+        Notifier.error('Failed reading items, please try again. No items were found.');
         Dialog.htmlError(
           `
 No items were found during the scan. This can happen due to network compatibility issues. Potential fixes:</br>
@@ -374,9 +359,7 @@ No items were found during the scan. This can happen due to network compatibilit
 
       const failedItemsText =
         lv0items.length > 0
-          ? `${i18next.t('<br><br>There were <b>')}${
-              lv0items.length
-            }${i18next.t(
+          ? `${i18next.t('<br><br>There were <b>')}${lv0items.length}${i18next.t(
               '</b> items with issues.<br>Use the Level=0 filter to fix them on the Gear Tab.',
             )}`
           : '';

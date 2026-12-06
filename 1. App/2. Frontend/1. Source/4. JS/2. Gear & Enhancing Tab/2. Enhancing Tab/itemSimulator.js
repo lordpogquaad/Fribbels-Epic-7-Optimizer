@@ -576,9 +576,7 @@ const ItemSimulator = {
             ? possibleSubstats.filter((s) => substatGroupByType[s] !== 'Flat')
             : possibleSubstats;
           const randomSubstat =
-            availableSubstats[
-              Math.floor(Math.random() * availableSubstats.length)
-            ];
+            availableSubstats[Math.floor(Math.random() * availableSubstats.length)];
           substats[j] = {
             type: randomSubstat,
             rolls: 0,
@@ -601,8 +599,7 @@ const ItemSimulator = {
           substat.rolls += 1;
         } else if (group === 'Flat') {
           const range = flatRollsByTier[tier][substat.type][grade];
-          const value =
-            Math.floor(Math.random() * (range[1] - range[0] + 1)) + range[0];
+          const value = Math.floor(Math.random() * (range[1] - range[0] + 1)) + range[0];
           substat.value += value;
           substat.rolls += 1;
         } else {
@@ -641,9 +638,8 @@ const ItemSimulator = {
         }
 
         substat.gs =
-          (substat.type === 'Speed' && substat.rolls === 0
-            ? 2.5
-            : substatWeights[substat.type]) * substat.value;
+          (substat.type === 'Speed' && substat.rolls === 0 ? 2.5 : substatWeights[substat.type]) *
+          substat.value;
         substat.potentialGs = potentialGsByRolls[substat.rolls - 1];
 
         gs += substat.gs;
@@ -652,8 +648,7 @@ const ItemSimulator = {
       let maxGsDiff = 0;
       let maxGsDiffIndex = 0;
       substats.forEach((substat, substatIndex) => {
-        const diff =
-          substat.potentialGs - substatWeights[substat.type] * substat.value;
+        const diff = substat.potentialGs - substatWeights[substat.type] * substat.value;
         if (diff > maxGsDiff) {
           maxGsDiff = diff;
           maxGsDiffIndex = substatIndex;

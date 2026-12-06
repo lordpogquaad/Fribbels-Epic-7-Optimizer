@@ -5,9 +5,7 @@ const I18n = {
     const localesPath = Files.getLocalesPath();
     const locales = ['en', 'zh', 'ko', 'zh-TW', 'fr', 'ja', 'ru'];
     for (const locale of locales) {
-      globalThis.require(
-        Files.path(localesPath + '/' + locale + '/gridlocale.js'),
-      );
+      globalThis.require(Files.path(localesPath + '/' + locale + '/gridlocale.js'));
     }
 
     globalThis.i18next
@@ -63,9 +61,7 @@ const I18n = {
         contextSeparator: false,
         backend: {
           loadPath: Files.path(Files.getLocalesPath() + '/{{lng}}/{{ns}}.json'),
-          addPath: Files.path(
-            Files.getLocalesPath() + '/{{lng}}/{{ns}}.missing.json',
-          ),
+          addPath: Files.path(Files.getLocalesPath() + '/{{lng}}/{{ns}}.missing.json'),
         },
       });
 
@@ -79,10 +75,7 @@ const I18n = {
           untransTexts.push(tmpText);
         }
       });
-      Log.debug(
-        'there has untranslated strings in data-t type',
-        untransTexts,
-      );
+      Log.debug('there has untranslated strings in data-t type', untransTexts);
     });
   },
 };

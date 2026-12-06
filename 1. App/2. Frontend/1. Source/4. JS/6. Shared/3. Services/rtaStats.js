@@ -23,8 +23,7 @@ import { SET_CODE_TO_DISPLAY, FOUR_PIECE_CODES } from './setData';
 
 const RTA_BASE = 'https://www.epic7rtastats.com/heroes';
 const RSC_TOKEN = '10kex';
-const STOVE_HERO_JSON =
-  'https://static-pubcomm.onstove.com/gameRecord/epic7/epic7_hero.json';
+const STOVE_HERO_JSON = 'https://static-pubcomm.onstove.com/gameRecord/epic7/epic7_hero.json';
 
 // epic7rtastats set_code → Fribbels set display name, and the 4-piece set codes —
 // both from the shared single source of truth (./setData) so this and communityBuilds
@@ -183,9 +182,7 @@ function _httpsGet(url, headers, redirectsLeft = 4) {
           res.on('end', () => {
             try {
               let buf = Buffer.concat(chunks);
-              const enc = String(
-                res.headers['content-encoding'] || '',
-              ).toLowerCase();
+              const enc = String(res.headers['content-encoding'] || '').toLowerCase();
               if (enc === 'gzip') buf = zlib.gunzipSync(buf);
               else if (enc === 'br') buf = zlib.brotliDecompressSync(buf);
               else if (enc === 'deflate') buf = zlib.inflateSync(buf);
@@ -201,9 +198,7 @@ function _httpsGet(url, headers, redirectsLeft = 4) {
       return;
     }
     req.on('error', reject);
-    req.setTimeout(20000, () =>
-      req.destroy(new Error('RTA request timed out')),
-    );
+    req.setTimeout(20000, () => req.destroy(new Error('RTA request timed out')));
   });
 }
 
@@ -277,15 +272,11 @@ async function getHeroList() {
   // usable data); the filtered call below is best-effort by contrast.
   let fullContent;
   try {
-    fullContent = await _fetchRsc(
-      `${RTA_BASE}?lowData=false&_rsc=${RSC_TOKEN}`,
-      null,
-    );
+    fullContent = await _fetchRsc(`${RTA_BASE}?lowData=false&_rsc=${RSC_TOKEN}`, null);
   } catch (e) {
-    throw new Error(
-      `Failed to fetch RTA hero list (the _rsc token may be stale): ${e.message}`,
-      { cause: e },
-    );
+    throw new Error(`Failed to fetch RTA hero list (the _rsc token may be stale): ${e.message}`, {
+      cause: e,
+    });
   }
   const gcMatch = fullContent.match(/"gamesCount":(\d+)/);
   _gamesCount = gcMatch ? parseInt(gcMatch[1], 10) : 0;
@@ -335,21 +326,13 @@ let _setCache = null; // { rscToken, heroes: { [code]: { ts, results } } }
 function _loadSetCache() {
   if (_setCache) return _setCache;
   const c = readDiskCache(SET_CACHE_FILE);
-  _setCache =
-    c && c.rscToken === RSC_TOKEN && c.heroes
-      ? c
-      : { rscToken: RSC_TOKEN, heroes: {} };
+  _setCache = c && c.rscToken === RSC_TOKEN && c.heroes ? c : { rscToken: RSC_TOKEN, heroes: {} };
   return _setCache;
 }
 
 function _readSetCache(heroCode) {
   const hit = _loadSetCache().heroes[heroCode];
-  if (
-    hit &&
-    hit.ts &&
-    Date.now() - hit.ts < SET_CACHE_TTL_MS &&
-    Array.isArray(hit.results)
-  ) {
+  if (hit && hit.ts && Date.now() - hit.ts < SET_CACHE_TTL_MS && Array.isArray(hit.results)) {
     return hit.results;
   }
   return null;
@@ -382,10 +365,7 @@ async function _fetchSetBreakdown(heroCode) {
   // No lowData param → epic7rtastats removes low-pick SET aggregations (the per-set
   // low-pick filter, distinct from the hero-level low-pick flag), so we get the
   // meaningful set combos instead of every rare pairing.  (lowData=false would show all.)
-  const content = await _fetchRsc(
-    `${RTA_BASE}/${heroCode}?_rsc=${RSC_TOKEN}`,
-    heroCode,
-  );
+  const content = await _fetchRsc(`${RTA_BASE}/${heroCode}?_rsc=${RSC_TOKEN}`, heroCode);
 
   const setAggIdx = content.indexOf('"setAggStats":[');
   const setsMapIdx = content.indexOf('"setsMap":{');
@@ -393,12 +373,7 @@ async function _fetchSetBreakdown(heroCode) {
   if (setAggIdx === -1 || setsMapIdx === -1) return [];
 
   // setsMap (set_code → localized name from the site; we prefer our SET_NAMES).
-  const setsMapSlice = _sliceBalanced(
-    content,
-    setsMapIdx + '"setsMap":'.length,
-    '{',
-    '}',
-  );
+  const setsMapSlice = _sliceBalanced(content, setsMapIdx + '"setsMap":'.length, '{', '}');
   let setsMap = {};
   try {
     setsMap = JSON.parse(setsMapSlice);
@@ -409,12 +384,7 @@ async function _fetchSetBreakdown(heroCode) {
   // setStats → per-individual-set total_games (used to rank 2pc-only builds).
   const individualSetUsage = {};
   if (setStatsIdx > -1) {
-    const setStatsSlice = _sliceBalanced(
-      content,
-      content.indexOf('[', setStatsIdx),
-      '[',
-      ']',
-    );
+    const setStatsSlice = _sliceBalanced(content, content.indexOf('[', setStatsIdx), '[', ']');
     try {
       JSON.parse(setStatsSlice).forEach((s) => {
         individualSetUsage[s.set_code] = s.total_games || 0;
@@ -424,12 +394,7 @@ async function _fetchSetBreakdown(heroCode) {
     }
   }
 
-  const setAggSlice = _sliceBalanced(
-    content,
-    content.indexOf('[', setAggIdx),
-    '[',
-    ']',
-  );
+  const setAggSlice = _sliceBalanced(content, content.indexOf('[', setAggIdx), '[', ']');
   let setAggStats;
   try {
     setAggStats = JSON.parse(setAggSlice);
@@ -493,9 +458,7 @@ async function _fetchSetBreakdown(heroCode) {
         const pn = name(primaryCode);
         primary = `${pn} + ${pn}`;
         primaryCodes.push(primaryCode);
-        companions = twoCodes
-          .filter((c) => c !== primaryCode)
-          .map((c) => name(c));
+        companions = twoCodes.filter((c) => c !== primaryCode).map((c) => name(c));
         if (maxCount > 2) companions.push(pn);
       } else if (twoCodes.length >= 2) {
         const sorted = twoCodes.slice().sort((a, b) => {
@@ -520,8 +483,7 @@ async function _fetchSetBreakdown(heroCode) {
     const wins = stat.total_wins || 0;
     const losses = stat.total_losses || 0;
 
-    if (!byPrimary[primary])
-      byPrimary[primary] = { combos: [], keys: new Set() };
+    if (!byPrimary[primary]) byPrimary[primary] = { combos: [], keys: new Set() };
     primaryCodes.forEach((c) => byPrimary[primary].keys.add(c));
     byPrimary[primary].combos.push({
       twoPiece: companionStr,
@@ -558,8 +520,7 @@ async function _fetchSetBreakdown(heroCode) {
       fourPieceSet: primary,
       twoPieceSets: uniqueTwo.join(', '),
       setsUsage: totalUsage,
-      setWinRate:
-        played > 0 ? ((totalWins / played) * 100).toFixed(1) + '%' : 'N/A',
+      setWinRate: played > 0 ? ((totalWins / played) * 100).toFixed(1) + '%' : 'N/A',
       // Fribbels set keys for the whole primary group, for "Apply to Target Sets".
       setKeys: [...keys].map((c) => `${SET_NAMES[c] || c}Set`),
     });
@@ -584,8 +545,7 @@ async function analyzeHero(fribbelsHeroName) {
   const stat = byCode[code] || null;
   const combos = await getSetBreakdown(code);
 
-  const pct = (num, den) =>
-    den > 0 ? ((num / den) * 100).toFixed(1) + '%' : 'N/A';
+  const pct = (num, den) => (den > 0 ? ((num / den) * 100).toFixed(1) + '%' : 'N/A');
 
   let pickRate = 'N/A';
   let winRate = 'N/A';

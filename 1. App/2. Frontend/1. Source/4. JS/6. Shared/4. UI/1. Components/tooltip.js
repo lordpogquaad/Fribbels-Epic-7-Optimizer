@@ -45,9 +45,7 @@ const Tooltip = {
     });
 
     tippy('#excludeTooltip', {
-      content: `<p>${i18next.t(
-        "Choose any sets you don't want included in the search.",
-      )}</p>`,
+      content: `<p>${i18next.t("Choose any sets you don't want included in the search.")}</p>`,
     });
 
     tippy('#filterStatsTooltip', {
@@ -99,9 +97,7 @@ const Tooltip = {
         `<p>${i18next.t(
           '<b>DmgD - </b> Dmg * Def rating, average damage rating, scaled by your units defense. Useful for defense scaling bruisers.',
         )}</p>` +
-        `<p>${i18next.t(
-          '<b>GS - </b> Sum of gear score of all 6 pieces.',
-        )}</p>` +
+        `<p>${i18next.t('<b>GS - </b> Sum of gear score of all 6 pieces.')}</p>` +
         `<p>${i18next.t(
           '<b>BS - </b> Build score of the unit, taking into account main stats, imprint, flat stats base equivalent. For example, a crit chance necklace has more BS than crit dmg.',
         )}</p>` +
@@ -133,17 +129,13 @@ const Tooltip = {
         `<p>${i18next.t(
           'This filter does nothing when Top X% is 100. I find 40-50% to be a good range to start with, and adjust the Top X% lower/higher based on your own gear and the results you get. Lowering the percent narrows down your best gears to make the search faster, but going too low will exclude possible good builds and will be less optimal.',
         )}</p>` +
-        `<p>${i18next.t(
-          'This works best when accessory stats and set options are selected.',
-        )}</p>`,
+        `<p>${i18next.t('This works best when accessory stats and set options are selected.')}</p>`,
     });
 
     tippy('#heroTooltip', {
       content:
         `<p>${i18next.t('Select the hero you want to optimize.')}</p>` +
-        `<p>${i18next.t(
-          '<b>Start - </b> Start a search using the current settings.',
-        )}</p>` +
+        `<p>${i18next.t('<b>Start - </b> Start a search using the current settings.')}</p>` +
         `<p>${i18next.t(
           '<b>Filter - </b> Keep the current optimization results, but re-apply the stat and rating filters. Useful for narrowing down a search.',
         )}</p>` +
@@ -172,9 +164,7 @@ const Tooltip = {
         `<p>${i18next.t(
           "<b>Use substat mods - </b> Run the optimization using substat modification stones. Each hero's optimization settings must first be selected on the heroes tab before this can be used.",
         )}</p>` +
-        `<p>${i18next.t(
-          '<b>Locked items - </b> Allow locked items in the search.',
-        )}</p>` +
+        `<p>${i18next.t('<b>Locked items - </b> Allow locked items in the search.')}</p>` +
         `<p>${i18next.t(
           '<b>Equipped items - </b> Allow items equipped by other heroes in the search.',
         )}</p>` +
@@ -197,9 +187,7 @@ const Tooltip = {
         `<p>${i18next.t(
           '<b>Permutations - </b> Number of permutations of the filtered gear that need to be searched. Make this number lower to make searches faster, but you will be searching less options.',
         )}</p>` +
-        `<p>${i18next.t(
-          '<b>Searched - </b> Number permutations already searched.',
-        )}</p>` +
+        `<p>${i18next.t('<b>Searched - </b> Number permutations already searched.')}</p>` +
         `<p>${i18next.t(
           '<b>Results - </b> Number of search results that satisfy the stat filters. There is a maximum of 5,000,000 results before the search stops (for memory limitations).',
         )}</p>`,
@@ -261,9 +249,7 @@ const Tooltip = {
         `<p>${i18next.t(
           "Reforge Item - Only works on +15 level 85 gears, predicts the item's reforged stats and generates the edited version.",
         )}</p>` +
-        `<p>${i18next.t(
-          'Add New Item - Create a new item and fill in its stats.',
-        )}</p>` +
+        `<p>${i18next.t('Add New Item - Create a new item and fill in its stats.')}</p>` +
         `<p>${i18next.t(
           'Duplicate Item - Create a copy of the selected item and lets you change its stats.',
         )}</p>` +

@@ -309,14 +309,10 @@ var ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED =
   globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED ||
   Object.freeze(
     Object.fromEntries(
-      Object.entries(ITEM_ENHANCEMENT_CONFIG).map(([rank, cfg]) => [
-        rank,
-        cfg.unlockLevels,
-      ]),
+      Object.entries(ITEM_ENHANCEMENT_CONFIG).map(([rank, cfg]) => [rank, cfg.unlockLevels]),
     ),
   );
-globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED =
-  ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED;
+globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED = ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED;
 
 // ============================================================================
 // HEROIC GEAR PHANTOM SUBSTAT CONFIGURATION
@@ -335,14 +331,10 @@ var ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED =
   globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED ||
   Object.freeze(
     Object.fromEntries(
-      Object.entries(ITEM_ENHANCEMENT_CONFIG).map(([rank, cfg]) => [
-        rank,
-        cfg.enhanceLevels,
-      ]),
+      Object.entries(ITEM_ENHANCEMENT_CONFIG).map(([rank, cfg]) => [rank, cfg.enhanceLevels]),
     ),
   );
-globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED =
-  ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED;
+globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED = ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED;
 
 // ============================================================================
 // ITEM MAX ENHANCE TOTAL ROLLS (derived from ITEM_ENHANCEMENT_CONFIG)
@@ -351,10 +343,7 @@ var ITEM_MAX_ENHANCE_TOTAL_ROLLS =
   globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ||
   Object.freeze(
     Object.fromEntries(
-      Object.entries(ITEM_ENHANCEMENT_CONFIG).map(([rank, cfg]) => [
-        rank,
-        cfg.maxRolls,
-      ]),
+      Object.entries(ITEM_ENHANCEMENT_CONFIG).map(([rank, cfg]) => [rank, cfg.maxRolls]),
     ),
   );
 globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS = ITEM_MAX_ENHANCE_TOTAL_ROLLS;
@@ -369,49 +358,14 @@ var ITEM_SUBSTAT_STAT_WEIGHTS =
   globalThis.ITEM_SUBSTAT_STAT_WEIGHTS ||
   Object.freeze({
     AttackPercent: Object.freeze([1, 1, 1, 1, 1, 1]),
-    Attack: Object.freeze([
-      3.46 / 39,
-      3.46 / 39,
-      3.46 / 39,
-      3.46 / 39,
-      3.46 / 39,
-      3.46 / 39,
-    ]),
+    Attack: Object.freeze([3.46 / 39, 3.46 / 39, 3.46 / 39, 3.46 / 39, 3.46 / 39, 3.46 / 39]),
     DefensePercent: Object.freeze([1, 1, 1, 1, 1, 1]),
-    Defense: Object.freeze([
-      4.99 / 31,
-      4.99 / 31,
-      4.99 / 31,
-      4.99 / 31,
-      4.99 / 31,
-      4.99 / 31,
-    ]),
+    Defense: Object.freeze([4.99 / 31, 4.99 / 31, 4.99 / 31, 4.99 / 31, 4.99 / 31, 4.99 / 31]),
     HealthPercent: Object.freeze([1, 1, 1, 1, 1, 1]),
-    Health: Object.freeze([
-      3.09 / 174,
-      3.09 / 174,
-      3.09 / 174,
-      3.09 / 174,
-      3.09 / 174,
-      3.09 / 174,
-    ]),
+    Health: Object.freeze([3.09 / 174, 3.09 / 174, 3.09 / 174, 3.09 / 174, 3.09 / 174, 3.09 / 174]),
     Speed: Object.freeze([9 / 4, 19 / 9, 28 / 14, 38 / 19, 48 / 24, 56 / 28]),
-    CriticalHitChancePercent: Object.freeze([
-      9 / 5,
-      19 / 12,
-      28 / 18,
-      37 / 24,
-      47 / 30,
-      56 / 36,
-    ]),
-    CriticalHitDamagePercent: Object.freeze([
-      9 / 8,
-      19 / 16,
-      28 / 24,
-      37 / 32,
-      47 / 41,
-      56 / 49,
-    ]),
+    CriticalHitChancePercent: Object.freeze([9 / 5, 19 / 12, 28 / 18, 37 / 24, 47 / 30, 56 / 36]),
+    CriticalHitDamagePercent: Object.freeze([9 / 8, 19 / 16, 28 / 24, 37 / 32, 47 / 41, 56 / 49]),
     EffectivenessPercent: Object.freeze([1, 1, 1, 1, 1, 1]),
     EffectResistancePercent: Object.freeze([1, 1, 1, 1, 1, 1]),
     // Speed on Boots penalty: weight * (defense-equivalent ratio) — scales with rolls like Speed
@@ -619,14 +573,10 @@ var NECKLACE_RING_SHARED_MODS = Object.freeze({
   Attack: Object.freeze({
     non_reforged_value: Object.freeze([47, 77, 101, 109, 129, 151]),
     non_reforged_min_value: Object.freeze([28, 42, 58, 67, 80, 109]),
-    non_reforged_score: Object.freeze([
-      4.17, 6.831, 8.961, 9.67, 11.445, 13.396,
-    ]),
+    non_reforged_score: Object.freeze([4.17, 6.831, 8.961, 9.67, 11.445, 13.396]),
     reforged_value: Object.freeze([58, 99, 134, 153, 184, 217]),
     reforged_min_value: Object.freeze([39, 64, 91, 111, 135, 175]),
-    reforged_score: Object.freeze([
-      5.146, 8.783, 11.888, 13.574, 16.324, 19.252,
-    ]),
+    reforged_score: Object.freeze([5.146, 8.783, 11.888, 13.574, 16.324, 19.252]),
   }),
   AttackPercent: Object.freeze({
     non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -639,14 +589,10 @@ var NECKLACE_RING_SHARED_MODS = Object.freeze({
   Defense: Object.freeze({
     non_reforged_value: Object.freeze([35, 61, 76, 80, 97, 111]),
     non_reforged_min_value: Object.freeze([24, 28, 43, 51, 62, 80]),
-    non_reforged_score: Object.freeze([
-      5.634, 9.819, 12.234, 12.877, 15.614, 17.867,
-    ]),
+    non_reforged_score: Object.freeze([5.634, 9.819, 12.234, 12.877, 15.614, 17.867]),
     reforged_value: Object.freeze([44, 79, 103, 116, 142, 165]),
     reforged_min_value: Object.freeze([33, 45, 70, 87, 107, 134]),
-    reforged_score: Object.freeze([
-      7.083, 12.716, 16.58, 18.672, 22.857, 26.56,
-    ]),
+    reforged_score: Object.freeze([7.083, 12.716, 16.58, 18.672, 22.857, 26.56]),
   }),
   DefensePercent: Object.freeze({
     non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -659,14 +605,10 @@ var NECKLACE_RING_SHARED_MODS = Object.freeze({
   Health: Object.freeze({
     non_reforged_value: Object.freeze([203, 336, 422, 461, 578, 659]),
     non_reforged_min_value: Object.freeze([134, 200, 274, 321, 370, 477]),
-    non_reforged_score: Object.freeze([
-      3.605, 5.967, 7.494, 8.187, 10.264, 11.703,
-    ]),
+    non_reforged_score: Object.freeze([3.605, 5.967, 7.494, 8.187, 10.264, 11.703]),
     reforged_value: Object.freeze([259, 448, 590, 685, 858, 995]),
     reforged_min_value: Object.freeze([190, 312, 442, 545, 650, 813]),
-    reforged_score: Object.freeze([
-      4.599, 7.956, 10.478, 12.165, 15.237, 17.67,
-    ]),
+    reforged_score: Object.freeze([4.599, 7.956, 10.478, 12.165, 15.237, 17.67]),
   }),
   HealthPercent: Object.freeze({
     non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -687,9 +629,7 @@ var NECKLACE_RING_SHARED_MODS = Object.freeze({
   CriticalHitChancePercent: Object.freeze({
     non_reforged_value: Object.freeze([4, 6, 8, 10, 11, 12]),
     non_reforged_min_value: Object.freeze([2, 2, 3, 4, 6, 7]),
-    non_reforged_score: Object.freeze([
-      7.2, 9.5, 12.444, 15.417, 17.233, 18.667,
-    ]),
+    non_reforged_score: Object.freeze([7.2, 9.5, 12.444, 15.417, 17.233, 18.667]),
     reforged_value: Object.freeze([5, 8, 11, 14, 16, 18]),
     reforged_min_value: Object.freeze([3, 4, 6, 8, 11, 13]),
     reforged_score: Object.freeze([9.0, 12.667, 17.111, 21.583, 25.067, 28.0]),
@@ -697,9 +637,7 @@ var NECKLACE_RING_SHARED_MODS = Object.freeze({
   CriticalHitDamagePercent: Object.freeze({
     non_reforged_value: Object.freeze([7, 9, 12, 15, 16, 17]),
     non_reforged_min_value: Object.freeze([3, 4, 6, 9, 11, 12]),
-    non_reforged_score: Object.freeze([
-      7.875, 10.688, 14.0, 17.344, 18.341, 19.429,
-    ]),
+    non_reforged_score: Object.freeze([7.875, 10.688, 14.0, 17.344, 18.341, 19.429]),
     reforged_value: Object.freeze([8, 11, 15, 19, 22, 24]),
     reforged_min_value: Object.freeze([4, 6, 9, 13, 17, 19]),
     reforged_score: Object.freeze([9.0, 13.063, 17.5, 21.969, 25.22, 27.429]),
@@ -737,14 +675,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Health: Object.freeze({
         non_reforged_value: Object.freeze([203, 336, 422, 461, 578, 659]),
         non_reforged_min_value: Object.freeze([134, 200, 274, 321, 370, 477]),
-        non_reforged_score: Object.freeze([
-          3.605, 5.967, 7.494, 8.187, 10.264, 11.703,
-        ]),
+        non_reforged_score: Object.freeze([3.605, 5.967, 7.494, 8.187, 10.264, 11.703]),
         reforged_value: Object.freeze([259, 448, 590, 685, 858, 995]),
         reforged_min_value: Object.freeze([190, 312, 442, 545, 650, 813]),
-        reforged_score: Object.freeze([
-          4.599, 7.956, 10.478, 12.165, 15.237, 17.67,
-        ]),
+        reforged_score: Object.freeze([4.599, 7.956, 10.478, 12.165, 15.237, 17.67]),
       }),
       HealthPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -757,9 +691,7 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Speed: Object.freeze({
         non_reforged_value: Object.freeze([4, 5, 6, 8, 9, 10]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 5, 6]),
-        non_reforged_score: Object.freeze([
-          9.0, 10.556, 12.0, 16.0, 18.0, 20.0,
-        ]),
+        non_reforged_score: Object.freeze([9.0, 10.556, 12.0, 16.0, 18.0, 20.0]),
         reforged_value: Object.freeze([4, 6, 8, 11, 13, 14]),
         reforged_min_value: Object.freeze([2, 3, 5, 7, 9, 10]),
         reforged_score: Object.freeze([9.0, 12.667, 16.0, 22.0, 26.0, 28.0]),
@@ -767,26 +699,18 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       CriticalHitChancePercent: Object.freeze({
         non_reforged_value: Object.freeze([4, 6, 8, 10, 11, 12]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 6, 7]),
-        non_reforged_score: Object.freeze([
-          7.2, 9.5, 12.444, 15.417, 17.233, 18.667,
-        ]),
+        non_reforged_score: Object.freeze([7.2, 9.5, 12.444, 15.417, 17.233, 18.667]),
         reforged_value: Object.freeze([5, 8, 11, 14, 16, 18]),
         reforged_min_value: Object.freeze([3, 4, 6, 8, 11, 13]),
-        reforged_score: Object.freeze([
-          9.0, 12.667, 17.111, 21.583, 25.067, 28.0,
-        ]),
+        reforged_score: Object.freeze([9.0, 12.667, 17.111, 21.583, 25.067, 28.0]),
       }),
       CriticalHitDamagePercent: Object.freeze({
         non_reforged_value: Object.freeze([7, 9, 12, 15, 16, 17]),
         non_reforged_min_value: Object.freeze([3, 4, 6, 9, 11, 12]),
-        non_reforged_score: Object.freeze([
-          7.875, 10.688, 14.0, 17.344, 18.341, 19.429,
-        ]),
+        non_reforged_score: Object.freeze([7.875, 10.688, 14.0, 17.344, 18.341, 19.429]),
         reforged_value: Object.freeze([8, 11, 15, 19, 22, 24]),
         reforged_min_value: Object.freeze([4, 6, 9, 13, 17, 19]),
-        reforged_score: Object.freeze([
-          9.0, 13.063, 17.5, 21.969, 25.22, 27.429,
-        ]),
+        reforged_score: Object.freeze([9.0, 13.063, 17.5, 21.969, 25.22, 27.429]),
       }),
       EffectivenessPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -809,14 +733,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Attack: Object.freeze({
         non_reforged_value: Object.freeze([47, 77, 101, 109, 129, 151]),
         non_reforged_min_value: Object.freeze([28, 42, 58, 67, 80, 109]),
-        non_reforged_score: Object.freeze([
-          4.17, 6.831, 8.961, 9.67, 11.445, 13.396,
-        ]),
+        non_reforged_score: Object.freeze([4.17, 6.831, 8.961, 9.67, 11.445, 13.396]),
         reforged_value: Object.freeze([58, 99, 134, 153, 184, 217]),
         reforged_min_value: Object.freeze([39, 64, 91, 111, 135, 175]),
-        reforged_score: Object.freeze([
-          5.146, 8.783, 11.888, 13.574, 16.324, 19.252,
-        ]),
+        reforged_score: Object.freeze([5.146, 8.783, 11.888, 13.574, 16.324, 19.252]),
       }),
       AttackPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -829,14 +749,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Defense: Object.freeze({
         non_reforged_value: Object.freeze([35, 61, 76, 80, 97, 111]),
         non_reforged_min_value: Object.freeze([24, 28, 43, 51, 62, 80]),
-        non_reforged_score: Object.freeze([
-          5.634, 9.819, 12.234, 12.877, 15.614, 17.867,
-        ]),
+        non_reforged_score: Object.freeze([5.634, 9.819, 12.234, 12.877, 15.614, 17.867]),
         reforged_value: Object.freeze([44, 79, 103, 116, 142, 165]),
         reforged_min_value: Object.freeze([33, 45, 70, 87, 107, 134]),
-        reforged_score: Object.freeze([
-          7.083, 12.716, 16.58, 18.672, 22.857, 26.56,
-        ]),
+        reforged_score: Object.freeze([7.083, 12.716, 16.58, 18.672, 22.857, 26.56]),
       }),
       DefensePercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -857,9 +773,7 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Speed: Object.freeze({
         non_reforged_value: Object.freeze([4, 5, 6, 8, 9, 10]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 5, 6]),
-        non_reforged_score: Object.freeze([
-          9.0, 10.556, 12.0, 16.0, 18.0, 20.0,
-        ]),
+        non_reforged_score: Object.freeze([9.0, 10.556, 12.0, 16.0, 18.0, 20.0]),
         reforged_value: Object.freeze([4, 6, 8, 11, 13, 14]),
         reforged_min_value: Object.freeze([2, 3, 5, 7, 9, 10]),
         reforged_score: Object.freeze([9.0, 12.667, 16.0, 22.0, 26.0, 28.0]),
@@ -867,26 +781,18 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       CriticalHitChancePercent: Object.freeze({
         non_reforged_value: Object.freeze([4, 6, 8, 10, 11, 12]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 6, 7]),
-        non_reforged_score: Object.freeze([
-          7.2, 9.5, 12.444, 15.417, 17.233, 18.667,
-        ]),
+        non_reforged_score: Object.freeze([7.2, 9.5, 12.444, 15.417, 17.233, 18.667]),
         reforged_value: Object.freeze([5, 8, 11, 14, 16, 18]),
         reforged_min_value: Object.freeze([3, 4, 6, 8, 11, 13]),
-        reforged_score: Object.freeze([
-          9.0, 12.667, 17.111, 21.583, 25.067, 28.0,
-        ]),
+        reforged_score: Object.freeze([9.0, 12.667, 17.111, 21.583, 25.067, 28.0]),
       }),
       CriticalHitDamagePercent: Object.freeze({
         non_reforged_value: Object.freeze([7, 9, 12, 15, 16, 17]),
         non_reforged_min_value: Object.freeze([3, 4, 6, 9, 11, 12]),
-        non_reforged_score: Object.freeze([
-          7.875, 10.688, 14.0, 17.344, 18.341, 19.429,
-        ]),
+        non_reforged_score: Object.freeze([7.875, 10.688, 14.0, 17.344, 18.341, 19.429]),
         reforged_value: Object.freeze([8, 11, 15, 19, 22, 24]),
         reforged_min_value: Object.freeze([4, 6, 9, 13, 17, 19]),
-        reforged_score: Object.freeze([
-          9.0, 13.063, 17.5, 21.969, 25.22, 27.429,
-        ]),
+        reforged_score: Object.freeze([9.0, 13.063, 17.5, 21.969, 25.22, 27.429]),
       }),
       EffectivenessPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -917,14 +823,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Health: Object.freeze({
         non_reforged_value: Object.freeze([203, 336, 422, 461, 578, 659]),
         non_reforged_min_value: Object.freeze([134, 200, 274, 321, 370, 477]),
-        non_reforged_score: Object.freeze([
-          3.605, 5.967, 7.494, 8.187, 10.264, 11.703,
-        ]),
+        non_reforged_score: Object.freeze([3.605, 5.967, 7.494, 8.187, 10.264, 11.703]),
         reforged_value: Object.freeze([259, 448, 590, 685, 858, 995]),
         reforged_min_value: Object.freeze([190, 312, 442, 545, 650, 813]),
-        reforged_score: Object.freeze([
-          4.599, 7.956, 10.478, 12.165, 15.237, 17.67,
-        ]),
+        reforged_score: Object.freeze([4.599, 7.956, 10.478, 12.165, 15.237, 17.67]),
       }),
       HealthPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -937,9 +839,7 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Speed: Object.freeze({
         non_reforged_value: Object.freeze([4, 5, 6, 8, 9, 10]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 5, 6]),
-        non_reforged_score: Object.freeze([
-          9.0, 10.556, 12.0, 16.0, 18.0, 20.0,
-        ]),
+        non_reforged_score: Object.freeze([9.0, 10.556, 12.0, 16.0, 18.0, 20.0]),
         reforged_value: Object.freeze([4, 6, 8, 11, 13, 14]),
         reforged_min_value: Object.freeze([2, 3, 5, 7, 9, 10]),
         reforged_score: Object.freeze([9.0, 12.667, 16.0, 22.0, 26.0, 28.0]),
@@ -947,26 +847,18 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       CriticalHitChancePercent: Object.freeze({
         non_reforged_value: Object.freeze([4, 6, 8, 10, 11, 12]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 6, 7]),
-        non_reforged_score: Object.freeze([
-          7.2, 9.5, 12.444, 15.417, 17.233, 18.667,
-        ]),
+        non_reforged_score: Object.freeze([7.2, 9.5, 12.444, 15.417, 17.233, 18.667]),
         reforged_value: Object.freeze([5, 8, 11, 14, 16, 18]),
         reforged_min_value: Object.freeze([3, 4, 6, 8, 11, 13]),
-        reforged_score: Object.freeze([
-          9.0, 12.667, 17.111, 21.583, 25.067, 28.0,
-        ]),
+        reforged_score: Object.freeze([9.0, 12.667, 17.111, 21.583, 25.067, 28.0]),
       }),
       CriticalHitDamagePercent: Object.freeze({
         non_reforged_value: Object.freeze([7, 9, 12, 15, 16, 17]),
         non_reforged_min_value: Object.freeze([3, 4, 6, 9, 11, 12]),
-        non_reforged_score: Object.freeze([
-          7.875, 10.688, 14.0, 17.344, 18.341, 19.429,
-        ]),
+        non_reforged_score: Object.freeze([7.875, 10.688, 14.0, 17.344, 18.341, 19.429]),
         reforged_value: Object.freeze([8, 11, 15, 19, 22, 24]),
         reforged_min_value: Object.freeze([4, 6, 9, 13, 17, 19]),
-        reforged_score: Object.freeze([
-          9.0, 13.063, 17.5, 21.969, 25.22, 27.429,
-        ]),
+        reforged_score: Object.freeze([9.0, 13.063, 17.5, 21.969, 25.22, 27.429]),
       }),
       EffectivenessPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -991,14 +883,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Attack: Object.freeze({
         non_reforged_value: Object.freeze([47, 77, 101, 109, 129, 151]),
         non_reforged_min_value: Object.freeze([28, 42, 58, 67, 80, 109]),
-        non_reforged_score: Object.freeze([
-          4.17, 6.831, 8.961, 9.67, 11.445, 13.396,
-        ]),
+        non_reforged_score: Object.freeze([4.17, 6.831, 8.961, 9.67, 11.445, 13.396]),
         reforged_value: Object.freeze([58, 99, 134, 153, 184, 217]),
         reforged_min_value: Object.freeze([39, 64, 91, 111, 135, 175]),
-        reforged_score: Object.freeze([
-          5.146, 8.783, 11.888, 13.574, 16.324, 19.252,
-        ]),
+        reforged_score: Object.freeze([5.146, 8.783, 11.888, 13.574, 16.324, 19.252]),
       }),
       AttackPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -1011,14 +899,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Defense: Object.freeze({
         non_reforged_value: Object.freeze([35, 61, 76, 80, 97, 111]),
         non_reforged_min_value: Object.freeze([24, 28, 43, 51, 62, 80]),
-        non_reforged_score: Object.freeze([
-          5.634, 9.819, 12.234, 12.877, 15.614, 17.867,
-        ]),
+        non_reforged_score: Object.freeze([5.634, 9.819, 12.234, 12.877, 15.614, 17.867]),
         reforged_value: Object.freeze([44, 79, 103, 116, 142, 165]),
         reforged_min_value: Object.freeze([33, 45, 70, 87, 107, 134]),
-        reforged_score: Object.freeze([
-          7.083, 12.716, 16.58, 18.672, 22.857, 26.56,
-        ]),
+        reforged_score: Object.freeze([7.083, 12.716, 16.58, 18.672, 22.857, 26.56]),
       }),
       DefensePercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -1031,14 +915,10 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Health: Object.freeze({
         non_reforged_value: Object.freeze([203, 336, 422, 461, 578, 659]),
         non_reforged_min_value: Object.freeze([134, 200, 274, 321, 370, 477]),
-        non_reforged_score: Object.freeze([
-          3.605, 5.967, 7.494, 8.187, 10.264, 11.703,
-        ]),
+        non_reforged_score: Object.freeze([3.605, 5.967, 7.494, 8.187, 10.264, 11.703]),
         reforged_value: Object.freeze([259, 448, 590, 685, 858, 995]),
         reforged_min_value: Object.freeze([190, 312, 442, 545, 650, 813]),
-        reforged_score: Object.freeze([
-          4.599, 7.956, 10.478, 12.165, 15.237, 17.67,
-        ]),
+        reforged_score: Object.freeze([4.599, 7.956, 10.478, 12.165, 15.237, 17.67]),
       }),
       HealthPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),
@@ -1051,38 +931,26 @@ var ITEM_MODIFICATION_ROLL_RANGES =
       Speed: Object.freeze({
         non_reforged_value: Object.freeze([4, 5, 6, 8, 9, 10]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 5, 6]),
-        non_reforged_score: Object.freeze([
-          7.726, 8.585, 9.934, 13.013, 14.487, 16.557,
-        ]),
+        non_reforged_score: Object.freeze([7.726, 8.585, 9.934, 13.013, 14.487, 16.557]),
         reforged_value: Object.freeze([4, 6, 8, 11, 13, 14]),
         reforged_min_value: Object.freeze([2, 3, 5, 7, 9, 10]),
-        reforged_score: Object.freeze([
-          7.726, 10.302, 13.245, 17.893, 20.926, 23.179,
-        ]),
+        reforged_score: Object.freeze([7.726, 10.302, 13.245, 17.893, 20.926, 23.179]),
       }),
       CriticalHitChancePercent: Object.freeze({
         non_reforged_value: Object.freeze([4, 6, 8, 10, 11, 12]),
         non_reforged_min_value: Object.freeze([2, 2, 3, 4, 6, 7]),
-        non_reforged_score: Object.freeze([
-          7.2, 9.5, 12.444, 15.417, 17.233, 18.667,
-        ]),
+        non_reforged_score: Object.freeze([7.2, 9.5, 12.444, 15.417, 17.233, 18.667]),
         reforged_value: Object.freeze([5, 8, 11, 14, 16, 18]),
         reforged_min_value: Object.freeze([3, 4, 6, 8, 11, 13]),
-        reforged_score: Object.freeze([
-          9.0, 12.667, 17.111, 21.583, 25.067, 28.0,
-        ]),
+        reforged_score: Object.freeze([9.0, 12.667, 17.111, 21.583, 25.067, 28.0]),
       }),
       CriticalHitDamagePercent: Object.freeze({
         non_reforged_value: Object.freeze([7, 9, 12, 15, 16, 17]),
         non_reforged_min_value: Object.freeze([3, 4, 6, 9, 11, 12]),
-        non_reforged_score: Object.freeze([
-          7.875, 10.688, 14.0, 17.344, 18.341, 19.429,
-        ]),
+        non_reforged_score: Object.freeze([7.875, 10.688, 14.0, 17.344, 18.341, 19.429]),
         reforged_value: Object.freeze([8, 11, 15, 19, 22, 24]),
         reforged_min_value: Object.freeze([4, 6, 9, 13, 17, 19]),
-        reforged_score: Object.freeze([
-          9.0, 13.063, 17.5, 21.969, 25.22, 27.429,
-        ]),
+        reforged_score: Object.freeze([9.0, 13.063, 17.5, 21.969, 25.22, 27.429]),
       }),
       EffectivenessPercent: Object.freeze({
         non_reforged_value: Object.freeze([8, 11, 14, 17, 18, 19]),

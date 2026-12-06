@@ -81,8 +81,7 @@ function scoreItemGeneric(item, archetype) {
  * Use per-slot override (slotSubstats[gear]) when available, else global substats.
  */
 function buildWeightMap(item, archetype) {
-  const substatsToUse =
-    archetype.slotSubstats?.[item.gear] ?? archetype.substats ?? [];
+  const substatsToUse = archetype.slotSubstats?.[item.gear] ?? archetype.substats ?? [];
   const weightMap = {};
   substatsToUse.forEach((statType, i) => {
     if (i >= SUBSTAT_WEIGHTS.length) return;
@@ -164,9 +163,7 @@ function isMainMatch(item, archetype) {
 
   const slotPref = archetype.mainStats[gear];
   if (slotPref === null || slotPref === undefined) return true;
-  return (
-    slotPref.includes(null) || (item.main && slotPref.includes(item.main.type))
-  );
+  return slotPref.includes(null) || (item.main && slotPref.includes(item.main.type));
 }
 
 /**
@@ -263,9 +260,7 @@ function computeGearScore(item) {
 
   // Speed multiplier: use 9/4 for base-only rolls (no enhancement roll received),
   // 8/4 once the substat has been enhanced at least once.
-  const speedSub = item.substats
-    ? item.substats.find((s) => s.type === 'Speed')
-    : null;
+  const speedSub = item.substats ? item.substats.find((s) => s.type === 'Speed') : null;
   const speedMult = speedSub && (speedSub.rolls || 0) > 0 ? 8 / 4 : 9 / 4;
 
   const score =

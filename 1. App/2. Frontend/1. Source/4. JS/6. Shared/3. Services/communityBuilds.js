@@ -13,8 +13,7 @@ import { SET_CODE_TO_GAME as CODE_TO_GAME, FOUR_PIECE_CODES } from './setData';
 // speed of those builds (→ the Build Planner's Target Speed / Tier).
 // ---------------------------------------------------------------------------
 
-const FRIBBELS_BUILDS_URL =
-  'https://krivpfvxi0.execute-api.us-west-2.amazonaws.com/dev/getBuilds';
+const FRIBBELS_BUILDS_URL = 'https://krivpfvxi0.execute-api.us-west-2.amazonaws.com/dev/getBuilds';
 
 // FOUR_PIECE_CODES (4-piece set codes; everything else needs 2) and CODE_TO_GAME
 // (set_code → Fribbels set key, matching the Build Planner Target Sets values) both
@@ -38,12 +37,7 @@ function _loadCache() {
 async function getBuilds(heroName) {
   const cache = _loadCache();
   const hit = cache[heroName];
-  if (
-    hit &&
-    hit.ts &&
-    Date.now() - hit.ts < CACHE_TTL_MS &&
-    Array.isArray(hit.builds)
-  ) {
+  if (hit && hit.ts && Date.now() - hit.ts < CACHE_TTL_MS && Array.isArray(hit.builds)) {
     return hit.builds;
   }
   const res = await fetch(FRIBBELS_BUILDS_URL, {
@@ -73,8 +67,7 @@ function _completedSets(buildSets) {
   const out = new Set();
   Object.entries(buildSets || {}).forEach(([code, count]) => {
     const need = FOUR_PIECE_CODES.has(code) ? 4 : 2;
-    if (Number(count) >= need && CODE_TO_GAME[code])
-      out.add(CODE_TO_GAME[code]);
+    if (Number(count) >= need && CODE_TO_GAME[code]) out.add(CODE_TO_GAME[code]);
   });
   return out;
 }
@@ -87,9 +80,7 @@ function _median(nums) {
 }
 
 // The selected Target Sets' game names that are 4-piece (the "primary" requirement).
-const FOUR_PIECE_GAME = new Set(
-  [...FOUR_PIECE_CODES].map((c) => CODE_TO_GAME[c]).filter(Boolean),
-);
+const FOUR_PIECE_GAME = new Set([...FOUR_PIECE_CODES].map((c) => CODE_TO_GAME[c]).filter(Boolean));
 
 // Match community builds to the selected Target Sets and return usage % + median speed.
 // Matching mirrors how E7 builds actually work:
@@ -108,8 +99,7 @@ function analyzeForSets(builds, selectedGameNames) {
   const matching = (builds || []).filter((b) => {
     const done = _completedSets(b.sets);
     // All selected 4-piece sets must be completed.
-    for (let i = 0; i < sel4.length; i += 1)
-      if (!done.has(sel4[i])) return false;
+    for (let i = 0; i < sel4.length; i += 1) if (!done.has(sel4[i])) return false;
     // No second-slot constraint → combine every variant of the 4-piece.
     if (sel2.length === 0 && !brokenSel) return true;
     // Second slot: ANY selected 2-piece completes → match.
@@ -125,14 +115,11 @@ function analyzeForSets(builds, selectedGameNames) {
     return false;
   });
 
-  const spds = matching
-    .map((b) => Number.parseInt(b.spd, 10))
-    .filter((n) => Number.isFinite(n));
+  const spds = matching.map((b) => Number.parseInt(b.spd, 10)).filter((n) => Number.isFinite(n));
   return {
     total: (builds || []).length,
     matching: matching.length,
-    usagePct:
-      builds && builds.length ? (matching.length / builds.length) * 100 : 0,
+    usagePct: builds && builds.length ? (matching.length / builds.length) * 100 : 0,
     medianSpd: _median(spds),
     multipleFourPiece: sel4.length > 1, // impossible (a build runs one 4-piece)
   };

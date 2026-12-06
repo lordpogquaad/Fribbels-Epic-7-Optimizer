@@ -15,8 +15,7 @@ let fribbelsBaseStats = null;
 let fribbelsCurrentBuildRow = null;
 
 // ── Constants ─────────────────────────────────────────────────────────────────
-const FRIBBELS_BUILDS_URL =
-  'https://krivpfvxi0.execute-api.us-west-2.amazonaws.com/dev/getBuilds';
+const FRIBBELS_BUILDS_URL = 'https://krivpfvxi0.execute-api.us-west-2.amazonaws.com/dev/getBuilds';
 
 let _fribbelsArtifactsByCode = null;
 
@@ -224,8 +223,7 @@ function fribbelsRestorePresetRow(row) {
 
 function fribbelsBuildEquippedSets(equipment) {
   const GAME_NAME_TO_SET_KEY = {};
-  for (const [k, v] of Object.entries(FRIBBELS_SET_KEY_TO_GAME_NAME))
-    GAME_NAME_TO_SET_KEY[v] = k;
+  for (const [k, v] of Object.entries(FRIBBELS_SET_KEY_TO_GAME_NAME)) GAME_NAME_TO_SET_KEY[v] = k;
   const sets = {};
   if (equipment) {
     Object.values(equipment).forEach((item) => {
@@ -289,21 +287,14 @@ function fribbelsBuildCurrentRow(
     createDate: null,
   };
 
-  FribbelsPriorityFilter.computeRowStats(
-    row,
-    mults,
-    targetDef,
-    rageSetEnabled,
-    fervorSetEnabled,
-  );
+  FribbelsPriorityFilter.computeRowStats(row, mults, targetDef, rageSetEnabled, fervorSetEnabled);
 
   if (baseStats) {
-    const bsStats = FribbelsPriorityFilter.computeBsStats(
-      row,
-      baseStats,
-      sets,
-      { atk: 0, hp: 0, def: 0 },
-    );
+    const bsStats = FribbelsPriorityFilter.computeBsStats(row, baseStats, sets, {
+      atk: 0,
+      hp: 0,
+      def: 0,
+    });
     row.bs = FribbelsPriorityFilter.bsScore(bsStats);
   }
   return row;
@@ -363,10 +354,8 @@ async function fribbelsLoadData() {
       }
     }
     const targetDef = Settings.parseNumberValue('settingPenDefense') || 1500;
-    const rageSetEnabled =
-      document.getElementById('settingRageSet')?.checked ?? true;
-    const fervorSetEnabled =
-      document.getElementById('settingFervorSet')?.checked ?? true;
+    const rageSetEnabled = document.getElementById('settingRageSet')?.checked ?? true;
+    const fervorSetEnabled = document.getElementById('settingFervorSet')?.checked ?? true;
 
     const processedRows = [];
     data.forEach((row) => {
@@ -387,17 +376,10 @@ async function fribbelsLoadData() {
 
       const cdCap = 350 + row.cdCapBonus;
       row.gs = Math.ceil(
-        row.gs -
-          Math.max(0, row.chc - 100) * 1.6 -
-          Math.max(0, row.chd - cdCap) * 1.14,
+        row.gs - Math.max(0, row.chc - 100) * 1.6 - Math.max(0, row.chd - cdCap) * 1.14,
       );
 
-      const bsStats = FribbelsPriorityFilter.computeBsStats(
-        row,
-        baseStats,
-        sets,
-        artiStats,
-      );
+      const bsStats = FribbelsPriorityFilter.computeBsStats(row, baseStats, sets, artiStats);
       row.bs = baseStats ? FribbelsPriorityFilter.bsScore(bsStats) : 0;
 
       FribbelsPriorityFilter.computeRowStats(
@@ -439,9 +421,7 @@ async function fribbelsLoadData() {
 // ── Grid ──────────────────────────────────────────────────────────────────────
 
 function fribbelsSetGridData(rows) {
-  const selectedKey = fribbelsSelectedRow
-    ? fribbelsRowKey(fribbelsSelectedRow)
-    : null;
+  const selectedKey = fribbelsSelectedRow ? fribbelsRowKey(fribbelsSelectedRow) : null;
   FribbelsGrid.setData(rows, fribbelsCurrentBuildRow, selectedKey);
 }
 
@@ -449,8 +429,7 @@ function fribbelsSetGridData(rows) {
 
 function fribbelsApplyFilters() {
   if (!fribbelsAllBuilds.length) return;
-  const getMin = (id) =>
-    Number.parseInt(document.getElementById(id)?.value || '0', 10) || 0;
+  const getMin = (id) => Number.parseInt(document.getElementById(id)?.value || '0', 10) || 0;
   const minGS = getMin('fFilter-minGS');
   const minBS = getMin('fFilter-minBS');
   const minSPD = getMin('fFilter-minSPD');
@@ -487,8 +466,7 @@ function fribbelsApplyFilters() {
     minS2,
     minS3,
   ].filter((v) => v > 0).length;
-  const activeCount =
-    statCount + requiredSets.length + (selectedArtifacts.length > 0 ? 1 : 0);
+  const activeCount = statCount + requiredSets.length + (selectedArtifacts.length > 0 ? 1 : 0);
   const badge = document.getElementById('fribbels-filter-badge');
   if (badge) {
     badge.classList.toggle('display-none', activeCount === 0);
@@ -517,14 +495,10 @@ function fribbelsApplyFilters() {
     });
 
   const meetsArtifactFilter = (row) =>
-    selectedArtifacts.length === 0 ||
-    selectedArtifacts.includes(row.artifactCode);
+    selectedArtifacts.length === 0 || selectedArtifacts.includes(row.artifactCode);
 
   const filtered = fribbelsAllBuilds.filter(
-    (row) =>
-      meetsStatThresholds(row) &&
-      meetsSetRequirements(row) &&
-      meetsArtifactFilter(row),
+    (row) => meetsStatThresholds(row) && meetsSetRequirements(row) && meetsArtifactFilter(row),
   );
   fribbelsFilteredBuilds = filtered;
   fribbelsSetGridData(filtered);
@@ -638,12 +612,7 @@ function fribbelsAutoPriorities(row) {
   const base = fribbelsBaseStats || _deps.getCurrentHero()?.baseStats || {};
   const artiStats = fribbelsGetArtiStats(row.artifactName);
   fribbelsApplyPriorities(
-    FribbelsPriorityFilter.computePrioritiesFromRow(
-      row,
-      base,
-      row.sets || {},
-      artiStats,
-    ),
+    FribbelsPriorityFilter.computePrioritiesFromRow(row, base, row.sets || {}, artiStats),
   );
 }
 
@@ -653,12 +622,7 @@ function fribbelsP50Priorities() {
 
   const allPriorities = fribbelsFilteredBuilds.map((row) => {
     const artiStats = fribbelsGetArtiStats(row.artifactName);
-    return FribbelsPriorityFilter.computePrioritiesFromRow(
-      row,
-      base,
-      row.sets || {},
-      artiStats,
-    );
+    return FribbelsPriorityFilter.computePrioritiesFromRow(row, base, row.sets || {}, artiStats);
   });
 
   const STATS = ['atk', 'def', 'hp', 'spd', 'cr', 'cd', 'eff', 'res'];
@@ -754,12 +718,9 @@ function fribbelsPopulateArtifactFilter() {
   const search = document.getElementById('fFilter-artifactSearch');
   if (!list) return;
   if (search) search.value = '';
-  const codesInBuilds = new Set(
-    fribbelsAllBuilds.map((r) => r.artifactCode).filter(Boolean),
-  );
+  const codesInBuilds = new Set(fribbelsAllBuilds.map((r) => r.artifactCode).filter(Boolean));
   if (codesInBuilds.size === 0) {
-    list.innerHTML =
-      '<div style="color:#aaa;font-size:10px;padding:2px 0">No artifact data</div>';
+    list.innerHTML = '<div style="color:#aaa;font-size:10px;padding:2px 0">No artifact data</div>';
     return;
   }
   const entries = [...codesInBuilds].map((code) => ({
@@ -794,125 +755,86 @@ const FribbelsLibrary = {
 
     fribbelsPopulateSetFilterUI();
 
-    document
-      .getElementById('fribbels-fetch-btn')
-      ?.addEventListener('click', () => {
-        fribbelsLoadedHeroName = null;
-        fribbelsAllBuilds = [];
-        fribbelsCurrentBuildRow = null;
-        fribbelsLoadData();
-      });
+    document.getElementById('fribbels-fetch-btn')?.addEventListener('click', () => {
+      fribbelsLoadedHeroName = null;
+      fribbelsAllBuilds = [];
+      fribbelsCurrentBuildRow = null;
+      fribbelsLoadData();
+    });
 
-    document
-      .getElementById('fribbelsSetTargets')
-      ?.addEventListener('click', () => {
-        fribbelsApplyRow(fribbelsSelectedRow, 'targets');
-      });
-    document
-      .getElementById('fribbelsSetMinLimits')
-      ?.addEventListener('click', () => {
-        fribbelsApplyRow(fribbelsSelectedRow, 'minlimits');
-      });
-    document
-      .getElementById('fribbelsAutoPriorities')
-      ?.addEventListener('click', () => {
-        fribbelsAutoPriorities(fribbelsSelectedRow);
-      });
-    document
-      .getElementById('fribbelsP50Priorities')
-      ?.addEventListener('click', () => {
-        fribbelsP50Priorities();
-      });
-    document
-      .getElementById('fribbelsDeselectRow')
-      ?.addEventListener('click', () => {
-        fribbelsDeselectRow();
-      });
+    document.getElementById('fribbelsSetTargets')?.addEventListener('click', () => {
+      fribbelsApplyRow(fribbelsSelectedRow, 'targets');
+    });
+    document.getElementById('fribbelsSetMinLimits')?.addEventListener('click', () => {
+      fribbelsApplyRow(fribbelsSelectedRow, 'minlimits');
+    });
+    document.getElementById('fribbelsAutoPriorities')?.addEventListener('click', () => {
+      fribbelsAutoPriorities(fribbelsSelectedRow);
+    });
+    document.getElementById('fribbelsP50Priorities')?.addEventListener('click', () => {
+      fribbelsP50Priorities();
+    });
+    document.getElementById('fribbelsDeselectRow')?.addEventListener('click', () => {
+      fribbelsDeselectRow();
+    });
 
-    document
-      .getElementById('fribbels-filter-btn')
-      ?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        document
-          .getElementById('fribbels-filter-popup')
-          ?.classList.toggle('display-none');
-      });
-    document
-      .getElementById('fribbels-filter-close-btn')
-      ?.addEventListener('click', () => {
-        document
-          .getElementById('fribbels-filter-popup')
-          ?.classList.add('display-none');
-      });
-    document
-      .getElementById('fribbels-filter-apply-btn')
-      ?.addEventListener('click', () => {
-        document
-          .getElementById('fribbels-filter-popup')
-          ?.classList.add('display-none');
-        fribbelsApplyFilters();
-      });
+    document.getElementById('fribbels-filter-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('fribbels-filter-popup')?.classList.toggle('display-none');
+    });
+    document.getElementById('fribbels-filter-close-btn')?.addEventListener('click', () => {
+      document.getElementById('fribbels-filter-popup')?.classList.add('display-none');
+    });
+    document.getElementById('fribbels-filter-apply-btn')?.addEventListener('click', () => {
+      document.getElementById('fribbels-filter-popup')?.classList.add('display-none');
+      fribbelsApplyFilters();
+    });
 
-    document
-      .getElementById('fribbels-filter-reset-btn')
-      ?.addEventListener('click', () => {
-        [
-          'minGS',
-          'minBS',
-          'minSPD',
-          'minATK',
-          'minDEF',
-          'minHP',
-          'minCR',
-          'minCD',
-          'minEFF',
-          'minRES',
-          'minEHP',
-          'minS1',
-          'minS2',
-          'minS3',
-        ].forEach((id) => {
-          const el = document.getElementById(`fFilter-${id}`);
-          if (el) el.value = '';
-        });
-        Object.keys(FRIBBELS_SET_ABBREV).forEach((key) => {
-          const el = document.getElementById(`fFilter-${key}`);
-          if (el) el.checked = false;
-        });
-        const artifactSearch = document.getElementById(
-          'fFilter-artifactSearch',
-        );
-        if (artifactSearch) artifactSearch.value = '';
-        document.querySelectorAll('.fFilter-artifact-cb').forEach((cb) => {
-          cb.checked = false;
-        });
-        document
-          .querySelectorAll('#fFilter-artifactList label')
-          .forEach((lbl) => lbl.classList.remove('hidden'));
-        fribbelsApplyFilters();
+    document.getElementById('fribbels-filter-reset-btn')?.addEventListener('click', () => {
+      [
+        'minGS',
+        'minBS',
+        'minSPD',
+        'minATK',
+        'minDEF',
+        'minHP',
+        'minCR',
+        'minCD',
+        'minEFF',
+        'minRES',
+        'minEHP',
+        'minS1',
+        'minS2',
+        'minS3',
+      ].forEach((id) => {
+        const el = document.getElementById(`fFilter-${id}`);
+        if (el) el.value = '';
       });
+      Object.keys(FRIBBELS_SET_ABBREV).forEach((key) => {
+        const el = document.getElementById(`fFilter-${key}`);
+        if (el) el.checked = false;
+      });
+      const artifactSearch = document.getElementById('fFilter-artifactSearch');
+      if (artifactSearch) artifactSearch.value = '';
+      document.querySelectorAll('.fFilter-artifact-cb').forEach((cb) => {
+        cb.checked = false;
+      });
+      document
+        .querySelectorAll('#fFilter-artifactList label')
+        .forEach((lbl) => lbl.classList.remove('hidden'));
+      fribbelsApplyFilters();
+    });
 
-    document
-      .getElementById('fribbels-summary-btn')
-      ?.addEventListener('click', () => {
-        document
-          .getElementById('fribbels-summary-panel')
-          ?.classList.toggle('display-none');
-      });
+    document.getElementById('fribbels-summary-btn')?.addEventListener('click', () => {
+      document.getElementById('fribbels-summary-panel')?.classList.toggle('display-none');
+    });
 
-    document
-      .getElementById('fFilter-artifactSearch')
-      ?.addEventListener('input', (e) => {
-        const q = e.target.value.toLowerCase();
-        document
-          .querySelectorAll('#fFilter-artifactList label')
-          .forEach((lbl) => {
-            lbl.classList.toggle(
-              'hidden',
-              !lbl.textContent.toLowerCase().includes(q),
-            );
-          });
+    document.getElementById('fFilter-artifactSearch')?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('#fFilter-artifactList label').forEach((lbl) => {
+        lbl.classList.toggle('hidden', !lbl.textContent.toLowerCase().includes(q));
       });
+    });
 
     document.addEventListener('mousedown', (e) => {
       const popup = document.getElementById('fribbels-filter-popup');

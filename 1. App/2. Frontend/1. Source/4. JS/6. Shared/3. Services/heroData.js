@@ -15,8 +15,7 @@ const REX_RAW_IMAGE_BASE =
   'https://raw.githubusercontent.com/RexQian/Fribbels-Epic-7-Optimizer/main/data/cachedimages';
 const REX_HERO_CACHE = `${REX_RAW_CACHE_BASE}/herodata.json?`;
 const REX_ARTIFACT_CACHE = `${REX_RAW_CACHE_BASE}/artifactdata.json?`;
-const S3_HERO_CACHE =
-  'https://e7-optimizer-game-data.s3-accelerate.amazonaws.com/herodata.json?';
+const S3_HERO_CACHE = 'https://e7-optimizer-game-data.s3-accelerate.amazonaws.com/herodata.json?';
 const S3_ARTIFACT_CACHE =
   'https://e7-optimizer-game-data.s3-accelerate.amazonaws.com/artifactdata.json?';
 const CN_HERO_CACHE =
@@ -105,9 +104,7 @@ let localAssetFilenames = null;
 function getLocalAssetFilenames() {
   if (localAssetFilenames) return localAssetFilenames;
   try {
-    localAssetFilenames = new Set(
-      Files.listFilesInFolder(Files.getAssetsPath()),
-    );
+    localAssetFilenames = new Set(Files.listFilesInFolder(Files.getAssetsPath()));
   } catch (e) {
     Log.warn('Failed to read local hero-image directory:', e);
     localAssetFilenames = new Set();
@@ -343,9 +340,7 @@ const HeroData = {
     const status = heroesByName[baseName].calculatedStatus;
     if (!status) return null;
     return {
-      lv50FiveStarFullyAwakened: baseToStatObj(
-        status.lv50FiveStarFullyAwakened,
-      ),
+      lv50FiveStarFullyAwakened: baseToStatObj(status.lv50FiveStarFullyAwakened),
       lv60SixStarFullyAwakened: baseToStatObj(status.lv60SixStarFullyAwakened),
       skills: {
         S1: heroesByName[baseName].skills.S1.options,

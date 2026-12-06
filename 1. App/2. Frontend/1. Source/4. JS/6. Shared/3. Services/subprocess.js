@@ -55,31 +55,22 @@ function parseListeningPids(netstatOutput, port) {
 function killPort(port) {
   return new Promise((resolve) => {
     if (process.platform === 'win32') {
-      execFile(
-        'netstat',
-        ['-ano'],
-        { maxBuffer: 16 * 1024 * 1024 },
-        (err, stdout) => {
-          if (err || !stdout) return resolve();
-          const pids = parseListeningPids(stdout, port);
-          if (pids.length === 0) return resolve();
-          let remaining = pids.length;
-          for (const pid of pids) {
-            execFile(
-              'taskkill',
-              ['/F', '/T', '/PID', String(pid)],
-              (killErr) => {
-                if (killErr) {
-                  globalThis.Log?.debug?.(
-                    `[Subprocess] taskkill /PID ${pid} failed: ${killErr.message}`,
-                  );
-                }
-                if (--remaining === 0) resolve();
-              },
-            );
-          }
-        },
-      );
+      execFile('netstat', ['-ano'], { maxBuffer: 16 * 1024 * 1024 }, (err, stdout) => {
+        if (err || !stdout) return resolve();
+        const pids = parseListeningPids(stdout, port);
+        if (pids.length === 0) return resolve();
+        let remaining = pids.length;
+        for (const pid of pids) {
+          execFile('taskkill', ['/F', '/T', '/PID', String(pid)], (killErr) => {
+            if (killErr) {
+              globalThis.Log?.debug?.(
+                `[Subprocess] taskkill /PID ${pid} failed: ${killErr.message}`,
+              );
+            }
+            if (--remaining === 0) resolve();
+          });
+        }
+      });
     } else {
       execFile('lsof', ['-ti', `:${port}`], (err, stdout) => {
         if (err || !stdout) return resolve();
@@ -89,9 +80,7 @@ function killPort(port) {
             try {
               process.kill(pid, 'SIGTERM');
             } catch (killErr) {
-              globalThis.Log?.debug?.(
-                `[Subprocess] SIGTERM pid ${pid} failed: ${killErr.message}`,
-              );
+              globalThis.Log?.debug?.(`[Subprocess] SIGTERM pid ${pid} failed: ${killErr.message}`);
             }
           }
         }
@@ -154,10 +143,7 @@ const Subprocess = {
       // suppress
     }
 
-    const maxRamGb = Number.parseInt(
-      Settings.parseNumberValue('settingMaxRamGb') || 6,
-      10,
-    );
+    const maxRamGb = Number.parseInt(Settings.parseNumberValue('settingMaxRamGb') || 6, 10);
 
     const jvmArgs = [
       `-Xmx${maxRamGb}G`,
@@ -269,9 +255,7 @@ const Subprocess = {
 
       if (
         str.includes('aparapi') &&
-        str.includes(
-          'Ensure that OpenCL is in your PATH (windows) or in LD_LIBRARY_PATH (linux).',
-        )
+        str.includes('Ensure that OpenCL is in your PATH (windows) or in LD_LIBRARY_PATH (linux).')
       ) {
         errors += data.toString();
         return;
@@ -304,10 +288,9 @@ const Subprocess = {
       // JDK 26+ final-field notices, some of which name "com.aparapi") are benign — never
       // treat them as errors. The JVM can emit the "WARNING:" prefix as its own stderr
       // chunk, so the next chunk may start at the message text.
-      const isJvmWarning =
-        /^(WARNING:|A terminally deprecated method|Final field )/.test(
-          str.trimStart(),
-        );
+      const isJvmWarning = /^(WARNING:|A terminally deprecated method|Final field )/.test(
+        str.trimStart(),
+      );
       const isJavaLoggerNoise =
         str.includes('com.fribbels') ||
         /^[A-Z][a-z]+ \d/.test(str.trim()) ||
@@ -315,16 +298,11 @@ const Subprocess = {
         isHeroDataPayload ||
         isItemDataPayload;
       const isRealError =
-        str.includes('Exception') ||
-        str.includes('Error:') ||
-        str.includes('\tat ');
+        str.includes('Exception') || str.includes('Error:') || str.includes('\tat ');
 
       // Only surface a GPU "Subprocess error" for an actual aparapi failure
       // (exception/stack trace or an OpenCL problem) — not for benign warnings.
-      if (
-        str.includes('aparapi') &&
-        (isRealError || (str.includes('OpenCL') && !isJvmWarning))
-      ) {
+      if (str.includes('aparapi') && (isRealError || (str.includes('OpenCL') && !isJvmWarning))) {
         const msg = `Subprocess error. If you are using GPU acceleration, try disabling it on the settings tab.\n${str}`;
         Log.error('[Backend stderr]', msg);
         Notifier.error(msg);

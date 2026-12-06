@@ -131,11 +131,7 @@ function stampBuildScore(rows, force) {
   for (let i = 0; i < rows.length; i += 1) {
     const r = rows[i];
     if (r && (force || r.buildScore == null)) {
-      const v = PriorityFilter.calculateBuildScore(
-        r,
-        currentTargets,
-        currentBaseStats,
-      );
+      const v = PriorityFilter.calculateBuildScore(r, currentTargets, currentBaseStats);
       r.buildScore = Number.isFinite(v) ? Math.round(v * 100) : null;
     }
   }
@@ -249,9 +245,7 @@ export default {
       const pinned = optimizerGrid.gridOptions.api.getPinnedTopRow(0);
       if (pinned && pinned.data) {
         decorateCalcFields([pinned.data], _loadedHeroCrp);
-        optimizerGrid.gridOptions.api.setGridOption('pinnedTopRowData', [
-          pinned.data,
-        ]);
+        optimizerGrid.gridOptions.api.setGridOption('pinnedTopRowData', [pinned.data]);
       }
     } catch {
       // ignore — no pinned row yet
@@ -268,8 +262,7 @@ export default {
         // Sort is unaffected: re-stamp the already-loaded rows and repaint just the two
         // derived columns in place — no backend refetch / cache purge.
         api.forEachNode((node) => {
-          if (node && node.data)
-            decorateCalcFields([node.data], _loadedHeroCrp);
+          if (node && node.data) decorateCalcFields([node.data], _loadedHeroCrp);
         });
         api.refreshCells({ columns: ['finalSpeed', 'spdEff'], force: true });
       }
@@ -378,8 +371,7 @@ export default {
     return null;
   },
 
-  getSelectedRows: () =>
-    optimizerGrid.gridOptions.api.getSelectedRows().filter(Boolean),
+  getSelectedRows: () => optimizerGrid.gridOptions.api.getSelectedRows().filter(Boolean),
 
   getSelectedNode: () => {
     const selectedNodes = optimizerGrid.gridOptions.api.getSelectedNodes();
@@ -391,23 +383,14 @@ export default {
   },
 
   getSelectedNodes: () =>
-    optimizerGrid.gridOptions.api
-      .getSelectedNodes()
-      .filter((n) => n && !n.rowPinned),
+    optimizerGrid.gridOptions.api.getSelectedNodes().filter((n) => n && !n.rowPinned),
 };
 
 function getSelectedGearIds() {
   const selectedRows = optimizerGrid.gridOptions.api.getSelectedRows();
   if (selectedRows.length > 0) {
     const row = selectedRows[0];
-    return [
-      row.items[0],
-      row.items[1],
-      row.items[2],
-      row.items[3],
-      row.items[4],
-      row.items[5],
-    ];
+    return [row.items[0], row.items[1], row.items[2], row.items[3], row.items[4], row.items[5]];
   }
   return [];
 }
@@ -430,12 +413,8 @@ const datasource = {
       // Default ranking is the faithful build score (per-slot/per-set-weighted gear
       // value + stat-target bonus, computed server-side).  Users can still sort by any
       // column; clearing the sort falls back to buildScore desc.
-      const sortColumn = params.sortModel.length
-        ? params.sortModel[0].colId
-        : 'buildScore';
-      const sortOrder = params.sortModel.length
-        ? params.sortModel[0].sort
-        : 'desc';
+      const sortColumn = params.sortModel.length ? params.sortModel[0].colId : 'buildScore';
+      const sortOrder = params.sortModel.length ? params.sortModel[0].sort : 'desc';
 
       globalThis.optimizerGrid = optimizerGrid;
 
@@ -477,9 +456,7 @@ const datasource = {
         params.successCallback(slice, _restoredRows.length);
         const pinned = optimizerGrid.gridOptions.api.getPinnedTopRow(0);
         if (pinned) {
-          optimizerGrid.gridOptions.api.setGridOption('pinnedTopRowData', [
-            pinned.data,
-          ]);
+          optimizerGrid.gridOptions.api.setGridOption('pinnedTopRowData', [pinned.data]);
         }
         return;
       }
@@ -514,11 +491,16 @@ const datasource = {
           // live rows; heroStats>0 but grid blank ⇒ render side. Toggled centrally via
           // `5. Dev Only/LogControl.js` → window.__liveGridLog.
           Log.liveGrid(
-            '[getRows LIVE] startRow', startRow,
-            'endRow', endRow,
-            'execId', request.executionId,
-            '→ heroStats', response?.heroStats?.length,
-            'maximum', response?.maximum,
+            '[getRows LIVE] startRow',
+            startRow,
+            'endRow',
+            endRow,
+            'execId',
+            request.executionId,
+            '→ heroStats',
+            response?.heroStats?.length,
+            'maximum',
+            response?.maximum,
           );
           decorateCalcFields(response.heroStats, _loadedHeroCrp);
           stampBuildScore(response.heroStats);
@@ -528,9 +510,7 @@ const datasource = {
 
           const pinned = optimizerGrid.gridOptions.api.getPinnedTopRow(0);
           if (pinned) {
-            optimizerGrid.gridOptions.api.setGridOption('pinnedTopRowData', [
-              pinned.data,
-            ]);
+            optimizerGrid.gridOptions.api.setGridOption('pinnedTopRowData', [pinned.data]);
           }
           return undefined;
         })
@@ -663,8 +643,7 @@ function buildGrid(localeText) {
         headerName: i18next.t('sets'),
         field: 'sets',
         width: 80,
-        cellRenderer: (params) =>
-          GridRenderer.renderSets(params.value, 'shrinkSets'),
+        cellRenderer: (params) => GridRenderer.renderSets(params.value, 'shrinkSets'),
       },
       { headerName: i18next.t('atk'), field: 'atk', width: DIGITS_4 },
       { headerName: i18next.t('def'), field: 'def', width: DIGITS_4 },
@@ -742,17 +721,11 @@ function buildGrid(localeText) {
           if (p.data.buildScore != null) return p.data.buildScore;
           if (!currentBaseStats) return null;
           return Math.round(
-            PriorityFilter.calculateBuildScore(
-              p.data,
-              currentTargets,
-              currentBaseStats,
-            ) * 100,
+            PriorityFilter.calculateBuildScore(p.data, currentTargets, currentBaseStats) * 100,
           );
         },
         valueFormatter: (p) =>
-          p.value === null || p.value === undefined
-            ? ''
-            : (p.value / 100).toFixed(1),
+          p.value === null || p.value === undefined ? '' : (p.value / 100).toFixed(1),
       },
       {
         headerName: i18next.t('mods'),
@@ -762,10 +735,8 @@ function buildGrid(localeText) {
         sortable: false,
         headerTooltip:
           'Mods — number of PERMANENT substat modifications this build requires (count of modded pieces). 0 = no mods needed. Select a row to see exactly which pieces to mod.',
-        valueGetter: (p) =>
-          p.data && p.data.mods ? p.data.mods.filter(Boolean).length : 0,
-        cellStyle: (p) =>
-          p.value > 0 ? { color: '#e0a23a', fontWeight: '600' } : null,
+        valueGetter: (p) => (p.data && p.data.mods ? p.data.mods.filter(Boolean).length : 0),
+        cellStyle: (p) => (p.value > 0 ? { color: '#e0a23a', fontWeight: '600' } : null),
       },
       {
         headerName: 'Cust',
@@ -873,8 +844,7 @@ function columnGradient(params) {
     let gradientValue = value;
     if (colId === 'cr') gradientValue = Math.min(100, value);
     else if (colId === 'cd') gradientValue = Math.min(_loadedHeroCdCap, value);
-    let percent =
-      agg.max === agg.min ? 1 : (gradientValue - agg.min) / (agg.max - agg.min);
+    let percent = agg.max === agg.min ? 1 : (gradientValue - agg.min) / (agg.max - agg.min);
     percent = Math.min(1, Math.max(0, percent));
 
     let color = gradient.gradient.rgbAt(percent);
@@ -931,17 +901,8 @@ function onRowClicked(event) {
   // per-stat scoring — and the speed base/set/gear split — is visible on each click.
   // Gated behind window.__optDebug so it doesn't recompute the score on every click.
   try {
-    if (
-      window.__optDebug &&
-      currentBaseStats &&
-      PriorityFilter.calculateBuildScore
-    ) {
-      PriorityFilter.calculateBuildScore(
-        event.data,
-        currentTargets,
-        currentBaseStats,
-        true,
-      );
+    if (window.__optDebug && currentBaseStats && PriorityFilter.calculateBuildScore) {
+      PriorityFilter.calculateBuildScore(event.data, currentTargets, currentBaseStats, true);
     }
   } catch (e) {
     Log.warn('[bscr debug] breakdown failed:', e);

@@ -1,9 +1,6 @@
 /* global Constants, Assets, heroesGrid, optimizerGrid, buildsGrid, itemsGrid */
 
-import {
-  FOUR_PIECE_CODES,
-  SET_CODE_TO_DISPLAY,
-} from '../../3. Services/setData';
+import { FOUR_PIECE_CODES, SET_CODE_TO_DISPLAY } from '../../3. Services/setData';
 
 export default {
   // [0, 0, 4, 2, 0, ...]
@@ -25,9 +22,7 @@ function renderSets(setCounters, effectiveIconClass = 'optimizerSetIcon') {
 
   const sets = [];
   for (let i = 0; i < setCounters.length; i += 1) {
-    const setsFound = Math.floor(
-      setCounters[i] / Constants.piecesBySetIndex[i],
-    );
+    const setsFound = Math.floor(setCounters[i] / Constants.piecesBySetIndex[i]);
     for (let j = 0; j < setsFound; j += 1) {
       sets.push(Constants.setsByIndex[i]);
     }
@@ -44,8 +39,7 @@ function renderSets(setCounters, effectiveIconClass = 'optimizerSetIcon') {
   });
 
   const images = sets.map(
-    (x) =>
-      `<img class="${effectiveIconClass} " src=${Assets.getSetAsset(x)}></img>`,
+    (x) => `<img class="${effectiveIconClass} " src=${Assets.getSetAsset(x)}></img>`,
   );
   return images.join('');
 }
@@ -105,8 +99,7 @@ function navigateToNextCell(_binding, gridName, callback, customGridGetter) {
         } // returning null means don't navigate
 
         {
-          const downSelectedNode =
-            grid.gridOptions.api.getDisplayedRowAtIndex(nextRowIndex);
+          const downSelectedNode = grid.gridOptions.api.getDisplayedRowAtIndex(nextRowIndex);
           downSelectedNode?.setSelected(true);
 
           if (callback) {
@@ -126,8 +119,7 @@ function navigateToNextCell(_binding, gridName, callback, customGridGetter) {
         } // returning null means don't navigate
 
         {
-          const upSelectedNode =
-            grid.gridOptions.api.getDisplayedRowAtIndex(nextRowIndex);
+          const upSelectedNode = grid.gridOptions.api.getDisplayedRowAtIndex(nextRowIndex);
           upSelectedNode?.setSelected(true);
 
           if (callback) {
@@ -143,9 +135,7 @@ function navigateToNextCell(_binding, gridName, callback, customGridGetter) {
       case KEY_RIGHT:
         return suggestedNextCell;
       default:
-        throw new Error(
-          'this will never happen, navigation is always one of the 4 keys above',
-        );
+        throw new Error('this will never happen, navigation is always one of the 4 keys above');
     }
   };
 }

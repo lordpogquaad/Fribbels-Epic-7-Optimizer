@@ -17,9 +17,8 @@ function findSkill(skill, hero, heroData) {
   const skillData = heroData.skills[skill];
 
   return (
-    skillData.options.find(
-      (x) => x.name === hero.skillOptions[skill].skillEffect,
-    ) || skillData.options[0]
+    skillData.options.find((x) => x.name === hero.skillOptions[skill].skillEffect) ||
+    skillData.options[0]
   );
 }
 
@@ -73,9 +72,7 @@ function fixSkillOptions(hero, heroData) {
 
 const DamageCalc = {
   getMultipliers: (hero) => {
-    const heroData = HeroData.getHeroExtraInfo(
-      hero.name.replace(/\s#\d+$/, ''),
-    );
+    const heroData = HeroData.getHeroExtraInfo(hero.name.replace(/\s#\d+$/, ''));
     if (!heroData) return null;
     fixSkillOptions(hero, heroData);
 
@@ -123,9 +120,7 @@ const DamageCalc = {
       pow: skills.map((s) => s.pow || 0),
       targets: skills.map((s) => s.targets || 0),
       crit: skills.map((s) => (s.name.includes('crit') ? 1 : 0)),
-      support: skills.map((s) =>
-        s.name.includes('heal') || s.name.includes('barrier') ? 1 : 0,
-      ),
+      support: skills.map((s) => (s.name.includes('heal') || s.name.includes('barrier') ? 1 : 0)),
       hitMulti: skillNames.map((x) => getHitTypeMulti(x, hero) || 0),
     };
 

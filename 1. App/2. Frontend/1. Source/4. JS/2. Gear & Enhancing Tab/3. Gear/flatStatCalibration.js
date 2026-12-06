@@ -89,9 +89,7 @@ const FlatStatCalibration = {
     });
 
     if (count === 0) {
-      Log.warn(
-        '[FlatStatCalibration] No eligible heroes found — keeping current weights.',
-      );
+      Log.warn('[FlatStatCalibration] No eligible heroes found — keeping current weights.');
       return { ..._load(), heroCount: 0 };
     }
 
@@ -115,9 +113,7 @@ const FlatStatCalibration = {
       Log.warn('[FlatStatCalibration] Failed to save to localStorage:', e);
     }
 
-    globalThis.dispatchEvent(
-      new CustomEvent('flatStatCalibrationChanged', { detail: result }),
-    );
+    globalThis.dispatchEvent(new CustomEvent('flatStatCalibrationChanged', { detail: result }));
     return result;
   },
 
@@ -130,10 +126,7 @@ const FlatStatCalibration = {
     try {
       localStorage.removeItem(LS_KEY);
     } catch (e) {
-      Log.warn(
-        '[FlatStatCalibration] Failed to remove from localStorage:',
-        e,
-      );
+      Log.warn('[FlatStatCalibration] Failed to remove from localStorage:', e);
     }
     globalThis.dispatchEvent(
       new CustomEvent('flatStatCalibrationChanged', {

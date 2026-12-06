@@ -181,9 +181,7 @@ function initializeBlank(index) {
         headerTooltip:
           'Build Score — the authoritative ranking: per-slot/per-set-weighted gear value + stat-target bonus. Same number used on the Optimizer tab.',
         valueFormatter: (p) =>
-          p.value === null || p.value === undefined
-            ? ''
-            : (p.value / 100).toFixed(1),
+          p.value === null || p.value === undefined ? '' : (p.value / 100).toFixed(1),
       },
       { headerName: i18next.t('eq'), field: 'eq', width: DIGITS_2 },
       {
@@ -230,12 +228,7 @@ function initializeBlank(index) {
     datasource: { getRows: (params) => params.successCallback([], 0) },
     suppressScrollOnNewData: true,
     suppressCellFocus: true,
-    navigateToNextCell: GridRenderer.arrowKeyNavigator(
-      this,
-      'multiGrid',
-      null,
-      customGridGetter,
-    ),
+    navigateToNextCell: GridRenderer.arrowKeyNavigator(this, 'multiGrid', null, customGridGetter),
     getRowId: (params) => {
       return params.data.id;
     },
@@ -275,15 +268,9 @@ function initializeBlank(index) {
   redrawHeroSelector(index);
 
   $(`#addMultiOptimizerHeroesSelector${index}`).change(async () => {
-    const heroId = document.getElementById(
-      `addMultiOptimizerHeroesSelector${index}`,
-    ).value;
+    const heroId = document.getElementById(`addMultiOptimizerHeroesSelector${index}`).value;
 
-    if (
-      !heroId ||
-      heroId.length === 0 ||
-      heroId === multiOptimizerHeroes[index].hero?.id
-    ) {
+    if (!heroId || heroId.length === 0 || heroId === multiOptimizerHeroes[index].hero?.id) {
       return;
     }
 
@@ -295,191 +282,166 @@ function initializeBlank(index) {
     }
   });
 
-  document
-    .getElementById(`multiStart${index}`)
-    .addEventListener('click', async () => {
-      interrupt = false;
-      handleStartOptimizationRequest(index);
+  document.getElementById(`multiStart${index}`).addEventListener('click', async () => {
+    interrupt = false;
+    handleStartOptimizationRequest(index);
+  });
+
+  document.getElementById(`multiEditFilters${index}`).addEventListener('click', async () => {
+    Log.debug(multiOptimizerHeroes, multiOptimizerHeroes[index]);
+    const heroIndex = multiOptimizerHeroes[index];
+
+    if (!heroIndex?.hero) {
+      return;
+    }
+
+    const heroResponse = await Api.getHeroById(heroIndex.hero.id, true);
+
+    const { hero } = heroResponse;
+    if (!hero) {
+      return;
+    }
+
+    const params = await Dialog.editFiltersDialog(hero, index);
+
+    if (!params) {
+      return;
+    }
+
+    // baseStats lives on the freshly-fetched heroResponse, not on the cached heroIndex entry
+    // (setMultiOptimizerHero never sets heroIndex.baseStats), so request.base was undefined and
+    // the saved request omitted base stats.
+    const { baseStats } = heroResponse;
+
+    const request = {
+      base: baseStats,
+      requestType: 'OptimizationRequest',
+      items: null,
+      bonusHp: hero.bonusHp,
+      bonusAtk: hero.bonusAtk,
+      hero,
+    };
+
+    const mergedRequest = Object.assign(request, params, baseStats);
+
+    const _saveRequest = Object.assign({}, mergedRequest);
+    [
+      'inputAtkPriority',
+      'inputHpPriority',
+      'inputDefPriority',
+      'inputSpdPriority',
+      'inputCrPriority',
+      'inputCdPriority',
+      'inputEffPriority',
+      'inputResPriority',
+    ].forEach((k) => {
+      if (_saveRequest[k] != null) _saveRequest[k] = Math.round(_saveRequest[k]);
     });
+    Api.saveOptimizationRequest(_saveRequest).then(Saves.autoSave).catch(Log.error);
 
-  document
-    .getElementById(`multiEditFilters${index}`)
-    .addEventListener('click', async () => {
-      Log.debug(multiOptimizerHeroes, multiOptimizerHeroes[index]);
-      const heroIndex = multiOptimizerHeroes[index];
+    recalculateFilters(index);
+  });
 
-      if (!heroIndex?.hero) {
-        return;
+  document.getElementById(`multiEquip${index}`).addEventListener('click', async () => {
+    const heroIndex = multiOptimizerHeroes[index];
+    const { grid: equipGrid } = heroIndex;
+
+    const selectedGear = getSelectedGearIds(equipGrid);
+    if (selectedGear.length === 0) return;
+    if (selectedGear.includes(undefined) || selectedGear.includes(null)) {
+      return;
+    }
+
+    const heroId = heroIndex.hero.id;
+
+    const heroResult = await Api.equipItemsOnHero(
+      heroId,
+      selectedGear,
+      $('#inputPredictReforges').prop('checked'),
+    );
+    const { hero } = heroResult;
+
+    const row = equipGrid.gridOptions.api.getSelectedRows()[0];
+    const node = equipGrid.gridOptions.api.getSelectedNodes()[0];
+    const rowId = row.id;
+
+    if (row.mods.some(Boolean)) {
+      let modGradeLabel = '';
+      if (hero.modGrade === 'greater') {
+        modGradeLabel = 'Greater';
+      } else if (hero.modGrade) {
+        modGradeLabel = 'Lesser';
       }
+      row.name = `MOD: ${modGradeLabel} ${hero.rollQuality || '0'}%`;
+    }
 
-      const heroResponse = await Api.getHeroById(heroIndex.hero.id, true);
+    await Api.addBuild(heroId, row);
+    await Api.editResultRows(Number.parseInt(rowId, 10), 'star', heroIndex.executionId);
 
-      const { hero } = heroResponse;
-      if (!hero) {
-        return;
+    row.property = 'star';
+    node.updateData(row);
+
+    drawMultiPreview(selectedGear, getSelectedGearMods(equipGrid), index);
+    setPinnedHero(index, hero);
+    Saves.autoSave();
+  });
+
+  document.getElementById(`multiRemove${index}`).addEventListener('click', async () => {
+    handleRemove(index);
+  });
+
+  document.getElementById(`multiCancel${index}`).addEventListener('click', async () => {
+    const heroIndex = multiOptimizerHeroes[index];
+    if (heroIndex?.progressTimer) {
+      clearInterval(heroIndex.progressTimer);
+      heroIndex.progressTimer = null;
+    }
+    if (heroIndex?.executionId) {
+      Api.cancelExecution(heroIndex.executionId);
+    } else {
+      Api.cancelOptimizationRequest();
+    }
+  });
+
+  document.getElementById(`multiSave${index}`).addEventListener('click', async () => {
+    const heroIndex = multiOptimizerHeroes[index];
+    const { grid: saveGrid } = heroIndex;
+
+    const selectedGear = getSelectedGearIds(saveGrid);
+    if (selectedGear.length === 0) return;
+    if (selectedGear.includes(undefined) || selectedGear.includes(null)) {
+      return;
+    }
+
+    const heroId = heroIndex.hero.id;
+
+    const row = saveGrid.gridOptions.api.getSelectedRows()[0];
+    const node = saveGrid.gridOptions.api.getSelectedNodes()[0];
+    const rowId = row.id;
+
+    const { hero } = await Api.getHeroById(heroId);
+    if (row.mods.some(Boolean)) {
+      let modGradeLabel = '';
+      if (hero.modGrade === 'greater') {
+        modGradeLabel = 'Greater';
+      } else if (hero.modGrade) {
+        modGradeLabel = 'Lesser';
       }
+      row.name = `MOD: ${modGradeLabel} ${hero.rollQuality || '0'}%`;
+    }
 
-      const params = await Dialog.editFiltersDialog(hero, index);
+    await Api.addBuild(heroId, row);
+    await Api.editResultRows(Number.parseInt(rowId, 10), 'star', heroIndex.executionId);
 
-      if (!params) {
-        return;
-      }
+    row.property = 'star';
+    node.updateData(row);
 
-      // baseStats lives on the freshly-fetched heroResponse, not on the cached heroIndex entry
-      // (setMultiOptimizerHero never sets heroIndex.baseStats), so request.base was undefined and
-      // the saved request omitted base stats.
-      const { baseStats } = heroResponse;
+    drawMultiPreview(selectedGear, getSelectedGearMods(saveGrid), index);
+  });
 
-      const request = {
-        base: baseStats,
-        requestType: 'OptimizationRequest',
-        items: null,
-        bonusHp: hero.bonusHp,
-        bonusAtk: hero.bonusAtk,
-        hero,
-      };
-
-      const mergedRequest = Object.assign(request, params, baseStats);
-
-      const _saveRequest = Object.assign({}, mergedRequest);
-      [
-        'inputAtkPriority',
-        'inputHpPriority',
-        'inputDefPriority',
-        'inputSpdPriority',
-        'inputCrPriority',
-        'inputCdPriority',
-        'inputEffPriority',
-        'inputResPriority',
-      ].forEach((k) => {
-        if (_saveRequest[k] != null)
-          _saveRequest[k] = Math.round(_saveRequest[k]);
-      });
-      Api.saveOptimizationRequest(_saveRequest)
-        .then(Saves.autoSave)
-        .catch(Log.error);
-
-      recalculateFilters(index);
-    });
-
-  document
-    .getElementById(`multiEquip${index}`)
-    .addEventListener('click', async () => {
-      const heroIndex = multiOptimizerHeroes[index];
-      const { grid: equipGrid } = heroIndex;
-
-      const selectedGear = getSelectedGearIds(equipGrid);
-      if (selectedGear.length === 0) return;
-      if (selectedGear.includes(undefined) || selectedGear.includes(null)) {
-        return;
-      }
-
-      const heroId = heroIndex.hero.id;
-
-      const heroResult = await Api.equipItemsOnHero(
-        heroId,
-        selectedGear,
-        $('#inputPredictReforges').prop('checked'),
-      );
-      const { hero } = heroResult;
-
-      const row = equipGrid.gridOptions.api.getSelectedRows()[0];
-      const node = equipGrid.gridOptions.api.getSelectedNodes()[0];
-      const rowId = row.id;
-
-      if (row.mods.some(Boolean)) {
-        let modGradeLabel = '';
-        if (hero.modGrade === 'greater') {
-          modGradeLabel = 'Greater';
-        } else if (hero.modGrade) {
-          modGradeLabel = 'Lesser';
-        }
-        row.name = `MOD: ${modGradeLabel} ${hero.rollQuality || '0'}%`;
-      }
-
-      await Api.addBuild(heroId, row);
-      await Api.editResultRows(
-        Number.parseInt(rowId, 10),
-        'star',
-        heroIndex.executionId,
-      );
-
-      row.property = 'star';
-      node.updateData(row);
-
-      drawMultiPreview(selectedGear, getSelectedGearMods(equipGrid), index);
-      setPinnedHero(index, hero);
-      Saves.autoSave();
-    });
-
-  document
-    .getElementById(`multiRemove${index}`)
-    .addEventListener('click', async () => {
-      handleRemove(index);
-    });
-
-  document
-    .getElementById(`multiCancel${index}`)
-    .addEventListener('click', async () => {
-      const heroIndex = multiOptimizerHeroes[index];
-      if (heroIndex?.progressTimer) {
-        clearInterval(heroIndex.progressTimer);
-        heroIndex.progressTimer = null;
-      }
-      if (heroIndex?.executionId) {
-        Api.cancelExecution(heroIndex.executionId);
-      } else {
-        Api.cancelOptimizationRequest();
-      }
-    });
-
-  document
-    .getElementById(`multiSave${index}`)
-    .addEventListener('click', async () => {
-      const heroIndex = multiOptimizerHeroes[index];
-      const { grid: saveGrid } = heroIndex;
-
-      const selectedGear = getSelectedGearIds(saveGrid);
-      if (selectedGear.length === 0) return;
-      if (selectedGear.includes(undefined) || selectedGear.includes(null)) {
-        return;
-      }
-
-      const heroId = heroIndex.hero.id;
-
-      const row = saveGrid.gridOptions.api.getSelectedRows()[0];
-      const node = saveGrid.gridOptions.api.getSelectedNodes()[0];
-      const rowId = row.id;
-
-      const { hero } = await Api.getHeroById(heroId);
-      if (row.mods.some(Boolean)) {
-        let modGradeLabel = '';
-        if (hero.modGrade === 'greater') {
-          modGradeLabel = 'Greater';
-        } else if (hero.modGrade) {
-          modGradeLabel = 'Lesser';
-        }
-        row.name = `MOD: ${modGradeLabel} ${hero.rollQuality || '0'}%`;
-      }
-
-      await Api.addBuild(heroId, row);
-      await Api.editResultRows(
-        Number.parseInt(rowId, 10),
-        'star',
-        heroIndex.executionId,
-      );
-
-      row.property = 'star';
-      node.updateData(row);
-
-      drawMultiPreview(selectedGear, getSelectedGearMods(saveGrid), index);
-    });
-
-  document
-    .getElementById(`multiUnselect${index}`)
-    .addEventListener('click', async () => {
-      handleDeselect(index);
-    });
+  document.getElementById(`multiUnselect${index}`).addEventListener('click', async () => {
+    handleDeselect(index);
+  });
 }
 
 function handleDeselect(index) {
@@ -538,11 +500,7 @@ async function recalculateFilters(index) {
   const params = hero.optimizationRequest || getDefaultParams();
   params.excludeFilter = Settings.getExcludeSelects();
 
-  const gearMainFilters = [
-    params.inputNecklaceStat,
-    params.inputRingStat,
-    params.inputBootsStat,
-  ];
+  const gearMainFilters = [params.inputNecklaceStat, params.inputRingStat, params.inputBootsStat];
 
   OptimizerTab.applyItemFilters(
     params,
@@ -571,9 +529,7 @@ async function recalculateFilters(index) {
         boots.length;
 
       $(`#summaryPanel1-${index}`).text(
-        `${i18next.t('Permutations')}: ${Number(
-          permutations,
-        ).toLocaleString()}`,
+        `${i18next.t('Permutations')}: ${Number(permutations).toLocaleString()}`,
       );
 
       Log.debug(`PERMUTATIONS: ${permutations}`);
@@ -616,9 +572,7 @@ ${i18next.t(
 <ul class='newFeatures'>
     <li>${i18next.t('Instructions')}</li>
     <ul>
-        <li>${i18next.t(
-          'First, add all the heroes that you want to optimize.',
-        )}</li>
+        <li>${i18next.t('First, add all the heroes that you want to optimize.')}</li>
         <li>${i18next.t(
           "Heroes must have filters to optimize, click 'Edit filters' to change their stat and item filters.",
         )}</li>
@@ -656,72 +610,60 @@ ${i18next.t(
     );
   });
 
-  document
-    .getElementById('multiStartAll')
-    .addEventListener('click', async () => {
-      interrupt = false;
-      const PARALLEL_SLOTS = 2;
-      const heroIndices = multiOptimizerHeroes
-        .map((h, i) => ({ h, i }))
-        .filter(({ h }) => h?.hero)
-        .map(({ i }) => i);
-      let queuePos = 0;
-      let activeSlots = 0;
+  document.getElementById('multiStartAll').addEventListener('click', async () => {
+    interrupt = false;
+    const PARALLEL_SLOTS = 2;
+    const heroIndices = multiOptimizerHeroes
+      .map((h, i) => ({ h, i }))
+      .filter(({ h }) => h?.hero)
+      .map(({ i }) => i);
+    let queuePos = 0;
+    let activeSlots = 0;
 
-      function tryStartNext() {
-        while (
-          activeSlots < PARALLEL_SLOTS &&
-          queuePos < heroIndices.length &&
-          !interrupt
-        ) {
-          const idx = heroIndices[queuePos++];
-          activeSlots++;
-          handleStartOptimizationRequest(
-            idx,
-            () => {
-              activeSlots--;
-              tryStartNext();
-            },
-            true,
-          );
-        }
+    function tryStartNext() {
+      while (activeSlots < PARALLEL_SLOTS && queuePos < heroIndices.length && !interrupt) {
+        const idx = heroIndices[queuePos++];
+        activeSlots++;
+        handleStartOptimizationRequest(
+          idx,
+          () => {
+            activeSlots--;
+            tryStartNext();
+          },
+          true,
+        );
       }
-      tryStartNext();
-    });
+    }
+    tryStartNext();
+  });
 
-  document
-    .getElementById('multiCancelAll')
-    .addEventListener('click', async () => {
-      interrupt = true;
-      multiOptimizerHeroes.forEach((heroIndex) => {
-        if (!heroIndex) return;
-        if (heroIndex.progressTimer) {
-          clearInterval(heroIndex.progressTimer);
-          heroIndex.progressTimer = null;
-        }
-        if (heroIndex.executionId) {
-          Api.cancelExecution(heroIndex.executionId);
-        }
-      });
-      // global safety net for single-optimizer and legacy paths
-      Api.cancelOptimizationRequest();
-    });
-
-  document
-    .getElementById('multiRemoveAll')
-    .addEventListener('click', async () => {
-      for (let i = multiOptimizerHeroes.length - 1; i >= 0; i -= 1) {
-        handleRemove(i);
+  document.getElementById('multiCancelAll').addEventListener('click', async () => {
+    interrupt = true;
+    multiOptimizerHeroes.forEach((heroIndex) => {
+      if (!heroIndex) return;
+      if (heroIndex.progressTimer) {
+        clearInterval(heroIndex.progressTimer);
+        heroIndex.progressTimer = null;
+      }
+      if (heroIndex.executionId) {
+        Api.cancelExecution(heroIndex.executionId);
       }
     });
+    // global safety net for single-optimizer and legacy paths
+    Api.cancelOptimizationRequest();
+  });
 
-  document
-    .getElementById('multiDeselectAll')
-    .addEventListener('click', async () => {
-      for (let i = multiOptimizerHeroes.length - 1; i >= 0; i -= 1) {
-        handleDeselect(i);
-      }
-    });
+  document.getElementById('multiRemoveAll').addEventListener('click', async () => {
+    for (let i = multiOptimizerHeroes.length - 1; i >= 0; i -= 1) {
+      handleRemove(i);
+    }
+  });
+
+  document.getElementById('multiDeselectAll').addEventListener('click', async () => {
+    for (let i = multiOptimizerHeroes.length - 1; i >= 0; i -= 1) {
+      handleDeselect(i);
+    }
+  });
 
   const refreshHeroSelectorAtIndex = (heroes, i) => {
     const selectorId = `addMultiOptimizerHeroesSelector${i}`;
@@ -767,9 +709,7 @@ export async function redrawHeroSelector(index) {
 
   clearHeroOptions(`addMultiOptimizerHeroesSelector${index}`);
 
-  const optimizerHeroSelector = document.getElementById(
-    `addMultiOptimizerHeroesSelector${index}`,
-  );
+  const optimizerHeroSelector = document.getElementById(`addMultiOptimizerHeroesSelector${index}`);
   const { heroes } = getAllHeroesResponse;
   Utils.sortByAttribute(heroes, 'name');
 
@@ -792,10 +732,7 @@ export async function redrawHeroSelector(index) {
 
 function setPinnedHero(index, hero) {
   globalThis.OptimizerGrid?.decorateCalcFields?.([hero], hero?.crPush);
-  multiOptimizerHeroes[index].grid.gridOptions.api.setGridOption(
-    'pinnedTopRowData',
-    [hero],
-  );
+  multiOptimizerHeroes[index].grid.gridOptions.api.setGridOption('pinnedTopRowData', [hero]);
 }
 
 /**
@@ -811,10 +748,7 @@ export function refreshCalcColumns() {
       const { api } = entry.grid.gridOptions;
       const pinned = api.getPinnedTopRow(0);
       if (pinned && pinned.data) {
-        globalThis.OptimizerGrid?.decorateCalcFields?.(
-          [pinned.data],
-          entry.hero?.crPush,
-        );
+        globalThis.OptimizerGrid?.decorateCalcFields?.([pinned.data], entry.hero?.crPush);
         api.setGridOption('pinnedTopRowData', [pinned.data]);
       }
       api.refreshInfiniteCache();
@@ -857,8 +791,7 @@ function columnGradientProvider(index) {
       const agg = multiOptimizerHeroes[index].currentAggregate[colId];
       if (!agg) return null;
 
-      let percent =
-        agg.max === agg.min ? 1 : (value - agg.min) / (agg.max - agg.min);
+      let percent = agg.max === agg.min ? 1 : (value - agg.min) / (agg.max - agg.min);
       percent = Math.min(1, Math.max(0, percent));
 
       let color = gradient.gradient.rgbAt(percent);
@@ -920,12 +853,8 @@ function aggregateCurrentHeroStats(heroStats, index) {
     // Avoid Math.max/min(...spread): with cacheBlockSize 500 the arg list can overflow the call
     // stack (the single optimizer was already fixed this way). reduce() is O(n) and stack-safe.
     // Empty block → 0 (not -Infinity/NaN) so the heatmap gradient stays well-defined.
-    let max = vals.length
-      ? vals.reduce((a, b) => (b > a ? b : a), -Infinity)
-      : 0;
-    let min = vals.length
-      ? vals.reduce((a, b) => (b < a ? b : a), Infinity)
-      : 0;
+    let max = vals.length ? vals.reduce((a, b) => (b > a ? b : a), -Infinity) : 0;
+    let min = vals.length ? vals.reduce((a, b) => (b < a ? b : a), Infinity) : 0;
     const sum = arrSum(heroStats);
     const avg = count > 0 ? sum / count : 0;
 
@@ -956,12 +885,8 @@ function getDataSource(index, grid) {
     async getRows(params) {
       const { startRow } = params;
       const { endRow } = params;
-      const sortColumn = params.sortModel.length
-        ? params.sortModel[0].colId
-        : null;
-      const sortOrder = params.sortModel.length
-        ? params.sortModel[0].sort
-        : null;
+      const sortColumn = params.sortModel.length ? params.sortModel[0].colId : null;
+      const sortOrder = params.sortModel.length ? params.sortModel[0].sort : null;
 
       grid.gridOptions.api.setGridOption('loading', true);
 
@@ -1007,16 +932,11 @@ function getDataSource(index, grid) {
 
           const pinned = grid.gridOptions.api.getPinnedTopRow(0);
           if (pinned) {
-            grid.gridOptions.api.setGridOption('pinnedTopRowData', [
-              pinned.data,
-            ]);
+            grid.gridOptions.api.setGridOption('pinnedTopRowData', [pinned.data]);
           }
 
           waiters.forEach((p) =>
-            p.successCallback(
-              resultRowsResponse.heroStats,
-              resultRowsResponse.maximum,
-            ),
+            p.successCallback(resultRowsResponse.heroStats, resultRowsResponse.maximum),
           );
           return resultRowsResponse;
         })
@@ -1045,9 +965,7 @@ function cleanInfinities(num) {
 }
 
 function redrawHeroImage(index) {
-  const name = $(
-    `#addMultiOptimizerHeroesSelector${index} option:selected`,
-  ).attr('label');
+  const name = $(`#addMultiOptimizerHeroesSelector${index} option:selected`).attr('label');
   if (!name || name.length === 0) {
     $(`#multiInputHeroImage${index}`).attr('src', Assets.getBlank());
     return;
@@ -1064,24 +982,18 @@ function drawMultiPreview(gearIds, mods, index) {
   Log.debug('Draw preview', gearIds, mods);
 
   if (gearIds.length === 0) {
-    document.getElementById(
-      `multi-optimizer-heroes-equipped-weapon${index}`,
-    ).innerHTML = HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
-    document.getElementById(
-      `multi-optimizer-heroes-equipped-helmet${index}`,
-    ).innerHTML = HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
-    document.getElementById(
-      `multi-optimizer-heroes-equipped-armor${index}`,
-    ).innerHTML = HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
-    document.getElementById(
-      `multi-optimizer-heroes-equipped-necklace${index}`,
-    ).innerHTML = HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
-    document.getElementById(
-      `multi-optimizer-heroes-equipped-ring${index}`,
-    ).innerHTML = HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
-    document.getElementById(
-      `multi-optimizer-heroes-equipped-boots${index}`,
-    ).innerHTML = HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
+    document.getElementById(`multi-optimizer-heroes-equipped-weapon${index}`).innerHTML =
+      HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
+    document.getElementById(`multi-optimizer-heroes-equipped-helmet${index}`).innerHTML =
+      HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
+    document.getElementById(`multi-optimizer-heroes-equipped-armor${index}`).innerHTML =
+      HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
+    document.getElementById(`multi-optimizer-heroes-equipped-necklace${index}`).innerHTML =
+      HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
+    document.getElementById(`multi-optimizer-heroes-equipped-ring${index}`).innerHTML =
+      HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
+    document.getElementById(`multi-optimizer-heroes-equipped-boots${index}`).innerHTML =
+      HtmlGenerator.buildItemPanel(null, 'multOptimizerGrid', null);
     return;
   }
 
@@ -1114,58 +1026,26 @@ function drawMultiPreview(gearIds, mods, index) {
           selectedGear[i].equippedByName = equippedByName;
           selectedGear[i].substats = moddedGear[i].substats;
           for (let j = 0; j < selectedGear[i].substats.length; j += 1) {
-            selectedGear[i].substats[j].modified =
-              moddedGear[i].substats[j].modified;
+            selectedGear[i].substats[j].modified = moddedGear[i].substats[j].modified;
             selectedGear[i].substats[j].value = moddedGear[i].substats[j].value;
-            selectedGear[i].substats[j].reforgedValue =
-              moddedGear[i].substats[j].reforgedValue;
+            selectedGear[i].substats[j].reforgedValue = moddedGear[i].substats[j].reforgedValue;
             selectedGear[i].substats[j].reforged = true;
           }
         }
       }
 
-      document.getElementById(
-        `multi-optimizer-heroes-equipped-weapon${index}`,
-      ).innerHTML = HtmlGenerator.buildItemPanel(
-        selectedGear[0],
-        'multOptimizerGrid',
-        baseStats,
-      );
-      document.getElementById(
-        `multi-optimizer-heroes-equipped-helmet${index}`,
-      ).innerHTML = HtmlGenerator.buildItemPanel(
-        selectedGear[1],
-        'multOptimizerGrid',
-        baseStats,
-      );
-      document.getElementById(
-        `multi-optimizer-heroes-equipped-armor${index}`,
-      ).innerHTML = HtmlGenerator.buildItemPanel(
-        selectedGear[2],
-        'multOptimizerGrid',
-        baseStats,
-      );
-      document.getElementById(
-        `multi-optimizer-heroes-equipped-necklace${index}`,
-      ).innerHTML = HtmlGenerator.buildItemPanel(
-        selectedGear[3],
-        'multOptimizerGrid',
-        baseStats,
-      );
-      document.getElementById(
-        `multi-optimizer-heroes-equipped-ring${index}`,
-      ).innerHTML = HtmlGenerator.buildItemPanel(
-        selectedGear[4],
-        'multOptimizerGrid',
-        baseStats,
-      );
-      document.getElementById(
-        `multi-optimizer-heroes-equipped-boots${index}`,
-      ).innerHTML = HtmlGenerator.buildItemPanel(
-        selectedGear[5],
-        'multOptimizerGrid',
-        baseStats,
-      );
+      document.getElementById(`multi-optimizer-heroes-equipped-weapon${index}`).innerHTML =
+        HtmlGenerator.buildItemPanel(selectedGear[0], 'multOptimizerGrid', baseStats);
+      document.getElementById(`multi-optimizer-heroes-equipped-helmet${index}`).innerHTML =
+        HtmlGenerator.buildItemPanel(selectedGear[1], 'multOptimizerGrid', baseStats);
+      document.getElementById(`multi-optimizer-heroes-equipped-armor${index}`).innerHTML =
+        HtmlGenerator.buildItemPanel(selectedGear[2], 'multOptimizerGrid', baseStats);
+      document.getElementById(`multi-optimizer-heroes-equipped-necklace${index}`).innerHTML =
+        HtmlGenerator.buildItemPanel(selectedGear[3], 'multOptimizerGrid', baseStats);
+      document.getElementById(`multi-optimizer-heroes-equipped-ring${index}`).innerHTML =
+        HtmlGenerator.buildItemPanel(selectedGear[4], 'multOptimizerGrid', baseStats);
+      document.getElementById(`multi-optimizer-heroes-equipped-boots${index}`).innerHTML =
+        HtmlGenerator.buildItemPanel(selectedGear[5], 'multOptimizerGrid', baseStats);
       return selectedGear;
     })
     .catch(Log.error);
@@ -1185,17 +1065,11 @@ async function filterMultiGridItems(index) {
         // Exclude THIS hero's own selected gear from the cross-hero exclusion set. The id lives
         // at multiHero.hero.id (entries have no top-level .id), so the old `multiHero.id` was
         // always undefined and never actually excluded self.
-        (otherHero) =>
-          otherHero?.hero && otherHero.hero.id !== multiHero.hero.id,
+        (otherHero) => otherHero?.hero && otherHero.hero.id !== multiHero.hero.id,
       )
-      .reduce(
-        (acc, otherHero) => acc.concat(getSelectedGearIds(otherHero.grid)),
-        [],
-      );
+      .reduce((acc, otherHero) => acc.concat(getSelectedGearIds(otherHero.grid)), []);
 
-    const difference = allFilteredItems.filter(
-      (x) => !filteredGearIds.includes(x),
-    );
+    const difference = allFilteredItems.filter((x) => !filteredGearIds.includes(x));
 
     const heroResponse = await Api.getHeroById(multiHero.hero.id);
     const request = heroResponse.hero.optimizationRequest;
@@ -1251,14 +1125,7 @@ function getSelectedGearIds(grid) {
     const row = selectedRows[0];
     Log.debug('getSelectedGearIds SELECTED ROW', row);
 
-    return [
-      row.items[0],
-      row.items[1],
-      row.items[2],
-      row.items[3],
-      row.items[4],
-      row.items[5],
-    ];
+    return [row.items[0], row.items[1], row.items[2], row.items[3], row.items[4], row.items[5]];
   }
   return [];
 }
@@ -1269,23 +1136,12 @@ function getSelectedGearMods(grid) {
     const row = selectedRows[0];
     Log.debug('getSelectedGearModIds SELECTED ROW', row);
 
-    return [
-      row.mods[0],
-      row.mods[1],
-      row.mods[2],
-      row.mods[3],
-      row.mods[4],
-      row.mods[5],
-    ];
+    return [row.mods[0], row.mods[1], row.mods[2], row.mods[3], row.mods[4], row.mods[5]];
   }
   return [];
 }
 
-async function handleStartOptimizationRequest(
-  index,
-  callback,
-  skipInProgressCheck = false,
-) {
+async function handleStartOptimizationRequest(index, callback, skipInProgressCheck = false) {
   Log.debug(`Start request @ index: ${index}`);
 
   if (!multiOptimizerHeroes[index]?.hero) {
@@ -1298,16 +1154,11 @@ async function handleStartOptimizationRequest(
 
   const inProgressResponse = await Api.getOptimizationInProgress();
   if (!skipInProgressCheck && inProgressResponse.inProgress) {
-    Notifier.warn(
-      'Optimization already in progress. Please cancel before starting a new search.',
-    );
+    Notifier.warn('Optimization already in progress. Please cancel before starting a new search.');
     return;
   }
 
-  const heroResponse = await Api.getHeroById(
-    multiOptimizerHeroes[index].hero.id,
-    true,
-  );
+  const heroResponse = await Api.getHeroById(multiOptimizerHeroes[index].hero.id, true);
   const allItemsResponse = await Api.getAllItems();
   const { hero } = heroResponse;
   const { baseStats } = heroResponse;
@@ -1330,11 +1181,7 @@ async function handleStartOptimizationRequest(
   const params = hero.optimizationRequest;
   params.excludeFilter = Settings.getExcludeSelects();
 
-  const gearMainFilters = [
-    params.inputNecklaceStat,
-    params.inputRingStat,
-    params.inputBootsStat,
-  ];
+  const gearMainFilters = [params.inputNecklaceStat, params.inputRingStat, params.inputBootsStat];
 
   let filterResult;
   try {
@@ -1421,12 +1268,8 @@ async function handleStartOptimizationRequest(
         const searchedStr = Number(searchedCount).toLocaleString();
         const resultsStr = Number(resultsCounter).toLocaleString();
 
-        $(`#summaryPanel2-${index}`).text(
-          `${i18next.t('Searched')}: ${searchedStr}`,
-        );
-        $(`#summaryPanel3-${index}`).text(
-          `${i18next.t('Results')}: ${resultsStr}`,
-        );
+        $(`#summaryPanel2-${index}`).text(`${i18next.t('Searched')}: ${searchedStr}`);
+        $(`#summaryPanel3-${index}`).text(`${i18next.t('Results')}: ${resultsStr}`);
         return result;
       })
       .catch(Log.error);
@@ -1467,32 +1310,20 @@ async function handleStartOptimizationRequest(
       const searchedStr = Number(searchedCount).toLocaleString();
       const resultsStr = Number(resultsCounter).toLocaleString();
 
-      const maxResults = Number.parseInt(
-        Settings.parseNumberValue('settingMaxResults') || 0,
-        10,
-      );
+      const maxResults = Number.parseInt(Settings.parseNumberValue('settingMaxResults') || 0, 10);
       if (result.results >= maxResults) {
         Dialog.info(
           'Search terminated after the result limit was exceeded, the full results are not shown. Please apply more filters to narrow your search.',
         );
       } else {
-        $(`#summaryPanel1-${index}`).text(
-          `${i18next.t('Permutations')}: ${searchedStr}`,
-        );
+        $(`#summaryPanel1-${index}`).text(`${i18next.t('Permutations')}: ${searchedStr}`);
       }
 
-      $(`#summaryPanel2-${index}`).text(
-        `${i18next.t('Searched')}: ${searchedStr}`,
-      );
-      $(`#summaryPanel3-${index}`).text(
-        `${i18next.t('Results')}: ${resultsStr}`,
-      );
+      $(`#summaryPanel2-${index}`).text(`${i18next.t('Searched')}: ${searchedStr}`);
+      $(`#summaryPanel3-${index}`).text(`${i18next.t('Results')}: ${resultsStr}`);
       const { grid } = multiOptimizerHeroes[index];
       // ag-grid v35 removed gridApi.setDatasource(); use the generic option setter.
-      grid.gridOptions.api.setGridOption(
-        'datasource',
-        getDataSource(index, grid),
-      );
+      grid.gridOptions.api.setGridOption('datasource', getDataSource(index, grid));
       if (callback) callback('OK');
       return result;
     })
@@ -1528,10 +1359,7 @@ function getDefaultParams() {
 
 function togglePanelSelect(index, on) {
   if (on) {
-    $(`#multiInfoPanel${index}`).css(
-      'background-color',
-      'var(--outline-color)',
-    );
+    $(`#multiInfoPanel${index}`).css('background-color', 'var(--outline-color)');
   } else {
     $(`#multiInfoPanel${index}`).css('background-color', '');
   }

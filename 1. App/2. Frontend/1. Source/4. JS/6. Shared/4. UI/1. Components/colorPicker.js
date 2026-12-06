@@ -88,24 +88,16 @@ const ColorPicker = {
   },
   loadColorSettings: (settings) => {
     if (settings.settingBackgroundColor) {
-      document.documentElement.style.setProperty(
-        '--bg-color',
-        settings.settingBackgroundColor,
-      );
-      document.getElementById('backgroundColorPicker').value =
-        settings.settingBackgroundColor;
+      document.documentElement.style.setProperty('--bg-color', settings.settingBackgroundColor);
+      document.getElementById('backgroundColorPicker').value = settings.settingBackgroundColor;
     }
     if (settings.settingTextColorPicker) {
-      document.documentElement.style.setProperty(
-        '--font-color',
-        settings.settingTextColorPicker,
-      );
+      document.documentElement.style.setProperty('--font-color', settings.settingTextColorPicker);
       document.documentElement.style.setProperty(
         '--inactive-color',
         `${settings.settingTextColorPicker}3f`,
       );
-      document.getElementById('textColorPicker').value =
-        settings.settingTextColorPicker;
+      document.getElementById('textColorPicker').value = settings.settingTextColorPicker;
     }
     if (settings.settingAccentColorPicker) {
       document.documentElement.style.setProperty(
@@ -116,40 +108,29 @@ const ColorPicker = {
         '--outline-color',
         `${settings.settingAccentColorPicker}60`,
       );
-      document.getElementById('accentColorPicker').value =
-        settings.settingAccentColorPicker;
+      document.getElementById('accentColorPicker').value = settings.settingAccentColorPicker;
     }
     if (settings.settingInputColorPicker) {
-      document.documentElement.style.setProperty(
-        '--input-color',
-        settings.settingInputColorPicker,
-      );
-      document.documentElement.style.setProperty(
-        '--btn-color',
-        settings.settingInputColorPicker,
-      );
-      document.getElementById('inputColorPicker').value =
-        settings.settingInputColorPicker;
+      document.documentElement.style.setProperty('--input-color', settings.settingInputColorPicker);
+      document.documentElement.style.setProperty('--btn-color', settings.settingInputColorPicker);
+      document.getElementById('inputColorPicker').value = settings.settingInputColorPicker;
     }
     if (settings.settingGridTextColorPicker) {
       document.documentElement.style.setProperty(
         '--grid-font-color',
         settings.settingGridTextColorPicker,
       );
-      document.getElementById('gridTextColorPicker').value =
-        settings.settingGridTextColorPicker;
+      document.getElementById('gridTextColorPicker').value = settings.settingGridTextColorPicker;
     }
     if (settings.settingRedColorPicker) {
-      document.getElementById('redColorPicker').value =
-        settings.settingRedColorPicker;
+      document.getElementById('redColorPicker').value = settings.settingRedColorPicker;
       myColors.bad = settings.settingRedColorPicker;
 
       ColorPicker.redraw();
     }
     if (settings.settingNeutralColorPicker) {
       myColors.neutral = settings.settingNeutralColorPicker;
-      document.getElementById('neutralColorPicker').value =
-        settings.settingNeutralColorPicker;
+      document.getElementById('neutralColorPicker').value = settings.settingNeutralColorPicker;
 
       ColorPicker.redraw();
     }
@@ -159,8 +140,7 @@ const ColorPicker = {
         settings.settingGreenColorPicker,
       );
       myColors.good = settings.settingGreenColorPicker;
-      document.getElementById('greenColorPicker').value =
-        settings.settingGreenColorPicker;
+      document.getElementById('greenColorPicker').value = settings.settingGreenColorPicker;
 
       darkUserGradient.gradient = tinygradient(myColors.neutral, myColors.good);
 
@@ -213,10 +193,7 @@ const ColorPicker = {
       'click',
       () => {
         document.documentElement.style.setProperty('--font-color', '#E2E2E2');
-        document.documentElement.style.setProperty(
-          '--inactive-color',
-          '#E2E2E23f',
-        );
+        document.documentElement.style.setProperty('--inactive-color', '#E2E2E23f');
         document.getElementById('textColorPicker').value = '#E2E2E2';
         Settings.saveSettings();
       },
@@ -227,10 +204,7 @@ const ColorPicker = {
       'click',
       () => {
         document.documentElement.style.setProperty('--accent-color', '#F84C48');
-        document.documentElement.style.setProperty(
-          '--outline-color',
-          '#F84C4860',
-        );
+        document.documentElement.style.setProperty('--outline-color', '#F84C4860');
         document.getElementById('accentColorPicker').value = '#F84C48';
         Settings.saveSettings();
       },
@@ -251,10 +225,7 @@ const ColorPicker = {
     document.getElementById('gridTextColorPickerText').addEventListener(
       'click',
       () => {
-        document.documentElement.style.setProperty(
-          '--grid-font-color',
-          '#E2E2E2',
-        );
+        document.documentElement.style.setProperty('--grid-font-color', '#E2E2E2');
         document.getElementById('gridTextColorPicker').value = '#E2E2E2';
         Settings.saveSettings();
       },
@@ -292,10 +263,7 @@ const ColorPicker = {
         myColors.good = '#38821F';
         document.getElementById('greenColorPicker').value = '#38821F';
 
-        darkUserGradient.gradient = tinygradient(
-          myColors.neutral,
-          myColors.good,
-        );
+        darkUserGradient.gradient = tinygradient(myColors.neutral, myColors.good);
 
         ColorPicker.redraw();
         Settings.saveSettings();
@@ -306,10 +274,7 @@ const ColorPicker = {
     bgColor.addEventListener(
       'input',
       (ev) => {
-        document.documentElement.style.setProperty(
-          '--bg-color',
-          ev.target.value,
-        );
+        document.documentElement.style.setProperty('--bg-color', ev.target.value);
       },
       false,
     );
@@ -317,14 +282,8 @@ const ColorPicker = {
     textColor.addEventListener(
       'input',
       (ev) => {
-        document.documentElement.style.setProperty(
-          '--font-color',
-          ev.target.value,
-        );
-        document.documentElement.style.setProperty(
-          '--inactive-color',
-          `${ev.target.value}3f`,
-        );
+        document.documentElement.style.setProperty('--font-color', ev.target.value);
+        document.documentElement.style.setProperty('--inactive-color', `${ev.target.value}3f`);
       },
       false,
     );
@@ -332,14 +291,8 @@ const ColorPicker = {
     accentColor.addEventListener(
       'input',
       (ev) => {
-        document.documentElement.style.setProperty(
-          '--accent-color',
-          ev.target.value,
-        );
-        document.documentElement.style.setProperty(
-          '--outline-color',
-          `${ev.target.value}60`,
-        );
+        document.documentElement.style.setProperty('--accent-color', ev.target.value);
+        document.documentElement.style.setProperty('--outline-color', `${ev.target.value}60`);
       },
       false,
     );
@@ -347,14 +300,8 @@ const ColorPicker = {
     inputColor.addEventListener(
       'input',
       (ev) => {
-        document.documentElement.style.setProperty(
-          '--input-color',
-          ev.target.value,
-        );
-        document.documentElement.style.setProperty(
-          '--btn-color',
-          ev.target.value,
-        );
+        document.documentElement.style.setProperty('--input-color', ev.target.value);
+        document.documentElement.style.setProperty('--btn-color', ev.target.value);
       },
       false,
     );
@@ -362,10 +309,7 @@ const ColorPicker = {
     gridTextColorPicker.addEventListener(
       'input',
       (ev) => {
-        document.documentElement.style.setProperty(
-          '--grid-font-color',
-          ev.target.value,
-        );
+        document.documentElement.style.setProperty('--grid-font-color', ev.target.value);
       },
       false,
     );

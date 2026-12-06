@@ -82,10 +82,7 @@ function createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index) {
     return false;
   }
 
-  if (
-    multiModdedItems[index] === undefined ||
-    multiModdedItems[index] === null
-  ) {
+  if (multiModdedItems[index] === undefined || multiModdedItems[index] === null) {
     multiModdedItems[index] = new LruMap(LRU_MAX_SIZE);
   }
   return true;
@@ -110,10 +107,8 @@ function getEffectiveConfig(hero, item) {
         keepStats: rule.keepStats || [],
         ignoreStats: rule.ignoreStats || [],
         discardStats: rule.discardStats || [],
-        limitRolls:
-          slotCfg.limitRolls == null ? hero.limitRolls : slotCfg.limitRolls,
-        rollQuality:
-          slotCfg.rollQuality == null ? hero.rollQuality : slotCfg.rollQuality,
+        limitRolls: slotCfg.limitRolls == null ? hero.limitRolls : slotCfg.limitRolls,
+        rollQuality: slotCfg.rollQuality == null ? hero.rollQuality : slotCfg.rollQuality,
         modGrade: slotCfg.modGrade || hero.modGrade,
         keepStatOptions: slotCfg.keepStatOptions || hero.keepStatOptions,
       };
@@ -139,12 +134,7 @@ function getEffectiveConfig(hero, item) {
  */
 function enumerateModCandidates(item, hero) {
   // Global guard — mirrors apply()'s early return when mods aren't configured.
-  if (
-    !hero ||
-    !hero.limitRolls ||
-    hero.rollQuality === undefined ||
-    hero.rollQuality === null
-  ) {
+  if (!hero || !hero.limitRolls || hero.rollQuality === undefined || hero.rollQuality === null) {
     return [];
   }
   if (item.disableMods) return [];
@@ -155,19 +145,13 @@ function enumerateModCandidates(item, hero) {
   const keepList = (_cfg ? _cfg.keepStats : hero.keepStats) || [];
   const ignoreList = (_cfg ? _cfg.ignoreStats : hero.ignoreStats) || [];
   const discardList = (_cfg ? _cfg.discardStats : hero.discardStats) || [];
-  const limitRolls =
-    _cfg?.limitRolls == null ? hero.limitRolls : _cfg.limitRolls;
-  const rollQualityRaw =
-    _cfg?.rollQuality == null ? hero.rollQuality : _cfg.rollQuality;
+  const limitRolls = _cfg?.limitRolls == null ? hero.limitRolls : _cfg.limitRolls;
+  const rollQualityRaw = _cfg?.rollQuality == null ? hero.rollQuality : _cfg.rollQuality;
   const rollQuality = rollQualityRaw / 100;
   const grade = _cfg?.modGrade || hero.modGrade;
   const keepStatOptions = _cfg?.keepStatOptions || hero.keepStatOptions;
 
-  if (
-    hero.modSlots &&
-    hero.modSlots.length > 0 &&
-    !hero.modSlots.includes(item.gear)
-  ) {
+  if (hero.modSlots && hero.modSlots.length > 0 && !hero.modSlots.includes(item.gear)) {
     return [];
   }
 
@@ -182,16 +166,11 @@ function enumerateModCandidates(item, hero) {
 
   const hasPinnedSubstats = item.substats.some((s) => s.pinMod);
 
-  const isInvalidWeaponStat = (gear, stat) =>
-    gear === 'Weapon' && stat.includes('Defense');
-  const isInvalidArmorStat = (gear, stat) =>
-    gear === 'Armor' && stat.includes('Attack');
+  const isInvalidWeaponStat = (gear, stat) => gear === 'Weapon' && stat.includes('Defense');
+  const isInvalidArmorStat = (gear, stat) => gear === 'Armor' && stat.includes('Attack');
 
   // Reforged branch + grade table are constant per item — hoist out of the loops.
-  const reforged =
-    Reforge.isReforgeable(item) || item.level === 90
-      ? 'reforged'
-      : 'unreforged';
+  const reforged = Reforge.isReforgeable(item) || item.level === 90 ? 'reforged' : 'unreforged';
   const modTable = Constants.modValues[reforged]?.[grade];
 
   const candidates = [];
@@ -251,10 +230,7 @@ function enumerateModCandidates(item, hero) {
         substatPass = true;
       }
 
-      if (
-        !existingSubstats.has(replacementStat) ||
-        substat.type === replacementStat
-      ) {
+      if (!existingSubstats.has(replacementStat) || substat.type === replacementStat) {
         substatPass = true;
       }
 
@@ -266,10 +242,7 @@ function enumerateModCandidates(item, hero) {
         return;
       }
 
-      if (
-        keepList.includes(substat.type) &&
-        keepStatOptions === 'neverReplace'
-      ) {
+      if (keepList.includes(substat.type) && keepStatOptions === 'neverReplace') {
         return;
       }
 
@@ -307,8 +280,7 @@ const ModificationFilter = {
 
   getModsByIds: (gearIds, mods, index) => {
     let modCollection;
-    const isMulti =
-      createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index);
+    const isMulti = createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index);
 
     if (isMulti) {
       modCollection = multiModdedItems[index];
@@ -360,11 +332,9 @@ const ModificationFilter = {
   },
 
   apply: (items, enableMods, hero, submit, index, relevantStats) => {
-    const isMulti =
-      createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index);
+    const isMulti = createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index);
     const activeVariantCache = isMulti
-      ? (multiVariantCaches[index] =
-          multiVariantCaches[index] || new LruMap(LRU_MAX_SIZE))
+      ? (multiVariantCaches[index] = multiVariantCaches[index] || new LruMap(LRU_MAX_SIZE))
       : variantCache;
 
     // B (variant pruning): drop mod variants whose NEW stat can't affect this
@@ -415,10 +385,8 @@ const ModificationFilter = {
       const keepList = (_cfg ? _cfg.keepStats : hero.keepStats) || [];
       const ignoreList = (_cfg ? _cfg.ignoreStats : hero.ignoreStats) || [];
       const discardList = (_cfg ? _cfg.discardStats : hero.discardStats) || [];
-      const limitRolls =
-        _cfg?.limitRolls == null ? hero.limitRolls : _cfg.limitRolls;
-      const rollQualityRaw =
-        _cfg?.rollQuality == null ? hero.rollQuality : _cfg.rollQuality;
+      const limitRolls = _cfg?.limitRolls == null ? hero.limitRolls : _cfg.limitRolls;
+      const rollQualityRaw = _cfg?.rollQuality == null ? hero.rollQuality : _cfg.rollQuality;
       const grade = _cfg?.modGrade || hero.modGrade;
       const keepStatOptions = _cfg?.keepStatOptions || hero.keepStatOptions;
 
@@ -430,11 +398,7 @@ const ModificationFilter = {
         return;
       }
 
-      if (
-        hero.modSlots &&
-        hero.modSlots.length > 0 &&
-        !hero.modSlots.includes(item.gear)
-      ) {
+      if (hero.modSlots && hero.modSlots.length > 0 && !hero.modSlots.includes(item.gear)) {
         return;
       }
 
@@ -520,9 +484,7 @@ const ModificationFilter = {
     // entries are naturally evicted by the LRU once the map fills.  This makes
     // the lookup incremental: only items that are new or changed touch the map.
     if (isMulti) {
-      Object.entries(newModdedItems).forEach(([k, v]) =>
-        multiModdedItems[index].set(k, v),
-      );
+      Object.entries(newModdedItems).forEach(([k, v]) => multiModdedItems[index].set(k, v));
     } else {
       Object.entries(newModdedItems).forEach(([k, v]) => moddedItems.set(k, v));
     }
@@ -552,8 +514,7 @@ const ModificationFilter = {
   // needing to re-run the optimizer first.
   seedCache: (modId, item, index) => {
     if (!modId || !item) return;
-    const isMulti =
-      createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index);
+    const isMulti = createMultiOptimizerSlotIfNotExistsAndReturnsMultiOrNot(index);
     if (isMulti) {
       multiModdedItems[index].set(modId, item);
     } else {

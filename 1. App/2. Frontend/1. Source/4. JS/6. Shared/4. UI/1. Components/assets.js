@@ -154,17 +154,13 @@ const Assets = {
     return DarkMode.isDark() ? './assets/edit_dt.png' : './assets/edit.png';
   },
   getMagnify: () => {
-    return DarkMode.isDark()
-      ? './assets/magnify_dt.png'
-      : './assets/magnify.png';
+    return DarkMode.isDark() ? './assets/magnify_dt.png' : './assets/magnify.png';
   },
   getLocate: () => {
     return DarkMode.isDark() ? './assets/locate_dt.png' : './assets/locate.png';
   },
   getReforge: () => {
-    return DarkMode.isDark()
-      ? './assets/reforge_dt.png'
-      : './assets/reforge.png';
+    return DarkMode.isDark() ? './assets/reforge_dt.png' : './assets/reforge.png';
   },
   getStar: () => {
     return DarkMode.isDark() ? './assets/star_dt.png' : './assets/star.png';

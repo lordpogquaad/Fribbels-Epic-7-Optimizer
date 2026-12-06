@@ -48,24 +48,24 @@ The audit found no landmark structure (entire page is `<div>` soup) and no skip 
 
 ### Subtasks
 
-| ID   | ID (Audit) | Description                                                  | Severity   | Status    | Updated    | Notes                                   |
-| ---- | ---------- | ------------------------------------------------------------ | ---------- | --------- | ---------- | --------------------------------------- |
-| 3.1  | K5-a       | Remove `outline:none` on 3 input selectors; add comment      | CRITICAL   | Complete  | 2026-05-31 | `style.css` lines 2207, 2229, 2244      |
-| 3.2  | K5-b       | Add `:focus-visible` ring to all major button selectors      | CRITICAL   | Complete  | 2026-05-31 | `style.css` — a, input, select, textarea added |
-| 3.3  | S8/K1-a    | Convert 7 language `<div onclick>` to `<a>` tags             | CRITICAL   | Complete    | 2026-05-31 | Already present as `<a href="app.html?lng=...">` in `app.html` |
-| 3.4  | S8/K1-b    | Replace 3 `<label onclick>` tab links with `<a>`             | CRITICAL   | Complete    | 2026-05-31 | Converted Hero Library / Donate / Discord tab links to `<a>` |
-| 3.5  | A8         | Add `role="status" aria-live="polite"` to `#fribbels-status` | CRITICAL   | Complete    | 2026-05-31 | `app.html` includes `role="status" aria-live="polite"` |
-| 3.6  | S4         | Add `<main>` landmark wrapper around `.tabset`               | IMPORTANT  | Complete  | 2026-05-31 | `app.html` — `<main id="main-content" tabindex="-1">` wraps .tab-panels |
-| 3.7  | K4         | Add skip-to-main link as first `<body>` child                | IMPORTANT  | Complete  | 2026-05-31 | `app.html` line 77; `.skip-link` in `style.css` |
+| ID   | ID (Audit) | Description                                                  | Severity   | Status      | Updated    | Notes                                                                           |
+| ---- | ---------- | ------------------------------------------------------------ | ---------- | ----------- | ---------- | ------------------------------------------------------------------------------- |
+| 3.1  | K5-a       | Remove `outline:none` on 3 input selectors; add comment      | CRITICAL   | Complete    | 2026-05-31 | `style.css` lines 2207, 2229, 2244                                              |
+| 3.2  | K5-b       | Add `:focus-visible` ring to all major button selectors      | CRITICAL   | Complete    | 2026-05-31 | `style.css` — a, input, select, textarea added                                  |
+| 3.3  | S8/K1-a    | Convert 7 language `<div onclick>` to `<a>` tags             | CRITICAL   | Complete    | 2026-05-31 | Already present as `<a href="app.html?lng=...">` in `app.html`                  |
+| 3.4  | S8/K1-b    | Replace 3 `<label onclick>` tab links with `<a>`             | CRITICAL   | Complete    | 2026-05-31 | Converted Hero Library / Donate / Discord tab links to `<a>`                    |
+| 3.5  | A8         | Add `role="status" aria-live="polite"` to `#fribbels-status` | CRITICAL   | Complete    | 2026-05-31 | `app.html` includes `role="status" aria-live="polite"`                          |
+| 3.6  | S4         | Add `<main>` landmark wrapper around `.tabset`               | IMPORTANT  | Complete    | 2026-05-31 | `app.html` — `<main id="main-content" tabindex="-1">` wraps .tab-panels         |
+| 3.7  | K4         | Add skip-to-main link as first `<body>` child                | IMPORTANT  | Complete    | 2026-05-31 | `app.html` line 77; `.skip-link` in `style.css`                                 |
 | 3.8  | S6         | Add `<caption>` + `scope="col"` to 4 data tables             | IMPORTANT  | Complete    | 2026-05-31 | Summary and archetype tables updated; layout table marked `role="presentation"` |
-| 3.9  | F1-a       | Add `aria-label` to `#fFilter-artifactSearch`                | IMPORTANT  | Complete    | 2026-05-31 | Set to `aria-label="Search for required artifact"` |
-| 3.10 | K3         | Convert 2 custom overlay modals to native `<dialog>`         | IMPORTANT  | Not Started | 2026-05-31 | `app.html` lines 2340, 2380           |
-| 3.11 | A6-a       | Add `aria-label` to `#heroMatcherToggle`                     | IMPORTANT  | Complete    | 2026-05-31 | Set to `aria-label="Toggle Hero Gear Matcher panel"` |
-| 3.12 | A6-b       | Add `aria-label` to `#fribbelsDeselectRow`                   | IMPORTANT  | Complete    | 2026-05-31 | `app.html` includes `aria-label="Deselect row"` |
-| 3.13 | S3         | Add visually-hidden `<h1>` + `.sr-only` CSS class            | IMPORTANT  | Complete  | 2026-05-31 | `<h1 class="sr-only">` inside `<main>`; `.sr-only` in `style.css` |
-| 3.14 | V2         | Add descriptive `alt` text to all stat icon images           | IMPORTANT  | Complete    | 2026-05-31 | Added descriptive `alt` text to all 9 `.statPreviewImg` icons |
-| 3.15 | A1         | Remove redundant `aria-label` from tab radio inputs          | SUGGESTION | Complete    | 2026-05-31 | Removed redundant `aria-label` from `tab9`, `tab11`, `tab12` |
-| 3.16 | V5         | Gate `.darkSlider` transition with `prefers-reduced-motion`  | SUGGESTION | Complete  | 2026-05-31 | `style.css` — both `.darkSlider` and `.darkSlider:before` gated |
+| 3.9  | F1-a       | Add `aria-label` to `#fFilter-artifactSearch`                | IMPORTANT  | Complete    | 2026-05-31 | Set to `aria-label="Search for required artifact"`                              |
+| 3.10 | K3         | Convert 2 custom overlay modals to native `<dialog>`         | IMPORTANT  | Not Started | 2026-05-31 | `app.html` lines 2340, 2380                                                     |
+| 3.11 | A6-a       | Add `aria-label` to `#heroMatcherToggle`                     | IMPORTANT  | Complete    | 2026-05-31 | Set to `aria-label="Toggle Hero Gear Matcher panel"`                            |
+| 3.12 | A6-b       | Add `aria-label` to `#fribbelsDeselectRow`                   | IMPORTANT  | Complete    | 2026-05-31 | `app.html` includes `aria-label="Deselect row"`                                 |
+| 3.13 | S3         | Add visually-hidden `<h1>` + `.sr-only` CSS class            | IMPORTANT  | Complete    | 2026-05-31 | `<h1 class="sr-only">` inside `<main>`; `.sr-only` in `style.css`               |
+| 3.14 | V2         | Add descriptive `alt` text to all stat icon images           | IMPORTANT  | Complete    | 2026-05-31 | Added descriptive `alt` text to all 9 `.statPreviewImg` icons                   |
+| 3.15 | A1         | Remove redundant `aria-label` from tab radio inputs          | SUGGESTION | Complete    | 2026-05-31 | Removed redundant `aria-label` from `tab9`, `tab11`, `tab12`                    |
+| 3.16 | V5         | Gate `.darkSlider` transition with `prefers-reduced-motion`  | SUGGESTION | Complete    | 2026-05-31 | `style.css` — both `.darkSlider` and `.darkSlider:before` gated                 |
 
 ## Progress Log
 

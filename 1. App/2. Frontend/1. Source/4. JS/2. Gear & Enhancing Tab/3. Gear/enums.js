@@ -59,9 +59,4 @@ const statEnum = {
   SPD: 'spd',
 };
 
-export {
-  gearEnum as Gears,
-  setEnum as Sets,
-  rankEnum as Ranks,
-  statEnum as Stats,
-};
+export { gearEnum as Gears, setEnum as Sets, rankEnum as Ranks, statEnum as Stats };

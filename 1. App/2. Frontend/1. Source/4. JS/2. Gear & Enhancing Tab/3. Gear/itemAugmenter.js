@@ -6,30 +6,30 @@ import { v4 as uuidv4 } from 'uuid';
 // Mirrors setsByIngameSet in scanner.js — kept in sync so items scanned before
 // a new set was added can have their set recovered on next augment/import.
 const SET_KEY_TO_NAME = {
-  set_acc:      'HitSet',
-  set_att:      'AttackSet',
-  set_coop:     'UnitySet',
-  set_counter:  'CounterSet',
-  set_cri_dmg:  'DestructionSet',
-  set_cri:      'CriticalSet',
-  set_def:      'DefenseSet',
-  set_immune:   'ImmunitySet',
-  set_max_hp:   'HealthSet',
-  set_penetrate:'PenetrationSet',
-  set_rage:     'RageSet',
-  set_res:      'ResistSet',
-  set_revenge:  'RevengeSet',
-  set_scar:     'InjurySet',
-  set_speed:    'SpeedSet',
-  set_vampire:  'LifestealSet',
-  set_shield:   'ProtectionSet',
-  set_torrent:  'TorrentSet',
+  set_acc: 'HitSet',
+  set_att: 'AttackSet',
+  set_coop: 'UnitySet',
+  set_counter: 'CounterSet',
+  set_cri_dmg: 'DestructionSet',
+  set_cri: 'CriticalSet',
+  set_def: 'DefenseSet',
+  set_immune: 'ImmunitySet',
+  set_max_hp: 'HealthSet',
+  set_penetrate: 'PenetrationSet',
+  set_rage: 'RageSet',
+  set_res: 'ResistSet',
+  set_revenge: 'RevengeSet',
+  set_scar: 'InjurySet',
+  set_speed: 'SpeedSet',
+  set_vampire: 'LifestealSet',
+  set_shield: 'ProtectionSet',
+  set_torrent: 'TorrentSet',
   set_revenant: 'ReversalSet',
-  set_riposte:  'RiposteSet',
-  set_chase:    'PursuitSet',
-  set_opener:   'WarfareSet',
-  set_might:    'FervorSet',
-  set_weak:     'WeakeningSet',
+  set_riposte: 'RiposteSet',
+  set_chase: 'PursuitSet',
+  set_opener: 'WarfareSet',
+  set_might: 'FervorSet',
+  set_weak: 'WeakeningSet',
 };
 
 const FLAT_OP_TYPES = new Set(['att', 'max_hp', 'def', 'speed']);
@@ -44,9 +44,7 @@ function tryFixMainStatFromOp(item) {
   const [opType, opBase] = item.op[0];
   const g = item.g || 1;
   const scaled = opBase * g;
-  item.main.value = FLAT_OP_TYPES.has(opType)
-    ? scaled
-    : Math.round(scaled * 1000) / 10; // fraction → percent, e.g. 0.65 → 65
+  item.main.value = FLAT_OP_TYPES.has(opType) ? scaled : Math.round(scaled * 1000) / 10; // fraction → percent, e.g. 0.65 → 65
 }
 
 // Level 88 items with unknown IDs come from the Lambda with level=0.
@@ -74,10 +72,17 @@ function fixProblemItem(item) {
   }
 
   if (fixNeeded) {
-    Log.warn('[ItemAugmenter] fixProblemItem: zeroing level on item',
+    Log.warn(
+      '[ItemAugmenter] fixProblemItem: zeroing level on item',
       item.id ?? item.ingameId,
-      'gear:', item.gear, 'enhance:+', item.enhance,
-      'substats:', item.substats?.length, 'rank:', item.rank,
+      'gear:',
+      item.gear,
+      'enhance:+',
+      item.enhance,
+      'substats:',
+      item.substats?.length,
+      'rank:',
+      item.rank,
     );
     item.level = 0;
   }
@@ -205,17 +210,14 @@ const ItemAugmenter = {
 
       // Detect otherworldly from raw scan fields (present in scan .txt exports)
       if (!item.otherworldly) {
-        if (
-          item.code?.includes('_chaos') ||
-          item.mainStatId?.startsWith('chaos_')
-        ) {
+        if (item.code?.includes('_chaos') || item.mainStatId?.startsWith('chaos_')) {
           item.otherworldly = true;
           otherworldlyCount++;
         }
       }
 
-      tryFixUnknownLevel88(item);   // level=0 → 88 for unknown mg=311111 items
-      tryFixMainStatFromOp(item);   // main.value=0 → op[0][1] × g for any item
+      tryFixUnknownLevel88(item); // level=0 → 88 for unknown mg=311111 items
+      tryFixMainStatFromOp(item); // main.value=0 → op[0][1] × g for any item
 
       const levelBefore = item.level;
       fixProblemItem(item);
@@ -237,11 +239,16 @@ const ItemAugmenter = {
     const hasAugmentAnomaly = fixedCount > 0 || otherworldlyCount > 0;
     const logArgs = [
       '[ItemAugmenter] augment complete',
-      'total:', items.length,
-      'fixed(level→0):', fixedCount,
-      'otherworldly:', otherworldlyCount,
-      'reforgeable:', reforgeableCount,
-      'upgradeable:', upgradeableCount,
+      'total:',
+      items.length,
+      'fixed(level→0):',
+      fixedCount,
+      'otherworldly:',
+      otherworldlyCount,
+      'reforgeable:',
+      reforgeableCount,
+      'upgradeable:',
+      upgradeableCount,
     ];
 
     if (hasAugmentAnomaly) {

@@ -59,9 +59,7 @@
 
   const ALL_ARCHETYPE_KEYS = [
     ...OFFICIAL_ARCHETYPE_KEYS,
-    ...UNOFFICIAL_ARCHETYPE_KEYS.filter(
-      (k) => !OFFICIAL_ARCHETYPE_KEYS.includes(k),
-    ),
+    ...UNOFFICIAL_ARCHETYPE_KEYS.filter((k) => !OFFICIAL_ARCHETYPE_KEYS.includes(k)),
   ];
 
   /** Archetypes that use potential-based scoring (no NM/Mod split, no GS tier lookup). */
@@ -89,22 +87,19 @@
     }
     const w = _weightCache[statType];
     if (w === undefined || w === null) return 0;
-    if (Array.isArray(w))
-      return w[Math.min(Math.max((rolls ?? 1) - 1, 0), 5)] ?? 0;
+    if (Array.isArray(w)) return w[Math.min(Math.max((rolls ?? 1) - 1, 0), 5)] ?? 0;
     return w;
   }
 
   function getSpeedBootsPenalty(rolls) {
     const src = globalThis.ITEM_SUBSTAT_STAT_WEIGHTS ?? {};
     const penalty = src.SPEED_BOOTS_PENALTY ?? (9 / 4) * 0.78695;
-    if (Array.isArray(penalty))
-      return penalty[Math.min(Math.max((rolls ?? 1) - 1, 0), 5)] ?? 0;
+    if (Array.isArray(penalty)) return penalty[Math.min(Math.max((rolls ?? 1) - 1, 0), 5)] ?? 0;
     return penalty;
   }
 
   function calcStatGS(statType, statValue, gearSlot, rolls) {
-    if (typeof statValue !== 'number' || isNaN(statValue) || statValue <= 0)
-      return 0;
+    if (typeof statValue !== 'number' || isNaN(statValue) || statValue <= 0) return 0;
     if (statType === 'Speed' && gearSlot === 'Boots')
       return statValue * getSpeedBootsPenalty(rolls);
     const multiplier = getStatWeight(statType, rolls);
@@ -150,12 +145,7 @@
         t === 'Attack'
       )
         attackGS += gs;
-      else if (
-        t === 'DefensePercent' ||
-        t === 'HealthPercent' ||
-        t === 'Defense' ||
-        t === 'Health'
-      )
+      else if (t === 'DefensePercent' || t === 'HealthPercent' || t === 'Defense' || t === 'Health')
         defHpGS += gs;
       else if (t === 'Speed') speedGS += gs;
       else if (t === 'EffectResistancePercent') effResGS += gs;
@@ -183,8 +173,7 @@
 
   let _unofficialFallbackWarned = false;
   function _getRules(rulesId) {
-    if (rulesId === 'official')
-      return globalThis.OFFICIAL_ARCHETYPE_RULES ?? {};
+    if (rulesId === 'official') return globalThis.OFFICIAL_ARCHETYPE_RULES ?? {};
     if (!globalThis.ARCHETYPE_RULES) {
       if (!_unofficialFallbackWarned) {
         Log.error(
@@ -227,9 +216,7 @@
     const cache = _getApplicableCache(rulesId);
     const isFixed = FIXED_MAIN_SLOTS.includes(slot);
     return cache.has(
-      isFixed
-        ? `${arch}|${slot}|${setName}|FIXED`
-        : `${arch}|${slot}|${setName}|${mainStat}`,
+      isFixed ? `${arch}|${slot}|${setName}|FIXED` : `${arch}|${slot}|${setName}|${mainStat}`,
     );
   }
 
@@ -238,9 +225,7 @@
     const cache = _caches[rulesId].substats;
     const key = `${arch}|${slot}`;
     if (cache.has(key)) return cache.get(key);
-    const rule = (_getRules(rulesId)[slot] ?? []).find(
-      (r) => r.archetype === arch,
-    );
+    const rule = (_getRules(rulesId)[slot] ?? []).find((r) => r.archetype === arch);
     const wanted = new Set();
     if (rule) {
       (rule.Item_Substats ?? []).forEach((entry) => {
@@ -256,29 +241,18 @@
   }
 
   function _getRule(arch, slot, rulesId) {
-    return (
-      (_getRules(rulesId)[slot] ?? []).find((r) => r.archetype === arch) ?? null
-    );
+    return (_getRules(rulesId)[slot] ?? []).find((r) => r.archetype === arch) ?? null;
   }
 
   // ── Tier scoring helpers ──────────────────────────────────────────────────
 
   function applyTierFormula(tier, value) {
     if (tier.formula === 'type1')
-      return (
-        (tier.multiplier ?? tier.Multiplier ?? 1) *
-        (value - (tier.base ?? tier.Base ?? 0))
-      );
+      return (tier.multiplier ?? tier.Multiplier ?? 1) * (value - (tier.base ?? tier.Base ?? 0));
     if (tier.formula === 'type2')
-      return (
-        (tier.multiplier ?? tier.Multiplier ?? 1) * value -
-        (tier.offset ?? tier.Offset ?? 0)
-      );
+      return (tier.multiplier ?? tier.Multiplier ?? 1) * value - (tier.offset ?? tier.Offset ?? 0);
     // Legacy uppercase format (Focus tiers have no formula field)
-    return (
-      (tier.Multiplier ?? tier.multiplier ?? 1) *
-      (value - (tier.Base ?? tier.base ?? 0))
-    );
+    return (tier.Multiplier ?? tier.multiplier ?? 1) * (value - (tier.Base ?? tier.base ?? 0));
   }
 
   // Inclusive upper bound (value <= hi) is intentional here: tiers are checked
@@ -291,8 +265,7 @@
       if (!t) continue;
       const lo = t.Min ?? t.min ?? 0;
       const hi = t.Max ?? t.max ?? Infinity;
-      if (value >= lo && value <= hi)
-        return Math.max(0, Math.round(applyTierFormula(t, value)));
+      if (value >= lo && value <= hi) return Math.max(0, Math.round(applyTierFormula(t, value)));
     }
     return 0;
   }
@@ -316,15 +289,10 @@
   // Validated against maxRolls - totalRolls so we never over-count on low-enhance gear.
   function _remainingEnhanceRolls(rank, enhance, totalRolls) {
     const levels =
-      (globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED ?? {})[
-        rank.toUpperCase()
-      ] ?? [];
-    const maxRolls =
-      (globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ?? {})[rank.toUpperCase()] ?? 9;
+      (globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_ENHANCED ?? {})[rank.toUpperCase()] ?? [];
+    const maxRolls = (globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ?? {})[rank.toUpperCase()] ?? 9;
     const raw = levels.filter((l) => l > enhance).length;
-    return typeof totalRolls === 'number'
-      ? Math.max(0, Math.min(raw, maxRolls - totalRolls))
-      : raw;
+    return typeof totalRolls === 'number' ? Math.max(0, Math.min(raw, maxRolls - totalRolls)) : raw;
   }
 
   function getReforgeBonus(statType, rolls) {
@@ -338,32 +306,23 @@
   // ── Speed potential ───────────────────────────────────────────────────────
 
   function getSpeedPotential(item) {
-    if ((item.gear ?? '') === 'Boots')
-      return { maxPotentialSpeed: 0, hasSpeed: false };
+    if ((item.gear ?? '') === 'Boots') return { maxPotentialSpeed: 0, hasSpeed: false };
     const speedSub = (item.substats ?? []).find((s) => s && s.type === 'Speed');
-    if (!speedSub || !speedSub.value)
-      return { maxPotentialSpeed: 0, hasSpeed: false };
+    if (!speedSub || !speedSub.value) return { maxPotentialSpeed: 0, hasSpeed: false };
 
     const rank = item.rank ?? 'Epic';
     const enhance = item.enhance ?? 0;
-    const totalRolls = (item.substats ?? []).reduce(
-      (s, sub) => s + (sub?.rolls ?? 0),
-      0,
-    );
+    const totalRolls = (item.substats ?? []).reduce((s, sub) => s + (sub?.rolls ?? 0), 0);
     const remainingRolls = _remainingEnhanceRolls(rank, enhance, totalRolls);
     const levelTier = _gearLevelTier(item.level ?? 88);
-    const rawMaxSpeed =
-      globalThis.SUBSTAT_ROLL_RANGES?.[levelTier]?.['Speed']?.[rank]?.[1] ?? 4;
+    const rawMaxSpeed = globalThis.SUBSTAT_ROLL_RANGES?.[levelTier]?.['Speed']?.[rank]?.[1] ?? 4;
     // Cap Epic at 4 — 5-speed rolls exist on L88/L72-85 but are too rare to use as planning ceiling
-    const maxRollValue =
-      rank === 'Epic' ? Math.min(rawMaxSpeed, 4) : rawMaxSpeed;
+    const maxRollValue = rank === 'Epic' ? Math.min(rawMaxSpeed, 4) : rawMaxSpeed;
     const maxPossibleRolls = (speedSub.rolls ?? 1) + remainingRolls;
-    const reforgeBonus =
-      item.level === 85 ? getReforgeBonus('Speed', maxPossibleRolls) : 0;
+    const reforgeBonus = item.level === 85 ? getReforgeBonus('Speed', maxPossibleRolls) : 0;
 
     return {
-      maxPotentialSpeed:
-        (speedSub.value ?? 0) + remainingRolls * maxRollValue + reforgeBonus,
+      maxPotentialSpeed: (speedSub.value ?? 0) + remainingRolls * maxRollValue + reforgeBonus,
       hasSpeed: true,
     };
   }
@@ -380,8 +339,7 @@
   // +1 keeps its score comparable to higher-enhance gear where that slot is already filled.
   function _phantomAdjustedRolls(rank, enhance, totalRolls) {
     if (rank.toUpperCase() !== 'HEROIC') return totalRolls;
-    const unlockLevels =
-      (globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED ?? {})['HEROIC'] ?? [];
+    const unlockLevels = (globalThis.ITEM_ENHANCE_LEVELS_SUBSTATS_UNLOCKED ?? {})['HEROIC'] ?? [];
     const firstUnlock = unlockLevels[0] ?? 12;
     if (enhance >= firstUnlock) return totalRolls;
     return totalRolls + (globalThis.HEROIC_PHANTOM_SUBSTAT_ROLLS ?? 1);
@@ -395,15 +353,7 @@
    * Score matching GS against SCORING_CONFIGS tier tables (standard archetypes).
    * Returns 0 for special archetypes which use CUSTOM_PLACEHOLDER.
    */
-  function _scoreByTiers(
-    matchingGS,
-    totalRolls,
-    rank,
-    arch,
-    slot,
-    rulesId,
-    enhance,
-  ) {
+  function _scoreByTiers(matchingGS, totalRolls, rank, arch, slot, rulesId, enhance) {
     const configs =
       rulesId === 'official'
         ? (globalThis.OFFICIAL_SCORING_CONFIGS ?? {})
@@ -412,18 +362,14 @@
     if (!tiers || !tiers.length) return 0;
     if (tiers[0].formula === 'custom') return 0; // CUSTOM_PLACEHOLDER
 
-    const maxRolls =
-      (globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ?? {})[rank.toUpperCase()] ?? 9;
+    const maxRolls = (globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ?? {})[rank.toUpperCase()] ?? 9;
     const phantomTotal = _phantomAdjustedRolls(rank, enhance ?? 0, totalRolls);
     const isDpa = _isDpsArmor(arch, slot);
     const adjMax = isDpa ? maxRolls - 1 : maxRolls;
-    const adjTotal =
-      isDpa && phantomTotal >= 4 ? phantomTotal - 1 : phantomTotal;
+    const adjTotal = isDpa && phantomTotal >= 4 ? phantomTotal - 1 : phantomTotal;
 
     for (const tier of tiers) {
-      const scaledMin = Math.round(
-        parseFloat(((tier.min / adjMax) * adjTotal).toFixed(3)),
-      );
+      const scaledMin = Math.round(parseFloat(((tier.min / adjMax) * adjTotal).toFixed(3)));
       const scaledMax = tier.max
         ? Math.round(parseFloat(((tier.max / adjMax) * adjTotal).toFixed(3)))
         : Infinity;
@@ -431,14 +377,10 @@
 
       let result;
       if (tier.formula === 'type1') {
-        const scaledBase = Math.round(
-          parseFloat(((tier.base / adjMax) * adjTotal).toFixed(3)),
-        );
+        const scaledBase = Math.round(parseFloat(((tier.base / adjMax) * adjTotal).toFixed(3)));
         result = (tier.multiplier ?? 1) * (matchingGS - scaledBase);
       } else {
-        const scaledOffset = Math.round(
-          parseFloat(((tier.offset / adjMax) * adjTotal).toFixed(3)),
-        );
+        const scaledOffset = Math.round(parseFloat(((tier.offset / adjMax) * adjTotal).toFixed(3)));
         result = (tier.multiplier ?? 1) * matchingGS - scaledOffset;
       }
       return Math.round(result);
@@ -448,22 +390,13 @@
 
   // ── Speed archetype tier scoring ──────────────────────────────────────────
 
-  function _scoreSpeedArch(
-    matchingGS,
-    totalRolls,
-    rank,
-    rawSetName,
-    rulesId,
-    enhance,
-  ) {
+  function _scoreSpeedArch(matchingGS, totalRolls, rank, rawSetName, rulesId, enhance) {
     const tiers =
       rulesId === 'official'
         ? (globalThis.OFFICIAL_SpeedTiers ?? null)
         : (globalThis.SpeedTiers ?? null);
     const sets =
-      rulesId === 'official'
-        ? (globalThis.OFFICIAL_SpeedSets ?? {})
-        : (globalThis.SpeedSets ?? {});
+      rulesId === 'official' ? (globalThis.OFFICIAL_SpeedSets ?? {}) : (globalThis.SpeedSets ?? {});
     if (!tiers) return 0;
 
     const displaySet = (rawSetName ?? '').endsWith('Set')
@@ -477,10 +410,7 @@
     let tierGroup;
     if (displaySet === sets.SpeedSet) {
       tierGroup = tiers.SpeedSet;
-    } else if (
-      Array.isArray(sets.OtherSets) &&
-      sets.OtherSets.includes(displaySet)
-    ) {
+    } else if (Array.isArray(sets.OtherSets) && sets.OtherSets.includes(displaySet)) {
       tierGroup = tiers.OtherSets;
     } else {
       return 0;
@@ -491,19 +421,14 @@
       const t = tierGroup[key];
       if (!t) continue;
       const scaledMin = (t.Min / equipRank) * adjustedRolls;
-      const scaledMax =
-        t.Max !== undefined ? (t.Max / equipRank) * adjustedRolls : Infinity;
+      const scaledMax = t.Max !== undefined ? (t.Max / equipRank) * adjustedRolls : Infinity;
       if (matchingGS < scaledMin || matchingGS > scaledMax) continue;
 
       let result;
       if (t.formula === 'type1') {
-        result =
-          (t.multiplier ?? 1) *
-          (matchingGS - ((t.base ?? 0) / equipRank) * adjustedRolls);
+        result = (t.multiplier ?? 1) * (matchingGS - ((t.base ?? 0) / equipRank) * adjustedRolls);
       } else {
-        result =
-          (t.multiplier ?? 1) * matchingGS -
-          ((t.offset ?? 0) / equipRank) * adjustedRolls;
+        result = (t.multiplier ?? 1) * matchingGS - ((t.offset ?? 0) / equipRank) * adjustedRolls;
       }
       return Math.round(result);
     }
@@ -517,20 +442,14 @@
     if (!sub || !sub.value) return 0;
     const rank = item.rank ?? 'Epic';
     const enhance = item.enhance ?? 0;
-    const totalRolls = (item.substats ?? []).reduce(
-      (s, ss) => s + (ss?.rolls ?? 0),
-      0,
-    );
+    const totalRolls = (item.substats ?? []).reduce((s, ss) => s + (ss?.rolls ?? 0), 0);
     const remainingRolls = _remainingEnhanceRolls(rank, enhance, totalRolls);
     const levelTier = _gearLevelTier(item.level ?? 88);
     const rangeCategory = _STAT_RANGE_CATEGORY[statType] ?? 'Percent';
     const maxRollValue =
-      globalThis.SUBSTAT_ROLL_RANGES?.[levelTier]?.[rangeCategory]?.[
-        rank
-      ]?.[1] ?? 0;
+      globalThis.SUBSTAT_ROLL_RANGES?.[levelTier]?.[rangeCategory]?.[rank]?.[1] ?? 0;
     const maxPossibleRolls = (sub.rolls ?? 1) + remainingRolls;
-    const reforgeBonus =
-      item.level === 85 ? getReforgeBonus(statType, maxPossibleRolls) : 0;
+    const reforgeBonus = item.level === 85 ? getReforgeBonus(statType, maxPossibleRolls) : 0;
     return (sub.value ?? 0) + remainingRolls * maxRollValue + reforgeBonus;
   }
 
@@ -540,22 +459,16 @@
       // Ring + EFF% main: check Atk% potential (can't roll EFF% as sub when it's main)
       if (slot === 'Ring' && mainStat === 'EffectivenessPercent') {
         const pot = _getStatPotential(item, 'AttackPercent');
-        return pot > 0
-          ? applyTieredScoring(pot, g.BOOT_ATK_FOCUS_TIERS ?? {})
-          : 0;
+        return pot > 0 ? applyTieredScoring(pot, g.BOOT_ATK_FOCUS_TIERS ?? {}) : 0;
       }
       const pot = _getStatPotential(item, 'EffectivenessPercent');
-      return pot > 0
-        ? applyTieredScoring(pot, g.BOOT_EFF_FOCUS_TIERS ?? {})
-        : 0;
+      return pot > 0 ? applyTieredScoring(pot, g.BOOT_EFF_FOCUS_TIERS ?? {}) : 0;
     }
     if (arch === 'Effect Resist Focus') {
       // Ring + ER% main: check Atk% potential (can't roll ER% as sub when it's main)
       if (slot === 'Ring' && mainStat === 'EffectResistancePercent') {
         const pot = _getStatPotential(item, 'AttackPercent');
-        return pot > 0
-          ? applyTieredScoring(pot, g.BOOT_ATK_FOCUS_TIERS ?? {})
-          : 0;
+        return pot > 0 ? applyTieredScoring(pot, g.BOOT_ATK_FOCUS_TIERS ?? {}) : 0;
       }
       const pot = _getStatPotential(item, 'EffectResistancePercent');
       return pot > 0 ? applyTieredScoring(pot, g.BOOT_ER_FOCUS_TIERS ?? {}) : 0;
@@ -566,23 +479,17 @@
     }
     if (arch === 'Attack Focus') {
       const usePercent =
-        FIXED_MAIN_SLOTS.includes(slot) ||
-        (slot === 'Boots' && mainStat === 'Speed');
+        FIXED_MAIN_SLOTS.includes(slot) || (slot === 'Boots' && mainStat === 'Speed');
       if (usePercent) {
         const pot = _getStatPotential(item, 'AttackPercent');
-        return pot > 0
-          ? applyTieredScoring(pot, g.BOOT_ATK_FOCUS_TIERS ?? {})
-          : 0;
+        return pot > 0 ? applyTieredScoring(pot, g.BOOT_ATK_FOCUS_TIERS ?? {}) : 0;
       }
       const pot = _getStatPotential(item, 'Attack');
-      return pot > 0
-        ? applyTieredScoring(pot, g.FLAT_ATK_FOCUS_TIERS ?? {})
-        : 0;
+      return pot > 0 ? applyTieredScoring(pot, g.FLAT_ATK_FOCUS_TIERS ?? {}) : 0;
     }
     if (arch === 'HP Focus') {
       const usePercent =
-        FIXED_MAIN_SLOTS.includes(slot) ||
-        (slot === 'Boots' && mainStat === 'Speed');
+        FIXED_MAIN_SLOTS.includes(slot) || (slot === 'Boots' && mainStat === 'Speed');
       if (usePercent) {
         const pot = _getStatPotential(item, 'HealthPercent');
         return pot > 0 ? applyTieredScoring(pot, g.HP_FOCUS_TIERS ?? {}) : 0;
@@ -636,8 +543,7 @@
     // Non-mod
     const topSpeedNm = nm['Top Speed'] ?? 0;
     let speedNm = nm['Speed'] ?? 0;
-    if (speedNm > 0 && ![...SPEED_QUALIFIER_SET].some((a) => (nm[a] ?? 0) > 0))
-      speedNm = 0;
+    if (speedNm > 0 && ![...SPEED_QUALIFIER_SET].some((a) => (nm[a] ?? 0) > 0)) speedNm = 0;
 
     const groupResultsNm = groups
       .map((g) => ({
@@ -645,17 +551,14 @@
         score: Math.max(0, ...g.archetypes.map((a) => nm[a] ?? 0)),
       }))
       .filter((g) => g.score > 0)
-      .sort((a, b) =>
-        b.score !== a.score ? b.score - a.score : a.priority - b.priority,
-      );
+      .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.priority - b.priority));
     const scoreNm = topSpeedNm + speedNm + (groupResultsNm[0]?.score ?? 0);
 
     // Mod (best of nm/mod per arch independently — approximation since we lack the full mod cache)
     const best = (a) => Math.max(nm[a] ?? 0, mod[a] ?? 0);
     const topSpeedMod = best('Top Speed');
     let speedMod = best('Speed');
-    if (speedMod > 0 && ![...SPEED_QUALIFIER_SET].some((a) => best(a) > 0))
-      speedMod = 0;
+    if (speedMod > 0 && ![...SPEED_QUALIFIER_SET].some((a) => best(a) > 0)) speedMod = 0;
 
     const groupResultsMod = groups
       .map((g) => ({
@@ -663,9 +566,7 @@
         score: Math.max(0, ...g.archetypes.map(best)),
       }))
       .filter((g) => g.score > 0)
-      .sort((a, b) =>
-        b.score !== a.score ? b.score - a.score : a.priority - b.priority,
-      );
+      .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.priority - b.priority));
     const scoreMod = topSpeedMod + speedMod + (groupResultsMod[0]?.score ?? 0);
 
     return {
@@ -698,9 +599,7 @@
   function _countMatching(item, arch, rulesId) {
     const wanted = _getWantedSubstats(arch, item.gear ?? '', rulesId);
     if (!wanted.size) return 0;
-    return (item.substats ?? []).filter(
-      (s) => s && s.type && wanted.has(s.type),
-    ).length;
+    return (item.substats ?? []).filter((s) => s && s.type && wanted.has(s.type)).length;
   }
 
   function _calcMatchingGS(item, arch, useReforged, rulesId) {
@@ -715,8 +614,7 @@
     const rule = _getRule(arch, slot, rulesId);
     if (!rule) return { modGS: 0, fromStat: '', toStat: '', options: [] };
     const wanted = _getWantedSubstats(arch, slot, rulesId);
-    if (!wanted.size)
-      return { modGS: 0, fromStat: '', toStat: '', options: [] };
+    if (!wanted.size) return { modGS: 0, fromStat: '', toStat: '', options: [] };
 
     const substats = item.substats ?? [];
     const isReforged = item.level === 90 || item.level === 85;
@@ -725,23 +623,17 @@
     const MOD_RANGES = globalThis.ITEM_MODIFICATION_ROLL_RANGES ?? {};
     const slotMods = MOD_RANGES[slot] ?? {};
     const mainStatType =
-      typeof item.main === 'object' && item.main
-        ? (item.main.type ?? '')
-        : (item.main ?? '');
+      typeof item.main === 'object' && item.main ? (item.main.type ?? '') : (item.main ?? '');
 
     const isSpeedArch = arch === 'Speed' || arch === 'Top Speed';
-    const required = isSpeedArch
-      ? new Set(['Speed'])
-      : new Set(rule.requiredSubstats ?? []);
+    const required = isSpeedArch ? new Set(['Speed']) : new Set(rule.requiredSubstats ?? []);
 
     const alreadyModified = substats.find((s) => s && s.modified === true);
     const candidates = alreadyModified
       ? [alreadyModified]
       : substats.filter((s) => s && s.type && !required.has(s.type));
 
-    const existingTypes = new Set(
-      substats.filter((s) => s && s.type).map((s) => s.type),
-    );
+    const existingTypes = new Set(substats.filter((s) => s && s.type).map((s) => s.type));
     let bestMatchGS = 0,
       bestFrom = '',
       bestTo = '';
@@ -854,9 +746,7 @@
       });
 
     const primaryBlock = primaryEntries
-      .map(
-        (e) => `${statShort(e.fromStat)} → ${statShort(e.toStat)} | ${e.score}`,
-      )
+      .map((e) => `${statShort(e.fromStat)} → ${statShort(e.toStat)} | ${e.score}`)
       .join('\n');
 
     if (!primaryBlock) return '';
@@ -865,26 +755,17 @@
     // primaryCacheKeys covers all "oldDisplay → newDisplay" pairs already shown
     // in the primary block, so we don't re-list them below.
     const primaryCacheKeys = new Set(
-      primaryEntries.map(
-        (e) => `${statShort(e.fromStat)} → ${statShort(e.toStat)}`,
-      ),
+      primaryEntries.map((e) => `${statShort(e.fromStat)} → ${statShort(e.toStat)}`),
     );
 
     const additionalLines = scored
       .filter(
-        (opt) =>
-          !primaryCacheKeys.has(
-            `${statShort(opt.fromStat)} → ${statShort(opt.toStat)}`,
-          ),
+        (opt) => !primaryCacheKeys.has(`${statShort(opt.fromStat)} → ${statShort(opt.toStat)}`),
       )
       .sort((a, b) => b.score - a.score)
-      .map(
-        (e) => `${statShort(e.fromStat)} → ${statShort(e.toStat)} | ${e.score}`,
-      );
+      .map((e) => `${statShort(e.fromStat)} → ${statShort(e.toStat)} | ${e.score}`);
 
-    return additionalLines.length
-      ? primaryBlock + '\n' + additionalLines.join('\n')
-      : primaryBlock;
+    return additionalLines.length ? primaryBlock + '\n' + additionalLines.join('\n') : primaryBlock;
   }
 
   function _calcVirtualMatchGS(
@@ -906,12 +787,7 @@
         return sub;
       })
       .filter(Boolean);
-    return accumulateGS(
-      { substats: virtual, level: itemLevel },
-      slot,
-      useReforged,
-      wanted,
-    );
+    return accumulateGS({ substats: virtual, level: itemLevel }, slot, useReforged, wanted);
   }
 
   // ── Score against one rule set ────────────────────────────────────────────
@@ -921,15 +797,10 @@
     const rawSet = item.set ?? '';
     const setName = rawSet.endsWith('Set') ? rawSet.slice(0, -3) : rawSet;
     const mainStatType =
-      typeof item.main === 'object' && item.main
-        ? (item.main.type ?? '')
-        : (item.main ?? '');
+      typeof item.main === 'object' && item.main ? (item.main.type ?? '') : (item.main ?? '');
     const rank = item.rank ?? 'Epic';
     const enhance = item.enhance ?? 0;
-    const totalRolls = (item.substats ?? []).reduce(
-      (s, sub) => s + (sub?.rolls ?? 0),
-      0,
-    );
+    const totalRolls = (item.substats ?? []).reduce((s, sub) => s + (sub?.rolls ?? 0), 0);
 
     const speedData = getSpeedPotential(item);
 
@@ -940,13 +811,7 @@
       modHint = {};
 
     archetypeKeys.forEach((arch) => {
-      const applicable = _isApplicable(
-        arch,
-        slot,
-        setName,
-        mainStatType,
-        rulesId,
-      );
+      const applicable = _isApplicable(arch, slot, setName, mainStatType, rulesId);
       if (!applicable) {
         valid[arch] = false;
         matchCount[arch] = 0;
@@ -985,14 +850,7 @@
         }
         matchCount[arch] = _countMatching(item, arch, rulesId);
         const mgs = _calcMatchingGS(item, arch, useReforged, rulesId);
-        nonModGS[arch] = _scoreSpeedArch(
-          mgs,
-          totalRolls,
-          rank,
-          item.set ?? '',
-          rulesId,
-          enhance,
-        );
+        nonModGS[arch] = _scoreSpeedArch(mgs, totalRolls, rank, item.set ?? '', rulesId, enhance);
         const {
           modGS: bestModRaw,
           fromStat,
@@ -1000,26 +858,12 @@
         } = _calcBestModGS(item, arch, useReforged, rulesId);
         modGS[arch] =
           bestModRaw > mgs
-            ? _scoreSpeedArch(
-                bestModRaw,
-                totalRolls,
-                rank,
-                item.set ?? '',
-                rulesId,
-                enhance,
-              )
+            ? _scoreSpeedArch(bestModRaw, totalRolls, rank, item.set ?? '', rulesId, enhance)
             : nonModGS[arch];
         modHint[arch] =
           bestModRaw > mgs
             ? _formatGroupedModHint(options, fromStat, (raw) =>
-                _scoreSpeedArch(
-                  raw,
-                  totalRolls,
-                  rank,
-                  item.set ?? '',
-                  rulesId,
-                  enhance,
-                ),
+                _scoreSpeedArch(raw, totalRolls, rank, item.set ?? '', rulesId, enhance),
               )
             : '';
         return;
@@ -1040,15 +884,7 @@
       valid[arch] = true;
       matchCount[arch] = _countMatching(item, arch, rulesId);
       const mgs = _calcMatchingGS(item, arch, useReforged, rulesId);
-      nonModGS[arch] = _scoreByTiers(
-        mgs,
-        totalRolls,
-        rank,
-        arch,
-        slot,
-        rulesId,
-        enhance,
-      );
+      nonModGS[arch] = _scoreByTiers(mgs, totalRolls, rank, arch, slot, rulesId, enhance);
       const {
         modGS: bestModRaw,
         fromStat,
@@ -1056,28 +892,12 @@
       } = _calcBestModGS(item, arch, useReforged, rulesId);
       modGS[arch] =
         bestModRaw > mgs
-          ? _scoreByTiers(
-              bestModRaw,
-              totalRolls,
-              rank,
-              arch,
-              slot,
-              rulesId,
-              enhance,
-            )
+          ? _scoreByTiers(bestModRaw, totalRolls, rank, arch, slot, rulesId, enhance)
           : nonModGS[arch];
       modHint[arch] =
         bestModRaw > mgs
           ? _formatGroupedModHint(options, fromStat, (raw) =>
-              _scoreByTiers(
-                raw,
-                totalRolls,
-                rank,
-                arch,
-                slot,
-                rulesId,
-                enhance,
-              ),
+              _scoreByTiers(raw, totalRolls, rank, arch, slot, rulesId, enhance),
             )
           : '';
     });
@@ -1089,24 +909,13 @@
 
   function scoreItem(item, useReforged) {
     const gs = calculateItemGS(item, useReforged);
-    const totalRolls = (item.substats ?? []).reduce(
-      (s, sub) => s + (sub?.rolls ?? 0),
-      0,
-    );
-    const gsPerRoll =
-      totalRolls > 0 ? parseFloat((gs / totalRolls).toFixed(2)) : 0;
+    const totalRolls = (item.substats ?? []).reduce((s, sub) => s + (sub?.rolls ?? 0), 0);
+    const gsPerRoll = totalRolls > 0 ? parseFloat((gs / totalRolls).toFixed(2)) : 0;
     const maxRolls =
-      (globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ?? {})[
-        (item.rank ?? 'Epic').toUpperCase()
-      ] ?? 9;
+      (globalThis.ITEM_MAX_ENHANCE_TOTAL_ROLLS ?? {})[(item.rank ?? 'Epic').toUpperCase()] ?? 9;
     const gs15 = Math.round(parseFloat((gsPerRoll * maxRolls).toFixed(3)));
 
-    const officialResult = _scoreForRules(
-      item,
-      useReforged,
-      OFFICIAL_ARCHETYPE_KEYS,
-      'official',
-    );
+    const officialResult = _scoreForRules(item, useReforged, OFFICIAL_ARCHETYPE_KEYS, 'official');
     const unofficialResult = _scoreForRules(
       item,
       useReforged,

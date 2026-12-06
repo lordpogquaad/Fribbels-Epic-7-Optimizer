@@ -28,8 +28,7 @@ function post(api, request) {
 
         if (response.data === 'ERROR') {
           if (api.includes('/optimization')) {
-            const heroName =
-              request?.hero?.name ?? request?.heroId ?? 'unknown hero';
+            const heroName = request?.hero?.name ?? request?.heroId ?? 'unknown hero';
             const msg =
               `Optimization failed for "${heroName}". ` +
               `This usually means the hero is not yet in the backend database, ` +

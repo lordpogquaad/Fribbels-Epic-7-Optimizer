@@ -10,10 +10,7 @@ tippy.setDefaultProps({
 
 // Escapes a value for safe embedding inside a double-quoted HTML attribute.
 function escAttr(v) {
-  return String(v)
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function isItemModded(item) {
@@ -74,9 +71,7 @@ function statToText(stat, baseStats, item, checkboxPrefix, showMaxSpeed) {
       ? `${stat.reforgedValue ?? stat.value}%`
       : getPercentageEquivalent(stat, baseStats, item.alreadyPredictedReforge);
   } else {
-    const unreforgedValue = stat.type.includes('Percent')
-      ? `${stat.value}%`
-      : stat.value;
+    const unreforgedValue = stat.type.includes('Percent') ? `${stat.value}%` : stat.value;
     const reforgedValue = stat.type.includes('Percent')
       ? `${stat.reforgedValue ?? stat.value}%`
       : getPercentageEquivalent(stat, baseStats, true);
@@ -104,27 +99,21 @@ function statToText(stat, baseStats, item, checkboxPrefix, showMaxSpeed) {
     if (speedStats.length > 0) {
       const speedStat = speedStats[0];
       rolls = speedStat.rolls;
-      const potentialRolls =
-        Constants.speedByItemTypeAlreadyRolled[item.rank][roundedEnhance];
+      const potentialRolls = Constants.speedByItemTypeAlreadyRolled[item.rank][roundedEnhance];
 
       const reforgedValue =
-        item.level === 90
-          ? speedStat.value
-          : (speedStat.reforgedValue ?? speedStat.value);
+        item.level === 90 ? speedStat.value : (speedStat.reforgedValue ?? speedStat.value);
 
       maxSpeed =
         reforgedValue +
         potentialRolls * 4 +
         (item.level === 85
-          ? Constants.speedRollsToValue[potentialRolls + rolls] -
-            Constants.speedRollsToValue[rolls]
+          ? Constants.speedRollsToValue[potentialRolls + rolls] - Constants.speedRollsToValue[rolls]
           : 0);
     } else {
-      const potentialRolls =
-        Constants.speedByItemTypeNotYetRolled[item.rank][roundedEnhance];
+      const potentialRolls = Constants.speedByItemTypeNotYetRolled[item.rank][roundedEnhance];
       maxSpeed =
-        potentialRolls * 4 +
-        (item.level === 85 ? Constants.speedRollsToValue[potentialRolls] : 0);
+        potentialRolls * 4 + (item.level === 85 ? Constants.speedRollsToValue[potentialRolls] : 0);
     }
 
     unpercentedStat = `${unpercentedStat}  (Max: ${maxSpeed})`;
@@ -148,15 +137,7 @@ function rateBaseScore(stats, baseStats) {
   const cdScore = (stats.CriticalHitDamagePercent * 8) / 7;
   const effScore = stats.EffectivenessPercent;
   const resScore = stats.EffectResistancePercent;
-  const score =
-    atkScore +
-    hpScore +
-    defScore +
-    spdScore +
-    crScore +
-    cdScore +
-    effScore +
-    resScore;
+  const score = atkScore + hpScore + defScore + spdScore + crScore + cdScore + effScore + resScore;
 
   return score;
 }
@@ -164,17 +145,13 @@ function rateBaseScore(stats, baseStats) {
 function hasFlat(item) {
   return item.substats.some(
     (substat) =>
-      substat.type === 'Defense' ||
-      substat.type === 'Attack' ||
-      substat.type === 'Health',
+      substat.type === 'Defense' || substat.type === 'Attack' || substat.type === 'Health',
   );
 }
 
 function wssToText(item) {
   if (item.equippedByName && hasFlat(item)) {
-    const baseStatsEntry = HeroData.getBaseStatsByName(
-      item.equippedByName.replace(/\s#\d+$/, ''),
-    );
+    const baseStatsEntry = HeroData.getBaseStatsByName(item.equippedByName.replace(/\s#\d+$/, ''));
     if (!baseStatsEntry) return '';
     const baseStats = baseStatsEntry.lv60SixStarFullyAwakened;
     baseStats.atk = baseStats.bonusStats.overrideAtk || baseStats.atk;
@@ -182,9 +159,7 @@ function wssToText(item) {
     baseStats.def = baseStats.bonusStats.overrideDef || baseStats.def;
 
     const score = Math.round(rateBaseScore(item.augmentedStats, baseStats));
-    const reforgedScore = Math.round(
-      rateBaseScore(item.reforgedStats, baseStats),
-    );
+    const reforgedScore = Math.round(rateBaseScore(item.reforgedStats, baseStats));
 
     if (Reforge.isReforgeable(item)) {
       if (isItemModded(item) && item.substats.some((x) => x.originalType)) {
@@ -206,9 +181,7 @@ function wssToText(item) {
 function buildFilter(name, url, isChecked) {
   const html = `
 <div class="pretty p-icon p-toggle">
-    <input type="checkbox" id="checkboxImage${name}" ${
-      isChecked ? 'checked' : ''
-    }/>
+    <input type="checkbox" id="checkboxImage${name}" ${isChecked ? 'checked' : ''}/>
     <div class="state p-success-o p-on">
         <img class="image onImage" src="${url}">
         <label class="imageLabel"></label>
@@ -335,18 +308,12 @@ function styleLevel(item) {
 
 function styleForImage(item) {
   const rank = typeof item === 'string' ? item : item?.rank;
-  if (item?.otherworldly)
-    return 'style="border: solid 2px #7b00cc;background: #c87dff99;"';
-  if (rank === 'Epic')
-    return 'style="border: solid 2px #a20707;background: #ff58588a;"';
-  if (rank === 'Heroic')
-    return 'style="border: solid 2px #ca56ff;background: #eda6ff99;"';
-  if (rank === 'Rare')
-    return 'style="border: solid 2px #1722f9;background: #6db5ffab;"';
-  if (rank === 'Good')
-    return 'style="border: solid 2px #009208;background: #93ffaaab;"';
-  if (rank === 'Normal')
-    return 'style="border: solid 2px #616161;background: #d2d4d2ab;"';
+  if (item?.otherworldly) return 'style="border: solid 2px #7b00cc;background: #c87dff99;"';
+  if (rank === 'Epic') return 'style="border: solid 2px #a20707;background: #ff58588a;"';
+  if (rank === 'Heroic') return 'style="border: solid 2px #ca56ff;background: #eda6ff99;"';
+  if (rank === 'Rare') return 'style="border: solid 2px #1722f9;background: #6db5ffab;"';
+  if (rank === 'Good') return 'style="border: solid 2px #009208;background: #93ffaaab;"';
+  if (rank === 'Normal') return 'style="border: solid 2px #616161;background: #d2d4d2ab;"';
   return '';
 }
 
@@ -366,15 +333,7 @@ function generateSubstatConversionImage(item, index) {
 }
 
 const HtmlGenerator = {
-  modify: (
-    location,
-    hover,
-    originalStat,
-    originalValue,
-    reforge,
-    rolls,
-    index,
-  ) => {
+  modify: (location, hover, originalStat, originalValue, reforge, rolls, index) => {
     if (location !== 'itemsGrid') {
       return;
     }
@@ -388,10 +347,7 @@ const HtmlGenerator = {
 
     if (needsChange) {
       const rollIndex = rolls ? rolls - 1 : 0;
-      const mod =
-        Constants.modValues[reforgeType][modifier.grade][modifier.stat][
-          rollIndex
-        ];
+      const mod = Constants.modValues[reforgeType][modifier.grade][modifier.stat][rollIndex];
       const isPercent = modifier.stat.includes('Percent');
       const start = `${mod[0]}${isPercent ? '%' : ''}`;
       const end = `${mod[1]}${isPercent ? '%' : ''}`;
@@ -513,30 +469,10 @@ const HtmlGenerator = {
     ItemAugmenter.augment([item]);
 
     const main = statToText(item.main, baseStats, item, checkboxPrefix);
-    const substat0 = statToText(
-      item.substats[0],
-      baseStats,
-      item,
-      checkboxPrefix,
-    );
-    const substat1 = statToText(
-      item.substats[1],
-      baseStats,
-      item,
-      checkboxPrefix,
-    );
-    const substat2 = statToText(
-      item.substats[2],
-      baseStats,
-      item,
-      checkboxPrefix,
-    );
-    const substat3 = statToText(
-      item.substats[3],
-      baseStats,
-      item,
-      checkboxPrefix,
-    );
+    const substat0 = statToText(item.substats[0], baseStats, item, checkboxPrefix);
+    const substat1 = statToText(item.substats[1], baseStats, item, checkboxPrefix);
+    const substat2 = statToText(item.substats[2], baseStats, item, checkboxPrefix);
+    const substat3 = statToText(item.substats[3], baseStats, item, checkboxPrefix);
 
     const score = wssToText(item);
 
@@ -559,9 +495,7 @@ const HtmlGenerator = {
   <img src="${gearImage}" class="gearTypeImg" ${styleForImage(item)}></img>
   <div class="itemDisplayHeaderData">
     <div class="itemDisplayHeaderDataTop">
-      <div class="itemDisplayLevel" ${styleEnhance(item.enhance)}>+${
-        item.enhance
-      }</div>
+      <div class="itemDisplayLevel" ${styleEnhance(item.enhance)}>+${item.enhance}</div>
     </div>
     <div class="itemDisplayHeaderDataTop">
       <div class="itemDisplayLevel" ${styleLevel(item)}>${item.level}${item.otherworldly ? ' ✦' : ''}</div>
@@ -696,9 +630,7 @@ const HtmlGenerator = {
     const parts = [`${hero.keepStats.length} wanted (${wantedNames})`];
 
     if (hero.limitRolls && hero.limitRolls < 6) {
-      parts.push(
-        `Limit ${hero.limitRolls} roll${hero.limitRolls === 1 ? '' : 's'}`,
-      );
+      parts.push(`Limit ${hero.limitRolls} roll${hero.limitRolls === 1 ? '' : 's'}`);
     }
 
     if (hero.modGrade) {
@@ -706,9 +638,7 @@ const HtmlGenerator = {
     }
 
     if (hero.modSlots && hero.modSlots.length > 0 && hero.modSlots.length < 6) {
-      parts.push(
-        `${hero.modSlots.map((s) => slotShort[s] || s).join('+')} only`,
-      );
+      parts.push(`${hero.modSlots.map((s) => slotShort[s] || s).join('+')} only`);
     }
 
     if (hero.maxModPieces && hero.maxModPieces < 6) {
@@ -718,19 +648,10 @@ const HtmlGenerator = {
     // Per-slot rule summary
     if (hero.slotModConfig) {
       const slotRuleParts = [];
-      for (const slot of [
-        'Weapon',
-        'Helmet',
-        'Armor',
-        'Necklace',
-        'Ring',
-        'Boots',
-      ]) {
+      for (const slot of ['Weapon', 'Helmet', 'Armor', 'Necklace', 'Ring', 'Boots']) {
         const cfg = hero.slotModConfig[slot];
         if (cfg?.rules && cfg.rules.length > 0) {
-          const enabledCount = cfg.rules.filter(
-            (r) => r.enabled !== false,
-          ).length;
+          const enabledCount = cfg.rules.filter((r) => r.enabled !== false).length;
           if (enabledCount > 0) {
             slotRuleParts.push(`${slotShort[slot]}:${enabledCount}r`);
           }

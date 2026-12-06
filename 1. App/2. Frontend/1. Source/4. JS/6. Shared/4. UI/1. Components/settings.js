@@ -82,31 +82,27 @@ const Settings = {
       });
     });
 
-    document
-      .getElementById('selectDefaultFolderSubmit')
-      .addEventListener('click', async () => {
-        const options = {
-          title: 'Open folder',
-          defaultPath: Settings.getDefaultPath(),
-          buttonLabel: 'Open folder',
-          properties: ['openDirectory'],
-        };
+    document.getElementById('selectDefaultFolderSubmit').addEventListener('click', async () => {
+      const options = {
+        title: 'Open folder',
+        defaultPath: Settings.getDefaultPath(),
+        buttonLabel: 'Open folder',
+        properties: ['openDirectory'],
+      };
 
-        const filenames = dialog.showOpenDialogSync(currentWindow, options);
+      const filenames = dialog.showOpenDialogSync(currentWindow, options);
 
-        if (!filenames || filenames.length < 1) {
-          return;
-        }
+      if (!filenames || filenames.length < 1) {
+        return;
+      }
 
-        const path = Files.path(filenames[0]);
-        pathOverride = path;
-        Settings.saveSettings();
-        $('#selectDefaultFolderSubmitOutputText').text(
-          `New saves folder: ${path}`,
-        );
+      const path = Files.path(filenames[0]);
+      pathOverride = path;
+      Settings.saveSettings();
+      $('#selectDefaultFolderSubmitOutputText').text(`New saves folder: ${path}`);
 
-        Notifier.info(path);
-      });
+      Notifier.info(path);
+    });
 
     async function _uploadCacheFile(label, destFilename) {
       const options = {
@@ -123,9 +119,7 @@ const Settings = {
         const text = await Files.readFileSync(Files.path(filenames[0]));
         const destPath = `${Files.getCachePath()}/cache/${destFilename}`;
         Files.saveFile(destPath, text);
-        Notifier.success(
-          `${label} loaded — restart or re-check updates to apply`,
-        );
+        Notifier.success(`${label} loaded — restart or re-check updates to apply`);
       } catch (e) {
         Notifier.error(`Failed to load ${label}: ${e}`);
       }
@@ -133,15 +127,11 @@ const Settings = {
 
     document
       .getElementById('uploadHeroDataBtn')
-      .addEventListener('click', () =>
-        _uploadCacheFile('Hero Data', 'herodata.json'),
-      );
+      .addEventListener('click', () => _uploadCacheFile('Hero Data', 'herodata.json'));
 
     document
       .getElementById('uploadArtifactDataBtn')
-      .addEventListener('click', () =>
-        _uploadCacheFile('Artifact Data', 'artifactdata.json'),
-      );
+      .addEventListener('click', () => _uploadCacheFile('Artifact Data', 'artifactdata.json'));
 
     function _updateCalibrationStatus() {
       const w = FlatStatCalibration.getWeights();
@@ -152,25 +142,21 @@ const Settings = {
       document.getElementById('calibrateFlatStatsResult').textContent = msg;
     }
 
-    document
-      .getElementById('calibrateFlatStatsBtn')
-      .addEventListener('click', () => {
-        const result = FlatStatCalibration.calibrate(HeroData.getAllHeroData());
-        if (result && result.heroCount > 0) {
-          document.getElementById('calibrateFlatStatsResult').textContent =
-            `Calibrated (${result.heroCount} heroes): Atk=${result.atk.toFixed(2)}, HP=${result.hp.toFixed(2)}, Def=${result.def.toFixed(2)}`;
-        } else {
-          document.getElementById('calibrateFlatStatsResult').textContent =
-            'No eligible 5★ heroes found. Load hero data first.';
-        }
-      });
+    document.getElementById('calibrateFlatStatsBtn').addEventListener('click', () => {
+      const result = FlatStatCalibration.calibrate(HeroData.getAllHeroData());
+      if (result && result.heroCount > 0) {
+        document.getElementById('calibrateFlatStatsResult').textContent =
+          `Calibrated (${result.heroCount} heroes): Atk=${result.atk.toFixed(2)}, HP=${result.hp.toFixed(2)}, Def=${result.def.toFixed(2)}`;
+      } else {
+        document.getElementById('calibrateFlatStatsResult').textContent =
+          'No eligible 5★ heroes found. Load hero data first.';
+      }
+    });
 
-    document
-      .getElementById('resetFlatStatsBtn')
-      .addEventListener('click', () => {
-        FlatStatCalibration.reset();
-        _updateCalibrationStatus();
-      });
+    document.getElementById('resetFlatStatsBtn').addEventListener('click', () => {
+      FlatStatCalibration.reset();
+      _updateCalibrationStatus();
+    });
 
     _updateCalibrationStatus();
   },
@@ -259,9 +245,7 @@ const Settings = {
 
     const isNullUndefined = (x) => x === null || x === undefined;
 
-    document.getElementById('settingGpu').checked = isNullUndefined(
-      settings.settingGpu,
-    )
+    document.getElementById('settingGpu').checked = isNullUndefined(settings.settingGpu)
       ? true
       : settings.settingGpu;
     document.getElementById('settingUnlockOnUnequip').checked = isNullUndefined(
@@ -269,25 +253,20 @@ const Settings = {
     )
       ? true
       : settings.settingUnlockOnUnequip;
-    document.getElementById('settingRageSet').checked = isNullUndefined(
-      settings.settingRageSet,
-    )
+    document.getElementById('settingRageSet').checked = isNullUndefined(settings.settingRageSet)
       ? true
       : settings.settingRageSet;
-    document.getElementById('settingPenSet').checked = isNullUndefined(
-      settings.settingPenSet,
-    )
+    document.getElementById('settingPenSet').checked = isNullUndefined(settings.settingPenSet)
       ? true
       : settings.settingPenSet;
-    document.getElementById('settingFervorSet').checked = isNullUndefined(
-      settings.settingFervorSet,
-    )
+    document.getElementById('settingFervorSet').checked = isNullUndefined(settings.settingFervorSet)
       ? true
       : settings.settingFervorSet;
-    document.getElementById('settingDefaultUseReforgedStats').checked =
-      isNullUndefined(settings.settingDefaultUseReforgedStats)
-        ? true
-        : settings.settingDefaultUseReforgedStats;
+    document.getElementById('settingDefaultUseReforgedStats').checked = isNullUndefined(
+      settings.settingDefaultUseReforgedStats,
+    )
+      ? true
+      : settings.settingDefaultUseReforgedStats;
     document.getElementById('settingDefaultUseHeroPriority').checked =
       settings.settingDefaultUseHeroPriority;
     document.getElementById('settingDefaultUseSubstatMods').checked =
@@ -303,15 +282,11 @@ const Settings = {
     )
       ? false
       : settings.settingUseLocalCache;
-    document.getElementById('settingKeepBestN').checked = isNullUndefined(
-      settings.settingKeepBestN,
-    )
+    document.getElementById('settingKeepBestN').checked = isNullUndefined(settings.settingKeepBestN)
       ? false
       : settings.settingKeepBestN;
     defaultOptimizerSettings = {
-      settingDefaultUseReforgedStats: isNullUndefined(
-        settings.settingDefaultUseReforgedStats,
-      )
+      settingDefaultUseReforgedStats: isNullUndefined(settings.settingDefaultUseReforgedStats)
         ? true
         : settings.settingDefaultUseReforgedStats,
       settingDefaultUseHeroPriority: settings.settingDefaultUseHeroPriority,
@@ -335,50 +310,45 @@ const Settings = {
     }
 
     if (settings.settingMaxResults) {
-      document.getElementById('settingMaxResults').value =
-        settings.settingMaxResults
-          .toString()
-          .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      document.getElementById('settingMaxResults').value = settings.settingMaxResults
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     } else {
       document.getElementById('settingMaxResults').value = '5,000,000';
       settings.settingMaxResults = 5_000_000;
     }
 
     if (settings.settingMaxResultsKeepN) {
-      document.getElementById('settingMaxResultsKeepN').value =
-        settings.settingMaxResultsKeepN
-          .toString()
-          .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      document.getElementById('settingMaxResultsKeepN').value = settings.settingMaxResultsKeepN
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     } else {
       document.getElementById('settingMaxResultsKeepN').value = '5,000,000';
       settings.settingMaxResultsKeepN = 5_000_000;
     }
 
     if (settings.settingMaxRamGb) {
-      document.getElementById('settingMaxRamGb').value =
-        settings.settingMaxRamGb
-          .toString()
-          .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      document.getElementById('settingMaxRamGb').value = settings.settingMaxRamGb
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     } else {
       document.getElementById('settingMaxRamGb').value = '6';
       settings.settingMaxRamGb = 6;
     }
 
     if (settings.settingPenDefense) {
-      document.getElementById('settingPenDefense').value =
-        settings.settingPenDefense
-          .toString()
-          .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      document.getElementById('settingPenDefense').value = settings.settingPenDefense
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     } else {
       document.getElementById('settingPenDefense').value = '1,500';
       settings.settingPenDefense = 1_500;
     }
 
     if (settings.settingLocatorWidth) {
-      document.getElementById('settingLocatorWidth').value =
-        settings.settingLocatorWidth
-          .toString()
-          .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      document.getElementById('settingLocatorWidth').value = settings.settingLocatorWidth
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     } else {
       document.getElementById('settingLocatorWidth').value = '5';
       settings.settingLocatorWidth = 5;
@@ -390,18 +360,12 @@ const Settings = {
     }
 
     if (settings.settingExcludeEquipped) {
-      $('#optionsExcludeGearFrom').multipleSelect(
-        'setSelects',
-        settings.settingExcludeEquipped,
-      );
+      $('#optionsExcludeGearFrom').multipleSelect('setSelects', settings.settingExcludeEquipped);
       excludeSelects = settings.settingExcludeEquipped;
     }
 
     if (settings.settingEnhanceLimit) {
-      $('#optionsEnhanceLimit').multipleSelect(
-        'setSelects',
-        settings.settingEnhanceLimit,
-      );
+      $('#optionsEnhanceLimit').multipleSelect('setSelects', settings.settingEnhanceLimit);
     }
 
     ColorPicker.loadColorSettings(settings);
@@ -421,9 +385,7 @@ const Settings = {
     // ArchetypeStore owns e7-archetypes.json as sole source of truth.
     // Loading from settings.ini would overwrite the dedicated file with stale data.
 
-    $('#selectDefaultFolderSubmitOutputText').text(
-      settings.settingDefaultPath || defaultPath,
-    );
+    $('#selectDefaultFolderSubmitOutputText').text(settings.settingDefaultPath || defaultPath);
     Api.setSettings(settings);
   },
 
@@ -439,76 +401,42 @@ const Settings = {
 
     const settings = {
       settingGpu: document.getElementById('settingGpu').checked,
-      settingUnlockOnUnequip: document.getElementById('settingUnlockOnUnequip')
-        .checked,
+      settingUnlockOnUnequip: document.getElementById('settingUnlockOnUnequip').checked,
       settingRageSet: document.getElementById('settingRageSet').checked,
       settingPenSet: document.getElementById('settingPenSet').checked,
       settingFervorSet: document.getElementById('settingFervorSet').checked,
-      settingDefaultUseReforgedStats: document.getElementById(
-        'settingDefaultUseReforgedStats',
-      ).checked,
-      settingDefaultUseHeroPriority: document.getElementById(
-        'settingDefaultUseHeroPriority',
-      ).checked,
-      settingDefaultUseSubstatMods: document.getElementById(
-        'settingDefaultUseSubstatMods',
-      ).checked,
-      settingDefaultLockedItems: document.getElementById(
-        'settingDefaultLockedItems',
-      ).checked,
-      settingDefaultEquippedItems: document.getElementById(
-        'settingDefaultEquippedItems',
-      ).checked,
-      settingDefaultKeepCurrent: document.getElementById(
-        'settingDefaultKeepCurrent',
-      ).checked,
-      settingUseLocalCache: document.getElementById('settingUseLocalCache')
+      settingDefaultUseReforgedStats: document.getElementById('settingDefaultUseReforgedStats')
         .checked,
+      settingDefaultUseHeroPriority: document.getElementById('settingDefaultUseHeroPriority')
+        .checked,
+      settingDefaultUseSubstatMods: document.getElementById('settingDefaultUseSubstatMods').checked,
+      settingDefaultLockedItems: document.getElementById('settingDefaultLockedItems').checked,
+      settingDefaultEquippedItems: document.getElementById('settingDefaultEquippedItems').checked,
+      settingDefaultKeepCurrent: document.getElementById('settingDefaultKeepCurrent').checked,
+      settingUseLocalCache: document.getElementById('settingUseLocalCache').checked,
       settingKeepBestN: document.getElementById('settingKeepBestN').checked,
-      settingMaxResults: parseInt(
-        Settings.parseNumberValue('settingMaxResults') || 5_000_000,
-        10,
-      ),
+      settingMaxResults: parseInt(Settings.parseNumberValue('settingMaxResults') || 5_000_000, 10),
       settingMaxResultsKeepN: parseInt(
         Settings.parseNumberValue('settingMaxResultsKeepN') || 5_000_000,
         10,
       ),
-      settingMaxRamGb: parseInt(
-        Settings.parseNumberValue('settingMaxRamGb') || 6,
-        10,
-      ),
-      settingPenDefense: parseInt(
-        Settings.parseNumberValue('settingPenDefense') || 1_500,
-        10,
-      ),
-      settingLocatorWidth: parseInt(
-        Settings.parseNumberValue('settingLocatorWidth') || 5,
-        10,
-      ),
+      settingMaxRamGb: parseInt(Settings.parseNumberValue('settingMaxRamGb') || 6, 10),
+      settingPenDefense: parseInt(Settings.parseNumberValue('settingPenDefense') || 1_500, 10),
+      settingLocatorWidth: parseInt(Settings.parseNumberValue('settingLocatorWidth') || 5, 10),
       settingDefaultPath: pathOverride || defaultPath,
-      settingExcludeEquipped: $('#optionsExcludeGearFrom').multipleSelect(
-        'getSelects',
-      ),
-      settingEnhanceLimit: $('#optionsEnhanceLimit').multipleSelect(
-        'getSelects',
-      ),
+      settingExcludeEquipped: $('#optionsExcludeGearFrom').multipleSelect('getSelects'),
+      settingEnhanceLimit: $('#optionsEnhanceLimit').multipleSelect('getSelects'),
       settingDarkMode: document.getElementById('darkSlider').checked,
       settingVersion: Updater.getCurrentVersion(),
       // settingArchetypes removed — archetypes are persisted to e7-archetypes.json by ArchetypeStore
-      settingBackgroundColor: document.getElementById('backgroundColorPicker')
-        .value,
+      settingBackgroundColor: document.getElementById('backgroundColorPicker').value,
       settingTextColorPicker: document.getElementById('textColorPicker').value,
-      settingAccentColorPicker:
-        document.getElementById('accentColorPicker').value,
-      settingInputColorPicker:
-        document.getElementById('inputColorPicker').value,
-      settingGridTextColorPicker: document.getElementById('gridTextColorPicker')
-        .value,
+      settingAccentColorPicker: document.getElementById('accentColorPicker').value,
+      settingInputColorPicker: document.getElementById('inputColorPicker').value,
+      settingGridTextColorPicker: document.getElementById('gridTextColorPicker').value,
       settingRedColorPicker: document.getElementById('redColorPicker').value,
-      settingNeutralColorPicker:
-        document.getElementById('neutralColorPicker').value,
-      settingGreenColorPicker:
-        document.getElementById('greenColorPicker').value,
+      settingNeutralColorPicker: document.getElementById('neutralColorPicker').value,
+      settingGreenColorPicker: document.getElementById('greenColorPicker').value,
     };
     defaultOptimizerSettings = {
       settingDefaultUseReforgedStats: settings.settingDefaultUseReforgedStats,

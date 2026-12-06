@@ -3,8 +3,7 @@
 /* global Api, GridRenderer, ItemsTab, Assets, HeroData, HtmlGenerator, Reforge, Notifier, $ */
 /* global HeroGearMatcher, ArchetypeScorer, ArchetypeStore */
 const tinygradient = require('tinygradient').default;
-const colorPicker =
-  require('../../6. Shared/4. UI/1. Components/colorPicker').default;
+const colorPicker = require('../../6. Shared/4. UI/1. Components/colorPicker').default;
 
 const lightGradient = { gradient: tinygradient('#ffffff', '#8fed78') };
 const lightScoreGradient = {
@@ -57,9 +56,7 @@ function saveColumnState() {
   } catch (e) {
     Log.error('Failed to save column state:', e);
     if (e.name === 'QuotaExceededError' && typeof Notifier !== 'undefined') {
-      Notifier.warn(
-        'Column layout could not be saved — browser storage is full.',
-      );
+      Notifier.warn('Column layout could not be saved — browser storage is full.');
     }
   }
 }
@@ -221,8 +218,7 @@ module.exports = {
           field: 'reforgedWss',
           width: 50,
           cellStyle: scoreColumnGradient,
-          valueGetter: (p) =>
-            p.data ? ArchetypeScorer.computeGearScore(p.data) : null,
+          valueGetter: (p) => (p.data ? ArchetypeScorer.computeGearScore(p.data) : null),
         },
         {
           headerName: i18next.t('dScore'),
@@ -231,11 +227,7 @@ module.exports = {
           cellStyle: scoreColumnGradient,
           valueGetter: (p) =>
             p.data
-              ? ArchetypeScorer.getArchetypeScore(
-                  p.data,
-                  ArchetypeStore.getArchetypes(),
-                  'dps',
-                )
+              ? ArchetypeScorer.getArchetypeScore(p.data, ArchetypeStore.getArchetypes(), 'dps')
               : null,
         },
         {
@@ -245,11 +237,7 @@ module.exports = {
           cellStyle: scoreColumnGradient,
           valueGetter: (p) =>
             p.data
-              ? ArchetypeScorer.getArchetypeScore(
-                  p.data,
-                  ArchetypeStore.getArchetypes(),
-                  'er-tank',
-                )
+              ? ArchetypeScorer.getArchetypeScore(p.data, ArchetypeStore.getArchetypes(), 'er-tank')
               : null,
         },
         {
@@ -259,11 +247,7 @@ module.exports = {
           cellStyle: scoreColumnGradient,
           valueGetter: (p) =>
             p.data
-              ? ArchetypeScorer.getArchetypeScore(
-                  p.data,
-                  ArchetypeStore.getArchetypes(),
-                  'bruiser',
-                )
+              ? ArchetypeScorer.getArchetypeScore(p.data, ArchetypeStore.getArchetypes(), 'bruiser')
               : null,
         },
         {
@@ -285,8 +269,7 @@ module.exports = {
           field: 'heroMatchPercent',
           width: 60,
           cellStyle: scoreColumnGradient,
-          cellRenderer: (params) =>
-            params.value == null ? '\u2014' : String(params.value),
+          cellRenderer: (params) => (params.value == null ? '\u2014' : String(params.value)),
         },
         {
           headerName: i18next.t('Equipped'),
@@ -299,14 +282,12 @@ module.exports = {
         {
           headerName: i18next.t('Locked'),
           field: 'locked',
-          cellRenderer: (params) =>
-            params.value === true ? i18next.t('yes') : '',
+          cellRenderer: (params) => (params.value === true ? i18next.t('yes') : ''),
         },
         {
           headerName: i18next.t('noMod'),
           field: 'disableMods',
-          cellRenderer: (params) =>
-            params.value === true ? i18next.t('yes') : '',
+          cellRenderer: (params) => (params.value === true ? i18next.t('yes') : ''),
         },
         {
           headerName: i18next.t('Duplicate'),
@@ -347,11 +328,7 @@ module.exports = {
       onCellMouseOut: cellMouseOut,
       onCellFocused: cellFocused,
       suppressScrollOnNewData: true,
-      navigateToNextCell: GridRenderer.arrowKeyNavigator(
-        this,
-        'itemsGrid',
-        navigateCallback,
-      ),
+      navigateToNextCell: GridRenderer.arrowKeyNavigator(this, 'itemsGrid', navigateCallback),
       animateRows: true,
       suppressDragLeaveHidesColumns: true,
       onColumnResized: (event) => {
@@ -375,13 +352,7 @@ module.exports = {
         _populateGroupFilter();
         itemsGrid.gridOptions.api.refreshCells({
           force: true,
-          columns: [
-            'reforgedWss',
-            'dpsWss',
-            'supportWss',
-            'combatWss',
-            'groupWss',
-          ],
+          columns: ['reforgedWss', 'dpsWss', 'supportWss', 'combatWss', 'groupWss'],
         });
       }
     });
@@ -450,10 +421,7 @@ module.exports = {
     if (typeof HeroGearMatcher !== 'undefined') {
       HeroGearMatcher.applyCurrentScores(getAllItemsResponse.items);
     }
-    itemsGrid.gridOptions.api.setGridOption(
-      'rowData',
-      getAllItemsResponse.items,
-    );
+    itemsGrid.gridOptions.api.setGridOption('rowData', getAllItemsResponse.items);
 
     let refreshedItem;
     if (newItem) {
@@ -509,10 +477,7 @@ module.exports = {
       'EffectResistancePercent',
     ];
     statList.forEach((stat) => {
-      itemsGrid.gridOptions.api.setColumnFilterModel(
-        `augmentedStats.${stat}`,
-        null,
-      );
+      itemsGrid.gridOptions.api.setColumnFilterModel(`augmentedStats.${stat}`, null);
     });
     if (substatFilter) {
       /* empty */
@@ -534,10 +499,7 @@ module.exports = {
     } else if (equippedOrNotFilter === 'unequipped') {
       equippedModel = { filterType: 'text', type: 'blank' };
     }
-    itemsGrid.gridOptions.api.setColumnFilterModel(
-      'equippedById',
-      equippedModel,
-    );
+    itemsGrid.gridOptions.api.setColumnFilterModel('equippedById', equippedModel);
 
     itemsGrid.gridOptions.api.onFilterChanged();
     updateSelectedCount();
@@ -686,12 +648,7 @@ async function drawPreview(item) {
     baseStats = HeroData.getBaseStatsByStars(item.equippedByName, 6);
   }
 
-  const html = HtmlGenerator.buildItemPanel(
-    item,
-    'itemsGrid',
-    baseStats,
-    'Speed',
-  );
+  const html = HtmlGenerator.buildItemPanel(item, 'itemsGrid', baseStats, 'Speed');
   document.getElementById('gearTabPreview').innerHTML = html;
 }
 

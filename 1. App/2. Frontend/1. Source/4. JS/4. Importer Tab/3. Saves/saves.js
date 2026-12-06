@@ -183,58 +183,52 @@ const Saves = {
   initialize: async () => {
     Saves.createFolder();
 
-    document
-      .getElementById('saveDataSubmit')
-      .addEventListener('click', async () => {
-        const options = {
-          title: 'Save file',
-          defaultPath: Files.path(
-            `${Settings.getDefaultPath()}/${getDateString()}-export.json`,
-          ),
-          buttonLabel: 'Save file',
-          filters: [{ name: 'JSON', extensions: ['json'] }],
-        };
-        const filename = dialog.showSaveDialogSync(currentWindow, options);
+    document.getElementById('saveDataSubmit').addEventListener('click', async () => {
+      const options = {
+        title: 'Save file',
+        defaultPath: Files.path(`${Settings.getDefaultPath()}/${getDateString()}-export.json`),
+        buttonLabel: 'Save file',
+        filters: [{ name: 'JSON', extensions: ['json'] }],
+      };
+      const filename = dialog.showSaveDialogSync(currentWindow, options);
 
-        if (!filename) return;
+      if (!filename) return;
 
-        const data = await Saves.saveData(Files.path(filename));
-        if (!data) return; // save failed; saveData already surfaced the error
-        await Saves.autoSave();
-        $('#saveDataSubmitOutputText').text(
-          `Saved ${data.heroes.length} heroes and ${data.items.length} items to ${filename}`,
+      const data = await Saves.saveData(Files.path(filename));
+      if (!data) return; // save failed; saveData already surfaced the error
+      await Saves.autoSave();
+      $('#saveDataSubmitOutputText').text(
+        `Saved ${data.heroes.length} heroes and ${data.items.length} items to ${filename}`,
+      );
+    });
+
+    document.getElementById('loadDataSubmit').addEventListener('click', async () => {
+      const options = {
+        title: 'Load file',
+        defaultPath: Files.path(Settings.getDefaultPath()),
+        buttonLabel: 'Load file',
+        filters: [{ name: 'JSON', extensions: ['json'] }],
+      };
+      const filenames = dialog.showOpenDialogSync(currentWindow, options);
+
+      if (!filenames || filenames.length < 1) {
+        return;
+      }
+
+      try {
+        const data = await Files.readFileSync(filenames[0]);
+        const parsedData = JSON.parse(data);
+        await Saves.loadSavedData(parsedData);
+
+        $('#loadDataSubmitOutputText').text(
+          `Loaded ${parsedData.heroes.length} heroes and ${parsedData.items.length} items from ${filenames[0]}`,
         );
-      });
-
-    document
-      .getElementById('loadDataSubmit')
-      .addEventListener('click', async () => {
-        const options = {
-          title: 'Load file',
-          defaultPath: Files.path(Settings.getDefaultPath()),
-          buttonLabel: 'Load file',
-          filters: [{ name: 'JSON', extensions: ['json'] }],
-        };
-        const filenames = dialog.showOpenDialogSync(currentWindow, options);
-
-        if (!filenames || filenames.length < 1) {
-          return;
-        }
-
-        try {
-          const data = await Files.readFileSync(filenames[0]);
-          const parsedData = JSON.parse(data);
-          await Saves.loadSavedData(parsedData);
-
-          $('#loadDataSubmitOutputText').text(
-            `Loaded ${parsedData.heroes.length} heroes and ${parsedData.items.length} items from ${filenames[0]}`,
-          );
-          Saves.autoSave();
-        } catch (e) {
-          Log.error('Failed to load save file', e);
-          Dialog.error(`Failed to load save file: ${e.message}`);
-        }
-      });
+        Saves.autoSave();
+      } catch (e) {
+        Log.error('Failed to load save file', e);
+        Dialog.error(`Failed to load save file: ${e.message}`);
+      }
+    });
   },
 
   loadSavedData: async (data) => {
@@ -272,9 +266,7 @@ const Saves = {
 
     // Rebuild the mod-variant cache so that saved mod builds can be
     // equipped/previewed after import without re-running the optimizer.
-    const itemsById = Object.fromEntries(
-      data.items.map((item) => [item.id, item]),
-    );
+    const itemsById = Object.fromEntries(data.items.map((item) => [item.id, item]));
     data.heroes.forEach((hero) => {
       if (!hero.builds) return;
       hero.builds.forEach((build) => {
@@ -294,12 +286,8 @@ const Saves = {
     if (data.heroes?.some((x) => x.name === 'Euglmomorain')) {
       const status = euglmomorainData.calculatedStatus;
       const euglmomorainBaseStats = {
-        lv50FiveStarFullyAwakened: baseToStatObj(
-          status.lv50FiveStarFullyAwakened,
-        ),
-        lv60SixStarFullyAwakened: baseToStatObj(
-          status.lv60SixStarFullyAwakened,
-        ),
+        lv50FiveStarFullyAwakened: baseToStatObj(status.lv50FiveStarFullyAwakened),
+        lv60SixStarFullyAwakened: baseToStatObj(status.lv60SixStarFullyAwakened),
       };
 
       const baseStatsByName = {};

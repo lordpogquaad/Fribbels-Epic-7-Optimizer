@@ -41,10 +41,7 @@ export const SET_CODE_TO_DISPLAY = {
 
 // set_code → Fribbels set KEY (display + "Set"), matching the Target Sets values.
 export const SET_CODE_TO_GAME = Object.fromEntries(
-  Object.entries(SET_CODE_TO_DISPLAY).map(([code, name]) => [
-    code,
-    `${name}Set`,
-  ]),
+  Object.entries(SET_CODE_TO_DISPLAY).map(([code, name]) => [code, `${name}Set`]),
 );
 
 // 4-piece sets (need 4 pieces to complete); every other set needs 2.  set_weak

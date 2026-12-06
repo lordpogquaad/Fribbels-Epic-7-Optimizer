@@ -5,12 +5,7 @@
 import Files from './files';
 import OptimizerTab from '../../1. Optimizer & Multi-Hero Optimizer Tab/1. Optimizer/1. Optimizer/optimizerTab';
 import EnhancingTab from '../../2. Gear & Enhancing Tab/2. Enhancing Tab/enhancingTab';
-import {
-  Gears,
-  Sets,
-  Ranks,
-  Stats,
-} from '../../2. Gear & Enhancing Tab/3. Gear/enums';
+import { Gears, Sets, Ranks, Stats } from '../../2. Gear & Enhancing Tab/3. Gear/enums';
 import ForceFilter from '../../2. Gear & Enhancing Tab/1. Gear Tab/forceFilter';
 import GearRating from '../../2. Gear & Enhancing Tab/2. Enhancing Tab/gearRating';
 import ArchetypeStore from '../../5. Archetype Tab/archetypeStore';
@@ -53,8 +48,7 @@ globalThis.I18n = require('../4. UI/3. i18n/i18n').default;
 globalThis.Assets = require('../4. UI/1. Components/assets').default;
 
 globalThis.Path = globalThis.require('path');
-globalThis.Constants =
-  require('../../2. Gear & Enhancing Tab/3. Gear/constants').default;
+globalThis.Constants = require('../../2. Gear & Enhancing Tab/3. Gear/constants').default;
 globalThis.Api = require('../3. Services/api').default;
 globalThis.Dialog = require('../4. UI/1. Components/dialog').default;
 
@@ -75,8 +69,7 @@ globalThis.HeroesTab = require('../../3. Hero Tab/heroesTab').default;
 
 globalThis.OptimizerTab = OptimizerTab;
 globalThis.MultiOptimizerTab = require('../../1. Optimizer & Multi-Hero Optimizer Tab/2. Multi-Hero Optimizer Tab/multiOptimizerTab');
-globalThis.ItemsTab =
-  require('../../2. Gear & Enhancing Tab/1. Gear Tab/itemsTab').default;
+globalThis.ItemsTab = require('../../2. Gear & Enhancing Tab/1. Gear Tab/itemsTab').default;
 
 globalThis.EnhancingTab = EnhancingTab;
 
@@ -173,9 +166,7 @@ function setupLinks() {
   });
 
   $('#githubBadge').on('click', () => {
-    electron.shell.openExternal(
-      'https://github.com/fribbels/Fribbels-Epic-7-Optimizer',
-    );
+    electron.shell.openExternal('https://github.com/fribbels/Fribbels-Epic-7-Optimizer');
   });
 
   $('#coffeeImage').on('click', () => {

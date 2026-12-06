@@ -32,26 +32,20 @@ function rawScoreItem(item, config, baseStats) {
   const defRolls =
     (stats.DefensePercent +
       mainTypeValue(stats, 'DefensePercent') +
-      ((stats.Defense + mainTypeValue(stats, 'Defense')) / baseStats.def) *
-        100) /
+      ((stats.Defense + mainTypeValue(stats, 'Defense')) / baseStats.def) * 100) /
     ROLL_DIVISORS.DefensePercent;
-  const spdRolls =
-    (stats.Speed + mainTypeValue(stats, 'Speed')) / ROLL_DIVISORS.Speed;
+  const spdRolls = (stats.Speed + mainTypeValue(stats, 'Speed')) / ROLL_DIVISORS.Speed;
   const crRolls =
-    (stats.CriticalHitChancePercent +
-      mainTypeValue(stats, 'CriticalHitChancePercent')) /
+    (stats.CriticalHitChancePercent + mainTypeValue(stats, 'CriticalHitChancePercent')) /
     ROLL_DIVISORS.CriticalHitChancePercent;
   const cdRolls =
-    (stats.CriticalHitDamagePercent +
-      mainTypeValue(stats, 'CriticalHitDamagePercent')) /
+    (stats.CriticalHitDamagePercent + mainTypeValue(stats, 'CriticalHitDamagePercent')) /
     ROLL_DIVISORS.CriticalHitDamagePercent;
   const effRolls =
-    (stats.EffectivenessPercent +
-      mainTypeValue(stats, 'EffectivenessPercent')) /
+    (stats.EffectivenessPercent + mainTypeValue(stats, 'EffectivenessPercent')) /
     ROLL_DIVISORS.EffectivenessPercent;
   const resRolls =
-    (stats.EffectResistancePercent +
-      mainTypeValue(stats, 'EffectResistancePercent')) /
+    (stats.EffectResistancePercent + mainTypeValue(stats, 'EffectResistancePercent')) /
     ROLL_DIVISORS.EffectResistancePercent;
 
   const rawScore =
@@ -68,14 +62,11 @@ function rawScoreItem(item, config, baseStats) {
   // Config keys are lowercase (necklace/ring/boots); item.gear is PascalCase — normalize.
   const prefMains = config.mainStatPreference[item.gear?.toLowerCase()] || [];
   const mainBonus =
-    prefMains.length > 0 && item.main && prefMains.includes(item.main.type)
-      ? 1.5
-      : 1;
+    prefMains.length > 0 && item.main && prefMains.includes(item.main.type) ? 1.5 : 1;
 
   // Preferred set: 1.25x when item's set is in the preferred list
   const prefSets = config.setPreference || [];
-  const setBonus =
-    prefSets.length > 0 && prefSets.includes(item.set) ? 1.25 : 1;
+  const setBonus = prefSets.length > 0 && prefSets.includes(item.set) ? 1.25 : 1;
 
   return (!Number.isFinite(rawScore) ? 0 : rawScore) * mainBonus * setBonus;
 }
@@ -113,9 +104,7 @@ const HeroGearMatcher = {
       }
 
       const baseStats = heroBaseStatsObj.lv60SixStarFullyAwakened;
-      const scores = items.map((item) =>
-        rawScoreItem(item, currentConfig, baseStats),
-      );
+      const scores = items.map((item) => rawScoreItem(item, currentConfig, baseStats));
       const maxScore = scores.reduce((m, v) => (v > m ? v : m), 0.001); // reduce avoids stack overflow on large inventories
 
       items.forEach((item, i) => {
@@ -128,9 +117,7 @@ const HeroGearMatcher = {
 
   loadConfig(heroName) {
     try {
-      const all = JSON.parse(
-        localStorage.getItem(HERO_MATCHER_STORAGE_KEY) || '{}',
-      );
+      const all = JSON.parse(localStorage.getItem(HERO_MATCHER_STORAGE_KEY) || '{}');
       return all[heroName] || null;
     } catch (e) {
       Log.error('HeroGearMatcher loadConfig error', e);
@@ -140,17 +127,13 @@ const HeroGearMatcher = {
 
   saveConfig(heroName, config) {
     try {
-      const all = JSON.parse(
-        localStorage.getItem(HERO_MATCHER_STORAGE_KEY) || '{}',
-      );
+      const all = JSON.parse(localStorage.getItem(HERO_MATCHER_STORAGE_KEY) || '{}');
       all[heroName] = config;
       localStorage.setItem(HERO_MATCHER_STORAGE_KEY, JSON.stringify(all));
     } catch (e) {
       Log.error('HeroGearMatcher saveConfig error', e);
       if (e.name === 'QuotaExceededError' && typeof Notifier !== 'undefined') {
-        Notifier.warn(
-          'Hero matcher config could not be saved — browser storage is full.',
-        );
+        Notifier.warn('Hero matcher config could not be saved — browser storage is full.');
       }
     }
   },

@@ -12,10 +12,7 @@ const GearRating = {
   },
 
   rate: (item) => {
-    return ArchetypeScorer.scoreAllArchetypes(
-      item,
-      ArchetypeStore.getArchetypes(),
-    )
+    return ArchetypeScorer.scoreAllArchetypes(item, ArchetypeStore.getArchetypes())
       .slice(0, 10)
       .map((x) => ({ id: x.id, name: x.name, score: x.score }));
   },

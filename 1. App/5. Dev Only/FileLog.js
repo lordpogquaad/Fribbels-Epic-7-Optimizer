@@ -113,14 +113,13 @@ function formatValue(x) {
 // console.log(...)-style argument list.
 function formatLine(level, args) {
   const now = new Date();
-  const time = `${now.toTimeString().slice(0, 8)}.${String(
-    now.getMilliseconds(),
-  ).padStart(3, '0')}`;
+  const time = `${now.toTimeString().slice(0, 8)}.${String(now.getMilliseconds()).padStart(
+    3,
+    '0',
+  )}`;
   // Continuation lines (Java's two-line records, Error stacks) are indented so
   // the timestamp+level prefix stays unique to a record's first line.
-  const message = truncate(args.map(formatValue).join(' '))
-    .split(NEWLINE)
-    .join(`${NEWLINE}    `);
+  const message = truncate(args.map(formatValue).join(' ')).split(NEWLINE).join(`${NEWLINE}    `);
   return `${time} ${level} ${message}`;
 }
 

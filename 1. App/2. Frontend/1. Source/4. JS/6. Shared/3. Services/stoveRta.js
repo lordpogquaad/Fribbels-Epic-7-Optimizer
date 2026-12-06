@@ -67,27 +67,14 @@ const STAT_BUCKET_BOUNDS = {
   spd: [110, 126, 142, 158, 174, 190, 206, 222, 238, 254, 270],
   atk: [1200, 1600, 2000, 2400, 2800, 3200, 3600, 4000, 4400, 4800, 5200],
   def: [800, 960, 1120, 1280, 1440, 1600, 1760, 1920, 2080, 2240, 2400],
-  hp: [
-    9000, 10600, 12200, 13800, 15400, 17000, 18600, 20200, 21800, 23400, 25000,
-  ],
+  hp: [9000, 10600, 12200, 13800, 15400, 17000, 18600, 20200, 21800, 23400, 25000],
   chc: [15, 24, 32, 41, 49, 58, 66, 75, 83, 92, 100],
   chd: [150, 170, 190, 210, 230, 250, 270, 290, 310, 330, 350],
   eff: [0, 18, 36, 54, 72, 90, 108, 126, 144, 162, 180],
   res: [0, 23, 45, 68, 90, 113, 135, 158, 180, 203, 225],
 };
 const STAT_KEYS = ['atk', 'def', 'hp', 'spd', 'chc', 'chd', 'eff', 'res'];
-const SKILL_LEVELS = [
-  '+1',
-  '+2',
-  '+3',
-  '+4',
-  '+5',
-  '+6',
-  '+7',
-  '+8',
-  '+9',
-  '+10',
-];
+const SKILL_LEVELS = ['+1', '+2', '+3', '+4', '+5', '+6', '+7', '+8', '+9', '+10'];
 
 // Map a peak bucket index (0–9) onto the 1–6 Fribbels slider dot.
 function _statPeakTier(peakIdx) {
@@ -180,9 +167,7 @@ function _stovePost(url) {
         res.on('end', () => {
           try {
             let buf = Buffer.concat(chunks);
-            const enc = String(
-              res.headers['content-encoding'] || '',
-            ).toLowerCase();
+            const enc = String(res.headers['content-encoding'] || '').toLowerCase();
             if (enc === 'gzip') buf = zlib.gunzipSync(buf);
             else if (enc === 'br') buf = zlib.brotliDecompressSync(buf);
             else if (enc === 'deflate') buf = zlib.inflateSync(buf);
@@ -194,9 +179,7 @@ function _stovePost(url) {
       },
     );
     req.on('error', reject);
-    req.setTimeout(20000, () =>
-      req.destroy(new Error('Stove request timed out')),
-    );
+    req.setTimeout(20000, () => req.destroy(new Error('Stove request timed out')));
     req.end();
   });
 }
@@ -237,9 +220,7 @@ async function getCurrentSeasonCode() {
     _seasonCode = cache.season.code;
     return _seasonCode;
   }
-  const text = await _stovePost(
-    `${E7_STOVE_API.BASE_URL}/getSeasonList?lang=en`,
-  );
+  const text = await _stovePost(`${E7_STOVE_API.BASE_URL}/getSeasonList?lang=en`);
   let json;
   try {
     json = JSON.parse(text);
@@ -258,13 +239,9 @@ async function getCurrentSeasonCode() {
     [];
   const seasons = Array.isArray(list) ? list : [];
   const newest = seasons[0] || {};
-  _seasonCode =
-    newest.season_code || newest.seasonCode || newest.code || newest.id || null;
+  _seasonCode = newest.season_code || newest.seasonCode || newest.code || newest.id || null;
   if (!_seasonCode) {
-    const msg =
-      (json.value && json.value.result_message) ||
-      json.message ||
-      json.result_message;
+    const msg = (json.value && json.value.result_message) || json.message || json.result_message;
     Log.error(
       '[stoveRta] Unrecognized getSeasonList response:',
       JSON.stringify(json).slice(0, 1000),
@@ -290,19 +267,12 @@ async function getHeroAnalysis(heroCode, seasonCode, gradeCode) {
 // win %, equip combos (games derivable from rate × games), 3 skill level-count
 // arrays, and the 8 stat 10-bucket count arrays.
 function _extractRaw(apiResult, seasonCode) {
-  const body =
-    (apiResult.value && apiResult.value.result_body) ||
-    apiResult.result ||
-    apiResult;
+  const body = (apiResult.value && apiResult.value.result_body) || apiResult.result || apiResult;
 
   const totalGames = Number(body.current_seasontier_tot) || 0;
   const winArr = Array.isArray(body.win_rate) ? body.win_rate : [];
-  const cur =
-    winArr.find((s) => s.season_code === seasonCode) || winArr[0] || {};
-  const winPct =
-    cur.win_rate !== undefined && cur.win_rate !== ''
-      ? Number(cur.win_rate)
-      : null;
+  const cur = winArr.find((s) => s.season_code === seasonCode) || winArr[0] || {};
+  const winPct = cur.win_rate !== undefined && cur.win_rate !== '' ? Number(cur.win_rate) : null;
   const rank = cur.rank !== undefined ? Number(cur.rank) : null;
 
   const equip = (Array.isArray(body.equip) ? body.equip : []).map((e) => {
@@ -311,10 +281,7 @@ function _extractRaw(apiResult, seasonCode) {
       codes,
       key: codes.join('+'),
       rate: Number(e.rate) || 0, // use %
-      win:
-        e.win_rate !== undefined && e.win_rate !== ''
-          ? Number(e.win_rate)
-          : null,
+      win: e.win_rate !== undefined && e.win_rate !== '' ? Number(e.win_rate) : null,
     };
   });
 
@@ -349,8 +316,7 @@ async function getHeroAnalysisRaw(code, grade, season) {
   const cache = _loadCache();
   const key = `${code}:${grade}:${season}`;
   const hit = cache.analysis[key];
-  if (hit && hit.ts && Date.now() - hit.ts < CACHE_TTL_MS && hit.raw)
-    return hit.raw;
+  if (hit && hit.ts && Date.now() - hit.ts < CACHE_TTL_MS && hit.raw) return hit.raw;
   const raw = _extractRaw(await getHeroAnalysis(code, season, grade), season);
   cache.analysis[key] = { ts: Date.now(), raw };
   _evictAndSave(cache);
@@ -380,8 +346,7 @@ function _aggregate(raws) {
   raws.forEach((r) => {
     r.equip.forEach((e) => {
       const games = (e.rate / 100) * (r.totalGames || 0);
-      if (!equipMap[e.key])
-        equipMap[e.key] = { codes: e.codes, games: 0, winAcc: 0, winGames: 0 };
+      if (!equipMap[e.key]) equipMap[e.key] = { codes: e.codes, games: 0, winAcc: 0, winGames: 0 };
       equipMap[e.key].games += games;
       if (e.win != null) {
         equipMap[e.key].winAcc += e.win * games;
@@ -437,10 +402,7 @@ function _decode(agg, gradeLabel) {
       label: e.codes.map((c) => SET_NAME[c] || c).join(' + '),
       setKeys: e.codes.map(setKey),
       usagePctNum: agg.totalGames > 0 ? (e.games / agg.totalGames) * 100 : 0,
-      usePct:
-        agg.totalGames > 0
-          ? `${((e.games / agg.totalGames) * 100).toFixed(1)}%`
-          : '',
+      usePct: agg.totalGames > 0 ? `${((e.games / agg.totalGames) * 100).toFixed(1)}%` : '',
       winPct: e.winGames > 0 ? `${(e.winAcc / e.winGames).toFixed(1)}%` : '',
     }))
     .sort((a, b) => b.usagePctNum - a.usagePctNum)
@@ -451,8 +413,7 @@ function _decode(agg, gradeLabel) {
     const total = sk.counts.reduce((a, b) => a + b, 0);
     if (total === 0) return { name: sk.name, top: null };
     let pk = 0;
-    for (let i = 1; i < sk.counts.length; i += 1)
-      if (sk.counts[i] > sk.counts[pk]) pk = i;
+    for (let i = 1; i < sk.counts.length; i += 1) if (sk.counts[i] > sk.counts[pk]) pk = i;
     return {
       name: sk.name,
       top: {
@@ -486,26 +447,18 @@ function _gradeRange(a, b) {
 const _cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 // Analyze one Fribbels hero across a grade range (single grade if from === to).
-async function analyzeHeroStoveRange(
-  fribbelsHeroName,
-  gradeFrom = 'champion',
-  gradeTo,
-) {
+async function analyzeHeroStoveRange(fribbelsHeroName, gradeFrom = 'champion', gradeTo) {
   const code = await RtaStats.resolveHeroCode(fribbelsHeroName);
   if (!code) throw new Error(`No Stove entry for "${fribbelsHeroName}".`);
   const season = await getCurrentSeasonCode();
   const grades = _gradeRange(gradeFrom, gradeTo || gradeFrom);
   const label =
-    grades.length === 1
-      ? _cap(grades[0])
-      : `${_cap(grades[grades.length - 1])}–${_cap(grades[0])}`;
+    grades.length === 1 ? _cap(grades[0]) : `${_cap(grades[grades.length - 1])}–${_cap(grades[0])}`;
 
   // Fetch every grade in parallel and tolerate partial failure: one slow/empty grade
   // no longer blocks (was 20s × N sequential) or fails the whole range — we aggregate
   // whatever came back and report which grades were dropped.
-  const settled = await Promise.allSettled(
-    grades.map((g) => getHeroAnalysisRaw(code, g, season)),
-  );
+  const settled = await Promise.allSettled(grades.map((g) => getHeroAnalysisRaw(code, g, season)));
   const raws = [];
   const dropped = [];
   settled.forEach((res, i) => {

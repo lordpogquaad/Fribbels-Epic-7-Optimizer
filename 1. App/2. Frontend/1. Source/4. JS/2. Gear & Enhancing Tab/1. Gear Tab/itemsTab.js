@@ -58,9 +58,7 @@ function passesStatFilter(item) {
 
 function passesSubstatFilter(item) {
   if (filters.substatFilter.length === 0) return true;
-  return filters.substatFilter.some((stat) =>
-    item.substats?.some((sub) => sub.type === stat),
-  );
+  return filters.substatFilter.some((stat) => item.substats?.some((sub) => sub.type === stat));
 }
 
 function passesRankFilter(item) {
@@ -269,9 +267,7 @@ async function removeGear() {
 
   await Api.deleteItems(items.map((x) => x.id));
 
-  Notifier.quick(
-    `${i18next.t('Removed ')}${items.length}${i18next.t(' item(s).')}`,
-  );
+  Notifier.quick(`${i18next.t('Removed ')}${items.length}${i18next.t(' item(s).')}`);
 
   ItemsTab.redraw();
   Saves.autoSave();
@@ -283,9 +279,7 @@ async function unequipGear() {
 
   await Api.unequipItems(items.map((x) => x.id));
 
-  Notifier.quick(
-    `${i18next.t('Unequipped ')}${items.length}${i18next.t(' item(s).')}`,
-  );
+  Notifier.quick(`${i18next.t('Unequipped ')}${items.length}${i18next.t(' item(s).')}`);
 
   ItemsTab.redraw();
   Saves.autoSave();
@@ -297,9 +291,7 @@ async function lockGear() {
 
   await Api.lockItems(items.map((x) => x.id));
 
-  Notifier.quick(
-    `${i18next.t('Locked ')}${items.length}${i18next.t(' item(s).')}`,
-  );
+  Notifier.quick(`${i18next.t('Locked ')}${items.length}${i18next.t(' item(s).')}`);
 
   ItemsTab.redraw();
   Saves.autoSave();
@@ -310,13 +302,9 @@ async function unlockGear() {
   Log.debug('[ItemsTab] unlockGear', items.length, 'items');
 
   await Api.unlockItems(items.map((x) => x.id));
-  const hintString = `${i18next.t('Unlocked ')}${items.length}${i18next.t(
-    ' item(s).',
-  )}`;
+  const hintString = `${i18next.t('Unlocked ')}${items.length}${i18next.t(' item(s).')}`;
   Log.debug('[ItemsTab] unlockGear hint:', hintString);
-  Notifier.quick(
-    `${i18next.t('Unlocked ')}${items.length}${i18next.t(' item(s).')}`,
-  );
+  Notifier.quick(`${i18next.t('Unlocked ')}${items.length}${i18next.t(' item(s).')}`);
 
   ItemsTab.redraw();
   Saves.autoSave();
@@ -341,9 +329,7 @@ function setupFilterListener(elementId, filter, filterContent) {
       elementsByFilter[filter].forEach((x) => {
         if (x !== elementId) $(`#${x}`).removeClass('gearTabButtonSelected');
       });
-      filters[filter] = element.hasClass('gearTabButtonSelected')
-        ? filterContent
-        : null;
+      filters[filter] = element.hasClass('gearTabButtonSelected') ? filterContent : null;
     }
     Log.debug('Updated filters', filters);
     ItemsGrid.refreshFilters(filters);
@@ -501,87 +487,31 @@ function setupEventListeners() {
   setupClearListener('clearSetFilter', 'setFilter');
 
   // Main
-  setupFilterListener(
-    'mainStatAttackPercentFilter',
-    'statFilter',
-    'AttackPercent',
-  );
+  setupFilterListener('mainStatAttackPercentFilter', 'statFilter', 'AttackPercent');
   setupFilterListener('mainStatAttackFilter', 'statFilter', 'Attack');
-  setupFilterListener(
-    'mainStatDefensePercentFilter',
-    'statFilter',
-    'DefensePercent',
-  );
+  setupFilterListener('mainStatDefensePercentFilter', 'statFilter', 'DefensePercent');
   setupFilterListener('mainStatDefenseFilter', 'statFilter', 'Defense');
-  setupFilterListener(
-    'mainStatHealthPercentFilter',
-    'statFilter',
-    'HealthPercent',
-  );
+  setupFilterListener('mainStatHealthPercentFilter', 'statFilter', 'HealthPercent');
   setupFilterListener('mainStatHealthFilter', 'statFilter', 'Health');
-  setupFilterListener(
-    'mainStatCrFilter',
-    'statFilter',
-    'CriticalHitChancePercent',
-  );
-  setupFilterListener(
-    'mainStatCdFilter',
-    'statFilter',
-    'CriticalHitDamagePercent',
-  );
-  setupFilterListener(
-    'mainStatEffFilter',
-    'statFilter',
-    'EffectivenessPercent',
-  );
-  setupFilterListener(
-    'mainStatEffResFilter',
-    'statFilter',
-    'EffectResistancePercent',
-  );
+  setupFilterListener('mainStatCrFilter', 'statFilter', 'CriticalHitChancePercent');
+  setupFilterListener('mainStatCdFilter', 'statFilter', 'CriticalHitDamagePercent');
+  setupFilterListener('mainStatEffFilter', 'statFilter', 'EffectivenessPercent');
+  setupFilterListener('mainStatEffResFilter', 'statFilter', 'EffectResistancePercent');
   setupFilterListener('mainStatSpeedFilter', 'statFilter', 'Speed');
 
   setupClearListener('clearMainStatFilter', 'statFilter');
 
   // Sub
-  setupFilterListener(
-    'subStatAttackPercentFilter',
-    'substatFilter',
-    'AttackPercent',
-  );
+  setupFilterListener('subStatAttackPercentFilter', 'substatFilter', 'AttackPercent');
   setupFilterListener('subStatAttackFilter', 'substatFilter', 'Attack');
-  setupFilterListener(
-    'subStatDefensePercentFilter',
-    'substatFilter',
-    'DefensePercent',
-  );
+  setupFilterListener('subStatDefensePercentFilter', 'substatFilter', 'DefensePercent');
   setupFilterListener('subStatDefenseFilter', 'substatFilter', 'Defense');
-  setupFilterListener(
-    'subStatHealthPercentFilter',
-    'substatFilter',
-    'HealthPercent',
-  );
+  setupFilterListener('subStatHealthPercentFilter', 'substatFilter', 'HealthPercent');
   setupFilterListener('subStatHealthFilter', 'substatFilter', 'Health');
-  setupFilterListener(
-    'subStatCrFilter',
-    'substatFilter',
-    'CriticalHitChancePercent',
-  );
-  setupFilterListener(
-    'subStatCdFilter',
-    'substatFilter',
-    'CriticalHitDamagePercent',
-  );
-  setupFilterListener(
-    'subStatEffFilter',
-    'substatFilter',
-    'EffectivenessPercent',
-  );
-  setupFilterListener(
-    'subStatEffResFilter',
-    'substatFilter',
-    'EffectResistancePercent',
-  );
+  setupFilterListener('subStatCrFilter', 'substatFilter', 'CriticalHitChancePercent');
+  setupFilterListener('subStatCdFilter', 'substatFilter', 'CriticalHitDamagePercent');
+  setupFilterListener('subStatEffFilter', 'substatFilter', 'EffectivenessPercent');
+  setupFilterListener('subStatEffResFilter', 'substatFilter', 'EffectResistancePercent');
   setupFilterListener('subStatSpeedFilter', 'substatFilter', 'Speed');
 
   // Level
@@ -605,39 +535,15 @@ function setupEventListeners() {
 
   // Modify
   setupFilterListener('modifyAtkFilter', 'modifyFilter', 'Attack');
-  setupFilterListener(
-    'modifyAtkPercentFilter',
-    'modifyFilter',
-    'AttackPercent',
-  );
+  setupFilterListener('modifyAtkPercentFilter', 'modifyFilter', 'AttackPercent');
   setupFilterListener('modifyDefFilter', 'modifyFilter', 'Defense');
-  setupFilterListener(
-    'modifyDefPercentFilter',
-    'modifyFilter',
-    'DefensePercent',
-  );
+  setupFilterListener('modifyDefPercentFilter', 'modifyFilter', 'DefensePercent');
   setupFilterListener('modifyHpFilter', 'modifyFilter', 'Health');
   setupFilterListener('modifyHpPercentFilter', 'modifyFilter', 'HealthPercent');
-  setupFilterListener(
-    'modifyCrFilter',
-    'modifyFilter',
-    'CriticalHitChancePercent',
-  );
-  setupFilterListener(
-    'modifyCdFilter',
-    'modifyFilter',
-    'CriticalHitDamagePercent',
-  );
-  setupFilterListener(
-    'modifyEffFilter',
-    'modifyFilter',
-    'EffectivenessPercent',
-  );
-  setupFilterListener(
-    'modifyResFilter',
-    'modifyFilter',
-    'EffectResistancePercent',
-  );
+  setupFilterListener('modifyCrFilter', 'modifyFilter', 'CriticalHitChancePercent');
+  setupFilterListener('modifyCdFilter', 'modifyFilter', 'CriticalHitDamagePercent');
+  setupFilterListener('modifyEffFilter', 'modifyFilter', 'EffectivenessPercent');
+  setupFilterListener('modifyResFilter', 'modifyFilter', 'EffectResistancePercent');
   setupFilterListener('modifySpeedFilter', 'modifyFilter', 'Speed');
 
   setupClearListener('clearModifyFilter', 'modifyFilter');
@@ -662,9 +568,7 @@ function setupEventListeners() {
   // two listeners (which would call refreshFilters twice per click).
   document.getElementById('clearOtherFilter').addEventListener('click', () => {
     ['duplicateFilter', 'equippedOrNotFilter'].forEach((key) => {
-      elementsByFilter[key].forEach((x) =>
-        $(`#${x}`).removeClass('gearTabButtonSelected'),
-      );
+      elementsByFilter[key].forEach((x) => $(`#${x}`).removeClass('gearTabButtonSelected'));
       filters[key] = null;
     });
     ItemsGrid.refreshFilters(filters);
@@ -684,25 +588,21 @@ function setupEventListeners() {
   });
 
   // Button
-  document
-    .getElementById('clearSubstatsFilter')
-    .addEventListener('click', () => {
-      filters.substatFilter = [];
-      elementsByFilter.substatFilter.forEach((x) => {
-        $(`#${x}`).removeClass('gearTabButtonSelected');
-      });
-      ItemsGrid.refreshFilters(filters);
+  document.getElementById('clearSubstatsFilter').addEventListener('click', () => {
+    filters.substatFilter = [];
+    elementsByFilter.substatFilter.forEach((x) => {
+      $(`#${x}`).removeClass('gearTabButtonSelected');
     });
+    ItemsGrid.refreshFilters(filters);
+  });
   // Text above buttons
-  document
-    .getElementById('clearSubStatFilter')
-    .addEventListener('click', () => {
-      filters.substatFilter = [];
-      elementsByFilter.substatFilter.forEach((x) => {
-        $(`#${x}`).removeClass('gearTabButtonSelected');
-      });
-      ItemsGrid.refreshFilters(filters);
+  document.getElementById('clearSubStatFilter').addEventListener('click', () => {
+    filters.substatFilter = [];
+    elementsByFilter.substatFilter.forEach((x) => {
+      $(`#${x}`).removeClass('gearTabButtonSelected');
     });
+    ItemsGrid.refreshFilters(filters);
+  });
 
   document.getElementById('modifySwitch').addEventListener('click', () => {
     if (modifyGreater) {
@@ -790,10 +690,7 @@ function loadMatcherConfigIntoUI(config) {
   $('#hmMainNecklace').multipleSelect('setSelects', m.necklace || []);
   $('#hmMainRing').multipleSelect('setSelects', m.ring || []);
   $('#hmMainBoots').multipleSelect('setSelects', m.boots || []);
-  $('#hmSetPreference').multipleSelect(
-    'setSelects',
-    config.setPreference || [],
-  );
+  $('#hmSetPreference').multipleSelect('setSelects', config.setPreference || []);
 }
 
 function applyMatcherAndRedraw() {
@@ -850,23 +747,19 @@ function setupHeroMatcher() {
   });
 
   // When hero changes: load saved config for that hero, then recalculate
-  document
-    .getElementById('heroMatcherHeroSelect')
-    .addEventListener('change', () => {
-      const heroName = document.getElementById('heroMatcherHeroSelect').value;
-      if (heroName) {
-        const saved = HeroGearMatcher.loadConfig(heroName);
-        loadMatcherConfigIntoUI(saved || HeroGearMatcher.getDefaultConfig());
-      } else {
-        loadMatcherConfigIntoUI(HeroGearMatcher.getDefaultConfig());
-      }
-      applyMatcherAndRedraw();
-    });
+  document.getElementById('heroMatcherHeroSelect').addEventListener('change', () => {
+    const heroName = document.getElementById('heroMatcherHeroSelect').value;
+    if (heroName) {
+      const saved = HeroGearMatcher.loadConfig(heroName);
+      loadMatcherConfigIntoUI(saved || HeroGearMatcher.getDefaultConfig());
+    } else {
+      loadMatcherConfigIntoUI(HeroGearMatcher.getDefaultConfig());
+    }
+    applyMatcherAndRedraw();
+  });
 
   // When priorities change: recalculate
   PRIO_INPUT_IDS.forEach((id) => {
-    document
-      .getElementById(id)
-      .addEventListener('change', applyMatcherAndRedraw);
+    document.getElementById(id).addEventListener('change', applyMatcherAndRedraw);
   });
 }

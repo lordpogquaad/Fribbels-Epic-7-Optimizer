@@ -4,9 +4,7 @@
 
 const path = require('node:path');
 const webpack = require('webpack');
-const {
-  dependencies: externals,
-} = require('../../2. Frontend/1. Source/package.json');
+const { dependencies: externals } = require('../../2. Frontend/1. Source/package.json');
 
 module.exports = {
   externals: Object.keys(externals || {}),

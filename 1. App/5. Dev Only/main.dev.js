@@ -23,15 +23,8 @@ const appRoot =
     ? path.resolve(__dirname, '..')
     : path.resolve(__dirname, '../..');
 
-const frontendModules = path.join(
-  appRoot,
-  '2. Frontend',
-  '1. Source',
-  'node_modules',
-);
-const remoteMain = require(
-  path.join(frontendModules, '@electron', 'remote', 'main'),
-);
+const frontendModules = path.join(appRoot, '2. Frontend', '1. Source', 'node_modules');
+const remoteMain = require(path.join(frontendModules, '@electron', 'remote', 'main'));
 
 const isMac = process.platform === 'darwin';
 let closed = false;
@@ -99,9 +92,7 @@ const template = [
       {
         label: 'Learn More',
         click: async () => {
-          await shell.openExternal(
-            'https://github.com/RexQian/Fribbels-Epic-7-Optimizer',
-          );
+          await shell.openExternal('https://github.com/RexQian/Fribbels-Epic-7-Optimizer');
         },
       },
     ],
@@ -118,10 +109,7 @@ if (process.env.NODE_ENV === 'production') {
   sourceMapSupport.install();
 }
 
-if (
-  process.env.NODE_ENV === 'development' ||
-  process.env.DEBUG_PROD === 'true'
-) {
+if (process.env.NODE_ENV === 'development' || process.env.DEBUG_PROD === 'true') {
   // Keep the F12 / reload shortcuts, but don't let electron-debug auto-open an
   // (untitled) DevTools window — createWindow opens it with a clean title instead.
   require('electron-debug').default({ showDevTools: false });
@@ -142,18 +130,14 @@ const createWindow = async () => {
     height: 1000,
     icon: getAssetPath('icon.png'),
     webPreferences:
-      (process.env.NODE_ENV === 'development' ||
-        process.env.E2E_BUILD === 'true') &&
+      (process.env.NODE_ENV === 'development' || process.env.E2E_BUILD === 'true') &&
       process.env.ERB_SECURE !== 'true'
         ? {
             nodeIntegration: true,
             contextIsolation: false,
           }
         : {
-            preload: path.join(
-              appRoot,
-              '2. Frontend/1. Source/8. DIST/renderer.prod.js',
-            ),
+            preload: path.join(appRoot, '2. Frontend/1. Source/8. DIST/renderer.prod.js'),
             nodeIntegration: true,
             contextIsolation: false,
           },
@@ -162,9 +146,7 @@ const createWindow = async () => {
   remoteMain.initialize();
   remoteMain.enable(mainWindow.webContents);
 
-  mainWindow.loadURL(
-    `file://${path.join(appRoot, '2. Frontend/1. Source/1. HTML/app.html')}`,
-  );
+  mainWindow.loadURL(`file://${path.join(appRoot, '2. Frontend/1. Source/1. HTML/app.html')}`);
 
   mainWindow.webContents.on('did-finish-load', () => {
     if (!mainWindow) {
@@ -181,8 +163,7 @@ const createWindow = async () => {
     // option (undocked/detach only) overrides Chromium's default
     // "Developer Tools - <file:// URL>". Guarded so a page reload won't re-open it.
     if (
-      (process.env.NODE_ENV === 'development' ||
-        process.env.DEBUG_PROD === 'true') &&
+      (process.env.NODE_ENV === 'development' || process.env.DEBUG_PROD === 'true') &&
       !mainWindow.webContents.isDevToolsOpened()
     ) {
       mainWindow.webContents.openDevTools({
@@ -256,24 +237,15 @@ function initFileLog() {
       const original = console[method].bind(console);
       console[method] = (...a) => {
         original(...a);
-        FileLog.appendLine(
-          filePath,
-          FileLog.formatLine(`[main] ${method.toUpperCase()}`, a),
-        );
+        FileLog.appendLine(filePath, FileLog.formatLine(`[main] ${method.toUpperCase()}`, a));
       };
     });
 
     process.on('uncaughtException', (err) => {
-      FileLog.appendLine(
-        filePath,
-        FileLog.formatLine('[main] UNCAUGHT', [err]),
-      );
+      FileLog.appendLine(filePath, FileLog.formatLine('[main] UNCAUGHT', [err]));
     });
     process.on('unhandledRejection', (reason) => {
-      FileLog.appendLine(
-        filePath,
-        FileLog.formatLine('[main] UNHANDLED-REJECTION', [reason]),
-      );
+      FileLog.appendLine(filePath, FileLog.formatLine('[main] UNHANDLED-REJECTION', [reason]));
     });
 
     console.log(`[main] file log: ${filePath}`);

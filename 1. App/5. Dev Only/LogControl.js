@@ -196,9 +196,7 @@
     try {
       const remote = require('@electron/remote');
       const path = require('node:path');
-      FileLog = require(
-        path.join(remote.app.getAppPath(), '5. Dev Only', 'FileLog.js'),
-      );
+      FileLog = require(path.join(remote.app.getAppPath(), '5. Dev Only', 'FileLog.js'));
       const dir = FileLog.resolveLogDir({
         appPath: remote.app.getAppPath(),
         userDataPath: remote.app.getPath('userData'),

@@ -31,11 +31,7 @@ module.exports = merge(baseConfig, {
   entry: [
     'core-js',
     'regenerator-runtime/runtime',
-    path.join(
-      __dirname,
-      '../..',
-      '2. Frontend/1. Source/4. JS/6. Shared/1. Core/init.js',
-    ),
+    path.join(__dirname, '../..', '2. Frontend/1. Source/4. JS/6. Shared/1. Core/init.js'),
   ],
 
   output: {
@@ -121,8 +117,7 @@ module.exports = merge(baseConfig, {
     }),
 
     new BundleAnalyzerPlugin({
-      analyzerMode:
-        process.env.OPEN_ANALYZER === 'true' ? 'server' : 'disabled',
+      analyzerMode: process.env.OPEN_ANALYZER === 'true' ? 'server' : 'disabled',
       openAnalyzer: process.env.OPEN_ANALYZER === 'true',
     }),
   ],

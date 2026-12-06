@@ -192,33 +192,23 @@ const Selectors = {
 
   getExcludeGearFrom: (index) => {
     const idx = index == null ? '' : index;
-    const exclude = $(`#optionsExcludeGearFrom${idx}`).multipleSelect(
-      'getSelects',
-    );
+    const exclude = $(`#optionsExcludeGearFrom${idx}`).multipleSelect('getSelects');
 
     return exclude;
   },
 
   getEnhanceLimit: (index) => {
     const idx = index == null ? '' : index;
-    const enhanceLimit = $(`#optionsEnhanceLimit${idx}`).multipleSelect(
-      'getSelects',
-    );
+    const enhanceLimit = $(`#optionsEnhanceLimit${idx}`).multipleSelect('getSelects');
 
     return enhanceLimit;
   },
 
   getGearMainFilters: (index) => {
     const idx = index == null ? '' : index;
-    const inputNecklaceStat = $(`#inputNecklaceStat${idx}`).multipleSelect(
-      'getSelects',
-    );
-    const inputRingStat = $(`#inputRingStat${idx}`).multipleSelect(
-      'getSelects',
-    );
-    const inputBootsStat = $(`#inputBootsStat${idx}`).multipleSelect(
-      'getSelects',
-    );
+    const inputNecklaceStat = $(`#inputNecklaceStat${idx}`).multipleSelect('getSelects');
+    const inputRingStat = $(`#inputRingStat${idx}`).multipleSelect('getSelects');
+    const inputBootsStat = $(`#inputBootsStat${idx}`).multipleSelect('getSelects');
 
     return [inputNecklaceStat, inputRingStat, inputBootsStat];
   },
@@ -282,18 +272,9 @@ const Selectors = {
       'setSelects',
       (request.inputExcludeSet || []).map(toSetKey),
     );
-    $(`#inputNecklaceStat${index}`).multipleSelect(
-      'setSelects',
-      request.inputNecklaceStat || [],
-    );
-    $(`#inputRingStat${index}`).multipleSelect(
-      'setSelects',
-      request.inputRingStat || [],
-    );
-    $(`#inputBootsStat${index}`).multipleSelect(
-      'setSelects',
-      request.inputBootsStat || [],
-    );
+    $(`#inputNecklaceStat${index}`).multipleSelect('setSelects', request.inputNecklaceStat || []);
+    $(`#inputRingStat${index}`).multipleSelect('setSelects', request.inputRingStat || []);
+    $(`#inputBootsStat${index}`).multipleSelect('setSelects', request.inputBootsStat || []);
   },
 };
 
