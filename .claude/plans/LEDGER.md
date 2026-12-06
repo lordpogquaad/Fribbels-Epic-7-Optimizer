@@ -4,6 +4,10 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-06
+
+- `[Repo]` **`/audit-vs-setting improve` on the JavaScript Debugger's settings: `npm.scriptRunner` `"yarn"` in `.vscode/settings.json`.** The Poge7optimizer profile turns on the npm scripts code lens (`debug.javascript.codelens.npmScripts` `"all"`). js-debug runs a lens script through the npm extension's `npm.scriptRunner` command for the workspace folder (bundled `extension.js` of js-debug 1.140.1), and on `"auto"` the npm extension looks for a lockfile only at the repo root (`npmMain.js`), finds none and picks npm, so Run/Debug on a `1. App/package.json` script ran `npm run` in this Yarn 4 repo. Set in the folder file, not the profile, because the config folder in the same window is an npm repo. Proof: the snapshot mirror reads `"npm.scriptRunner": "yarn"` for this folder, and the settings checker's output is unchanged. Not yet clicked in the live window (the lens needs a window reload).
+
 ## 2026-12-05
 
 - `[Backend]` **Machine audit (`/audit-machine runtimes and packages --fix`, 2026-12-05 evening): `versions-maven-plugin` 2.25.3 → 2.26.0** in `pom.xml` (approved by Marcus; an exact pin, no range). `yarn outdated:java` ran on 2.26.0 (rc 0, no newer dependency or plugin); `build_backend.ps1` rc 0, 160 tests, 0 failures, `BUILD SUCCESS`, jar rebuilt 20:16. Held: outer `knip` 6.52.0 by Yarn's 24-hour gate (published 12:55Z).

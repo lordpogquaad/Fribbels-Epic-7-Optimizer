@@ -1,6 +1,10 @@
 {
   "eslint.workingDirectories": ["1. App"],
   "yarn.packageJson": "1. App/package.json",
+  // Yarn 4 runs this repo's scripts (1. App/yarn.lock, packageManager in 1. App/package.json). On "auto" the npm
+  // extension looks for a lockfile only at the repo root, finds none and picks npm, so the npm scripts code lens
+  // (debug.javascript.codelens.npmScripts) and the NPM Scripts view would run `npm run`.
+  "npm.scriptRunner": "yarn",
   "sonarlint.connectedMode.project": {
     "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
     "connectionId": "lordpogquaad"
