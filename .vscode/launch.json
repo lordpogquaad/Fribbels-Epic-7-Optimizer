@@ -13,6 +13,7 @@
       "type": "node",
       "request": "launch",
       "cwd": "${workspaceFolder}/1. App",
+      "preLaunchTask": "Dev: renderer server (yarn start-renderer-dev)",
       "runtimeExecutable": "${workspaceFolder}/1. App/node_modules/.bin/electron",
       "windows": {
         "runtimeExecutable": "${workspaceFolder}/1. App/node_modules/.bin/electron.cmd"
@@ -37,7 +38,8 @@
   "compounds": [
     {
       "name": "Electron: Full App",
-      "configurations": ["Electron: Main", "Electron: Renderer"]
+      "configurations": ["Electron: Main", "Electron: Renderer"],
+      "stopAll": true
     }
   ]
 }

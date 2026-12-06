@@ -170,6 +170,35 @@
         }
       }
     },
+    // Renderer dev server for the "Electron: Main" launch (its preLaunchTask): webpack-dev-server on :1212 that also
+    // writes renderer.dev.js to disk. No START_HOT here, so it does not spawn a second Electron. Runs until stopped.
+    // The endsPattern is unproven on this machine until one launch: webpack 5 should print
+    // `webpack 5.x.y compiled successfully in N ms` or `compiled with N errors`; if the launch waits forever, fix it here.
+    {
+      "label": "Dev: renderer server (yarn start-renderer-dev)",
+      "type": "shell",
+      "command": "yarn",
+      "args": ["start-renderer-dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/1. App"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "silent",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "webpack-dev",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "(?i)compiling",
+          "endsPattern": "(?i)compiled"
+        }
+      }
+    },
     // This repo's Claude setup (.claude/ agents, skills, hooks, rules, settings.json, CLAUDE.md): the config
     // repo's lint-setup tool with --root, reached through config-tool.mjs. `--root ..` resolves against the
     // cwd `1. App`. --min-level warning hides the user-scope info notes a project run also prints. Bad
@@ -240,8 +269,8 @@
         }
       }
     },
-    // Full repo scan (minutes). Same as `yarn sonar:report:problems`: it rewrites the tracked
-    // `.claude/plans/SONAR-REPORT.md` and `.json` that the task above renders.
+    // Full repo scan (minutes). Same as `yarn sonar:report:problems`: it rewrites `.claude/plans/SONAR-REPORT.md`
+    // (tracked) and `.json` (gitignored, local only) that the task above renders.
     {
       "label": "Sonar: scan repo → problems",
       "type": "shell",
