@@ -31,7 +31,9 @@ module.exports = merge(baseConfig, {
   // dev rebuilds stay fast without a separate build-dll step.
   cache: {
     type: 'filesystem',
-    buildDependencies: { config: [__filename] },
+    buildDependencies: {
+      config: [__filename, require.resolve('./webpack.config.base.js')],
+    },
   },
 
   target: 'electron-renderer',
@@ -122,7 +124,7 @@ module.exports = merge(baseConfig, {
   watchOptions: {
     aggregateTimeout: 300,
     ignored: /node_modules/,
-    poll: 100,
+    // No poll: native watching on local NTFS. If saves are missed, restore `poll: 1000`.
   },
 
   devServer: {

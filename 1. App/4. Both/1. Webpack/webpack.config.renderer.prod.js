@@ -21,6 +21,8 @@ module.exports = merge(baseConfig, {
 
   mode: 'production',
 
+  stats: 'errors-warnings',
+
   target:
     process.env.E2E_BUILD || process.env.ERB_SECURE !== 'true'
       ? 'electron-renderer'
@@ -40,6 +42,7 @@ module.exports = merge(baseConfig, {
     path: path.join(__dirname, '../..', '2. Frontend/1. Source/8. DIST'),
     publicPath: './dist/',
     filename: 'renderer.prod.js',
+    clean: true,
   },
 
   module: {

@@ -162,7 +162,7 @@
       "category": "Development"
     },
     "directories": {
-      "buildResources": "2. Frontend/2. Icons",
+      "buildResources": "2. Frontend/1. Source/3. ASSETS/2. ICO",
       "output": "release"
     },
     "extraResources": [
@@ -174,7 +174,9 @@
     "extraFiles": [
       "./1. Master/3. Jar/**",
       "./2. Frontend/1. Source/6. JSON/**",
-      "./2. Frontend/1. Source/7. PY/**"
+      "./2. Frontend/1. Source/7. PY/**",
+      "!./2. Frontend/1. Source/6. JSON/2. CACHE/**",
+      "!./2. Frontend/1. Source/7. PY/**/__pycache__/**"
     ]
   },
   "devDependencies": {

@@ -19,6 +19,8 @@ module.exports = merge(baseConfig, {
 
   mode: 'production',
 
+  stats: 'errors-warnings',
+
   target: 'electron-main',
 
   entry: './5. Dev Only/main.dev.js',
