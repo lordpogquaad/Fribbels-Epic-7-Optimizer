@@ -10,8 +10,10 @@
   // it; if it ever gains scripts, its entries would run Yarn, which is wrong there (install_frontend.ps1 installs it).
   "npm.scriptRunner": "yarn",
   "npm.packageManager": "yarn",
-  // SonarQube binding: .sonar-config.json at the repo root (a SonarQube for IDE Labs feature, switched on
-  // by sonarlint.ideLabsEnabled in Default) supersedes sonarlint.connectedMode.project, so no key here (2026-12-07).
+  "sonarlint.connectedMode.project": {
+    "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
+    "connectionId": "lordpogquaad"
+  },
   "files.watcherExclude": {
     "**/1. App/release/**": true,
     "**/8. DIST/**": true,
