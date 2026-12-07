@@ -172,8 +172,10 @@
     },
     // Renderer dev server for the "Electron: Main" launch (its preLaunchTask): webpack-dev-server on :1212 that also
     // writes renderer.dev.js to disk. No START_HOT here, so it does not spawn a second Electron. Runs until stopped.
-    // The endsPattern is unproven on this machine until one launch: webpack 5 should print
-    // `webpack 5.x.y compiled successfully in N ms` or `compiled with N errors`; if the launch waits forever, fix it here.
+    // The patterns are JavaScript regular expressions, which take no inline `(?i)` flag (VS Code rejects one at
+    // task load), so the case is a character class. The endsPattern is unproven on this machine until one launch:
+    // webpack 5 should print `webpack 5.x.y compiled successfully in N ms` or `compiled with N errors`; if the launch
+    // waits forever, fix it here.
     {
       "label": "Dev: renderer server (yarn start-renderer-dev)",
       "type": "shell",
@@ -194,8 +196,8 @@
         },
         "background": {
           "activeOnStart": true,
-          "beginsPattern": "(?i)compiling",
-          "endsPattern": "(?i)compiled"
+          "beginsPattern": "[Cc]ompiling",
+          "endsPattern": "[Cc]ompiled"
         }
       }
     },
