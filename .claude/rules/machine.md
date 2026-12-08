@@ -41,7 +41,7 @@ Extensions are on or off per profile, not per repo. This repo's `.vscode/` (trac
   2026-10-31): compare a count only straight after `mvn clean test`; `touch` does not force a
   recompile.
 - Run one `mvn` at a time: concurrent runs collide in `target/`.
-- The Maven row's `bin` folder is on the user `PATH` (added 2026-11-18), so `mvn` resolves in any later
-  shell; the repo scripts still call it by path and set `JAVA_HOME` themselves.
+- `mvn` resolves in any shell through `C:/Users/Marcus/.CLI/Bin/mvn.cmd`, a forwarder to the machine
+  Maven; the repo scripts still call it by path (`maven_exe.ps1`) and set `JAVA_HOME` themselves.
 - Maven plugins and JaCoCo-style agents must support the JDK above, which is newer than many tools
   test against: run a new one once under that JDK before relying on it.
