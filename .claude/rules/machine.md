@@ -7,7 +7,7 @@ relying on one for anything version-sensitive.
 
 | What                | Where                                                                                                                                                                                                                                      | Re-derive with                                                             |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| Repo root           | `F:/Epic Seven Screenshots Only/New folder/Gear simulator files/Fribbels-Epic-7-Optimizer`                                                                                                                                                 | `git rev-parse --show-toplevel`                                            |
+| Repo root           | `F:/Epic Seven Screenshots Only/New folder/Gear simulator files/Fribbels-Epic-7-Optimizer`                                                                                                                                                 | `$env:PROJ_OPTIMIZER` (user variable); `git rev-parse --show-toplevel`     |
 | JDK for the backend | The `JAVA_HOME` machine variable; without it (or with a missing folder), `C:/Program Files/Java/latest/jdk-27`, a junction the installer repoints. `java_home.ps1` (the backend scripts), `.vscode/tasks.json` and `start-dev.bat` read it | `$env:JAVA_HOME`; `1. App/1. Master/2. PS1/java_home.ps1`                  |
 | Node and npm global | `start-dev.bat` puts the `CLI_NODE` folder (holds `node.exe`) and the `CLI_NPM` folder (npm global bin) on PATH; without them it uses `C:/Users/Marcus/.CLI/Node` and `C:/Users/Marcus/.CLI/Npm`, junctions to the real folders            | `$env:CLI_NODE`, `$env:CLI_NPM`; `1. App/1. Master/1. BAT/start-dev.bat`   |
 | Maven               | `C:/Users/Marcus/.CLI/Maven/bin/mvn.cmd`, the `CLI_MAVEN` user variable's folder; without it, a repo-local copy `build_backend.ps1` downloads into `1. App/3. Backend/2. Apache Maven/`                                                    | `$env:CLI_MAVEN`; `1. App/1. Master/2. PS1/maven_exe.ps1`; `where.exe mvn` |
@@ -34,7 +34,7 @@ Extensions are on or off per profile, not per repo. This repo's `.vscode/` (trac
   GPU change is never verified by a local run.
 - VS Code's Java language server builds into the same `target/` as Maven, so with VS Code open
   `mvn test` can print "Nothing to compile" and test the language server's classes. Claude's
-  jdtls (the project-scoped `jdtls-lsp` plugin, started by `jdtls.cmd` in the npm-global folder)
+  jdtls (the project-scoped `jdtls-lsp` plugin, started by `jdtls.cmd` in the npm global folder, `CLI_NPM`)
   runs with autobuild off so it never writes there; before it did, the two servers locked each
   other's class files (2026-11-20). To prove a change compiles under javac without `clean`, compile
   to a scratch folder (project memory `java-build`).
