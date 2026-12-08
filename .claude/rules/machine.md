@@ -5,16 +5,16 @@ machine-wide paths (Node, Git, Python, the config dir) and how to update them; t
 what is specific to this repo. Paths as last derived on 2026-12-07: re-run the last column before
 relying on one for anything version-sensitive.
 
-| What                | Where                                                                                      | Re-derive with                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Repo root           | `F:/Epic Seven Screenshots Only/New folder/Gear simulator files/Fribbels-Epic-7-Optimizer` | `git rev-parse --show-toplevel`                                  |
-| JDK for the backend | `C:/Program Files/Java/latest/jdk-27`, a junction the installer repoints                   | `$env:JAVA_HOME` line in `1. App/1. Master/2. PS1/lint_java.ps1` |
-| Maven               | `1. App/3. Backend/2. Apache Maven/apache-maven-3.10.2/bin/mvn.cmd`                        | `$mvnExe` line in that script; `where.exe mvn`                   |
-| Maven repository    | `C:/Users/Marcus/.m2/repository`                                                           | `ls -d` on the path                                              |
-| Yarn                | Launcher in `F:/VSCode-Data/npm-global`; `packageManager` in `1. App/package.json` pins it | `where.exe yarn`; that key                                       |
-| Scanner capture     | Npcap at `C:/Windows/System32/Npcap`, plus `scapy` in the global Python                    | `ls -d` on the path; `python -m pip show scapy`                  |
-| Python lint         | `ruff`, in the global Python, config `ruff.toml` at the repo root                          | `python -m ruff --version`                                       |
-| Runtime log         | `1. App/5. Dev Only/logs/latest.log`, plus rotations                                       | project memory `runtime-log-file`                                |
+| What                | Where                                                                                                                                                                                   | Re-derive with                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Repo root           | `F:/Epic Seven Screenshots Only/New folder/Gear simulator files/Fribbels-Epic-7-Optimizer`                                                                                              | `git rev-parse --show-toplevel`                                            |
+| JDK for the backend | `C:/Program Files/Java/latest/jdk-27`, a junction the installer repoints                                                                                                                | `$env:JAVA_HOME` line in `1. App/1. Master/2. PS1/lint_java.ps1`           |
+| Maven               | `C:/Users/Marcus/.CLI/Maven/bin/mvn.cmd`, the `CLI_MAVEN` user variable's folder; without it, a repo-local copy `build_backend.ps1` downloads into `1. App/3. Backend/2. Apache Maven/` | `$env:CLI_MAVEN`; `1. App/1. Master/2. PS1/maven_exe.ps1`; `where.exe mvn` |
+| Maven repository    | `C:/Users/Marcus/.m2/repository`                                                                                                                                                        | `ls -d` on the path                                                        |
+| Yarn                | Launcher in `F:/VSCode-Data/npm-global`; `packageManager` in `1. App/package.json` pins it                                                                                              | `where.exe yarn`; that key                                                 |
+| Scanner capture     | Npcap at `C:/Windows/System32/Npcap`, plus `scapy` in the global Python                                                                                                                 | `ls -d` on the path; `python -m pip show scapy`                            |
+| Python lint         | `ruff`, in the global Python, config `ruff.toml` at the repo root                                                                                                                       | `python -m ruff --version`                                                 |
+| Runtime log         | `1. App/5. Dev Only/logs/latest.log`, plus rotations                                                                                                                                    | project memory `runtime-log-file`                                          |
 
 ## VS Code profile
 

@@ -34,11 +34,11 @@ Both write only to the ignored `3. Backend/1. Source/target/`.
 - `yarn coverage:java`: JaCoCo, for the coverage gaps. `yarn outdated:java`: newer Maven packages.
   Both exit 0 when they ran, and both write only under `target/` or to the console; `coverage:java`
   also exits 1 on a failing test, so read the console for which.
-- The Maven tests, using the Maven path and `JAVA_HOME` that `lint_java.ps1` sets, from
-  `3. Backend/1. Source/`:
+- The Maven tests, using the `JAVA_HOME` that `lint_java.ps1` sets and the `mvn.cmd` that
+  `maven_exe.ps1` picks (the `CLI_MAVEN` folder, else the repo-local copy), from `3. Backend/1. Source/`:
 
   ```bash
-  JAVA_HOME="<as lint_java.ps1>" "../2. Apache Maven/<as lint_java.ps1>/bin/mvn.cmd" test
+  JAVA_HOME="<as lint_java.ps1>" "<as maven_exe.ps1>" test
   ```
 
   Read the final `Tests run:` line and `BUILD SUCCESS`.

@@ -1,9 +1,7 @@
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $backendRoot = "$root\..\..\3. Backend"
-$mvnDir = "$backendRoot\2. Apache Maven"
-$mvnZip = "$backendRoot\2. Apache Maven\apache-maven-3.10.2-bin.zip"
-$mvnExe = "$mvnDir\apache-maven-3.10.2\bin\mvn.cmd"
+. "$PSScriptRoot\maven_exe.ps1"
 # Junction the Oracle installer repoints at each 27.x patch, so patch updates need no edit here.
 $env:JAVA_HOME = "C:\Program Files\Java\latest\jdk-27"
 
@@ -12,18 +10,19 @@ if (!(Test-Path $env:JAVA_HOME)) {
     exit 1
 }
 
-# Download Maven if not already present
+# No machine Maven (CLI_MAVEN) and no repo-local copy yet: download the repo-local one.
 if (!(Test-Path $mvnExe)) {
-    Write-Host "Downloading Maven 3.10.2..."
-    New-Item -ItemType Directory -Force -Path "$backendRoot\2. Apache Maven" | Out-Null
-    Invoke-WebRequest -Uri "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.zip" -OutFile $mvnZip
+    $mvnZip = Join-Path $mavenRepoDir "apache-maven-$mavenVersion-bin.zip"
+    Write-Host "Downloading Maven $mavenVersion..."
+    New-Item -ItemType Directory -Force -Path $mavenRepoDir | Out-Null
+    Invoke-WebRequest -Uri "https://archive.apache.org/dist/maven/maven-3/$mavenVersion/binaries/apache-maven-$mavenVersion-bin.zip" -OutFile $mvnZip
     Write-Host "Extracting Maven..."
-    Expand-Archive -Path $mvnZip -DestinationPath $mvnDir -Force
+    Expand-Archive -Path $mvnZip -DestinationPath $mavenRepoDir -Force
     Remove-Item $mvnZip
     Write-Host "Maven ready."
 }
 else {
-    Write-Host "Maven already present."
+    Write-Host "Maven: $mvnExe"
 }
 
 # Build (runs the JUnit test suite as part of `package`; build fails if a test fails)

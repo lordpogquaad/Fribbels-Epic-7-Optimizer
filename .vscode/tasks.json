@@ -104,14 +104,14 @@
         }
       }
     },
-    // Maven compile with the repo's Maven, from the pom folder. `compile` has no `clean` and runs no tests,
+    // Maven compile with the machine Maven (the CLI_MAVEN user variable; VS Code reads it at start), from the pom folder. `compile` has no `clean` and runs no tests,
     // but it writes `target/`, which the Java language server shares: run one mvn at a time
     // (`.claude/rules/machine.md`). pom.xml sets -Xlint:all, so warnings print too. Compiler lines look like
     // `[ERROR] /C:/path/File.java:[line,col] message`; the regexp drops the leading slash before the drive.
     {
       "label": "Java: compile (mvn compile)",
       "type": "shell",
-      "command": "${workspaceFolder}/1. App/3. Backend/2. Apache Maven/apache-maven-3.10.2/bin/mvn.cmd",
+      "command": "${env:CLI_MAVEN}/bin/mvn.cmd",
       "args": ["-B", "compile"],
       "options": {
         "cwd": "${workspaceFolder}/1. App/3. Backend/1. Source",
@@ -138,12 +138,12 @@
         }
       }
     },
-    // Maven test with the repo's Maven, from the pom folder. Same command shape and env as the compile task, so run one mvn
+    // Maven test with the machine Maven (CLI_MAVEN), from the pom folder. Same command shape and env as the compile task, so run one mvn
     // at a time. Compiler lines match as in the compile task; surefire failure lines carry no file path and stay in the output.
     {
       "label": "Java: test (mvn test)",
       "type": "shell",
-      "command": "${workspaceFolder}/1. App/3. Backend/2. Apache Maven/apache-maven-3.10.2/bin/mvn.cmd",
+      "command": "${env:CLI_MAVEN}/bin/mvn.cmd",
       "args": ["-B", "test"],
       "options": {
         "cwd": "${workspaceFolder}/1. App/3. Backend/1. Source",
