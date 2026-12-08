@@ -2,11 +2,11 @@ $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $backendRoot = "$root\..\..\3. Backend"
 . "$PSScriptRoot\maven_exe.ps1"
-# Junction the Oracle installer repoints at each 27.x patch, so patch updates need no edit here.
-$env:JAVA_HOME = "C:\Program Files\Java\latest\jdk-27"
+# JAVA_HOME when set and present, else the jdk-27 junction (java_home.ps1).
+. "$PSScriptRoot\java_home.ps1"
 
 if (!(Test-Path $env:JAVA_HOME)) {
-    Write-Error "JAVA_HOME not found: $env:JAVA_HOME`nInstall JDK 27 or update the path in this script (the portable JDK 25 fallback is F:\VSCode-Data\jdk\jdk-25.0.3+9, but pom.xml targets release 27)."
+    Write-Error "JAVA_HOME not found: $env:JAVA_HOME`nInstall JDK 27 (pom.xml targets release 27) and point the JAVA_HOME variable at it, or restore the fallback folder C:\Program Files\Java\latest\jdk-27 (java_home.ps1)."
     exit 1
 }
 
