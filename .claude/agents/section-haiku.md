@@ -1,7 +1,8 @@
 ---
 name: section-haiku
 description: 'Use for cheap mechanical work in any section of the Pog E7 Optimizer: finding files and symbols, inventories, counts, log and data extraction, file comparison, and simple edits the brief fully specifies. Needs no judgment; anything that does goes to a section agent.'
-tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__config-tools__diag_scan, mcp__config-tools__docs_find, mcp__config-tools__tool_catalog
+tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__config-tools__*
+disallowedTools: mcp__config-tools__server_reload
 model: haiku
 effort: low
 color: cyan
