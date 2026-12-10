@@ -8,6 +8,11 @@
   // ⚠ Both keys cover every package.json in this folder, the npm-only renderer manifest (2. Frontend/1. Source/)
   // included. That manifest has no "scripts" block, so the npm extension makes no task, lens or install entry for
   // it; if it ever gains scripts, its entries would run Yarn, which is wrong there (install_frontend.ps1 installs it).
+  "sonarlint.connectedMode.project": {
+    "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
+    "connectionId": "lordpogquaad"
+  },
+  "sonarlint.testFilePattern": "**/test/**",
   "npm.scriptRunner": "yarn",
   "npm.packageManager": "yarn",
   "files.watcherExclude": {
