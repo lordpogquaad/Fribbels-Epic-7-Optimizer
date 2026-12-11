@@ -2803,12 +2803,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^26.6.11":
-  version: 26.6.11
-  resolution: "@types/node@npm:26.6.11"
+"@types/node@npm:^26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
+  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
   languageName: node
   linkType: hard
 
@@ -5030,9 +5030,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron@npm:^45.6.1":
-  version: 45.6.1
-  resolution: "electron@npm:45.6.1"
+"electron@npm:^45.7.0":
+  version: 45.7.0
+  resolution: "electron@npm:45.7.0"
   dependencies:
     "@electron-internal/extract-zip": "npm:^1.0.1"
     "@electron/get": "npm:^5.0.0"
@@ -5040,7 +5040,7 @@ __metadata:
   bin:
     electron: cli.js
     install-electron: install.js
-  checksum: 10c0/6d38d3cea983be3e8afb03cb826d4f3734470b9a2d73d4714e387a96f8fbbd5b8991bc4e8dea0c3ddb3adf4fb866b12a0369f58867929ffc5c0cc21b0b65c654
+  checksum: 10c0/c757a2becc723f8b005401b30a2eab3e928108ce9199f2ed0efa5006738f3eac90a247cb27180805a891f79086c4cb69fae10f6c8c15b7a9a103813030796a2a
   languageName: node
   linkType: hard
 
@@ -5873,7 +5873,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:4.14.3, get-tsconfig@npm:^4.8.1":
+"get-tsconfig@npm:4.14.6":
+  version: 4.14.6
+  resolution: "get-tsconfig@npm:4.14.6"
+  dependencies:
+    resolve-pkg-maps: "npm:^1.0.0"
+  checksum: 10c0/c30bc12725942d0de55c06f5f73560fb66d8abcf6fc1ff47a16e1e4e0fee1cb77b1b1c761e5a89cff68361f77cead0647d552cdd91250c5be5c49569909e3941
+  languageName: node
+  linkType: hard
+
+"get-tsconfig@npm:^4.8.1":
   version: 4.14.3
   resolution: "get-tsconfig@npm:4.14.3"
   dependencies:
@@ -6917,12 +6926,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:^6.53.0":
-  version: 6.53.0
-  resolution: "knip@npm:6.53.0"
+"knip@npm:^6.55.0":
+  version: 6.55.0
+  resolution: "knip@npm:6.55.0"
   dependencies:
     formatly: "npm:^0.12.3"
-    get-tsconfig: "npm:4.14.3"
+    get-tsconfig: "npm:4.14.6"
     globster: "npm:^1.0.1"
     jiti: "npm:^2.7.0"
     oxc-parser: "npm:^0.161.0"
@@ -6935,7 +6944,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10c0/6f728da49f4c815dbc3a2f4140f0a5c47abbdab0d173eba9fa1991e82eaab904e21ac4af6ccd0ba7e67ccb032e90e602a56dea772fe9ed7808c8a03cdca0bafc
+  checksum: 10c0/b428e508023c5700c681cc9b3ac6f41c648e3793735bebe58a5a19b5dd8fdb9407bec8cede0805fa969ec3d9425ef03799c81ad3db56f769f479f9cb4321ef42
   languageName: node
   linkType: hard
 
@@ -8361,7 +8370,7 @@ __metadata:
     "@babel/register": "npm:^8.1.5"
     "@electron/rebuild": "npm:^4.2.1"
     "@eslint/js": "npm:^10.0.1"
-    "@types/node": "npm:^26.6.11"
+    "@types/node": "npm:^26.6.12"
     chalk: "npm:^6.0.1"
     concurrently: "npm:^10.1.0"
     core-js: "npm:^3.51.0"
@@ -8370,7 +8379,7 @@ __metadata:
     css-minimizer-webpack-plugin: "npm:^8.0.0"
     dependency-cruiser: "npm:^18.9.1"
     detect-port: "npm:^2.1.0"
-    electron: "npm:^45.6.1"
+    electron: "npm:^45.7.0"
     electron-builder: "npm:^26.18.1"
     electron-debug: "npm:^5.0.0"
     eslint: "npm:^10.16.0"
@@ -8380,7 +8389,7 @@ __metadata:
     eslint-plugin-regexp: "npm:^3.3.3"
     globals: "npm:^17.15.0"
     jscpd: "npm:^5.4.3"
-    knip: "npm:^6.53.0"
+    knip: "npm:^6.55.0"
     markdownlint-cli2: "npm:^0.24.2"
     mini-css-extract-plugin: "npm:^2.10.2"
     prettier: "npm:^3.10.2"
