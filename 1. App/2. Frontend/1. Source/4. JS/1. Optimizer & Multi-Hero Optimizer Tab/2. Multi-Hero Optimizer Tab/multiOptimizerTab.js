@@ -213,10 +213,13 @@ function initializeBlank(index) {
     ],
     rowHeight: 27,
     rowModelType: 'infinite',
+    // A click selects a row and never deselects it (`true` would deselect the sole selected row),
+    // so a click cannot leave the equip and save buttons, which read the first selected row,
+    // without one.
     rowSelection: {
       mode: 'singleRow',
       headerCheckbox: false,
-      enableClickSelection: true,
+      enableClickSelection: 'enableSelection',
     },
     pagination: true,
     paginationPageSize: 500,

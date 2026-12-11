@@ -93,7 +93,7 @@ function navigateToNextCell(_binding, gridName, callback, customGridGetter) {
       case KEY_DOWN:
         // return the cell below
         nextRowIndex = previousCell.rowIndex + 1;
-        renderedRowCount = grid.gridOptions.api.getModel().getRowCount();
+        renderedRowCount = grid.gridOptions.api.getDisplayedRowCount();
         if (nextRowIndex >= renderedRowCount) {
           return null;
         } // returning null means don't navigate

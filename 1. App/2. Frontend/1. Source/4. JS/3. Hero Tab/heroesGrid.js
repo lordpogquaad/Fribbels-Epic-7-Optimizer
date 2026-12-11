@@ -379,7 +379,9 @@ function buildGrid(localeText) {
           'Low pick-rate / power-crept flag. Turn on the "Separate low pick-rate" toggle above the grid to sink flagged heroes to the bottom while keeping your speed sort within each group.',
       },
     ],
-    rowSelection: { mode: 'singleRow', enableClickSelection: true },
+    // A click selects a row and never deselects it (`true` would deselect the sole selected row),
+    // so a click cannot leave the hero preview and builds describing an unselected row.
+    rowSelection: { mode: 'singleRow', enableClickSelection: 'enableSelection' },
     rowData: [],
     suppressScrollOnNewData: true,
     rowHeight: 45,
@@ -478,7 +480,9 @@ function buildGrid(localeText) {
       { headerName: i18next.t('upg'), field: 'upgrades', width: 35 },
     ],
     rowHeight: 27,
-    rowSelection: { mode: 'singleRow', enableClickSelection: true },
+    // A click selects a row and never deselects it (`true` would deselect the sole selected row),
+    // so a click cannot leave the build preview describing an unselected build.
+    rowSelection: { mode: 'singleRow', enableClickSelection: 'enableSelection' },
     onRowSelected: onBuildRowSelected,
     suppressScrollOnNewData: true,
     localeText,

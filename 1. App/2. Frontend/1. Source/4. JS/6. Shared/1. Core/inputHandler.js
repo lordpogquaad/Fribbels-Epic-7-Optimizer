@@ -103,10 +103,15 @@ const {
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
-// Keep the legacy CSS-file themes (ag-theme-balham loaded via <link> in app.html, dark-tuned by
-// darktheme.css). AG-Grid v33 made the JS Theming API the default and treats loaded CSS themes as
-// a conflict unless you opt back in with theme:'legacy'.
-provideGlobalGridOptions({ theme: 'legacy' });
+// Options every grid shares:
+// - theme 'legacy' keeps the CSS-file themes (ag-theme-balham loaded via <link> in app.html,
+//   dark-tuned by darktheme.css). Without it AG-Grid uses its JS Theming API, which conflicts with
+//   that CSS. AG-Grid 37 deprecates 'legacy' (its validation warning #306).
+// - enableFilterHandlers selects filter-handler mode, which AG-Grid 37 recommends over legacy
+//   filter mode (deprecated). The grids use only built-in filters through
+//   setColumnFilterModel/onFilterChanged. A custom filter or floating filter component must be
+//   written as a filter handler.
+provideGlobalGridOptions({ theme: 'legacy', enableFilterHandlers: true });
 
 // Wrap createGrid so callers can continue using grid.gridOptions.api.xxx()
 globalThis.createGridCompat = (el, opts) => {

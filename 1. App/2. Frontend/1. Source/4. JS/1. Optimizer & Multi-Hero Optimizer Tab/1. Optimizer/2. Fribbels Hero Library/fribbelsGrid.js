@@ -405,7 +405,8 @@ const FribbelsGrid = {
       overlayNoRowsTemplate: 'Select a hero',
       columnDefs: buildColumnDefs(),
       rowHeight: 24,
-      rowSelection: { mode: 'singleRow', enableClickSelection: true },
+      // A click selects a row and never deselects it (`true` would deselect the sole selected row).
+      rowSelection: { mode: 'singleRow', enableClickSelection: 'enableSelection' },
       suppressCellFocus: true,
       suppressScrollOnNewData: true,
       suppressDragLeaveHidesColumns: true,

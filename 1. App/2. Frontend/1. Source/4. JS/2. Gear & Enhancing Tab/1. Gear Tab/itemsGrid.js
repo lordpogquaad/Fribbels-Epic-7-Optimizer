@@ -308,6 +308,8 @@ module.exports = {
           filter: 'agTextColumnFilter',
         },
       ],
+      // Click selection and deselection: a click selects one row, Ctrl-click adds or removes a
+      // row, and clicking the sole selected row deselects it.
       rowSelection: {
         mode: 'multiRow',
         enableClickSelection: true,
