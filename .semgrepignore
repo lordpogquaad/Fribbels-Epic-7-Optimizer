@@ -1,0 +1,25 @@
+# Semgrep reads this in place of its built-in ignore list, so the usual entries are repeated here.
+:include .gitignore
+
+.git/
+node_modules/
+dist/
+build/
+vendor/
+.venv/
+*.min.js
+
+# Session state that changes while Semgrep walks the tree: a file removed mid-walk stops its
+# language server from starting ("No such file or directory" on a .remember file, 2026-12-12).
+.remember/
+.ruff_cache/
+trashcan/
+
+# Build output and personal data, not source.
+2. Personal/
+1. App/release/
+1. App/3. Backend/1. Source/target/
+1. App/3. Backend/2. Apache Maven/
+1. App/2. Frontend/1. Source/8. DIST/
+1. App/2. Frontend/1. Source/1. HTML/assets/
+1. App/5. Dev Only/logs/
