@@ -4,6 +4,17 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-14
+
+- `[Repo]` **`/audit-repo` (read-only) against eight SonarQube for VS Code setup pages: five findings filed, nothing changed.** SonarQube for IDE is disabled, so "met" means configured so, not proven live. Each change below waits for Marcus's approval.
+  - **O1, `sonar-project.properties` paths.** The file sits at the repo root, but its `sonar.sources` and `sonar.tests` paths (`2. Frontend/...`, `5. Dev Only`, `4. Both`) exist only under `1. App/`, and its header still says to run from `1. App/`. Only the cloud scanner (never run here) and the SonarQube MCP key lookup read it. Proposal: add `sonar.projectBaseDir=1. App` and correct the header, or state in the header that the file serves the key lookup only.
+  - **O2, `sonarlint.testFilePattern`.** `.vscode/settings.json` sets `**/test/**`, which matches no tracked path (no path has a `test/` segment). The tests are `1. App/3. Backend/1. Source/1. Java/10. Tests` (24 tracked files) and `.claude/hooks-test`. Proposal: `**/10. Tests/**,**/hooks-test/**,**/*.test.js`.
+  - **O3, `java.server.launchMode`.** Default's `settings.json` holds `Hybrid`, while the config repo's `master-list.tsv` records `Standard` as decided and the B45 row (2026-12-07) fixed the classpath race by running standard mode. The requirements page asks for standard mode. Marcus's decision; filed in the config ledger too, since the key is machine-wide.
+  - **O4, the folder binding key stays.** B47 (2026-12-07, extension 6.4.0) showed `.sonar-config.json` alone logs the binding but does not sync the server profile, and the 2026-12-10 log of 6.5.0 shows this folder's settings arriving with no project key and its one analysis running on standalone rules. `sonarlint.connectedMode.project` in `.vscode/settings.json` is kept until a live test on 6.5.0 proves the file alone binds.
+  - **O5, `sonar.python.version=3.15`.** It is in the scanner-only properties file, so it never reaches the editor. Optional: the same value through `sonarlint.analyzerProperties`.
+  - **Not re-derived by the lead (reader-reported):** the Java junctions list 73 and 72 files twice in git, which may double a batch analysis; four JS files under `.claude/` belong to no `jsconfig`; fix-list rows R20 and R62 still name `1. App/sonar-project.properties`.
+  - **Open check:** with the extension enabled, one fresh window-open log, to confirm which Java and Node start, whether the binding key, test pattern and exclusions arrive for this folder, and whether analysis uses the server profile. The reference defects of the pages are filed in the config ledger.
+
 ## 2026-12-13
 
 - `[Backend]` **`maven-surefire-plugin` 3.6.1 to 3.7.0 in `pom.xml`, approved by Marcus 2026-12-13.** The proposal the `/audit-machine fix` row below left open (the pom pins an exact version). `build_backend.ps1` (`mvn clean package`) under the `JAVA_HOME` JDK: 160 tests run, 0 failures, 0 errors, 0 skipped, `BUILD SUCCESS`, and the `SUCCESS: backend.jar updated` line; the jar is rebuilt and committed with the pom. The run printed no surefire warning; its `WARNING` lines are the tests' own log output and the Lombok `sun.misc.Unsafe` notice, as before.
