@@ -33,5 +33,5 @@
     "style-loader" // loader string in webpack.config.renderer.*
   ],
   // pwsh is a system binary the lint:java, lint:spotbugs and coverage:java scripts call, not a package.
-  "ignoreBinaries": ["pwsh"]
+  "ignoreBinaries": ["pwsh", "biome"]
 }

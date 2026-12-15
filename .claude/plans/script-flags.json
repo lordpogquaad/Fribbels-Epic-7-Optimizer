@@ -145,6 +145,22 @@
       ]
     },
     {
+      "name": "lint:biome",
+      "command": "cd .. && biome lint --max-diagnostics=none --reporter=summary",
+      "run": "yarn lint:biome",
+      "steps": [
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "external",
+          "bin": "biome",
+          "args": ["lint", "--max-diagnostics=none", "--reporter=summary"]
+        }
+      ]
+    },
+    {
       "name": "lint:strict",
       "command": "eslint -c eslint.strict.config.mjs . --cache --cache-strategy content --cache-location node_modules/.cache/eslint-strict/",
       "run": "yarn lint:strict",
@@ -932,6 +948,15 @@
               "inCode": true
             },
             {
+              "name": "scope",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "batch",
               "type": "string",
               "short": null,
@@ -1013,10 +1038,33 @@
               "inCode": true
             },
             {
+              "name": "lang",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-secrets",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "help",
               "type": "boolean",
               "inHeader": true,
               "inCode": true
+            },
+            {
+              "name": "lang-ls",
+              "inHeader": true,
+              "inCode": false
             }
           ],
           "positionals": true,
@@ -1029,6 +1077,8 @@
                 "mentions": [
                   "--batch",
                   "--ignore",
+                  "--lang",
+                  "--no-secrets",
                   "--no-server",
                   "--out",
                   "--path",
@@ -1036,7 +1086,8 @@
                   "--profile",
                   "--program",
                   "--repo",
-                  "--report"
+                  "--report",
+                  "--scope"
                 ]
               },
               {
@@ -1089,6 +1140,15 @@
               "inCode": true
             },
             {
+              "name": "scope",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "batch",
               "type": "string",
               "short": null,
@@ -1170,10 +1230,33 @@
               "inCode": true
             },
             {
+              "name": "lang",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-secrets",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "help",
               "type": "boolean",
               "inHeader": true,
               "inCode": true
+            },
+            {
+              "name": "lang-ls",
+              "inHeader": true,
+              "inCode": false
             }
           ],
           "positionals": true,
@@ -1186,6 +1269,8 @@
                 "mentions": [
                   "--batch",
                   "--ignore",
+                  "--lang",
+                  "--no-secrets",
                   "--no-server",
                   "--out",
                   "--path",
@@ -1193,7 +1278,8 @@
                   "--profile",
                   "--program",
                   "--repo",
-                  "--report"
+                  "--report",
+                  "--scope"
                 ]
               },
               {
@@ -1247,6 +1333,15 @@
               "inCode": true
             },
             {
+              "name": "scope",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "batch",
               "type": "string",
               "short": null,
@@ -1328,10 +1423,33 @@
               "inCode": true
             },
             {
+              "name": "lang",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-secrets",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "help",
               "type": "boolean",
               "inHeader": true,
               "inCode": true
+            },
+            {
+              "name": "lang-ls",
+              "inHeader": true,
+              "inCode": false
             }
           ],
           "positionals": true,
@@ -1344,6 +1462,8 @@
                 "mentions": [
                   "--batch",
                   "--ignore",
+                  "--lang",
+                  "--no-secrets",
                   "--no-server",
                   "--out",
                   "--path",
@@ -1351,7 +1471,8 @@
                   "--profile",
                   "--program",
                   "--repo",
-                  "--report"
+                  "--report",
+                  "--scope"
                 ]
               },
               {

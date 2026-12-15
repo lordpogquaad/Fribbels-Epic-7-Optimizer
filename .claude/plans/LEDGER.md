@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-15
 
+- `[Repo]` **Biome added as a second linter: `biome.json` at the repo root and `yarn lint:biome`.** It reads 96 source files in under a second and reports 0 errors, 134 warnings and 15 notes; most are `useOptionalChain` (92). It is report-only: ESLint stays the gate and Prettier the formatter. The program is the machine's shared copy, not a package of this repo.
 - `[Backend]` **`pom.xml` holds the SonarScanner for Maven settings, checked entry by entry against its SonarQube Cloud docs page.** Maven reads only the pom, never the root `sonar-project.properties`, so organisation, project key and name, version, links, sources, tests, JDK and the JaCoCo and SpotBugs report paths are set there, each gap with its reason; `sonar-maven-plugin` is pinned at 5.9.0.7382 with no execution, so no build runs it. `mvn test`: 160 tests, 0 failures, `BUILD SUCCESS`.
   - **Not run, on purpose:** a scan uploads the backend, and it uses the whole repo’s project key, so it would replace that project’s website results with the Java files alone. A separate website project for Java is Marcus’s decision.
   - **Keep in step:** `sonar.projectVersion` in the pom, in the root file and `version` in `1. App/package.json`.
