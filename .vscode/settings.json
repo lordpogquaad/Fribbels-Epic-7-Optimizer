@@ -12,7 +12,7 @@
     "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
     "connectionId": "lordpogquaad"
   },
-  "sonarlint.testFilePattern": "**/test/**",
+  "sonarlint.testFilePattern": "{**/10. Tests/**,**/hooks-test/**,**/*.test.js}",
   "npm.scriptRunner": "yarn",
   "npm.packageManager": "yarn",
   "files.watcherExclude": {
