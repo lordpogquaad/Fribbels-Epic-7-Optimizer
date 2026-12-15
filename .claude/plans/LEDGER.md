@@ -6,6 +6,10 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-15
 
+- `[Backend]` **`pom.xml` holds the SonarScanner for Maven settings, checked entry by entry against its SonarQube Cloud docs page.** Maven reads only the pom, never the root `sonar-project.properties`, so organisation, project key and name, version, links, sources, tests, JDK and the JaCoCo and SpotBugs report paths are set there, each gap with its reason; `sonar-maven-plugin` is pinned at 5.9.0.7382 with no execution, so no build runs it. `mvn test`: 160 tests, 0 failures, `BUILD SUCCESS`.
+  - **Not run, on purpose:** a scan uploads the backend, and it uses the whole repo’s project key, so it would replace that project’s website results with the Java files alone. A separate website project for Java is Marcus’s decision.
+  - **Keep in step:** `sonar.projectVersion` in the pom, in the root file and `version` in `1. App/package.json`.
+- `[Repo]` **`sonar-project.properties`: `project.settings` and `sonar.scanner.httpExtraHeaders` have a comment saying why they are not set.** Found by the SonarScanner CLI page review; the same two comments went into the other three repos.
 - `[Repo]` **`sonar-project.properties` rewritten: every documented scan setting has a value or a comment that says why it has none.** Checked against three SonarQube Cloud docs pages (configuration overview, parameters not settable in the UI, dependency analysis), read back through scanner 5.1.0's own parser: no duplicate, no empty value, every named path exists. No scan was run.
   - **R62 closed:** `sonar.inclusions` now takes `**/*.mjs` and `**/*.cjs`, the Java comment names the directory junctions, and the scope was counted again (86 source files, no tests).
   - **Java stays out of the scan on purpose;** its settings are ready, and adding the backend folder to `sonar.sources` turns it on.

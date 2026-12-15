@@ -13,6 +13,34 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <!-- Empty by default so surefire's @{argLine} resolves with no JaCoCo; -Pcoverage fills it with the agent. -->
         <argLine></argLine>
+        <!-- SonarScanner for Maven. It reads these, never the repo root's sonar-project.properties, and runs only when
+             its goal is named: `mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar` uploads this
+             backend to SonarQube Cloud. No script runs it. The key is the whole repo's project, so a run from here
+             would replace that project's results with the Java files alone.
+             Token: SONAR_TOKEN environment variable, never here. sonar.region and sonar.host.url are unset: the EU
+             Cloud is the default. -->
+        <sonar.organization>lordpogquaad</sonar.organization>
+        <sonar.projectKey>lordpogquaad_Fribbels-Epic-7-Optimizer</sonar.projectKey>
+        <sonar.projectName>Fribbels-Epic-7-Optimizer</sonar.projectName>
+        <!-- Keep equal to `version` in 1. App/package.json; the default is this pom's own version. -->
+        <sonar.projectVersion>1.12.0</sonar.projectVersion>
+        <!-- sonar.links.issue, .ci and .scm_dev: not set; issues are off in the GitHub repo, no CI runs it, and there
+             is no separate developer connection. -->
+        <sonar.links.homepage>https://github.com/lordpogquaad/Fribbels-Epic-7-Optimizer</sonar.links.homepage>
+        <sonar.links.scm>https://github.com/lordpogquaad/Fribbels-Epic-7-Optimizer</sonar.links.scm>
+        <sonar.scanner.autoconfig.enabled>false</sonar.scanner.autoconfig.enabled>
+        <!-- The real package folder only: the numbered folders beside it are junctions into it, so the default
+             (sourceDirectory) would list every file twice. -->
+        <sonar.sources>pom.xml,1. Java/com</sonar.sources>
+        <sonar.tests>1. Java/10. Tests</sonar.tests>
+        <!-- Off; it has no effect while sonar.sources is set. -->
+        <sonar.maven.scanAll>false</sonar.maven.scanAll>
+        <!-- The JDK that runs Maven, so the analyzer knows this Java version's API. -->
+        <sonar.java.jdkHome>${java.home}</sonar.java.jdkHome>
+        <sonar.java.enablePreview>false</sonar.java.enablePreview>
+        <!-- Reports the normal build never writes: yarn coverage:java writes the first, yarn lint:spotbugs the second. -->
+        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.java.spotbugs.reportPaths>${project.build.directory}/spotbugsXml.xml</sonar.java.spotbugs.reportPaths>
     </properties>
     <dependencies>        <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
         <dependency>
@@ -232,6 +260,13 @@
                     <threshold>Low</threshold>
                     <xmlOutput>true</xmlOutput>
                 </configuration>
+            </plugin>
+            <!-- Pinned as Sonar recommends. No executions: bound to no phase, so no build or test run starts it.
+                 Its settings are the sonar.* properties above. -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.9.0.7382</version>
             </plugin>
         </plugins>
     </build>
