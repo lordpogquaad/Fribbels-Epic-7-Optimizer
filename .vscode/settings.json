@@ -12,6 +12,13 @@
     "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
     "connectionId": "lordpogquaad"
   },
+  // Folders SonarQube's JavaScript engine never enters. Before the first JS/TS file it walks the whole repo, and only
+  // this property stops it at a folder; the website's sonar.exclusions hides findings but not the walk. Setting it
+  // replaces the engine's own defaults, so the first eight patterns repeat them. The rest: the folders of the Cloud
+  // project's sonar.exclusions and folders with no JS/TS/CSS/HTML (npm run sonar:folders in the config repo lists them).
+  "sonarlint.analyzerProperties": {
+    "sonar.javascript.exclusions": "**/*.d.ts,**/.git/**,**/node_modules/**,**/bower_components/**,**/dist/**,**/vendor/**,**/external/**,**/contrib/**,**/target/**,2. Personal/**,1. App/release/**,1. App/3. Backend/2. Apache Maven/**,1. App/2. Frontend/1. Source/8. DIST/**,1. App/2. Frontend/1. Source/1. HTML/assets/**,1. App/2. Frontend/1. Source/2. CSS/**,.remember/**,.ruff_cache/**,**/.mypy_cache/**,**/__pycache__/**,1. App/.yarn/**,1. App/2. Frontend/1. Source/6. JSON/2. CACHE/**,1. App/5. Dev Only/logs/**,trashcan/**,.github/**,1. App/2. Frontend/1. Source/3. ASSETS/**"
+  },
   "sonarlint.testFilePattern": "{**/10. Tests/**,**/hooks-test/**,**/*.test.js}",
   "npm.scriptRunner": "yarn",
   "npm.packageManager": "yarn",
