@@ -28,7 +28,10 @@
     // Both package trees (1. App and 2. Frontend/1. Source): tens of thousands of files only an install changes.
     "**/node_modules/**": true,
     // 1. Java/1. Core … 8. GPU are junction copies of com/fribbels/*: watch and search under com/fribbels.
-    "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}/**": true
+    "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}/**": true,
+    "1. App/.yarn/**": true,
+    "**/__pycache__/**": true,
+    "**/6. JSON/2. CACHE/**": true
   },
   // Build output the Explorer does not need (the installer folder, release, stays visible).
   "files.exclude": {
@@ -46,7 +49,10 @@
     "**/.remember": true,
     "**/trashcan": true,
     // 1. Java/1. Core … 8. GPU are junction copies of com/fribbels/*: search under com/fribbels.
-    "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}": true
+    "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}": true,
+    "1. App/.yarn": true,
+    "**/__pycache__": true,
+    "**/6. JSON/2. CACHE": true
   },
   // Pylance walks and watches only its include roots: the repo's Python is the scanner. Without it the start-up
   // scan took 17 s and walked the Java junction folders (2026-12-06 Python Language Server log).
