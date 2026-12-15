@@ -4,6 +4,14 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-15
+
+- `[Repo]` **`sonar-project.properties` rewritten: every documented scan setting has a value or a comment that says why it has none.** Checked against three SonarQube Cloud docs pages (configuration overview, parameters not settable in the UI, dependency analysis), read back through scanner 5.1.0's own parser: no duplicate, no empty value, every named path exists. No scan was run.
+  - **R62 closed:** `sonar.inclusions` now takes `**/*.mjs` and `**/*.cjs`, the Java comment names the directory junctions, and the scope was counted again (86 source files, no tests).
+  - **Java stays out of the scan on purpose;** its settings are ready, and adding the backend folder to `sonar.sources` turns it on.
+  - **Switched off in the file and on the website:** 20 language switches whose file kind this repo does not have. Python, PowerShell, JSON, YAML and the secrets check stay on.
+  - **Dependency analysis is prepared (npm, Yarn, Python, Maven) but off:** it needs a paid plan.
+
 ## 2026-12-14
 
 - `[Frontend]` **The seven findings behind SonarQube Cloud's failed quality gate checked: two fixed, five judged not real.** The gate on `main` is `ERROR` on `new_security_rating` (4 against a threshold of 1), from the cloud's last analysis (2026-11-21).
