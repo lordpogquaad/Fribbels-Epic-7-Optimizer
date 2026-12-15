@@ -26,6 +26,18 @@ function getJavaBin() {
   return 'java';
 }
 
+// Full path of a Windows system tool (netstat, taskkill) under %SystemRoot%\System32, so the
+// tool that runs is the system's own and not whatever a PATH entry offers first. Falls back to
+// the bare name, resolved through PATH, when the system folder or the file cannot be found.
+function windowsSystemTool(name) {
+  const root = process.env.SystemRoot || process.env.windir;
+  if (root) {
+    const full = path.join(root, 'System32', `${name}.exe`);
+    if (fs.existsSync(full)) return full;
+  }
+  return name;
+}
+
 const defaultJavaError = `Unable to load Java 27+. Please install the <a href='https://adoptium.net/'>64-bit Java 27 JRE</a>, set JAVA_HOME, and restart your computer.`;
 
 // Parses `netstat -ano` output and returns the deduped PIDs of processes
@@ -55,13 +67,15 @@ function parseListeningPids(netstatOutput, port) {
 function killPort(port) {
   return new Promise((resolve) => {
     if (process.platform === 'win32') {
-      execFile('netstat', ['-ano'], { maxBuffer: 16 * 1024 * 1024 }, (err, stdout) => {
+      const netstat = windowsSystemTool('netstat');
+      const taskkill = windowsSystemTool('taskkill');
+      execFile(netstat, ['-ano'], { maxBuffer: 16 * 1024 * 1024 }, (err, stdout) => {
         if (err || !stdout) return resolve();
         const pids = parseListeningPids(stdout, port);
         if (pids.length === 0) return resolve();
         let remaining = pids.length;
         for (const pid of pids) {
-          execFile('taskkill', ['/F', '/T', '/PID', String(pid)], (killErr) => {
+          execFile(taskkill, ['/F', '/T', '/PID', String(pid)], (killErr) => {
             if (killErr) {
               globalThis.Log?.debug?.(
                 `[Subprocess] taskkill /PID ${pid} failed: ${killErr.message}`,
