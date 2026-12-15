@@ -12,6 +12,7 @@
     "projectKey": "lordpogquaad_Fribbels-Epic-7-Optimizer",
     "connectionId": "lordpogquaad"
   },
+  "sonarlint.ideLabsEnabled": true,
   // Folders SonarQube's JavaScript engine never enters. Before the first JS/TS file it walks the whole repo, and only
   // this property stops it at a folder; the website's sonar.exclusions hides findings but not the walk. Setting it
   // replaces the engine's own defaults, so the first eight patterns repeat them. The rest: the folders of the Cloud
