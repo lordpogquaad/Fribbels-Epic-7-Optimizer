@@ -23,3 +23,11 @@ trashcan/
 1. App/2. Frontend/1. Source/8. DIST/
 1. App/2. Frontend/1. Source/1. HTML/assets/
 1. App/5. Dev Only/logs/
+
+# No code inside, but each file costs start-up time: the server checks every one before it answers.
+1. App/2. Frontend/1. Source/3. ASSETS/
+1. App/2. Frontend/1. Source/6. JSON/2. CACHE/
+.github/_archive/
+.mypy_cache/
+__pycache__/
+.yarn/
