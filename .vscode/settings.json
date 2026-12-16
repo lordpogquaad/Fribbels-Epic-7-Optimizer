@@ -15,36 +15,40 @@
   "sonarlint.ideLabsEnabled": true,
   // Folders SonarQube's JavaScript engine never enters. Before the first JS/TS file it walks the whole repo, and only
   // this property stops it at a folder; the website's sonar.exclusions hides findings but not the walk. Setting it
-  // replaces the engine's own defaults, so the first eight patterns repeat them. The rest: the folders of the Cloud
-  // project's sonar.exclusions and folders with no JS/TS/CSS/HTML (npm run sonar:folders in the config repo lists them).
+  // replaces the engine's own defaults, so the first eight patterns repeat them. The value is generated from
+  // .scanignore by scan-ignore.mjs (the same list as sonar.javascript.exclusions in sonar-project.properties): edit
+  // .scanignore and rerun it. npm run sonar:folders in the config repo lists the folders with no JS/TS/CSS/HTML.
   "sonarlint.analyzerProperties": {
-    "sonar.javascript.exclusions": "**/*.d.ts,**/.git/**,**/node_modules/**,**/bower_components/**,**/dist/**,**/vendor/**,**/external/**,**/contrib/**,**/target/**,2. Personal/**,1. App/release/**,1. App/3. Backend/2. Apache Maven/**,1. App/2. Frontend/1. Source/8. DIST/**,1. App/2. Frontend/1. Source/1. HTML/assets/**,1. App/2. Frontend/1. Source/2. CSS/**,.remember/**,.ruff_cache/**,**/.mypy_cache/**,**/__pycache__/**,1. App/.yarn/**,1. App/2. Frontend/1. Source/6. JSON/2. CACHE/**,1. App/5. Dev Only/logs/**,trashcan/**,.github/**,1. App/2. Frontend/1. Source/3. ASSETS/**"
+    "sonar.javascript.exclusions": "**/*.d.ts,**/.git/**,**/node_modules/**,**/bower_components/**,**/dist/**,**/vendor/**,**/external/**,**/contrib/**,**/.yarn/**,**/logs/**,**/*.log,**/.eslintcache,**/.mypy_cache/**,**/.ruff_cache/**,**/__pycache__/**,**/release/**,**/target/**,**/8. DIST/**,1. App/2. Frontend/1. Source/1. HTML/assets/**,**/renderer.dev.js,**/main.prod.js,**/*.min.js,**/*.map,1. App/3. Backend/2. Apache Maven/**,**/LINT-STRICT-REPORT.*,**/SONAR-REPORT.*,**/TYPECHECK-REPORT.*,**/translation.missing.json,**/2. CACHE/**,**/2. CSS/**,1. App/2. Frontend/1. Source/3. ASSETS/**,**/.remember/**,**/.sonarlint/**,**/.superpowers/**,**/.playwright-mcp/**,**/.idea/**,**/.DS_Store,2. Personal/**,**/trashcan/**,.github/**"
   },
   "sonarlint.testFilePattern": "{**/10. Tests/**,**/hooks-test/**,**/*.test.js}",
   "npm.scriptRunner": "yarn",
   "npm.packageManager": "yarn",
+  // The block is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.
   "files.watcherExclude": {
-    "**/1. App/release/**": true,
-    "**/8. DIST/**": true,
-    "**/5. Dev Only/logs/**": true,
-    "**/3. Backend/1. Source/target/**": true,
-    "**/1. HTML/assets/**": true,
-    "**/.mypy_cache/**": true,
-    "**/.ruff_cache/**": true,
-    "**/.remember/**": true,
-    "**/trashcan/**": true,
-    // Both package trees (1. App and 2. Frontend/1. Source): tens of thousands of files only an install changes.
-    "**/node_modules/**": true,
     // 1. Java/1. Core … 8. GPU are junction copies of com/fribbels/*: watch and search under com/fribbels.
     "**/1. Java/{1. Core,2. Model,3. DB,4. Handler,5. Request,6. Response,7. Enums,8. GPU}/**": true,
-    "1. App/.yarn/**": true,
+    // scanignore:begin (generated from .scanignore by scan-ignore.mjs: edit .scanignore, not this block)
+    "**/node_modules/**": true,
+    "**/.yarn/**": true,
+    "**/logs/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.ruff_cache/**": true,
     "**/__pycache__/**": true,
-    "**/6. JSON/2. CACHE/**": true,
-    "2. Personal/**": true,
-    "**/3. Backend/2. Apache Maven/**": true,
+    "**/release/**": true,
+    "**/target/**": true,
+    "**/8. DIST/**": true,
+    "1. App/2. Frontend/1. Source/1. HTML/assets/**": true,
+    "1. App/3. Backend/2. Apache Maven/**": true,
+    "**/2. CACHE/**": true,
+    "**/.remember/**": true,
     "**/.sonarlint/**": true,
     "**/.superpowers/**": true,
-    "**/.playwright-mcp/**": true
+    "**/.playwright-mcp/**": true,
+    "**/.idea/**": true,
+    "2. Personal/**": true,
+    "**/trashcan/**": true
+    // scanignore:end
   },
   // Build output the Explorer does not need (the installer folder, release, stays visible).
   "files.exclude": {

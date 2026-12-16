@@ -1,0 +1,94 @@
+# .scanignore: the one list of paths the scan and lint tools of this repo skip.
+# scan-ignore.mjs (Claude config repo, tools/tools/lint-tools/) writes every entry into each tool's own
+# list: .prettierignore, biome.json, .markdownlint-cli2.jsonc, .semgrepignore, ruff.toml,
+# sonar-project.properties and .vscode/settings.json (sonarlint.analyzerProperties,
+# files.watcherExclude). Edit this file, never a generated block, then run from "1. App/":
+#   node "4. Both/2. Build/1. Scripts/config-tool.mjs" scan-ignore.mjs --write
+# `--check` instead of `--write` changes nothing and exits 1 on drift; the config repo's
+# `npm run scanignore:check` checks every repo.
+#
+# Syntax, one entry per line:
+#   name/       a folder of that name at any depth        /a/b/      the folder a/b at the repo root
+#   *.ext       a file pattern at any depth               /a/b.json  that file at the repo root
+#   a/b/        the folder a/b at any depth (a slash inside, none in front)
+#   `*` matches inside one folder level; there is no other wildcard and no negation.
+#   An entry applies to every tool: prettier biome markdownlint semgrep ruff sonar sonar-js watcher.
+#   ` @a @b` after it limits it to those tools; ` @-a @-b` keeps it from those. watcher takes
+#   folders only. A comment above an entry says why, where that is not obvious.
+# Policy that belongs to one tool (files Prettier leaves alone, ESLint's ignores in
+# "1. App/eslint.config.mjs") stays in that tool's own file.
+
+# Dependencies and package-manager state
+# Both package trees (1. App and 2. Frontend/1. Source): tens of thousands of files only an install changes.
+node_modules/
+.yarn/
+# VS Code's git integration watches .git itself.
+.git/ @-watcher
+# Semgrep's built-in list, which .semgrepignore replaces, so it is repeated here.
+.venv/ @semgrep
+build/ @semgrep
+dist/ @semgrep
+vendor/ @semgrep
+# Prettier leaves lockfiles alone; Semgrep reads them.
+yarn.lock @prettier
+package-lock.json @prettier
+
+# Logs and caches
+logs/
+*.log
+.eslintcache
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+
+# Build output: the packaged app, the Maven target, webpack bundles, minified files and maps
+release/
+target/
+8. DIST/
+/1. App/2. Frontend/1. Source/1. HTML/assets/
+renderer.dev.js
+main.prod.js
+*.min.js
+*.map
+/1. App/3. Backend/2. Apache Maven/
+
+# Reports the lint, Sonar and typecheck lanes write, and the generated translation gaps
+LINT-STRICT-REPORT.*
+SONAR-REPORT.*
+TYPECHECK-REPORT.*
+translation.missing.json
+
+# Generated or synced data
+2. CACHE/
+# Vendored stylesheets: diff before replacing, never reformat. Semgrep still reads them, and the
+# watcher keeps reporting their changes.
+2. CSS/ @-semgrep @-watcher
+# Images only; the watcher keeps showing new ones.
+/1. App/2. Frontend/1. Source/3. ASSETS/ @-watcher
+# The Java backend: nothing Prettier or Biome owns, and its stray IDE folders can hold long paths.
+3. Backend/ @prettier @biome
+
+# Session state, editor state, personal and archived folders. The state folders change while a tool
+# walks the tree: a file removed mid-walk stopped Semgrep's server from starting (2026-12-12).
+.remember/
+.sonarlint/
+.superpowers/
+.playwright-mcp/
+.idea/
+.DS_Store
+/2. Personal/
+trashcan/
+# Copilot-era leftovers (FIX LIST R8, R23): Semgrep still reads the live part, the archive it skips.
+/.github/ @-semgrep @-watcher
+/.github/_archive/ @semgrep
+
+# Left as written
+# Claude Code writes this settings file itself.
+/.claude/settings.json @prettier
+# npm, Yarn and the IDE manage every package.json.
+package.json @prettier
+# A translated copy of the upstream README, not edited here.
+/localization/ @prettier @markdownlint
+# The SonarQube Cloud project's own list: a code-only scan never reads these anyway.
+/.claude/rules/machine.md @sonar
+*.d.ts @sonar

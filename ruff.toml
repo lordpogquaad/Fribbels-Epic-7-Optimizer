@@ -5,15 +5,45 @@ target-version = "py315"
 line-length = 88          # carried over from .flake8 (aligned with Black)
 respect-gitignore = true
 
-# Not our source: build/package output, vendored deps, personal and scratch folders.
+# Not our source: build/package output, vendored deps, personal and scratch folders. The block is
+# generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.
 extend-exclude = [
-  "release",
-  "2. Personal",
-  ".mypy_cache",
+  # scanignore:begin (generated from .scanignore by scan-ignore.mjs: edit .scanignore, not this block)
   "node_modules",
-  "trashcan",
+  ".yarn",
+  ".git",
+  "logs",
+  "*.log",
+  ".eslintcache",
+  ".mypy_cache",
+  ".ruff_cache",
+  "__pycache__",
+  "release",
+  "target",
   "8. DIST",
-  "*/release/*",
+  "1. App/2. Frontend/1. Source/1. HTML/assets",
+  "renderer.dev.js",
+  "main.prod.js",
+  "*.min.js",
+  "*.map",
+  "1. App/3. Backend/2. Apache Maven",
+  "LINT-STRICT-REPORT.*",
+  "SONAR-REPORT.*",
+  "TYPECHECK-REPORT.*",
+  "translation.missing.json",
+  "2. CACHE",
+  "2. CSS",
+  "1. App/2. Frontend/1. Source/3. ASSETS",
+  ".remember",
+  ".sonarlint",
+  ".superpowers",
+  ".playwright-mcp",
+  ".idea",
+  ".DS_Store",
+  "2. Personal",
+  "trashcan",
+  ".github",
+  # scanignore:end
 ]
 
 [lint]

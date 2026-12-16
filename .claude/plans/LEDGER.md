@@ -4,6 +4,10 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-16
+
+- `[Repo]` **One shared skip list: `.scanignore` at the repo root.** The config repo's `scan-ignore.mjs` writes its entries into `.prettierignore`, `biome.json`, `.markdownlint-cli2.jsonc`, `.semgrepignore`, `ruff.toml`, `sonar-project.properties` and `.vscode/settings.json`; edit `.scanignore`, never a generated block (its header has the command). Compared file by file before and after: Prettier, markdownlint, Ruff, Biome and the file watcher see the same files; Semgrep and Sonar drop only generated reports, images, `.github` and the SonarQube binding file. `yarn format:check`, `lint`, `lint:md` and `lint:py` exit 0.
+
 ## 2026-12-15
 
 - `[Repo]` **`biome.json` now matches what Prettier, ESLint, strict ESLint and the Sonar profile enforce here.** 83 of 85 ESLint rules, 24 of 97 strict rules and 167 Sonar rules have a Biome rule; `biome lint` reports 0 errors, 339 warnings and 15 notes, and stays report-only. The mapping and the reason for each rule turned off are in the config repo, `tools/docs/lint-tools/BIOME PARITY.md`.

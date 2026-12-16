@@ -1,33 +1,44 @@
-# Semgrep reads this in place of its built-in ignore list, so the usual entries are repeated here.
+# Semgrep reads this in place of its built-in ignore list; .scanignore repeats that list's entries.
+# The block below is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it
+# (its header has the command). A line outside the block belongs to this file alone.
 :include .gitignore
 
-.git/
+# scanignore:begin (generated from .scanignore by scan-ignore.mjs: edit .scanignore, not this block)
 node_modules/
-dist/
-build/
-vendor/
-.venv/
-*.min.js
-
-# Session state that changes while Semgrep walks the tree: a file removed mid-walk stops its
-# language server from starting ("No such file or directory" on a .remember file, 2026-12-12).
-.remember/
-.ruff_cache/
-trashcan/
-
-# Build output and personal data, not source.
-2. Personal/
-1. App/release/
-1. App/3. Backend/1. Source/target/
-1. App/3. Backend/2. Apache Maven/
-1. App/2. Frontend/1. Source/8. DIST/
-1. App/2. Frontend/1. Source/1. HTML/assets/
-1. App/5. Dev Only/logs/
-
-# No code inside, but each file costs start-up time: the server checks every one before it answers.
-1. App/2. Frontend/1. Source/3. ASSETS/
-1. App/2. Frontend/1. Source/6. JSON/2. CACHE/
-.github/_archive/
-.mypy_cache/
-__pycache__/
 .yarn/
+.git/
+.venv/
+build/
+dist/
+vendor/
+logs/
+*.log
+.eslintcache
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+release/
+target/
+8. DIST/
+/1. App/2. Frontend/1. Source/1. HTML/assets/
+renderer.dev.js
+main.prod.js
+*.min.js
+*.map
+/1. App/3. Backend/2. Apache Maven/
+LINT-STRICT-REPORT.*
+SONAR-REPORT.*
+TYPECHECK-REPORT.*
+translation.missing.json
+2. CACHE/
+/1. App/2. Frontend/1. Source/3. ASSETS/
+.remember/
+.sonarlint/
+.superpowers/
+.playwright-mcp/
+.idea/
+.DS_Store
+/2. Personal/
+trashcan/
+/.github/_archive/
+# scanignore:end

@@ -1,6 +1,7 @@
 # Prettier's ignore file. Stylelint and ESLint do not use it: `yarn lint:styles` names its own folder,
 # and ESLint's ignores live in "1. App/eslint.config.mjs" (globalIgnores).
-# Patterns carry no folder prefix so they match from the repo root and from "1. App/".
+# The block below is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it
+# (its header has the command). A line outside the block belongs to this file alone.
 #
 # Prettier walks every folder below its target before this file filters the files out, so the
 # `format:base` script in "1. App/package.json" runs it from the repo root (where its built-in
@@ -9,60 +10,45 @@
 # walked entries for 171 candidates before, about 230 after). A tree missing there costs time
 # only; a tree missing here gets formatted.
 
-# Dependencies and lockfiles
-node_modules
-.yarn
+# scanignore:begin (generated from .scanignore by scan-ignore.mjs: edit .scanignore, not this block)
+node_modules/
+.yarn/
+.git/
 yarn.lock
 package-lock.json
-
-# Logs + caches
-logs
+logs/
 *.log
 .eslintcache
-.mypy_cache
-.ruff_cache
-__pycache__
-
-# Compiled native addons (http://nodejs.org/api/addons.html)
-build/Release
-
-# OS / IDE
-.DS_Store
-.idea
-.sonarlint
-
-# Packaged app + webpack build artifacts (kept in sync with .gitignore)
-release
-target
-8. DIST
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+release/
+target/
+8. DIST/
+/1. App/2. Frontend/1. Source/1. HTML/assets/
 renderer.dev.js
 main.prod.js
-main.prod.js.map
+*.min.js
+*.map
+/1. App/3. Backend/2. Apache Maven/
 LINT-STRICT-REPORT.*
 SONAR-REPORT.*
 TYPECHECK-REPORT.*
-*.min.js
-
-# Generated or synced data, and vendored stylesheets: diff before replacing, never reformat
-2. CACHE
-2. CSS
-assets
 translation.missing.json
-
-# Backend: nothing Prettier owns, and its stray IDE folders can hold long paths
-3. Backend
-
-# Session state, personal folders and Copilot leftovers (`.github/` stays until R8 removes it)
-.remember
-2. Personal
-trashcan
-.github
-
-# Claude Code's own settings file: off-limits to edits, so Prettier must never rewrite it
-.claude/settings.json
-
-# A translated copy of the upstream README, not edited here (markdownlint skips it too)
-localization
-
-# Intentionally not Prettier-formatted (npm/yarn + the IDE manage it)
+2. CACHE/
+2. CSS/
+/1. App/2. Frontend/1. Source/3. ASSETS/
+3. Backend/
+.remember/
+.sonarlint/
+.superpowers/
+.playwright-mcp/
+.idea/
+.DS_Store
+/2. Personal/
+trashcan/
+/.github/
+/.claude/settings.json
 package.json
+/localization/
+# scanignore:end
