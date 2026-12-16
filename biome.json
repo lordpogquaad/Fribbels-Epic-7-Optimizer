@@ -40,12 +40,19 @@
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100,
-    "lineEnding": "lf"
+    "lineEnding": "lf",
+    "bracketSpacing": true,
+    "bracketSameLine": false
   },
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "trailingCommas": "all"
+      "trailingCommas": "all",
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "semicolons": "always",
+      "arrowParentheses": "always",
+      "operatorLinebreak": "after"
     }
   },
   "assist": {
@@ -54,30 +61,356 @@
   "linter": {
     "enabled": true,
     "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "noAccessKey": "error",
+        "noAriaHiddenOnFocusable": "error",
+        "noAriaUnsupportedElements": "error",
+        "noAutofocus": "error",
+        "noHeaderScope": "error",
+        "noInteractiveElementToNoninteractiveRole": "error",
+        "noLabelWithoutControl": "error",
+        "noNoninteractiveElementToInteractiveRole": "error",
+        "noNoninteractiveTabindex": "error",
+        "noPositiveTabindex": "error",
+        "noRedundantAlt": "error",
+        "noRedundantRoles": "error",
+        "noStaticElementInteractions": "error",
+        "useAltText": "error",
+        "useAnchorContent": "error",
+        "useAriaActivedescendantWithTabindex": "error",
+        "useAriaPropsForRole": "error",
+        "useAriaPropsSupportedByRole": "error",
+        "useButtonType": "error",
+        "useFocusableInteractive": "error",
+        "useHeadingContent": "error",
+        "useHtmlLang": "error",
+        "useIframeTitle": "error",
+        "useMediaCaption": "error",
+        "useSemanticElements": "error",
+        "useValidAnchor": "error",
+        "useValidAriaRole": "error",
+        "useValidAriaValues": "error",
+        "useValidAutocomplete": "error"
+      },
       "complexity": {
-        "noCommaOperator": "off"
+        "noAdjacentSpacesInRegex": "error",
+        "noCommaOperator": "warn",
+        "noExcessiveCognitiveComplexity": "off",
+        "noExtraBooleanCast": "error",
+        "noStaticOnlyClass": "warn",
+        "noUselessCatch": "error",
+        "noUselessConstructor": "warn",
+        "noUselessEscapeInRegex": "error",
+        "noUselessFragments": "warn",
+        "noUselessLoneBlockStatements": "warn",
+        "noUselessRename": "warn",
+        "noUselessTernary": "warn",
+        "noUselessTypeConstraint": "warn",
+        "noUselessUndefinedInitialization": "warn",
+        "noVoid": "off",
+        "useArraySome": "warn",
+        "useDateNow": "warn",
+        "useFlatMap": "warn",
+        "useIndexOf": "warn",
+        "useLiteralKeys": "info",
+        "useMathMinMax": "warn",
+        "useMaxParams": {
+          "level": "warn",
+          "options": {
+            "max": 7
+          }
+        },
+        "useOptionalChain": "warn",
+        "useRegexLiterals": "warn",
+        "useWhile": "off"
       },
       "correctness": {
+        "noConstAssign": "error",
+        "noConstantCondition": "error",
+        "noConstructorReturn": "error",
         "noEmptyCharacterClassInRegex": "off",
-        "useYield": "off"
+        "noEmptyPattern": "error",
+        "noGlobalObjectCalls": "error",
+        "noInvalidBuiltinInstantiation": "error",
+        "noInvalidConstructorSuper": "error",
+        "noNonoctalDecimalEscape": "error",
+        "noPrecisionLoss": "error",
+        "noSelfAssign": "error",
+        "noSetterReturn": "error",
+        "noSwitchDeclarations": "error",
+        "noUndeclaredVariables": "off",
+        "noUnreachable": "error",
+        "noUnreachableSuper": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noUnusedFunctionParameters": "off",
+        "noUnusedImports": "warn",
+        "noUnusedLabels": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noUnusedVariables": "warn",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useValidTypeof": "error",
+        "useYield": "error"
+      },
+      "nursery": {
+        "noArgumentsCallerOrCallee": "warn",
+        "noArrayDelete": "warn",
+        "noBaseToString": "off",
+        "noBufferConstructor": "warn",
+        "noExtendNative": "warn",
+        "noFloatingPromises": "off",
+        "noImpliedEval": "error",
+        "noInvalidFetchOptions": "error",
+        "noMeaninglessVoidOperator": "warn",
+        "noMisusedPromises": "off",
+        "noMisusedSpread": "warn",
+        "noMutableExports": "warn",
+        "noNegationInEqualityCheck": "warn",
+        "noNestedTemplateLiterals": "warn",
+        "noOctal": "error",
+        "noProcessExit": "warn",
+        "noRedundantTypeConstituents": "warn",
+        "noReturnInFinally": "warn",
+        "noSelfImport": "warn",
+        "noSinglePromiseInPromiseMethods": "warn",
+        "noUnmodifiedLoopCondition": "warn",
+        "noUnreadableIife": "warn",
+        "noUnsafePlusOperands": "warn",
+        "noUselessAssignment": "error",
+        "noUselessBind": "warn",
+        "noUselessCall": "warn",
+        "noUselessDateGetTime": "warn",
+        "noUselessFallbackInSpread": "warn",
+        "noUselessLengthCheck": "warn",
+        "noUselessSpread": "warn",
+        "useAtomicUpdates": "warn",
+        "useCapitalizedConstructors": "off",
+        "useCatchErrorName": {
+          "level": "warn",
+          "options": {
+            "ignore": ["e", "ex", "err", "exception", "cause", "reason"]
+          }
+        },
+        "useIncludes": "warn",
+        "useMathTrunc": "warn",
+        "useModernMathApis": "warn",
+        "useNegativeIndex": "warn",
+        "useNullishCoalescing": "off",
+        "usePromiseParamNames": "off",
+        "usePromiseRejectErrors": "warn",
+        "useRegexIgnoreCase": "off",
+        "useRegexpExec": "warn",
+        "useSetHas": "warn",
+        "useSetSize": "warn",
+        "useStringStartsEndsWith": "warn"
+      },
+      "performance": {
+        "noDelete": "off"
+      },
+      "security": {
+        "noGlobalEval": "error"
       },
       "style": {
+        "noMultilineString": "warn",
+        "noNestedTernary": "warn",
         "noNonNullAssertion": "off",
-        "useNodejsImportProtocol": "off",
-        "useTemplate": "off"
+        "useAsConstAssertion": "warn",
+        "useAtIndex": "warn",
+        "useBlockStatements": "off",
+        "useCollapsedElseIf": "warn",
+        "useConsistentBuiltinInstantiation": "warn",
+        "useConsistentEnumValueType": "warn",
+        "useDefaultParameterLast": "warn",
+        "useEnumInitializers": "warn",
+        "useErrorCause": "off",
+        "useForOf": "warn",
+        "useLiteralEnumMembers": "warn",
+        "useNodejsImportProtocol": "warn",
+        "useNumberNamespace": "off",
+        "useNumericSeparators": "off",
+        "useObjectSpread": "warn",
+        "useReadonlyClassProperties": "warn",
+        "useShorthandFunctionType": "warn",
+        "useSpreadOverApply": "warn",
+        "useTemplate": "off",
+        "useThrowOnlyError": "warn",
+        "useTrimStartEnd": "warn"
       },
       "suspicious": {
         "noAssignInExpressions": "off",
+        "noAsyncPromiseExecutor": "error",
+        "noCatchAssign": "error",
+        "noClassAssign": "error",
+        "noCommentText": "error",
+        "noCompareNegZero": "error",
+        "noConsole": "off",
+        "noConstantBinaryExpressions": "error",
+        "noControlCharactersInRegex": "error",
+        "noDebugger": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateElseIf": "error",
+        "noDuplicateEnumValues": "warn",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateParameters": "error",
+        "noEmptyBlockStatements": "off",
         "noExplicitAny": "off",
+        "noExportsInTest": "off",
+        "noFallthroughSwitchClause": "error",
+        "noFocusedTests": "off",
+        "noForIn": "warn",
+        "noFunctionAssign": "error",
+        "noGlobalAssign": "error",
+        "noIdenticalTestTitle": "off",
+        "noImportAssign": "error",
+        "noIrregularWhitespace": "error",
+        "noMisleadingCharacterClass": "error",
+        "noMisleadingInstantiator": "error",
+        "noNestedPromises": "warn",
+        "noOctalEscape": "warn",
+        "noProto": "warn",
+        "noPrototypeBuiltins": "error",
+        "noRedeclare": "error",
+        "noReturnAssign": "off",
+        "noSelfCompare": "error",
+        "noShadowRestrictedNames": "error",
+        "noSkippedTests": "off",
+        "noSparseArray": "error",
         "noTemplateCurlyInString": "off",
-        "noThenProperty": "off",
+        "noThenProperty": "error",
+        "noUnassignedVariables": "error",
+        "noUnnecessaryConditions": "off",
+        "noUnsafeNegation": "error",
+        "noUnusedExpressions": "warn",
+        "noUselessRegexBackrefs": "error",
+        "noVar": "off",
+        "noWith": "error",
+        "useArraySortCompare": "warn",
+        "useAwait": "warn",
+        "useDefaultSwitchClauseLast": "warn",
+        "useErrorMessage": "warn",
+        "useGetterReturn": "error",
         "useIterableCallbackReturn": {
-          "level": "warn",
+          "level": "error",
           "options": {
             "checkForEach": false
+          }
+        },
+        "useNamespaceKeyword": "error"
+      }
+    }
+  },
+  "json": {
+    "formatter": {
+      "trailingCommas": "none"
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.ts", "**/*.mts", "**/*.cts"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noArguments": "error",
+            "noBannedTypes": "error",
+            "noUselessThisAlias": "error",
+            "noUselessTypeConstraint": "error"
+          },
+          "correctness": {
+            "noConstAssign": "off",
+            "noGlobalObjectCalls": "off",
+            "noInvalidBuiltinInstantiation": "off",
+            "noInvalidConstructorSuper": "off",
+            "noSetterReturn": "off",
+            "noUnreachable": "off",
+            "noUnreachableSuper": "off"
+          },
+          "nursery": {
+            "noTripleSlashReference": "error"
+          },
+          "style": {
+            "noCommonJs": "error",
+            "noNamespace": "error",
+            "useArrayLiterals": "error",
+            "useAsConstAssertion": "error",
+            "useConst": "error",
+            "useSpreadOverApply": "error"
+          },
+          "suspicious": {
+            "noClassAssign": "off",
+            "noDuplicateClassMembers": "off",
+            "noDuplicateEnumValues": "error",
+            "noDuplicateObjectKeys": "off",
+            "noDuplicateParameters": "off",
+            "noExtraNonNullAssertion": "error",
+            "noFunctionAssign": "off",
+            "noImportAssign": "off",
+            "noMisleadingInstantiator": "error",
+            "noNonNullAssertedOptionalChain": "error",
+            "noRedeclare": "off",
+            "noTsIgnore": "error",
+            "noUnsafeDeclarationMerging": "error",
+            "noUnsafeNegation": "off",
+            "noUnusedExpressions": "off",
+            "noWith": "off",
+            "useGetterReturn": "off",
+            "useNamespaceKeyword": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/hooks-test/**", "**/*.test.js"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useArraySome": "off"
+          },
+          "nursery": {
+            "noExtendNative": "off",
+            "noMutableExports": "off",
+            "noNegationInEqualityCheck": "off",
+            "noNestedTemplateLiterals": "off",
+            "noSelfImport": "off",
+            "noUnreadableIife": "off",
+            "noUselessBind": "off",
+            "useIncludes": "off",
+            "useNegativeIndex": "off",
+            "useRegexpExec": "off",
+            "useSetHas": "off",
+            "useStringStartsEndsWith": "off"
+          },
+          "style": {
+            "noMultilineString": "off",
+            "noNestedTernary": "off",
+            "useAsConstAssertion": "off",
+            "useAtIndex": "off",
+            "useCollapsedElseIf": "off",
+            "useConsistentEnumValueType": "off",
+            "useDefaultParameterLast": "off",
+            "useEnumInitializers": "off",
+            "useForOf": "off",
+            "useObjectSpread": "off",
+            "useReadonlyClassProperties": "off",
+            "useSpreadOverApply": "off",
+            "useTrimStartEnd": "off"
+          },
+          "suspicious": {
+            "noFocusedTests": "warn",
+            "noSkippedTests": "warn",
+            "noUnusedExpressions": "off",
+            "useArraySortCompare": "off",
+            "useErrorMessage": "off"
           }
         }
       }
     }
-  }
+  ]
 }
