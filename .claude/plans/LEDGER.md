@@ -4,6 +4,12 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-17
+
+- `[Repo]` **Package updates from `/audit-machine fix`: `@babel/core` and `@babel/register` 8.1.8, `knip` 6.56.2, `webpack-dev-server` 6.4.0.** `yarn lint`, `typecheck`, `build` and `test:hooks` exit 0 (the build's one warning is the known computed `require` in `main.dev.js`). The dev server was started once from `webpack.config.renderer.dev.js` without Electron: it compiled with no errors and served `renderer.dev.js` with status 200.
+  - **Waiting on Yarn's 24-hour gate:** `electron` 45.8.1 and `webpack-dev-server` 6.4.1, both published 2026-12-17.
+  - **Java:** `yarn outdated:java` and Maven Central agree that every dependency and plugin in `pom.xml` is on its latest stable release. The renderer manifest has nothing outdated.
+
 ## 2026-12-16
 
 - `[Repo]` **One shared skip list: `.scanignore` at the repo root.** The config repo's `scan-ignore.mjs` writes its entries into `.prettierignore`, `biome.json`, `.markdownlint-cli2.jsonc`, `.semgrepignore`, `ruff.toml`, `sonar-project.properties` and `.vscode/settings.json`; edit `.scanignore`, never a generated block (its header has the command). Compared file by file before and after: Prettier, markdownlint, Ruff, Biome and the file watcher see the same files; Semgrep and Sonar drop only generated reports, images, `.github` and the SonarQube binding file. `yarn format:check`, `lint`, `lint:md` and `lint:py` exit 0.
