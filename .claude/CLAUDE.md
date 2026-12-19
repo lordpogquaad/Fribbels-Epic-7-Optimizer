@@ -38,7 +38,8 @@ yarn lint:py            ruff on the scanner's Python (config ruff.toml at the re
 yarn lint:py:types      mypy on the same Python
 yarn typecheck          tsc7 (TypeScript 7 alias) -p ./ --noEmit; checkJs is off, so JS types are not checked
 yarn typecheck:strict:report   report-only: checkJs on, writes .claude/plans/TYPECHECK-REPORT.md
-yarn lint:spotbugs      report-only SpotBugs, writes target/spotbugsXml.xml; RC 1 only when Maven cannot run
+yarn lint:java          report-only PMD, writes target/pmd.xml; each finding is a Problems panel row
+yarn lint:spotbugs      report-only SpotBugs, writes target/spotbugsXml.xml; same rows. Both: RC 1 only when Maven cannot run or wrote no new report
 yarn coverage:java      JaCoCo through mvn -Pcoverage test; report at target/site/jacoco/index.html; no gate
 yarn outdated:java      lists newer Maven dependencies and plugins; updates nothing
 yarn scripts:flags      writes .claude/plans/script-flags.json: every script, its steps and --flags (config tool); :check reports drift

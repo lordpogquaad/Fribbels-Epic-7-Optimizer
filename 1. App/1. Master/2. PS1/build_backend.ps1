@@ -2,6 +2,7 @@ $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $backendRoot = "$root\..\..\3. Backend"
 . "$PSScriptRoot\maven_exe.ps1"
+$mvnExe = Get-MavenExe
 # JAVA_HOME when set and present, else the jdk-27 junction (java_home.ps1).
 . "$PSScriptRoot\java_home.ps1"
 

@@ -8,6 +8,11 @@ import { spawnSync } from 'node:child_process';
 // Exit 0 = tsc ran and the report was written, errors or not (tsc itself exits non-zero on errors,
 // which is expected). Exit 1 = tsc produced no parseable output at all, so a broken run (a missing
 // binary, a crash, a bad option) cannot look clean. Nothing else is written.
+// Besides the report it prints one problem line per error for the Problems panel,
+// `<abs path>:<line>:<col>: warning <TS code> <message>` (the shape the capture tool reads; a warning as
+// in `yarn lint:strict`, since this run is no gate and `yarn typecheck` owns the real errors), then the
+// summary line `N errors in M files -> <report> (...)` that ScanReport.mjs parses. The panel keeps only
+// the first PANEL_CAP rows of a run, which the summary line states.
 
 const appDir = path.resolve(import.meta.dirname, '../../..');
 const repoDir = path.resolve(appDir, '..');
@@ -24,6 +29,7 @@ const tscArgs = [
   'false',
 ];
 const regenerate = 'yarn typecheck:strict:report';
+const PANEL_CAP = 1000; // rows the capture tool keeps per run (MAX_DIAGNOSTICS in capture-diagnostics.mjs)
 
 // path(line,col): error TSnnnn: message
 const errorLine = /^(.+?)\((\d+),(\d+)\): error (TS\d+): (.*)$/;
@@ -102,6 +108,21 @@ for (const [file] of byFile) {
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, `${out.join('\n')}\n`);
+// One problem line per error, in file then line order. The message is one line, and a run that reads as
+// the start of a problem line (`<n>:<n>: <level> `) has its second colon spaced out.
+for (const [file] of byFile) {
+  const own = errors
+    .filter((e) => e.file === file)
+    .sort((a, b) => a.line - b.line || a.col - b.col);
+  for (const e of own) {
+    const message = e.message
+      .replaceAll(/\s+/g, ' ')
+      .trim()
+      .replaceAll(/(?<=\d:\d{1,9}):(?=(?:error|warning|info) )/g, ' :');
+    console.log(`${path.resolve(appDir, e.file)}:${e.line}:${e.col}: warning ${e.code} ${message}`);
+  }
+}
+const shown = Math.min(errors.length, PANEL_CAP);
 console.log(
-  `${errors.length} errors in ${byFile.length} files -> ${path.relative(repoDir, outFile)}`,
+  `${errors.length} errors in ${byFile.length} files -> ${path.relative(repoDir, outFile)} (the Problems panel shows the first ${shown} of ${errors.length}; cap ${PANEL_CAP} per run)`,
 );

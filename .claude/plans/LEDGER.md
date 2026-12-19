@@ -4,6 +4,13 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-18
+
+- `[Backend]` **PMD, SpotBugs and the strict TypeScript report now show their findings in the Problems panel.** `yarn lint:java`, `yarn lint:spotbugs` and `yarn typecheck:strict:report` each print one line per finding with the real file and line; before, they wrote only a report file. Measured on the saved runs: PMD 266 rows, SpotBugs 430, strict TypeScript 1,000 of 6,060 (the panel keeps the first 1,000 rows of a run, and the summary line says so).
+  - **Levels:** PMD and SpotBugs take theirs from the tool's own priority and rank. The strict TypeScript rows are warnings, like strict ESLint: that run is no gate, and `yarn typecheck` owns the real errors.
+  - **A failed run cannot look clean:** both Java scripts stop with RC 1 when Maven fails or the report was not written by this run, and a report with no findings lists none.
+  - **`maven_exe.ps1` is now a function, `Get-MavenExe`,** which the five backend scripts call; `yarn lint:ps` reported the old shared variable as unused and exits 0 now. Checked with `CLI_MAVEN` set, unset and pointing at a missing folder. `build_backend.ps1` was not run: no Java source changed, and `backend.jar` is tracked.
+
 ## 2026-12-17
 
 - `[Repo]` **Package updates from `/audit-machine fix`: `@babel/core` and `@babel/register` 8.1.8, `knip` 6.56.2, `webpack-dev-server` 6.4.0.** `yarn lint`, `typecheck`, `build` and `test:hooks` exit 0 (the build's one warning is the known computed `require` in `main.dev.js`). The dev server was started once from `webpack.config.renderer.dev.js` without Electron: it compiled with no errors and served `renderer.dev.js` with status 200.

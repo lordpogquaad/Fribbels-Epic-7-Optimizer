@@ -5,6 +5,7 @@
 $ErrorActionPreference = "Stop"
 $backendRoot = "$PSScriptRoot\..\..\3. Backend"
 . "$PSScriptRoot\maven_exe.ps1"
+$mvnExe = Get-MavenExe
 . "$PSScriptRoot\java_home.ps1"
 
 if (!(Test-Path $env:JAVA_HOME)) { Write-Error "JAVA_HOME not found: $env:JAVA_HOME"; exit 1 }
