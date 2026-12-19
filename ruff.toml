@@ -4,6 +4,10 @@
 target-version = "py315"
 line-length = 88          # carried over from .flake8 (aligned with Black)
 respect-gitignore = true
+# One line per finding (`path:line:col: CODE message`) is what a captured `yarn lint:py` run turns into
+# Problems rows. The flag cannot go in the script: ruff refuses a repeated --output-format, and
+# ScanReport.mjs adds its own `--output-format json`, which overrides this key.
+output-format = "concise"
 
 # Not our source: build/package output, vendored deps, personal and scratch folders. The block is
 # generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.

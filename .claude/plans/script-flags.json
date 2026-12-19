@@ -146,7 +146,7 @@
     },
     {
       "name": "lint:biome",
-      "command": "cd .. && biome lint --max-diagnostics=none --reporter=summary",
+      "command": "cd .. && biome lint --max-diagnostics=none --reporter=concise",
       "run": "yarn lint:biome",
       "steps": [
         {
@@ -156,7 +156,7 @@
         {
           "kind": "external",
           "bin": "biome",
-          "args": ["lint", "--max-diagnostics=none", "--reporter=summary"]
+          "args": ["lint", "--max-diagnostics=none", "--reporter=concise"]
         }
       ]
     },
@@ -1002,6 +1002,15 @@
               "inCode": true
             },
             {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "profile",
               "type": "string",
               "short": null,
@@ -1078,6 +1087,7 @@
                   "--batch",
                   "--ignore",
                   "--lang",
+                  "--no-cache",
                   "--no-secrets",
                   "--no-server",
                   "--out",
@@ -1194,6 +1204,15 @@
               "inCode": true
             },
             {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "profile",
               "type": "string",
               "short": null,
@@ -1270,6 +1289,7 @@
                   "--batch",
                   "--ignore",
                   "--lang",
+                  "--no-cache",
                   "--no-secrets",
                   "--no-server",
                   "--out",
@@ -1387,6 +1407,15 @@
               "inCode": true
             },
             {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "profile",
               "type": "string",
               "short": null,
@@ -1463,6 +1492,7 @@
                   "--batch",
                   "--ignore",
                   "--lang",
+                  "--no-cache",
                   "--no-secrets",
                   "--no-server",
                   "--out",
@@ -1580,6 +1610,15 @@
               "inCode": true
             },
             {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "profile",
               "type": "string",
               "short": null,
@@ -1656,6 +1695,7 @@
                   "--batch",
                   "--ignore",
                   "--lang",
+                  "--no-cache",
                   "--no-secrets",
                   "--no-server",
                   "--out",

@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-18
 
+- `[Repo]` **Biome, Ruff, jscpd, Stylelint and dependency-cruiser findings show in the Problems panel too.** `lint:biome` prints one line per finding, `ruff.toml` sets the one-line output and `.jscpd.json` prints full paths; the config repo's capture tool reads the rest. Rows saved against findings printed: Biome 354 of 354, Ruff 3 of 3, dependency-cruiser 4 of 4, jscpd 136 for 68 clones (one per place). Stylelint is clean, so its rows are proved by a test only.
 - `[Backend]` **PMD, SpotBugs and the strict TypeScript report now show their findings in the Problems panel.** `yarn lint:java`, `yarn lint:spotbugs` and `yarn typecheck:strict:report` each print one line per finding with the real file and line; before, they wrote only a report file. Measured on the saved runs: PMD 266 rows, SpotBugs 430, strict TypeScript 1,000 of 6,060 (the panel keeps the first 1,000 rows of a run, and the summary line says so).
   - **Levels:** PMD and SpotBugs take theirs from the tool's own priority and rank. The strict TypeScript rows are warnings, like strict ESLint: that run is no gate, and `yarn typecheck` owns the real errors.
   - **A failed run cannot look clean:** both Java scripts stop with RC 1 when Maven fails or the report was not written by this run, and a report with no findings lists none.

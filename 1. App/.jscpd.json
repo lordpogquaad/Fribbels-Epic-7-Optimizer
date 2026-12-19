@@ -13,5 +13,6 @@
   "minLines": 8,
   "minTokens": 70,
   "reporters": ["console"],
+  "absolute": true,
   "gitignore": false
 }

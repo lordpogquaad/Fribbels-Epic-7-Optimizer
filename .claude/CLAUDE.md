@@ -33,7 +33,7 @@ yarn test:hooks         the project hooks' test mirrors in .claude/hooks-test/
 yarn lint:claude        real YAML parse, then frontmatter and wiring audits of .claude/agents and .claude/skills
 yarn lint               eslint (flat config, eslint.config.mjs)
 yarn lint:strict        report-only strict eslint (eslint.strict.config.mjs); always exits 0, not a gate
-yarn lint:biome         report-only Biome summary (biome.json at the repo root; the machine's shared biome.exe); not a gate
+yarn lint:biome         report-only Biome, one line per finding (biome.json at the repo root; the machine's shared biome.exe); not a gate
 yarn lint:py            ruff on the scanner's Python (config ruff.toml at the repo root)
 yarn lint:py:types      mypy on the same Python
 yarn typecheck          tsc7 (TypeScript 7 alias) -p ./ --noEmit; checkJs is off, so JS types are not checked
