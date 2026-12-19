@@ -4,6 +4,12 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-19
+
+- `[Frontend]` **ESLint rules that were switched off are on, and their findings fixed.** `no-undef` is an error (renderer names from a `<script>` tag or a `globalThis` assignment are declared per file; `Log` and `createGridCompat` centrally), unused arguments are reported unless named `_x`, and nine regular-expression rules warn in the strict config. `yarn lint`, `typecheck` and `build` exit 0; strict ESLint went from 661 to 657 warnings. `regexp/use-ignore-case` stays off: it changes how a pattern reads for no gain.
+- `[Backend]` **PMD `AvoidDuplicateLiterals` and `RedundantFieldInitializer` are on, and their 23 findings fixed.** Repeated strings became constants and default initialisers went; on the two `OptimizationResponse` flags `@Builder.Default` went with them, which leaves the same `false`. `mvn test`: 160 tests, 0 failures; `yarn lint:java`: 0 for both rules, 265 in all. `backend.jar` was not rebuilt: nothing in its behaviour changed.
+- `[Repo]` **SonarQube skips whole folders instead of testing each file inside them.** Its engine walks the repo after a switch from another repo and leaves a folder closed only when the folder itself is listed, so the generated `sonar.javascript.exclusions` now names both `x` and `x/**`: 5,026 rejected entries before, 39 after, the same 326 files left. The SonarQube Cloud exclusion list, the one the editor obeys in connected mode, was brought in step with the file (19 patterns to 35).
+
 ## 2026-12-18
 
 - `[Repo]` **Biome, Ruff, jscpd, Stylelint and dependency-cruiser findings show in the Problems panel too.** `lint:biome` prints one line per finding, `ruff.toml` sets the one-line output and `.jscpd.json` prints full paths; the config repo's capture tool reads the rest. Rows saved against findings printed: Biome 354 of 354, Ruff 3 of 3, dependency-cruiser 4 of 4, jscpd 136 for 68 clones (one per place). Stylelint is clean, so its rows are proved by a test only.
