@@ -161,7 +161,7 @@ export const getSelectedBuildRow = () => {
   return null;
 };
 
-export const refreshFilters = (filters) => {
+export const refreshFilters = () => {
   // Clear AG Grid column filters — class/element/name are handled by the external filter
   heroesGrid.gridOptions.api.setColumnFilterModel('role', null);
   heroesGrid.gridOptions.api.setColumnFilterModel('attribute', null);

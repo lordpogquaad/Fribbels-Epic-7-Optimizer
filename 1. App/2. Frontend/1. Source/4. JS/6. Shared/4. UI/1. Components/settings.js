@@ -35,7 +35,7 @@ function formatNumbersOnKey(event) {
   const $this = $(this);
   // Get the value.
   let input = $this.val();
-  input = input.replace(/[\D\s._-]+/g, '');
+  input = input.replace(/\D+/g, '');
   input = input ? parseInt(input, 10) : 0;
   $this.val(() => (input === 0 ? '' : input.toLocaleString('en-US')));
 }

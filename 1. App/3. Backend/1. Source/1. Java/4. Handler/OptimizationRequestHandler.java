@@ -87,11 +87,11 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
 
     private volatile long[] setSolutionBitMasks;
 
-    private GpuOptimizerKernel cachedKernel = null;
-    private String cachedKernelHeroId = null;
-    private boolean cachedKernelIsFormat0 = false;
+    private GpuOptimizerKernel cachedKernel;
+    private String cachedKernelHeroId;
+    private boolean cachedKernelIsFormat0;
     // The kernel copies the damage multipliers into final arrays that update() does not refresh.
-    private DamageMultipliers cachedKernelMultipliers = null;
+    private DamageMultipliers cachedKernelMultipliers;
 
     private static final class BoolArrEntry {
         final String key;
@@ -105,7 +105,7 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         }
     }
 
-    private volatile BoolArrEntry cachedBoolArrEntry = null;
+    private volatile BoolArrEntry cachedBoolArrEntry;
 
     private volatile boolean canUseGpu = true;
 
@@ -1660,39 +1660,43 @@ public class OptimizationRequestHandler extends RequestHandler implements HttpHa
         return output;
     }
 
+    // Joiners of the filter-reject debug text: stat value, joiner, the limit it broke.
+    private static final String BELOW_MIN_LIMIT = " < ";
+    private static final String ABOVE_MAX_LIMIT = " > ";
+
     private static final java.util.concurrent.atomic.AtomicLong _filterRejectLog = new java.util.concurrent.atomic.AtomicLong(
             0);
 
     public boolean passesFilter(final HeroStats heroStats, final OptimizationRequest request, final int[] sets) {
         String rejectReason = null;
         if (heroStats.cr < request.inputCrMinLimit)
-            rejectReason = "cr=" + heroStats.cr + " < " + request.inputCrMinLimit;
+            rejectReason = "cr=" + heroStats.cr + BELOW_MIN_LIMIT + request.inputCrMinLimit;
         else if (heroStats.cr > request.inputCrMaxLimit)
-            rejectReason = "cr=" + heroStats.cr + " > " + request.inputCrMaxLimit;
+            rejectReason = "cr=" + heroStats.cr + ABOVE_MAX_LIMIT + request.inputCrMaxLimit;
         else if (heroStats.cd < request.inputCdMinLimit)
-            rejectReason = "cd=" + heroStats.cd + " < " + request.inputCdMinLimit;
+            rejectReason = "cd=" + heroStats.cd + BELOW_MIN_LIMIT + request.inputCdMinLimit;
         else if (heroStats.cd > request.inputCdMaxLimit)
-            rejectReason = "cd=" + heroStats.cd + " > " + request.inputCdMaxLimit;
+            rejectReason = "cd=" + heroStats.cd + ABOVE_MAX_LIMIT + request.inputCdMaxLimit;
         else if (heroStats.spd < request.inputSpdMinLimit)
-            rejectReason = "spd=" + heroStats.spd + " < " + request.inputSpdMinLimit;
+            rejectReason = "spd=" + heroStats.spd + BELOW_MIN_LIMIT + request.inputSpdMinLimit;
         else if (heroStats.spd > request.inputSpdMaxLimit)
-            rejectReason = "spd=" + heroStats.spd + " > " + request.inputSpdMaxLimit;
+            rejectReason = "spd=" + heroStats.spd + ABOVE_MAX_LIMIT + request.inputSpdMaxLimit;
         else if (heroStats.hp < request.inputHpMinLimit)
-            rejectReason = "hp=" + heroStats.hp + " < " + request.inputHpMinLimit;
+            rejectReason = "hp=" + heroStats.hp + BELOW_MIN_LIMIT + request.inputHpMinLimit;
         else if (heroStats.hp > request.inputHpMaxLimit)
-            rejectReason = "hp=" + heroStats.hp + " > " + request.inputHpMaxLimit;
+            rejectReason = "hp=" + heroStats.hp + ABOVE_MAX_LIMIT + request.inputHpMaxLimit;
         else if (heroStats.atk < request.inputAtkMinLimit)
-            rejectReason = "atk=" + heroStats.atk + " < " + request.inputAtkMinLimit;
+            rejectReason = "atk=" + heroStats.atk + BELOW_MIN_LIMIT + request.inputAtkMinLimit;
         else if (heroStats.atk > request.inputAtkMaxLimit)
-            rejectReason = "atk=" + heroStats.atk + " > " + request.inputAtkMaxLimit;
+            rejectReason = "atk=" + heroStats.atk + ABOVE_MAX_LIMIT + request.inputAtkMaxLimit;
         else if (heroStats.def < request.inputDefMinLimit)
-            rejectReason = "def=" + heroStats.def + " < " + request.inputDefMinLimit;
+            rejectReason = "def=" + heroStats.def + BELOW_MIN_LIMIT + request.inputDefMinLimit;
         else if (heroStats.def > request.inputDefMaxLimit)
-            rejectReason = "def=" + heroStats.def + " > " + request.inputDefMaxLimit;
+            rejectReason = "def=" + heroStats.def + ABOVE_MAX_LIMIT + request.inputDefMaxLimit;
         else if (heroStats.priority < request.inputMinPriorityLimit)
-            rejectReason = "priority=" + heroStats.priority + " < " + request.inputMinPriorityLimit;
+            rejectReason = "priority=" + heroStats.priority + BELOW_MIN_LIMIT + request.inputMinPriorityLimit;
         else if (heroStats.priority > request.inputMaxPriorityLimit)
-            rejectReason = "priority=" + heroStats.priority + " > " + request.inputMaxPriorityLimit;
+            rejectReason = "priority=" + heroStats.priority + ABOVE_MAX_LIMIT + request.inputMaxPriorityLimit;
         else if (heroStats.eff < request.inputEffMinLimit || heroStats.eff > request.inputEffMaxLimit
                 || heroStats.res < request.inputResMinLimit || heroStats.res > request.inputResMaxLimit
                 || heroStats.cp < request.inputMinCpLimit || heroStats.cp > request.inputMaxCpLimit

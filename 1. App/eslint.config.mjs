@@ -37,18 +37,36 @@ export default defineConfig([
         ...globals.browser,
         ...globals.node,
         // Do NOT add globals.jquery here: the source files already declare `$`/`jQuery`
-        // via per-file `/* global $ */` comments, and declaring them here too
-        // makes no-redeclare fire in every one of those files. no-undef is off anyway, so
-        // jQuery does not need a central global declaration.
+        // (and the other app.html globals such as `DarkMode`) via per-file
+        // `/* global ... */` comments, and declaring them here too makes no-redeclare
+        // fire in every one of those files. Only the two names below are central.
       },
     },
     rules: {
-      // The renderer is a global-heavy jQuery app (UI modules share implicit globals
-      // loaded via app.html <script> tags + init.js), so no-undef is impractical here.
-      'no-undef': 'off',
-      'no-unused-vars': ['warn', { args: 'none', varsIgnorePattern: '^_' }],
+      // no-undef is on: a renderer name defined by an app.html <script> tag or a
+      // globalThis assignment must be declared, per file or in the renderer block below.
+      'no-undef': 'error',
+      'no-unused-vars': [
+        'warn',
+        { args: 'after-used', argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
       'no-empty': ['warn', { allowEmptyCatch: true }],
       'no-console': 'off',
+    },
+  },
+
+  // ---- Renderer globals (4. JS only; main process and build scripts do not get them) ----
+  // `Log` is set by `5. Dev Only/LogControl.js`, the first <script> in app.html;
+  // `createGridCompat` is set by `globalThis.createGridCompat =` in `6. Shared/1. Core/inputHandler.js`.
+  // Neither is assigned anywhere under `4. JS/`, so both are readonly. Do not also declare
+  // them in a file's `/* global */` comment: no-redeclare fires.
+  {
+    files: ['2. Frontend/1. Source/4. JS/**/*.js'],
+    languageOptions: {
+      globals: {
+        Log: 'readonly',
+        createGridCompat: 'readonly',
+      },
     },
   },
 

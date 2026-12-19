@@ -17,7 +17,7 @@ function copyFlat(dir) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       copyFlat(fullPath);
-    } else if (/\.(png|jpg|ico|gif|webp)$/i.test(entry.name)) {
+    } else if (/\.(?:png|jpg|ico|gif|webp)$/i.test(entry.name)) {
       const dest = path.join(destDir, entry.name);
       if (!fs.existsSync(dest)) {
         fs.copyFileSync(fullPath, dest);

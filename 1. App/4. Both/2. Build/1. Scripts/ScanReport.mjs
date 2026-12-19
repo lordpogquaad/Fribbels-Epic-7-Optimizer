@@ -59,7 +59,7 @@ const parseEslint = (run) => {
 // The script writes TYPECHECK-REPORT.md; its counts are read back from that file and cross-checked
 // against the line the script prints, so a stale or half-written file cannot pass.
 const parseTypecheck = (run, ctx) => {
-  const printed = /^(\d+) errors in (\d+) files/m.exec(run.stdout);
+  const printed = /^(\d+) errors in \d+ files/m.exec(run.stdout);
   if (!printed) throw new Error('typecheck printed no "N errors in M files" line');
   if (fs.statSync(typecheckReport).mtimeMs < ctx.startedAt - 2000) {
     throw new Error('TYPECHECK-REPORT.md was not rewritten by this run');
@@ -126,7 +126,7 @@ const parseMypy = (run) => {
     }
   }
   const clean = /^Success: no issues found/m.test(text);
-  const found = /^Found (\d+) errors? in (\d+) files?/m.exec(text);
+  const found = /^Found (\d+) errors? in \d+ files?/m.exec(text);
   if (clean ? sum(rules) !== 0 : !found || Number(found[1]) !== sum(rules)) {
     throw new Error('mypy output did not match its own summary line');
   }

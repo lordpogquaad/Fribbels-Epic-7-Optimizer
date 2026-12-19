@@ -45,6 +45,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class ItemsRequestHandlerMergeTest {
 
+    private static final String RAS_NAME = "Ras";
+    private static final String OLD_RAS_ID = "oldRasId";
+    private static final String VILDRED_NAME = "Vildred";
+
     private static ItemsRequestHandler newHandler(final HeroDb heroDb, final ItemDb itemDb) {
         final BaseStatsDb baseStatsDb = new BaseStatsDb();
         final ArtifactStatsDb artifactStatsDb = new ArtifactStatsDb();
@@ -113,12 +117,12 @@ public class ItemsRequestHandlerMergeTest {
         final Item equipped = ring("item1");
         equipped.setIngameId("itemIngame1");
         equipped.setEquippedById("h1");
-        equipped.setEquippedByName("Ras");
+        equipped.setEquippedByName(RAS_NAME);
         itemDb.setItems(new ArrayList<>(List.of(equipped)));
 
         final Map<Gear, Item> equipment = new HashMap<>();
         equipment.put(Gear.RING, equipped);
-        final Hero stale = optimizerHeroWithEquipment("h1", "Ras", "oldRasId", equipment);
+        final Hero stale = optimizerHeroWithEquipment("h1", RAS_NAME, OLD_RAS_ID, equipment);
         heroDb.setHeroes(new ArrayList<>(List.of(stale)));
 
         final Item rescannedItem = ring("item1-rescan");
@@ -129,7 +133,7 @@ public class ItemsRequestHandlerMergeTest {
 
         // Scan no longer contains "oldRasId" — only an unrelated hero (keeps scanIds non-empty).
         final MergeRequest request = mergeRequestOf(HeroFilter.SIX_STAR, new ArrayList<>(List.of(rescannedItem)),
-                scanHero("otherId", "Vildred"));
+                scanHero("otherId", VILDRED_NAME));
 
         newHandler(heroDb, itemDb).mergeHeroes(request);
 
@@ -193,7 +197,7 @@ public class ItemsRequestHandlerMergeTest {
         final Hero manual = optimizerHero("h1", "What-If Build", null);
         heroDb.setHeroes(new ArrayList<>(List.of(manual)));
 
-        final MergeRequest request = mergeRequestOf(HeroFilter.SIX_STAR, scanHero("someId", "Vildred"));
+        final MergeRequest request = mergeRequestOf(HeroFilter.SIX_STAR, scanHero("someId", VILDRED_NAME));
 
         newHandler(heroDb, itemDb).mergeHeroes(request);
 
@@ -208,17 +212,17 @@ public class ItemsRequestHandlerMergeTest {
         final HeroDb heroDb = new HeroDb(new BaseStatsDb());
         final ItemDb itemDb = new ItemDb(heroDb);
 
-        final Hero existing = optimizerHero("h1", "Ras", "oldRasId");
+        final Hero existing = optimizerHero("h1", RAS_NAME, OLD_RAS_ID);
         heroDb.setHeroes(new ArrayList<>(List.of(existing)));
 
         // Legacy scan: every MergeHero has a null id, and the one unit is the linked Ras (T7).
-        final MergeRequest request = mergeRequestOf(HeroFilter.SIX_STAR, scanHero(null, "Ras"));
+        final MergeRequest request = mergeRequestOf(HeroFilter.SIX_STAR, scanHero(null, RAS_NAME));
 
         newHandler(heroDb, itemDb).mergeHeroes(request);
 
         final Hero result = heroDb.getHeroById("h1");
         assertNotNull(result, "nothing should be pruned when the scan provides no ingame ids");
-        assertEquals("oldRasId", result.getIngameId(), "ingameId must be left untouched");
+        assertEquals(OLD_RAS_ID, result.getIngameId(), "ingameId must be left untouched");
         assertFalse(heroDb.getAllHeroes().stream().anyMatch(h -> "Ras #2".equals(h.getName())),
                 "no spurious duplicate should be created either");
         assertEquals(1, heroDb.getAllHeroes().size(), "the scan unit is the existing Ras, so nothing is added");
@@ -232,12 +236,12 @@ public class ItemsRequestHandlerMergeTest {
         for (final HeroFilter filter : new HeroFilter[] { HeroFilter.SIX_STAR, HeroFilter.OPTIMIZER }) {
             final HeroDb heroDb = new HeroDb(new BaseStatsDb());
             final ItemDb itemDb = new ItemDb(heroDb);
-            heroDb.setHeroes(new ArrayList<>(List.of(optimizerHero("h1", "Ras", "oldRasId"))));
+            heroDb.setHeroes(new ArrayList<>(List.of(optimizerHero("h1", RAS_NAME, OLD_RAS_ID))));
 
-            newHandler(heroDb, itemDb).mergeHeroes(mergeRequestOf(filter, scanHero(null, "Ras")));
+            newHandler(heroDb, itemDb).mergeHeroes(mergeRequestOf(filter, scanHero(null, RAS_NAME)));
 
             assertEquals(1, heroDb.getAllHeroes().size(), filter + ": no 'Ras #2' for a scan unit with no id");
-            assertEquals("oldRasId", heroDb.getHeroById("h1").getIngameId(), filter + ": link untouched");
+            assertEquals(OLD_RAS_ID, heroDb.getHeroById("h1").getIngameId(), filter + ": link untouched");
         }
     }
 
@@ -245,13 +249,13 @@ public class ItemsRequestHandlerMergeTest {
     public void nullIdScanUnitWithANewName_isStillAddedOnce() {
         final HeroDb heroDb = new HeroDb(new BaseStatsDb());
         final ItemDb itemDb = new ItemDb(heroDb);
-        heroDb.setHeroes(new ArrayList<>(List.of(optimizerHero("h1", "Ras", "oldRasId"))));
+        heroDb.setHeroes(new ArrayList<>(List.of(optimizerHero("h1", RAS_NAME, OLD_RAS_ID))));
 
         newHandler(heroDb, itemDb).mergeHeroes(mergeRequestOf(HeroFilter.SIX_STAR,
-                scanHero(null, "Vildred"), scanHero(null, "Vildred")));
+                scanHero(null, VILDRED_NAME), scanHero(null, VILDRED_NAME)));
 
         final List<String> names = heroDb.getAllHeroes().stream().map(Hero::getName).sorted().toList();
-        assertEquals(List.of("Ras", "Vildred", "Vildred #2"), names,
+        assertEquals(List.of(RAS_NAME, VILDRED_NAME, "Vildred #2"), names,
                 "two scan units of a new name keep their '#2' suffix; only an existing name is not repeated");
     }
 }

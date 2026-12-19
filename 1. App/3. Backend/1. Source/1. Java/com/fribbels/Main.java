@@ -22,9 +22,9 @@ public class Main {
     private static final HeroDb heroDb = new HeroDb(baseStatsDb);
     private static final ItemDb itemDb = new ItemDb(heroDb);
     private static final Logger logger = Logger.getLogger(Main.class.getName());
-    public static volatile boolean interrupt = false;
+    public static volatile boolean interrupt;
     public static int THREADS = 10;
-    public static volatile long BEST_DEVICE_ID = 0;
+    public static volatile long BEST_DEVICE_ID;
     private static HttpServer server;
     private static ExecutorService executorService;
 

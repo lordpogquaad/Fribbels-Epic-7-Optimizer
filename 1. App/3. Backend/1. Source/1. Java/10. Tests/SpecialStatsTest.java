@@ -19,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  */
 public class SpecialStatsTest {
 
+    private static final String PROBE_NAME = "Probe";
+
     private static HeroStats baseHero(final BonusStats bonus) {
         return HeroStats.builder()
                 .atk(1000).hp(5000).def(600)
@@ -105,16 +107,16 @@ public class SpecialStatsTest {
     public void theBaseStatsLookupAppliesTheBonusToTheStarLevelRequested() {
         final BaseStatsDb db = new BaseStatsDb();
         final BonusStats bonus = BonusStats.builder().overrideAtk(2000).overrideAdditionalSpd(12).build();
-        db.setBaseStatsByName(Map.of("Probe", BaseStats.builder()
+        db.setBaseStatsByName(Map.of(PROBE_NAME, BaseStats.builder()
                 .lv50FiveStarFullyAwakened(baseHero(null))
                 .lv60SixStarFullyAwakened(baseHero(bonus))
                 .build()));
 
-        final HeroStats six = db.getBaseStatsByName("Probe", 6);
+        final HeroStats six = db.getBaseStatsByName(PROBE_NAME, 6);
         assertEquals(2000, six.getAtk());
         assertEquals(112, six.getSpd());
 
-        final HeroStats five = db.getBaseStatsByName("Probe", 5);
+        final HeroStats five = db.getBaseStatsByName(PROBE_NAME, 5);
         assertEquals(1000, five.getAtk());
         assertEquals(100, five.getSpd());
     }
@@ -122,11 +124,11 @@ public class SpecialStatsTest {
     @Test
     public void theLookupDoesNotCompoundTheBonusOnTheStoredBaseStats() {
         final BaseStatsDb db = new BaseStatsDb();
-        db.setBaseStatsByName(Map.of("Probe", BaseStats.builder()
+        db.setBaseStatsByName(Map.of(PROBE_NAME, BaseStats.builder()
                 .lv60SixStarFullyAwakened(baseHero(BonusStats.builder().overrideAdditionalSpd(12).build()))
                 .build()));
 
-        assertEquals(112, db.getBaseStatsByName("Probe", 6).getSpd());
-        assertEquals(112, db.getBaseStatsByName("Probe", 6).getSpd(), "a second lookup added the bonus again");
+        assertEquals(112, db.getBaseStatsByName(PROBE_NAME, 6).getSpd());
+        assertEquals(112, db.getBaseStatsByName(PROBE_NAME, 6).getSpd(), "a second lookup added the bonus again");
     }
 }

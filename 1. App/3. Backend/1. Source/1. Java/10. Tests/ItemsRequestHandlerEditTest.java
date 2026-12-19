@@ -34,6 +34,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class ItemsRequestHandlerEditTest {
 
+    private static final String ITEM_ID = "item1";
+
     private static ItemsRequestHandler newHandler(final HeroDb heroDb, final ItemDb itemDb) {
         final BaseStatsDb baseStatsDb = new BaseStatsDb();
         final HeroesRequestHandler heroesRequestHandler = new HeroesRequestHandler(
@@ -70,7 +72,7 @@ public class ItemsRequestHandlerEditTest {
     public void editItems_withoutOpAndStorage_keepsTheStoredOnes() {
         final HeroDb heroDb = new HeroDb(new BaseStatsDb());
         final ItemDb itemDb = new ItemDb(heroDb);
-        final Item stored = ring("item1", Set.SPEED);
+        final Item stored = ring(ITEM_ID, Set.SPEED);
         stored.setOp(List.of(List.of("line one")));
         stored.setStorage(Boolean.TRUE);
         itemDb.setItems(new ArrayList<>(List.of(stored)));
@@ -79,7 +81,7 @@ public class ItemsRequestHandlerEditTest {
                 .items(new ArrayList<>(List.of(editorCopy(stored))))
                 .build());
 
-        final Item after = itemDb.getItemById("item1");
+        final Item after = itemDb.getItemById(ITEM_ID);
         assertEquals(16, after.getEnhance(), "the edit itself must still apply");
         assertEquals(List.of(List.of("line one")), after.getOp(), "an absent op must not clear the stored one");
         assertEquals(Boolean.TRUE, after.getStorage(), "an absent storage must not clear the stored flag");
@@ -89,7 +91,7 @@ public class ItemsRequestHandlerEditTest {
     public void editItems_withOpAndStorage_replacesTheStoredOnes() {
         final HeroDb heroDb = new HeroDb(new BaseStatsDb());
         final ItemDb itemDb = new ItemDb(heroDb);
-        final Item stored = ring("item1", Set.SPEED);
+        final Item stored = ring(ITEM_ID, Set.SPEED);
         stored.setOp(List.of(List.of("old")));
         stored.setStorage(Boolean.TRUE);
         itemDb.setItems(new ArrayList<>(List.of(stored)));
@@ -101,7 +103,7 @@ public class ItemsRequestHandlerEditTest {
                 .items(new ArrayList<>(List.of(edit)))
                 .build());
 
-        final Item after = itemDb.getItemById("item1");
+        final Item after = itemDb.getItemById(ITEM_ID);
         assertEquals(List.of(List.of("new")), after.getOp());
         assertEquals(Boolean.FALSE, after.getStorage(), "an explicit false is a real value, not absent");
     }
@@ -153,7 +155,7 @@ public class ItemsRequestHandlerEditTest {
         final HeroDb heroDb = new HeroDb(new BaseStatsDb());
         final ItemDb itemDb = new ItemDb(heroDb);
 
-        final Item equipped = ring("item1", Set.SPEED);
+        final Item equipped = ring(ITEM_ID, Set.SPEED);
         equipped.setEquippedById("h1");
         equipped.setEquippedByName("Ras");
         itemDb.setItems(new ArrayList<>(List.of(equipped)));
@@ -164,7 +166,7 @@ public class ItemsRequestHandlerEditTest {
         heroDb.setHeroes(new ArrayList<>(List.of(hero)));
 
         // The rescan reports the same item id, now with a set the backend cannot bind.
-        final Item rescanned = ring("item1", null);
+        final Item rescanned = ring(ITEM_ID, null);
         final MergeRequest request = MergeRequest.builder()
                 .items(new ArrayList<>(List.of(rescanned)))
                 .mergeHeroes(new ArrayList<>())
@@ -174,7 +176,7 @@ public class ItemsRequestHandlerEditTest {
 
         newHandler(heroDb, itemDb).mergeItems(request);
 
-        assertNull(itemDb.getItemById("item1"), "the item is not in the inventory after the import");
+        assertNull(itemDb.getItemById(ITEM_ID), "the item is not in the inventory after the import");
         assertTrue(heroDb.getHeroById("h1").getEquipment().isEmpty(),
                 "the hero must not keep an item the inventory no longer has");
     }

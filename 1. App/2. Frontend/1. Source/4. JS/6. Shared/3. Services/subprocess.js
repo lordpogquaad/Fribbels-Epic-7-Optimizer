@@ -302,7 +302,7 @@ const Subprocess = {
       // JDK 26+ final-field notices, some of which name "com.aparapi") are benign — never
       // treat them as errors. The JVM can emit the "WARNING:" prefix as its own stderr
       // chunk, so the next chunk may start at the message text.
-      const isJvmWarning = /^(WARNING:|A terminally deprecated method|Final field )/.test(
+      const isJvmWarning = /^(?:WARNING:|A terminally deprecated method|Final field )/.test(
         str.trimStart(),
       );
       const isJavaLoggerNoise =

@@ -27,7 +27,7 @@ public class OptimizationDb {
     // order that never shows a reader a count that was not a real one.
     private volatile long maximum;
     private volatile long filteredMaximum;
-    private volatile boolean filtered = false;
+    private volatile boolean filtered;
 
     private volatile OptimizationColumn column;
     private volatile SortOrder order;
@@ -40,20 +40,20 @@ public class OptimizationDb {
     private double lastSortWeight = 0.5d;
 
     // Live streaming: set while optimization is in progress
-    private volatile HeroStats[] liveArray = null;
-    private volatile AtomicLong liveCounter = null;
+    private volatile HeroStats[] liveArray;
+    private volatile AtomicLong liveCounter;
     // Live streaming for keep-best-N mode (bounded top-N heap instead of an array).
-    private volatile TopNResults liveTopN = null;
+    private volatile TopNResults liveTopN;
 
     // Per-execution progress counters (used instead of the shared handler fields)
     private final AtomicLong searchedCounter = new AtomicLong(0);
     private final AtomicLong resultsCounter = new AtomicLong(0);
     // Per-execution interrupt and completion flags
     private final AtomicBoolean interrupted = new AtomicBoolean(false);
-    private volatile boolean done = false;
+    private volatile boolean done;
     // Whether a run has begun on this db, so beginRun can tell a cancel waiting for
     // the first run from the leftovers of a finished one.
-    private boolean runBegun = false;
+    private boolean runBegun;
 
     public OptimizationDb() {
         resultHeroStats = new HeroStats[] {};

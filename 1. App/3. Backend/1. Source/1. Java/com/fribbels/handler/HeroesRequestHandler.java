@@ -30,7 +30,7 @@ public class HeroesRequestHandler extends RequestHandler implements HttpHandler 
 
     private static final Logger logger = Logger.getLogger(HeroesRequestHandler.class.getName());
 
-    public static volatile boolean SETTING_UNLOCK_ON_UNEQUIP = false;
+    public static volatile boolean SETTING_UNLOCK_ON_UNEQUIP;
 
     private final HeroDb heroDb;
     private final BaseStatsDb baseStatsDb;

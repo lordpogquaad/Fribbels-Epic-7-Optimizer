@@ -1,4 +1,4 @@
-/* global DarkMode, createGridCompat */
+/* global DarkMode */
 
 /**
  * fribbelsGrid.js — AG Grid setup for the Fribbels Hero Library panel.

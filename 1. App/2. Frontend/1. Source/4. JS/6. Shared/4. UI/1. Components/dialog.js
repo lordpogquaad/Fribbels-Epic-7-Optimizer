@@ -2730,7 +2730,6 @@ const Dialog = {
           .addEventListener('click', async () => {
             const result = await Dialog.slotSubstatFilterDialog(
               OptimizerTab.getSlotSubstatFilters(index),
-              index,
             );
             if (result) {
               OptimizerTab.setSlotSubstatFilters(index, result.slotFilters);
@@ -5801,7 +5800,7 @@ const GEAR_SLOTS = [
   { key: 'Boots', label: 'Boots', icon: './assets/gearboots.png' },
 ];
 
-Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(currentFilters, index) {
+Dialog.slotSubstatFilterDialog = async function slotSubstatFilterDialog(currentFilters) {
   const tabButtons = GEAR_SLOTS.map(
     (s, i) =>
       `<button type="button" class="ssf-tab${i === 0 ? ' ssf-tab-active' : ''}" data-slot="${s.key}" style="display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #555;background:#2a2a2a;color:#ccc;cursor:pointer;border-radius:4px;font-size:12px">
@@ -5984,7 +5983,7 @@ const STAT_FLOOR_CONFIG = [
   { type: 'EffectResistancePercent', label: 'ER%', max: 25 },
 ];
 
-Dialog.slotStatFloorDialog = async function slotStatFloorDialog(currentFilters, index) {
+Dialog.slotStatFloorDialog = async function slotStatFloorDialog(currentFilters) {
   const tabButtons = GEAR_SLOTS.map(
     (s, i) =>
       `<button type="button" class="ssfl-tab${i === 0 ? ' ssfl-tab-active' : ''}" data-slot="${s.key}" style="display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #555;background:#2a2a2a;color:#ccc;cursor:pointer;border-radius:4px;font-size:12px">

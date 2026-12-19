@@ -62,17 +62,18 @@ const layers = [
     rules: {
       'regexp/no-super-linear-move': 'warn',
       'regexp/strict': 'warn',
-      // Pure style rewrites (no behavior change).
+      // Pure style rewrites (no behavior change), on as warnings. use-ignore-case stays off:
+      // its rewrite changes how a pattern reads for no gain.
       'regexp/use-ignore-case': 'off',
-      'regexp/prefer-w': 'off',
-      'regexp/prefer-d': 'off',
-      'regexp/prefer-range': 'off',
-      'regexp/match-any': 'off',
-      'regexp/no-useless-character-class': 'off',
-      'regexp/no-useless-non-capturing-group': 'off',
-      'regexp/no-useless-lazy': 'off',
-      'regexp/no-unused-capturing-group': 'off',
-      'regexp/prefer-predefined-assertion': 'off',
+      'regexp/prefer-w': 'warn',
+      'regexp/prefer-d': 'warn',
+      'regexp/prefer-range': 'warn',
+      'regexp/match-any': 'warn',
+      'regexp/no-useless-character-class': 'warn',
+      'regexp/no-useless-non-capturing-group': 'warn',
+      'regexp/no-useless-lazy': 'warn',
+      'regexp/no-unused-capturing-group': 'warn',
+      'regexp/prefer-predefined-assertion': 'warn',
     },
   },
   { ...promise.configs['flat/recommended'], files: jsFiles },

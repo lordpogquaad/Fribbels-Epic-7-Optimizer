@@ -1362,7 +1362,7 @@ const OptimizerTab = {
       });
     }
     document.getElementById('openSlotSubstatFilter').addEventListener('click', async () => {
-      const result = await Dialog.slotSubstatFilterDialog(slotSubstatFiltersMap[''] || {}, '');
+      const result = await Dialog.slotSubstatFilterDialog(slotSubstatFiltersMap[''] || {});
       if (result) {
         slotSubstatFiltersMap[''] = result.slotFilters;
         updateSlotSubstatFilterButton('');
@@ -1371,7 +1371,7 @@ const OptimizerTab = {
       }
     });
     document.getElementById('openSlotStatFloor').addEventListener('click', async () => {
-      const result = await Dialog.slotStatFloorDialog(slotStatFloorFiltersMap[''] || {}, '');
+      const result = await Dialog.slotStatFloorDialog(slotStatFloorFiltersMap[''] || {});
       if (result) {
         slotStatFloorFiltersMap[''] = result.slotFilters;
         updateSlotStatFloorButton('');
@@ -4626,17 +4626,17 @@ function applySetRequirementPreFilter(items, params) {
   return items;
 }
 
-function applyEquipLockFilters(items, params, heroId) {
+function applyEquipLockFilters(items) {
   // Per-item equip locks are enforced by the backend; pass through here.
   return items;
 }
 
-function applyHeroPriorityFilter(items, params, heroes, hero, allowedHeroIds) {
+function applyHeroPriorityFilter(items) {
   // Hero priority ordering is a backend concern; pass through here.
   return items;
 }
 
-function applyKeepCurrentItemsFilter(items, params, hero) {
+function applyKeepCurrentItemsFilter(items) {
   // "Keep current items" is a backend optimization constraint; pass through.
   return items;
 }
@@ -4657,7 +4657,7 @@ function applyGearMainFilters(items, gearMainFilters) {
   });
 }
 
-function applyPredictReforges(items, params) {
+function applyPredictReforges(items) {
   // Reforge stat prediction is computed by the backend; pass through.
   return items;
 }

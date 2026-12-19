@@ -12,7 +12,11 @@
          - performance: the search is CPU-bound, so allocation and string-in-loop findings matter.
          Left out on purpose: codestyle, design, documentation and the other style/metrics
          categories (naming and brace opinions, not problems).
-         No path is excluded. Rules are removed only when listed below, each with its reason. -->
+         No path is excluded. Rules are removed only when listed below, each with its reason.
+         AvoidDuplicateLiterals (errorprone) and RedundantFieldInitializer (performance) are on with
+         their default parameters: a repeated string literal becomes a named constant, and a field
+         is not initialised to its type's default (a Lombok @Builder field needs no @Builder.Default
+         for that default either). -->
     <rule ref="category/java/bestpractices.xml">
         <!-- Test style, not a defect: asks for a message on every assertion and a cap on asserts per test. -->
         <exclude name="UnitTestAssertionsShouldIncludeMessage" />
@@ -27,15 +31,10 @@
     <rule ref="category/java/errorprone.xml">
         <!-- Fires on every numeric constant in the damage formulas; the formulas are the product. -->
         <exclude name="AvoidLiteralsInIfCondition" />
-        <!-- Duplicate string literals: a size/maintainability opinion, not a bug. -->
-        <exclude name="AvoidDuplicateLiterals" />
     </rule>
     <rule ref="category/java/multithreading.xml">
         <!-- Meant for J2EE containers; this is a desktop app that owns its worker threads. -->
         <exclude name="DoNotUseThreads" />
     </rule>
-    <rule ref="category/java/performance.xml">
-        <!-- Formatting-level: an explicit default initialiser is harmless. -->
-        <exclude name="RedundantFieldInitializer" />
-    </rule>
+    <rule ref="category/java/performance.xml" />
 </ruleset>
