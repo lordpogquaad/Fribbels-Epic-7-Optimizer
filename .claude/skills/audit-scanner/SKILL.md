@@ -1,8 +1,8 @@
 ---
 name: audit-scanner
 description: Audit the Epic Seven gear scanner of the Pog E7 Optimizer, meaning the Python packet sniffer and its JS caller, for real defects and hidden problems. Runs Ruff, mypy and the JS lint, then dispatches scanner-sonnet, or scanner-opus with deep, and files every finding. Read-only apart from the fix list and ledger.
-disable-model-invocation: true
 argument-hint: '[drift|deep [paths]]'
+disable-model-invocation: true
 ---
 
 # /audit-scanner

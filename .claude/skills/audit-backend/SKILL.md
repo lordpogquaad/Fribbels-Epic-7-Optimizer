@@ -1,8 +1,8 @@
 ---
 name: audit-backend
 description: Audit the Java backend of the Pog E7 Optimizer for real defects and hidden problems. Runs PMD and the Maven tests, then dispatches backend-sonnet in shards, or backend-opus with deep, and files every finding. Read-only apart from the fix list and ledger.
-disable-model-invocation: true
 argument-hint: '[drift|deep [paths]]'
+disable-model-invocation: true
 ---
 
 # /audit-backend

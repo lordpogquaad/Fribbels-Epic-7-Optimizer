@@ -1,8 +1,8 @@
 ---
 name: audit-frontend
 description: Audit the renderer JavaScript, TypeScript, webpack and package setup of the Pog E7 Optimizer for real defects and hidden problems. Runs the lint, type, build and dead-code tools, then dispatches frontend-sonnet in shards, or frontend-opus with deep, and files every finding. Read-only apart from the fix list and ledger.
-disable-model-invocation: true
 argument-hint: '[drift|deep [paths]]'
+disable-model-invocation: true
 ---
 
 # /audit-frontend

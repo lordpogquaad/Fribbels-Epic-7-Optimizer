@@ -1,8 +1,8 @@
 ---
 name: audit-ui
 description: Audit the HTML, CSS, assets and translations of the Pog E7 Optimizer for real defects and hidden problems. Runs Stylelint and an asset and locale drift check, then dispatches ui-sonnet in shards, or ui-opus with deep, and files every finding. Read-only apart from the fix list and ledger.
-disable-model-invocation: true
 argument-hint: '[drift|deep [paths]]'
+disable-model-invocation: true
 ---
 
 # /audit-ui

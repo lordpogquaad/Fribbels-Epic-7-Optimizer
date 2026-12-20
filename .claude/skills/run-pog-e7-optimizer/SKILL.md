@@ -1,6 +1,7 @@
 ---
 name: run-pog-e7-optimizer
 description: Build, launch and drive the Pog E7 Optimizer Electron app (renderer dev server, Electron window, Java backend), click through its tabs, evaluate JS in the renderer, read its DevTools console and take screenshots. Use when asked to run, start, launch, rebuild or screenshot the app, to see what the app's console or errors say, or to check that a change works in the real running app rather than only in tests.
+disable-model-invocation: true
 ---
 
 # Run the Pog E7 Optimizer
