@@ -984,7 +984,190 @@
               "inCode": true
             },
             {
-              "name": "ignore",
+              "name": "no-server",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "profile",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "program",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "problems",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "report",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-secrets",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "lang-ls",
+              "inHeader": true,
+              "inCode": false
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": [
+                  "--batch",
+                  "--lang",
+                  "--no-cache",
+                  "--no-secrets",
+                  "--no-server",
+                  "--out",
+                  "--path",
+                  "--problems",
+                  "--profile",
+                  "--program",
+                  "--repo",
+                  "--report",
+                  "--scope"
+                ]
+              },
+              {
+                "requires": ["--render", "<scan.json>"],
+                "depends": {},
+                "mentions": ["--out", "--problems", "--render", "--report"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-scan-repo.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "sonar:report:no-cache",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --report --out \"../.claude/plans/SONAR-REPORT.md\" --no-cache",
+      "run": "yarn sonar:report:no-cache <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "diag-scan-repo.mjs",
+          "bakedArgs": [
+            "--repo",
+            "..",
+            "--report",
+            "--out",
+            "../.claude/plans/SONAR-REPORT.md",
+            "--no-cache"
+          ],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": true,
+          "flags": [
+            {
+              "name": "repo",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "scope",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "batch",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "out",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "render",
               "type": "string",
               "short": null,
               "default": null,
@@ -1085,7 +1268,6 @@
                 "depends": {},
                 "mentions": [
                   "--batch",
-                  "--ignore",
                   "--lang",
                   "--no-cache",
                   "--no-secrets",
@@ -1103,13 +1285,14 @@
               {
                 "requires": ["--render", "<scan.json>"],
                 "depends": {},
-                "mentions": ["--ignore", "--out", "--problems", "--render", "--report"]
+                "mentions": ["--out", "--problems", "--render", "--report"]
               }
             ]
           },
           "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-scan-repo.mjs"]
         }
-      ]
+      ],
+      "alias": true
     },
     {
       "name": "sonar:report:no-secrets",
@@ -1186,15 +1369,6 @@
               "inCode": true
             },
             {
-              "name": "ignore",
-              "type": "string",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
-            {
               "name": "no-server",
               "type": "boolean",
               "short": null,
@@ -1287,7 +1461,6 @@
                 "depends": {},
                 "mentions": [
                   "--batch",
-                  "--ignore",
                   "--lang",
                   "--no-cache",
                   "--no-secrets",
@@ -1305,7 +1478,7 @@
               {
                 "requires": ["--render", "<scan.json>"],
                 "depends": {},
-                "mentions": ["--ignore", "--out", "--problems", "--render", "--report"]
+                "mentions": ["--out", "--problems", "--render", "--report"]
               }
             ]
           },
@@ -1389,15 +1562,6 @@
               "inCode": true
             },
             {
-              "name": "ignore",
-              "type": "string",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
-            {
               "name": "no-server",
               "type": "boolean",
               "short": null,
@@ -1490,7 +1654,6 @@
                 "depends": {},
                 "mentions": [
                   "--batch",
-                  "--ignore",
                   "--lang",
                   "--no-cache",
                   "--no-secrets",
@@ -1508,7 +1671,7 @@
               {
                 "requires": ["--render", "<scan.json>"],
                 "depends": {},
-                "mentions": ["--ignore", "--out", "--problems", "--render", "--report"]
+                "mentions": ["--out", "--problems", "--render", "--report"]
               }
             ]
           },
@@ -1592,15 +1755,6 @@
               "inCode": true
             },
             {
-              "name": "ignore",
-              "type": "string",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
-            {
               "name": "no-server",
               "type": "boolean",
               "short": null,
@@ -1693,7 +1847,6 @@
                 "depends": {},
                 "mentions": [
                   "--batch",
-                  "--ignore",
                   "--lang",
                   "--no-cache",
                   "--no-secrets",
@@ -1711,7 +1864,7 @@
               {
                 "requires": ["--render", "<scan.json>"],
                 "depends": {},
-                "mentions": ["--ignore", "--out", "--problems", "--render", "--report"]
+                "mentions": ["--out", "--problems", "--render", "--report"]
               }
             ]
           },
@@ -2607,13 +2760,21 @@
     },
     {
       "name": "typecheck",
-      "command": "node node_modules/tsc7/bin/tsc -p ./ --noEmit",
+      "command": "node node_modules/tsc7/bin/tsc -p ./ --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
       "run": "yarn typecheck",
       "steps": [
         {
           "kind": "external",
           "bin": "tsc7",
-          "args": ["node_modules/tsc7/bin/tsc", "-p", "./", "--noEmit"]
+          "args": [
+            "node_modules/tsc7/bin/tsc",
+            "-p",
+            "./",
+            "--noEmit",
+            "--incremental",
+            "--tsBuildInfoFile",
+            "node_modules/.cache/tsc/typecheck.tsbuildinfo"
+          ]
         }
       ]
     },

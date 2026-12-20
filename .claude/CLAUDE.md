@@ -36,7 +36,7 @@ yarn lint:strict        report-only strict eslint (eslint.strict.config.mjs); al
 yarn lint:biome         report-only Biome, one line per finding (biome.json at the repo root; the machine's shared biome.exe); not a gate
 yarn lint:py            ruff on the scanner's Python (config ruff.toml at the repo root)
 yarn lint:py:types      mypy on the same Python
-yarn typecheck          tsc7 (TypeScript 7 alias) -p ./ --noEmit; checkJs is off, so JS types are not checked
+yarn typecheck          tsc7 (TypeScript 7 alias) -p ./ --noEmit, cached in node_modules/.cache/tsc; checkJs is off, so JS types are not checked
 yarn typecheck:strict:report   report-only: checkJs on, writes .claude/plans/TYPECHECK-REPORT.md
 yarn lint:java          report-only PMD, writes target/pmd.xml; each finding is a Problems panel row
 yarn lint:spotbugs      report-only SpotBugs, writes target/spotbugsXml.xml; same rows. Both: RC 1 only when Maven cannot run or wrote no new report

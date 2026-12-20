@@ -1,7 +1,7 @@
 {
   "//typescript": [
     "Two TypeScript copies are installed on purpose here — do not tidy one away.",
-    "'tsc7' (npm alias of typescript@7) runs the 'typecheck' script. 'typescript' 6.x exists only to satisfy typescript-eslint's peer range '>=4.8.4 <6.1.0' (see @typescript-eslint/typescript-estree's SUPPORTED_TYPESCRIPT_VERSIONS, verified against 8.72.1 in this tree, peer still '<6.1.0' on 2026-10-30).",
+    "'tsc7' (npm alias of typescript@7) runs the 'typecheck' script. 'typescript' 6.x exists only to satisfy typescript-eslint's peer range '>=4.8.4 <6.1.0' (see @typescript-eslint/typescript-estree's SUPPORTED_TYPESCRIPT_VERSIONS, verified against 8.76.0 in this tree, peer still '<6.1.0' on 2026-12-19).",
     "Yarn cannot nest a peer dependency, so an alias under a different package name is the only arrangement where the linter keeps TS6 while the type-checker is TS7.",
     "Always invoke TS7 by explicit path (node node_modules/tsc7/bin/tsc) because both 'typescript' and 'tsc7' declare bin 'tsc'.",
     "typescript-eslint only WARNS on an out-of-range TypeScript version by default (onUnsupportedTypeScriptVersion defaults to 'warn' in createParseSettings.js; it does not hard-throw) — verified in the installed 8.72.1 tree, not a hard failure mode.",
@@ -76,7 +76,7 @@
     "start-renderer-dev": "cross-env NODE_ENV=development webpack serve --config \"4. Both/1. Webpack/webpack.config.renderer.dev.js\"",
     "scan": "node \"./4. Both/2. Build/1. Scripts/ScanReport.mjs\"",
     "test:hooks": "node --test \"../.claude/hooks-test/*.test.js\"",
-    "typecheck": "node node_modules/tsc7/bin/tsc -p ./ --noEmit",
+    "typecheck": "node node_modules/tsc7/bin/tsc -p ./ --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
     "typecheck:strict:report": "node \"./4. Both/2. Build/1. Scripts/TypecheckReport.mjs\""
   },
   "//script-aliases": [
@@ -94,7 +94,6 @@
     "hooks:lint --inventory takes a value (string), run by hand",
     "lint:strict:report --render takes a value (string), run by hand",
     "sonar:report --batch takes a value (string), run by hand",
-    "sonar:report --ignore takes a value (string), run by hand",
     "sonar:report --lang takes a value (string), run by hand",
     "sonar:report --path takes a value (string), run by hand",
     "sonar:report --profile takes a value (string), run by hand",
@@ -219,7 +218,7 @@
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "terser-webpack-plugin": "^5.6.1",
-    "tsc7": "npm:typescript@^7.0.2",
+    "tsc7": "npm:typescript@^7.1.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "webpack": "^5.113.0",
