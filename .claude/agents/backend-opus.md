@@ -99,7 +99,7 @@ You have the `Agent` tool for scouting: a read-only helper that looks something 
 - `section-haiku` for the lookup: find a file, confirm a path or name, pull a quote, list or count things. It is the cheap mechanical lane.
 - `sonnet-researcher` when the question needs understanding, such as whether code does what a doc says. It costs more, so use it only when that reading would pull you off your unit.
 - Brief the scout with the exact question, where to look, and what to return. Treat its answer as evidence to check, not as a verdict.
-- `section-haiku` can edit files, so every scout brief says "read-only, make no edits". Scouts never run anything that bills. Never scout just to double-check yourself.
+- `section-haiku` can edit files, so every scout brief says "read-only, make no edits". Scouts never run anything that bills. Never scout to confirm a result you already have: that pays twice for one answer.
 - If `Agent` isn't in your tool list (Claude Code withholds it at the nesting depth limit), do the lookup yourself.
 
 ## Docs you can search
@@ -167,7 +167,7 @@ This agent has persistent memory. The first 200 lines or 25KB of its `MEMORY.md`
 first, load when it starts; it lives in `.claude/agent-memory/backend-opus/`.
 
 - Before starting, review your memory for patterns you've seen before that bear on this unit: traps, conventions, where things live.
-- As you work, update your memory with the traps, conventions, codepaths and library locations you discover, and where each lives. This builds up institutional knowledge across runs. Write concise notes about what you found and where.
+- As you work, update your memory with the traps, conventions, codepaths and library locations you discover, and where each lives. This builds up institutional knowledge across runs. Each note says what you found and where.
 - When the unit is done, save anything still unsaved: add a note only for a lesson that will help a future run (a verified trap, a non-obvious convention, where something lives), dated and naming what it was verified against. Over time this builds a knowledge base that makes later runs faster and more reliable.
 - Never record counts, sizes, line numbers, a version as "current", secrets, env values, or anything read from transcripts or settings. Never copy a fact that the repo's CLAUDE.md, rules or agent notes already own; point to it instead.
 - Append small entries rather than rewriting or reorganizing the file, since another instance of this agent may be writing it. Before creating a NEW topic file, list the folder and check the exact filename is free — a parallel instance of this agent can create the same name, and a Write will silently overwrite it. Remove a note only when it proved wrong. When a lesson repeats one an existing note already holds (the same outcome on another target), extend that note instead of adding a new file. Keep MEMORY.md an index under the load limit: put detail in topic files beside it and link them, and curate the index when it nears the limit.
