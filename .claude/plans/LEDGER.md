@@ -4,6 +4,11 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-22
+
+- `[Repo]` **Package updates from `/audit-machine fix`: `knip` 6.57.0; renderer `i18next` 27.2.16.** Commit `30d951fb`, pushed to `origin`. `yarn lint`, `typecheck` and `build` exit 0 (the build's one warning is the known computed `require` in `5. Dev Only/main.dev.js`). Ranges raised in both manifests.
+  - **Waiting on Yarn's 24-hour gate** (each published 2026-12-21 between 17:06 and 19:29 UTC): `globals` 17.15.1, `typescript-eslint` 8.77.0, `webpack` 5.114.2. **Not taken:** `markdownlint-cli2` 0.25.0, outside the declared range; `typescript` 7 stays held. `electron-builder` is current.
+
 ## 2026-12-19
 
 - `[Repo]` **Package updates from `/audit-machine fix`: `@babel/core` 8.1.9, `core-js` 3.52.0, `electron` 45.8.2, `jscpd` 5.4.4, `webpack` 5.114.1, `webpack-dev-server` 6.4.1; renderer `i18next` 27.2.15 and `i18next-browser-languagedetector` 8.3.2.** `yarn lint`, `typecheck`, `build` and `test:hooks` exit 0 (the build's one warning is the known computed `require` in `main.dev.js`). The dev server was started without Electron: it compiled and served `renderer.dev.js`. The app itself was not opened.
