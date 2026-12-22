@@ -31,6 +31,7 @@ A PreToolUse hook (`hooks/guard-package-root.mjs`) denies npm package changes in
 yarn install            outer deps; postinstall also runs electron-builder install-app-deps
 yarn test:hooks         the project hooks' test mirrors in .claude/hooks-test/
 yarn lint:claude        real YAML parse, then frontmatter and wiring audits of .claude/agents and .claude/skills
+yarn remark:config      writes the repo-root .remarkrc.mjs (config tool), which the remark extension reads to check .claude agents, rules and skills frontmatter; :check reports drift
 yarn lint               eslint (flat config, eslint.config.mjs)
 yarn lint:strict        report-only strict eslint (eslint.strict.config.mjs); always exits 0, not a gate
 yarn lint:biome         report-only Biome, one line per finding (biome.json at the repo root; the machine's shared biome.exe); not a gate

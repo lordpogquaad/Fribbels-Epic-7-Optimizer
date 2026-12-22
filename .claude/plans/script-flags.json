@@ -582,6 +582,163 @@
       ]
     },
     {
+      "name": "remark:config",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" generate-remarkrc.mjs --root .. --surface-prefix .claude/ --config-dir-env CLAUDE_CONFIG_DIR",
+      "run": "yarn remark:config <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "generate-remarkrc.mjs",
+          "bakedArgs": [
+            "--root",
+            "..",
+            "--surface-prefix",
+            ".claude/",
+            "--config-dir-env",
+            "CLAUDE_CONFIG_DIR"
+          ],
+          "cwd": ".",
+          "parser": "hand-rolled",
+          "strict": null,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "surface-prefix",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "schemas",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "config-dir-env",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "check",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": null,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": [
+                  "--check",
+                  "--config-dir-env",
+                  "--root",
+                  "--schemas",
+                  "--surface-prefix"
+                ]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/generate-remarkrc.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "remark:config:check",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" generate-remarkrc.mjs --root .. --surface-prefix .claude/ --config-dir-env CLAUDE_CONFIG_DIR --check",
+      "run": "yarn remark:config:check <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "generate-remarkrc.mjs",
+          "bakedArgs": [
+            "--root",
+            "..",
+            "--surface-prefix",
+            ".claude/",
+            "--config-dir-env",
+            "CLAUDE_CONFIG_DIR",
+            "--check"
+          ],
+          "cwd": ".",
+          "parser": "hand-rolled",
+          "strict": null,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "surface-prefix",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "schemas",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "config-dir-env",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "check",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": null,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": [
+                  "--check",
+                  "--config-dir-env",
+                  "--root",
+                  "--schemas",
+                  "--surface-prefix"
+                ]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/generate-remarkrc.mjs"]
+        }
+      ]
+    },
+    {
       "name": "hooks:lint",
       "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-hooks.mjs --dir ../.claude/hooks",
       "run": "yarn hooks:lint <flags>",

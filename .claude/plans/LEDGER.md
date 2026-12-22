@@ -6,6 +6,10 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-22
 
+- `[Repo]` **The remark extension checks `.claude/` frontmatter in this window (fix-list `R28`).** A generated `.remarkrc.mjs` at the repo root validates `.claude/agents/*.md`, `.claude/rules/*.md` and `.claude/skills/*/SKILL.md` against the config repo's frontmatter schemas. It needs no `node_modules` at the root, which was the reason `R28` waited: when it loads it finds the config repo through `CLAUDE_CONFIG_DIR` and takes the two remark plugins and the schemas from there (`generate-remarkrc.mjs --config-dir-env`, config commit `9402630ce`). `yarn remark:config` writes it; `yarn remark:config:check`, `yarn scripts:flags:check` and `yarn scripts:aliases:check` exit 0.
+  - **Proved from the command line**, the rc loaded through the config repo's `remark`: `backend-opus.md`, `rules/machine.md` and `audit-backend/SKILL.md` give no message; an unknown key in the agent gives "Must NOT have additional properties", and `user-invocable: "yes"` in the skill gives "Must be boolean" at 2:17. A file outside the three surfaces (`CLAUDE.md`) is not checked.
+  - **With `CLAUDE_CONFIG_DIR` unset** the rc throws an error that names the variable, and the extension shows it on each Markdown file: a clone without the config repo gets that message, never a silent pass.
+  - **Not yet seen in the editor:** the Problems panel row itself, which needs a window reload.
 - `[Repo]` **Package updates from `/audit-machine fix`: `knip` 6.57.0; renderer `i18next` 27.2.16.** Commit `30d951fb`, pushed to `origin`. `yarn lint`, `typecheck` and `build` exit 0 (the build's one warning is the known computed `require` in `5. Dev Only/main.dev.js`). Ranges raised in both manifests.
   - **Waiting on Yarn's 24-hour gate** (each published 2026-12-21 between 17:06 and 19:29 UTC): `globals` 17.15.1, `typescript-eslint` 8.77.0, `webpack` 5.114.2. **Not taken:** `markdownlint-cli2` 0.25.0, outside the declared range; `typescript` 7 stays held. `electron-builder` is current.
 
