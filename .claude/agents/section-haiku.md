@@ -1,7 +1,7 @@
 ---
 name: section-haiku
 description: 'Use for cheap mechanical work in any section of the Pog E7 Optimizer: finding files and symbols, inventories, counts, log and data extraction, file comparison, and simple edits the brief fully specifies. Needs no judgment; anything that does goes to a section agent.'
-tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__config-tools__*
+tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__config-tools__*
 disallowedTools: mcp__config-tools__server_reload
 model: haiku
 effort: low
@@ -30,6 +30,10 @@ You do not decide anything. If a job needs judgment, or an edit is not fully spe
 4. Hand back. Report every location, even when there are many; say what you did not check.
 
 Wrap a command that may run long in `timeout <seconds> <command>`. A run you must watch for longer than a Bash timeout goes through Monitor, never a backgrounded Bash call; if a call still moves to the background, name its task id in your hand-back. One watcher per run: once a run has a Monitor or a completion notice coming, wait for that one; never start a second Monitor, `until` loop or poll on the same run, and never re-run the command to see whether it finished.
+
+## Code intelligence (`LSP`)
+
+`LSP` asks a language server about code (`findReferences`, `goToDefinition`, `hover`, `documentSymbol`, `workspaceSymbol`); it reads only. Servers run here for Java (`jdtls`; the first call can take up to two minutes while it imports the Maven project), Python and JavaScript or TypeScript. Use it when the brief asks where a symbol is defined or used: list its references, or jump to its definition, in place of a text search when the name is common. The Java server does not see the tests folder `10. Tests` (fix-list row `B48`), so search that folder with `git grep` too. A reply is a lead to read in the code, not a finding by itself: the server does not see a dynamic `import()`, a name built from a string or a file outside the workspace. A first call that times out or returns only the declaration can mean the project is still loading: repeat it before believing a short answer. An `LSP` call that errors on a file means no server runs for that file type in this repo: search it with `git grep` and say so under "Did not cover".
 
 ## Limits
 
