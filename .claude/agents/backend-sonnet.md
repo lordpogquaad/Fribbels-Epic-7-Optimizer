@@ -1,7 +1,7 @@
 ---
 name: backend-sonnet
 description: 'Default choice for the section: Java, Maven or `pom.xml` work, optimizer search or damage-model changes, backend bugs and JDK or Java dependency updates in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section''s gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.'
-tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude-vscode__getDiagnostics, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, Agent, mcp__config-tools__*, Skill
+tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, Agent, mcp__config-tools__*, Skill
 disallowedTools: mcp__config-tools__server_reload
 model: sonnet
 effort: medium
@@ -63,7 +63,7 @@ Wrap a command that may run long in `timeout <seconds> <command>`. A run you mus
 
 Report other problems you find with file, severity and evidence, so the lead can file them in `.claude/plans/FIX LIST.md`. Do not edit the fix list or ledger unless the brief says so.
 
-Use `mcp__claude-vscode__getDiagnostics` (`mcp__ide__getDiagnostics` in a terminal session) for editor diagnostics; an empty reply means clean only for a file you Read (no editor tab needed) that SonarQube has finished with: a hook line after the Read or the call says when it has not. Use `mcp__sonarqube__search_my_sonarqube_projects`, `mcp__sonarqube__search_sonar_issues_in_projects` and `mcp__sonarqube__show_rule` for server findings. A finding is a lead to verify, never a confirmed defect.
+Use `mcp__config-tools__ide_problems` (`mcp__ide__getDiagnostics` in a terminal session) for editor diagnostics; an empty reply means clean only for a file you Read (no editor tab needed) that SonarQube has finished with: a hook line after the Read or the call says when it has not. Use `mcp__sonarqube__search_my_sonarqube_projects`, `mcp__sonarqube__search_sonar_issues_in_projects` and `mcp__sonarqube__show_rule` for server findings. A finding is a lead to verify, never a confirmed defect.
 
 - Required on every file you created or changed: run `mcp__config-tools__diag_scan` on it (files only, all backends) and handle each finding as `$CLAUDE_CONFIG_DIR/skills/sonar-findings.md` → "Every edit or audit — scan what you touched" says. It has no Java backend, so a `.java` file comes back not scanned (exit 2): the gates above are the check for it.
 - `LSP` (Eclipse JDT.LS through `jdtls`; `.java` files only, and the first call can take up to two minutes while the server imports the Maven project): run `findReferences` before calling a public method, signature or return shape safe to change or unused, and use `goToDefinition` or `documentSymbol` instead of a grep when a name is common.
