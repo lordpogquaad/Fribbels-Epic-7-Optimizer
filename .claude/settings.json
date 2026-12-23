@@ -54,8 +54,7 @@
     ]
   },
   "enabledPlugins": {
-    "jdtls-lsp@anthropic-plugin-directory": true,
-    "pyright-lsp@anthropic-plugin-directory": true
+    "jdtls-lsp@anthropic-plugin-directory": true
   },
   "advisorModel": "fable",
   "plansDirectory": "./.claude/plans",
