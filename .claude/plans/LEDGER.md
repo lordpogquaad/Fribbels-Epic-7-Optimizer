@@ -4,6 +4,11 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-23
+
+- `[Repo]` **The section agents no longer grant or name the denied `mcp__claude-vscode__getDiagnostics` (`e0f04178`).** The user settings deny that tool, so the grant on twelve agents was dead and the bodies told them to call a tool they cannot. The family template (`.claude/agent-families/section/`) names `mcp__config-tools__ide_problems` (`mcp__ide__getDiagnostics` in a terminal session), the eight members are re-rendered and the four `-opus48` lanes lose the grant. Render check, `yarn lint:claude` and `yarn test:hooks` exit 0. The same fix in the config repo is its `cb899db33`.
+- `[Repo]` **`biome.json` names the 2.6.12 schema (`fc17c823`)**, after Marcus updated the shared `biome.exe`.
+
 ## 2026-12-22
 
 - `[Backend]` **Claude's Java find-references and call hierarchy failed "Internal error" on common names; fixed in the config repo (`2becd7058`), proved live on 2026-12-23.** With JDT's default search scope, a search for a name libraries also use (`Main.start`) parses the Scala library's `.scala` source as Java (a transitive dependency of aparapi) and dies with a NullPointerException. Claude's server wrapper now sends `java.search.scope = projectOnly`; in a scratch workspace of this backend that gives 2 references and 1 incoming call for `start`, and the same 24 references for `HeroDb.getHeroById` as the default scope. In this window's own session, after it came back on 2026-12-23, `findReferences` on `Main.start` returns the same 2 positions and `incomingCalls` the 1 caller. Nothing in this repo changed.
