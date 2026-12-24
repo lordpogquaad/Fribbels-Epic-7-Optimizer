@@ -10,6 +10,20 @@
 # walked entries for 171 candidates before, about 230 after). A tree missing there costs time
 # only; a tree missing here gets formatted.
 
+# Biome's file types: JavaScript, TypeScript and JSON belong to Biome, whose formatter biome.json turns
+# on. `format` and `format:check` run both tools, and the format-file hook sends each written file to
+# its owner. A path Biome must leave as written goes in biome.json, under `formatter.includes`.
+*.js
+*.mjs
+*.cjs
+*.jsx
+*.ts
+*.tsx
+*.mts
+*.cts
+*.json
+*.jsonc
+
 # scanignore:begin (generated from .scanignore by scan-ignore.mjs: edit .scanignore, not this block)
 node_modules/
 .yarn/

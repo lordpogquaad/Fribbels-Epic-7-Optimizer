@@ -303,25 +303,43 @@
     },
     {
       "name": "format",
-      "command": "yarn format:base --write",
+      "command": "yarn format:base --write && cd .. && biome format --write",
       "run": "yarn format",
       "steps": [
         {
           "kind": "npm-run",
           "script": "format:base",
           "args": ["--write"]
+        },
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "external",
+          "bin": "biome",
+          "args": ["format", "--write"]
         }
       ]
     },
     {
       "name": "format:check",
-      "command": "yarn format:base --check",
+      "command": "yarn format:base --check && cd .. && biome format --max-diagnostics=none --reporter=concise",
       "run": "yarn format:check",
       "steps": [
         {
           "kind": "npm-run",
           "script": "format:base",
           "args": ["--check"]
+        },
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "external",
+          "bin": "biome",
+          "args": ["format", "--max-diagnostics=none", "--reporter=concise"]
         }
       ]
     },
