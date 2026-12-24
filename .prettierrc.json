@@ -2,12 +2,12 @@
   "printWidth": 100,
   "singleQuote": true,
   "trailingComma": "all",
-  "endOfLine": "auto",
+  "endOfLine": "lf",
   "overrides": [
     {
-      "files": "*.md",
+      "files": ["*.md", "*.markdown"],
       "options": { "embeddedLanguageFormatting": "off", "proseWrap": "preserve" }
     },
-    { "files": "*.jsonc", "options": { "trailingComma": "none" } }
+    { "files": ["*.jsonc", "*.code-workspace"], "options": { "trailingComma": "none" } }
   ]
 }

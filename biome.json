@@ -8,10 +8,14 @@
   },
   "files": {
     "includes": [
+      "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "**/*.{json,jsonc}",
       "1. App/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/2. Frontend/1. Source/4. JS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/2. Frontend/1. Source/5. TS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/2. Frontend/1. Source/6. JSON/3. TRANSLATION/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/2. Frontend/1. Source/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/3. Backend/1. Source/1. Java/10. Tests/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/4. Both/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/5. Dev Only/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       ".claude/hooks/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
@@ -27,9 +31,12 @@
       "!!**/logs",
       "!!**/*.log",
       "!!**/.eslintcache",
+      "!!**/.venv",
       "!!**/.mypy_cache",
       "!!**/.ruff_cache",
       "!!**/__pycache__",
+      "!!**/.sonar-secrets-cli-workdir",
+      "!!**/coverage",
       "!!**/release",
       "!!**/target",
       "!!**/8. DIST",
@@ -44,10 +51,12 @@
       "!!**/TYPECHECK-REPORT.*",
       "!!**/translation.missing.json",
       "!!**/2. CACHE",
-      "!!**/2. CSS",
+      "!!1. App/2. Frontend/1. Source/2. CSS/awn.css",
+      "!!1. App/2. Frontend/1. Source/2. CSS/rangeslider.css",
       "!!1. App/2. Frontend/1. Source/3. ASSETS",
-      "!!**/3. Backend",
+      "!!1. App/3. Backend/1. Source/1. Java/10. Tests/damageMultipliersParity.json",
       "!!**/.remember",
+      "!!**/.claude/worktrees",
       "!!**/.sonarlint",
       "!!**/.superpowers",
       "!!**/.playwright-mcp",
@@ -127,7 +136,7 @@
         "noUselessEscapeInRegex": "error",
         "noUselessFragments": "warn",
         "noUselessLoneBlockStatements": "warn",
-        "noUselessRename": "warn",
+        "noUselessRename": "error",
         "noUselessTernary": "warn",
         "noUselessTypeConstraint": "warn",
         "noUselessUndefinedInitialization": "warn",
@@ -173,12 +182,13 @@
         "noUnusedPrivateClassMembers": "error",
         "noUnusedVariables": "warn",
         "useIsNan": "error",
+        "useParseIntRadix": "error",
         "useValidForDirection": "error",
         "useValidTypeof": "error",
         "useYield": "error"
       },
       "nursery": {
-        "noArgumentsCallerOrCallee": "warn",
+        "noArgumentsCallerOrCallee": "error",
         "noArrayDelete": "warn",
         "noBaseToString": "off",
         "noBufferConstructor": "warn",
@@ -198,11 +208,11 @@
         "noReturnInFinally": "warn",
         "noSelfImport": "warn",
         "noSinglePromiseInPromiseMethods": "warn",
-        "noUnmodifiedLoopCondition": "warn",
+        "noUnmodifiedLoopCondition": "error",
         "noUnreadableIife": "warn",
         "noUnsafePlusOperands": "warn",
         "noUselessAssignment": "error",
-        "noUselessBind": "warn",
+        "noUselessBind": "error",
         "noUselessCall": "warn",
         "noUselessDateGetTime": "warn",
         "noUselessFallbackInSpread": "warn",
@@ -293,7 +303,7 @@
         "noMisleadingInstantiator": "error",
         "noNestedPromises": "warn",
         "noOctalEscape": "warn",
-        "noProto": "warn",
+        "noProto": "error",
         "noPrototypeBuiltins": "error",
         "noRedeclare": "error",
         "noReturnAssign": "off",
@@ -308,11 +318,11 @@
         "noUnsafeNegation": "error",
         "noUnusedExpressions": "warn",
         "noUselessRegexBackrefs": "error",
-        "noVar": "off",
+        "noVar": "error",
         "noWith": "error",
         "useArraySortCompare": "warn",
         "useAwait": "warn",
-        "useDefaultSwitchClauseLast": "warn",
+        "useDefaultSwitchClauseLast": "error",
         "useErrorMessage": "warn",
         "useGetterReturn": "error",
         "useIterableCallbackReturn": {
@@ -326,6 +336,9 @@
     }
   },
   "json": {
+    "parser": {
+      "allowComments": true
+    },
     "formatter": {
       "trailingCommas": "none"
     }
@@ -361,6 +374,7 @@
           "style": {
             "noCommonJs": "error",
             "noNamespace": "error",
+            "noNonNullAssertion": "warn",
             "useArrayLiterals": "error",
             "useAsConstAssertion": "error",
             "useConst": "error",
@@ -390,7 +404,20 @@
       }
     },
     {
-      "includes": ["**/hooks-test/**", "**/*.test.js"],
+      "includes": [
+        "1. App/2. Frontend/1. Source/4. JS/7. Gear Analysis Tab/constants/archetypeRules.js",
+        "1. App/2. Frontend/1. Source/4. JS/7. Gear Analysis Tab/constants/epicSevenGearConstant.js"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noVar": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/hooks-test/**", "**/*.test.*"],
       "linter": {
         "rules": {
           "complexity": {

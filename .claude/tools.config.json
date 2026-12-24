@@ -1,7 +1,8 @@
 {
   "tools": {
     "dirs": [".claude/hooks/", ".claude/skills/"],
-    "testDir": ".claude/hooks-test"
+    "testDir": ".claude/hooks-test",
+    "lanes": [{ "prefix": ".claude/hooks/", "testDirs": [".claude/hooks-test"] }]
   },
   "rules": {
     "alwaysLoadedTopicRules": ["RULES.md", "section-locations.md", "machine.md"]

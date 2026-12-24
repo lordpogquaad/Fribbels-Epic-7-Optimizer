@@ -26,6 +26,10 @@ const SURFACES = [
     pattern: '^[.]claude/agents/[^/]*[.]md$',
   }, // .claude/agents/*.md
   {
+    schema: 'tools/docs/memory-tools/memory-frontmatter.schema.json',
+    pattern: '^[.]claude/agent-memory/[^/]*/(?!MEMORY[.]md$)[^/]*[.]md$',
+  }, // .claude/agent-memory/*/*.md, not MEMORY.md
+  {
     schema: 'tools/docs/rule-tools/rules-frontmatter.schema.json',
     pattern: '^[.]claude/rules/[^/]*[.]md$',
   }, // .claude/rules/*.md
@@ -51,9 +55,7 @@ function frontmatterBySurface() {
       .split(path.sep)
       .join('/');
     const hit = checks.find((c) => c.match.test(rel));
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises -- unified-lint-rule's transformer returns nothing; completion and errors go through next; ledger 2026-10-29 lint:strict phase 2
-    if (hit) hit.run(tree, file, next);
-    else next();
+    return hit ? hit.run(tree, file, next) : next();
   };
 }
 

@@ -6,6 +6,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "lib": ["dom", "esnext"],
+    "types": ["node"],
     "allowJs": true,
     "checkJs": false,
     "resolveJsonModule": true,
@@ -13,7 +14,7 @@
     "skipLibCheck": true
   },
   // A dotfile is outside the default `**/*`, and the type-aware parser needs every linted file listed.
-  "include": ["**/*", ".dependency-cruiser.cjs"],
+  "include": ["**/*", ".*"],
   "exclude": [
     "**/node_modules",
     "release",
@@ -21,6 +22,7 @@
     "**/renderer.dev.js",
     "**/renderer.prod.js",
     "**/main.prod.js",
-    "3. Backend"
+    "3. Backend/2. Apache Maven",
+    "3. Backend/1. Source/target"
   ]
 }

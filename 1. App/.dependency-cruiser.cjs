@@ -24,10 +24,10 @@ module.exports = {
       from: {
         orphan: true,
         pathNot: [
-          '(^|/)[.][^/]+[.](?:js|cjs|mjs)$',
-          '^5. Dev Only/(LogControl|main[.]dev)[.]js$',
+          '(^|/)[.][^/]+[.](?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$',
+          '^5. Dev Only/(LogControl|main[.]dev)[.](?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$',
           '^4. Both/',
-          '^2. Frontend/1. Source/4. JS/6. Shared/1. Core/init[.]js$',
+          '^2. Frontend/1. Source/4. JS/6. Shared/1. Core/init[.](?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$',
           '^2. Frontend/1. Source/4. JS/7. Gear Analysis Tab/',
         ],
       },
@@ -38,7 +38,7 @@ module.exports = {
       severity: 'error',
       comment:
         'An import that resolves to nothing: a typo, a deleted file or an uninstalled package.',
-      from: { pathNot: ['^5. Dev Only/LogControl[.]js$'] },
+      from: { pathNot: ['^5. Dev Only/LogControl[.](?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$'] },
       to: { couldNotResolve: true },
     },
     {
@@ -46,7 +46,7 @@ module.exports = {
       severity: 'error',
       comment:
         'LogControl.js runs from app.html, so "@electron/remote" resolves from "2. Frontend/1. Source/node_modules" at run time (the inner manifest declares it). Anything else it cannot resolve is a defect.',
-      from: { path: '^5. Dev Only/LogControl[.]js$' },
+      from: { path: '^5. Dev Only/LogControl[.](?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$' },
       to: { couldNotResolve: true, pathNot: ['^@electron/remote$'] },
     },
     {

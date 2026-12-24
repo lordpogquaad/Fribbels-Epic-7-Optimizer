@@ -218,12 +218,19 @@ const parseJscpd = (run) => {
 // `okRcs` are the exit codes that mean "the tool ran" (a findings exit included).
 const checks = [
   { name: 'lint:strict', args: ['-f', 'json'], okRcs: [0, 1], parse: parseEslint, rule: 'Rule' },
+  {
+    name: 'lint:strict:root',
+    args: ['-f', 'json'],
+    okRcs: [0, 1],
+    parse: parseEslint,
+    rule: 'Rule',
+  },
   { name: 'typecheck:strict:report', okRcs: [0], parse: parseTypecheck, rule: 'Code' },
   { name: 'lint:java', okRcs: [0], parse: parsePmd, rule: 'PMD rule' },
   {
     name: 'lint:py',
     args: ['--output-format', 'json'],
-    okRcs: [0],
+    okRcs: [0, 1],
     parse: parseRuff,
     rule: 'Rule',
   },

@@ -7,16 +7,19 @@
 node_modules/
 .yarn/
 .git/
-.venv/
 build/
 dist/
 vendor/
 logs/
 *.log
 .eslintcache
+.venv/
 .mypy_cache/
 .ruff_cache/
 __pycache__/
+.sonar-secrets-cli-workdir/
+coverage/
+fixtures/
 release/
 target/
 8. DIST/
@@ -33,6 +36,7 @@ translation.missing.json
 2. CACHE/
 /1. App/2. Frontend/1. Source/3. ASSETS/
 .remember/
+**/.claude/worktrees/
 .sonarlint/
 .superpowers/
 .playwright-mcp/

@@ -30,14 +30,19 @@ A PreToolUse hook (`hooks/guard-package-root.mjs`) denies npm package changes in
 ```text
 yarn install            outer deps; postinstall also runs electron-builder install-app-deps
 yarn test:hooks         the project hooks' test mirrors in .claude/hooks-test/
-yarn lint:claude        real YAML parse, then frontmatter and wiring audits of .claude/agents and .claude/skills
+yarn lint:claude        lint:yaml and remark:lint, then the frontmatter and wiring audits of .claude/agents and .claude/skills
 yarn remark:config      writes the repo-root .remarkrc.mjs (config tool), which the remark extension reads to check .claude agents, rules and skills frontmatter; :check reports drift
-yarn lint               eslint (flat config, eslint.config.mjs)
-yarn lint:strict        report-only strict eslint (eslint.strict.config.mjs); always exits 0, not a gate
+yarn remark:lint        applies that .remarkrc.mjs to those files
+yarn lint               eslint (eslint.config.mjs), no warnings allowed: lint:app is this folder, lint:root the .claude hooks and skills
+yarn lint:strict        report-only strict eslint (eslint.strict.config.mjs) on this folder, lint:strict:root on the .claude code; not a gate
+yarn lint:md            markdownlint over the whole repo; only files changed since a clean run are read again
+yarn lint:yaml          real YAML parse of every tracked .yml, .yaml and Markdown frontmatter, .github/ left out
+yarn lint:prompts       JSON fences and heading order in the agents, skills, rules and this file
+yarn lint:spelling      cspell over the Markdown (cspell.config.yaml, repo words in cspell-words.txt); on demand, not a gate
 yarn lint:biome         report-only Biome, one line per finding (biome.json at the repo root; the machine's shared biome.exe); not a gate
 yarn lint:py            ruff on the scanner's Python (config ruff.toml at the repo root)
-yarn lint:py:types      mypy on the same Python
-yarn typecheck          tsc7 (TypeScript 7 alias) -p ./ --noEmit, cached in node_modules/.cache/tsc; checkJs is off, so JS types are not checked
+yarn lint:py:types      mypy on the same Python (config mypy.ini at the repo root)
+yarn typecheck          tsc7 (TypeScript 7 alias) --noEmit on this folder, then on the repo root (../jsconfig.json); checkJs is off, so JS types are not checked
 yarn typecheck:strict:report   report-only: checkJs on, writes .claude/plans/TYPECHECK-REPORT.md
 yarn lint:java          report-only PMD, writes target/pmd.xml; each finding is a Problems panel row
 yarn lint:spotbugs      report-only SpotBugs, writes target/spotbugsXml.xml; same rows. Both: RC 1 only when Maven cannot run or wrote no new report

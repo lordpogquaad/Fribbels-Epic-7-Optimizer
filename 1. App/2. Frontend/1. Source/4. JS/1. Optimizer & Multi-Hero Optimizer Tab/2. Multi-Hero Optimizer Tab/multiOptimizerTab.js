@@ -624,7 +624,9 @@ ${i18next.t(
     let activeSlots = 0;
 
     function tryStartNext() {
-      while (activeSlots < PARALLEL_SLOTS && queuePos < heroIndices.length && !interrupt) {
+      // Cancel all sets this between calls: a finished hero then starts no other.
+      if (interrupt) return;
+      while (activeSlots < PARALLEL_SLOTS && queuePos < heroIndices.length) {
         const idx = heroIndices[queuePos++];
         activeSlots++;
         handleStartOptimizationRequest(

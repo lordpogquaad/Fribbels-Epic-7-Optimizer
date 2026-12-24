@@ -2,12 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-// Report-only: `yarn typecheck:strict:report`. Runs TypeScript 7 over the same program as
-// `yarn typecheck` (tsconfig.json) with checkJs on and skipLibCheck off, the errors the passing gate
-// hides, and writes them to a Markdown checklist beside the other generated reports.
+// Report-only: `yarn typecheck:strict:report`. Runs TypeScript 7 over the app program of
+// `yarn typecheck` (tsconfig.json; its second program, ../jsconfig.json, is not in the report) with
+// checkJs on and skipLibCheck off, the errors the passing gate hides, and writes them to a Markdown
+// checklist beside the other generated reports. The run is incremental: its build info, in
+// node_modules/.cache/tsc/typecheck-report.tsbuildinfo (apart from the `yarn typecheck` files, whose
+// options differ), keeps each file's errors, so a run after no change reports the same errors without
+// checking them again.
 // Exit 0 = tsc ran and the report was written, errors or not (tsc itself exits non-zero on errors,
-// which is expected). Exit 1 = tsc produced no parseable output at all, so a broken run (a missing
-// binary, a crash, a bad option) cannot look clean. Nothing else is written.
+// which is expected). Exit 1 = tsc did not run or failed with no parseable error, so a broken run (a
+// missing binary, a crash, a bad option) cannot look clean. The report and the build info are all it writes.
 // Besides the report it prints one problem line per error for the Problems panel,
 // `<abs path>:<line>:<col>: warning <TS code> <message>` (the shape the capture tool reads; a warning as
 // in `yarn lint:strict`, since this run is no gate and `yarn typecheck` owns the real errors), then the
@@ -27,6 +31,9 @@ const tscArgs = [
   'false',
   '--pretty',
   'false',
+  '--incremental',
+  '--tsBuildInfoFile',
+  'node_modules/.cache/tsc/typecheck-report.tsbuildinfo',
 ];
 const regenerate = 'yarn typecheck:strict:report';
 const PANEL_CAP = 1000; // rows the capture tool keeps per run (MAX_DIAGNOSTICS in capture-diagnostics.mjs)
@@ -44,6 +51,7 @@ if (run.error) {
   process.exit(1);
 }
 
+/** @type {{ file: string, line: number, col: number, code: string, message: string }[]} */
 const errors = [];
 for (const raw of `${run.stdout}\n${run.stderr}`.split(/\r?\n/)) {
   const match = errorLine.exec(raw);
@@ -56,9 +64,10 @@ for (const raw of `${run.stdout}\n${run.stderr}`.split(/\r?\n/)) {
       code,
       message,
     });
-  } else if (/^\s+\S/.test(raw) && errors.length > 0) {
+  } else if (/^\s+\S/.test(raw)) {
     // A continuation line of the previous error's message.
-    errors[errors.length - 1].message += ` ${raw.trim()}`;
+    const previous = errors.at(-1);
+    if (previous) previous.message += ` ${raw.trim()}`;
   }
 }
 
@@ -68,12 +77,13 @@ if (errors.length === 0 && run.status !== 0) {
   process.exit(1);
 }
 
-const countBy = (key) => {
+const countBy = (/** @type {'code' | 'file'} */ key) => {
   const counts = new Map();
   for (const e of errors) counts.set(e[key], (counts.get(e[key]) ?? 0) + 1);
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 };
-const cell = (text) => String(text).replaceAll('|', String.raw`\|`);
+const cell = /** @param {string | number} text */ (text) =>
+  String(text).replaceAll('|', String.raw`\|`);
 const byCode = countBy('code');
 const byFile = countBy('file');
 
@@ -109,7 +119,8 @@ for (const [file] of byFile) {
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, `${out.join('\n')}\n`);
 // One problem line per error, in file then line order. The message is one line, and a run that reads as
-// the start of a problem line (`<n>:<n>: <level> `) has its second colon spaced out.
+// the start of a problem line (`<n>:<n>:<level> `, a space before the level or not) has its second
+// colon spaced out.
 for (const [file] of byFile) {
   const own = errors
     .filter((e) => e.file === file)
@@ -118,7 +129,7 @@ for (const [file] of byFile) {
     const message = e.message
       .replaceAll(/\s+/g, ' ')
       .trim()
-      .replaceAll(/(?<=\d:\d{1,9}):(?=(?:error|warning|info) )/g, ' :');
+      .replaceAll(/(?<=\d:\d{1,9}):(?= ?(?:error|warning|info) )/g, ' :');
     console.log(`${path.resolve(appDir, e.file)}:${e.line}:${e.col}: warning ${e.code} ${message}`);
   }
 }

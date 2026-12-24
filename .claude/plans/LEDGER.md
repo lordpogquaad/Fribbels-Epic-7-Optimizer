@@ -1959,14 +1959,14 @@ Result: folder = 6 live scripts + regen; all **eslint 0 / node 0 / prettier-clea
 `2. Frontend\1. Source\package.json` (the relocated renderer manifest) had a `scripts` block:
 `"electron-rebuild": "node -r ../../4. Both/2. Build/scripts/BabelRegister.js ../../4. Both/2. Build/scripts/ElectronRebuild.js"`
 
-- `"postinstall": "yarn electron-rebuild"`. **Triple-broken + dead:**
+and `"postinstall": "yarn electron-rebuild"`. **Triple-broken + dead:**
 
-* Path points to `4. Both/2. Build/scripts/` but the folder is `1. Scripts` (numbered) — doesn't exist.
-* The spaced paths are **unquoted**, so a shell would split them — it could never run.
-* **0 native `.node` modules** in the renderer tree → nothing to rebuild.
-* Runs in **no** real flow: `install_frontend.ps1` installs with `--ignore-scripts`; electron-builder packages from
+- Path points to `4. Both/2. Build/scripts/` but the folder is `1. Scripts` (numbered) — doesn't exist.
+- The spaced paths are **unquoted**, so a shell would split them — it could never run.
+- **0 native `.node` modules** in the renderer tree → nothing to rebuild.
+- Runs in **no** real flow: `install_frontend.ps1` installs with `--ignore-scripts`; electron-builder packages from
   the **root** manifest. (This broken `postinstall` is what errored when a plain `npm install` was attempted.)
-* The **root** `1. App\package.json` already has a _working_ `electron-rebuild` (the `electron-rebuild` npm CLI,
+- The **root** `1. App\package.json` already has a _working_ `electron-rebuild` (the `electron-rebuild` npm CLI,
   devDep `^3.2.9`) for native rebuilds — so the renderer's custom duplicate was redundant.
 
 **Removed the entire `scripts` block** (user-approved). Verified: JSON valid, no `scripts` key, prettier-clean,

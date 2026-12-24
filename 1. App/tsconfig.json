@@ -4,6 +4,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "lib": ["dom", "esnext"],
+    "types": ["node"],
     "noEmit": true,
     "strict": true,
     "pretty": true,
@@ -25,9 +26,13 @@
        Standard practice; does NOT relax type-checking of our own source. */
     "skipLibCheck": true
   },
+  // A dotfile is outside the default `**/*`.
+  "include": ["**/*", ".*"],
   "exclude": [
     "**/node_modules",
     "release",
+    "3. Backend/2. Apache Maven",
+    "3. Backend/1. Source/target",
     "2. Frontend/1. Source/8. DIST",
     "**/renderer.dev.js",
     "**/renderer.prod.js",

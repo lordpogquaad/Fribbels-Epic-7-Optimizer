@@ -12,8 +12,8 @@ import threading
 # pylint: disable-next=no-name-in-module
 from scapy.all import (  # type: ignore[attr-defined]
     IP,
-    Raw,
     TCP,
+    Raw,
     TCPSession,
     get_working_ifaces,
     sniff,
@@ -22,9 +22,9 @@ from scapy.all import (  # type: ignore[attr-defined]
 acks: dict[int, list] = {}
 loads: dict[str, bool] = {}
 
-# Optional diagnostics: set E7_SCANNER_DEBUG=1 (see 5. Dev Only/LogControl.js header) to
-# print to STDERR. NEVER use stdout for debug — stdout is the hex/delimiter data protocol
-# the Electron importer parses, and extra lines there would corrupt a scan.
+# Optional diagnostics: set E7_SCANNER_DEBUG=1 (see 5. Dev Only/LogControl.js header)
+# to print to STDERR. NEVER use stdout for debug: stdout is the hex/delimiter data
+# protocol the Electron importer parses, and extra lines there would corrupt a scan.
 _DEBUG = bool(os.environ.get("E7_SCANNER_DEBUG"))
 
 
@@ -48,21 +48,20 @@ def try_buffer(curr_ack):
 
 
 def check_packet(packet):
-    """Buffer a sniffed packet's TCP payload, de-duplicated by payload hash and
+    """Buffer a sniffed packet's TCP payload, de-duplicated by its bytes and
     grouped by ACK number, for later reassembly by try_buffer."""
-    if IP in packet:
-        if Raw in packet and packet[Raw].load:
-            curr_ack = packet.ack
-            packet_bytes = bytes(packet[Raw].load)
+    if IP in packet and Raw in packet and packet[Raw].load:
+        curr_ack = packet.ack
+        packet_bytes = bytes(packet[Raw].load)
 
-            if packet_bytes.hex() in loads:
-                return
-            loads[packet_bytes.hex()] = True
+        if packet_bytes.hex() in loads:
+            return
+        loads[packet_bytes.hex()] = True
 
-            if curr_ack in acks:
-                acks[curr_ack].append({"data": packet_bytes, "seq": packet[TCP].seq})
-            else:
-                acks[curr_ack] = [{"data": packet_bytes, "seq": packet[TCP].seq}]
+        if curr_ack in acks:
+            acks[curr_ack].append({"data": packet_bytes, "seq": packet[TCP].seq})
+        else:
+            acks[curr_ack] = [{"data": packet_bytes, "seq": packet[TCP].seq}]
 
 
 def terminate():

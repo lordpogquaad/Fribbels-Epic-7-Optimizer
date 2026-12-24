@@ -165,7 +165,9 @@ try {
         imagesAdded          = $added
         imagesUpdated        = $updated
     }
-    $syncRecord | ConvertTo-Json | Set-Content -Path $syncRecordPath -Encoding utf8
+    # LF, as .gitattributes and Prettier want it; ConvertTo-Json writes the line ends of Windows.
+    $syncJson = ($syncRecord | ConvertTo-Json) -replace "`r`n", "`n"
+    Set-Content -Path $syncRecordPath -Value "$syncJson`n" -Encoding utf8 -NoNewline
 
     Write-Host "`nRecorded sync: main=$mainSha  feat/offline=$offlineSha"
     Write-Host "  -> $syncRecordPath"

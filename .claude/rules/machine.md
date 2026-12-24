@@ -26,7 +26,8 @@ setting and extension list lives, and how apply-to-all settings override a profi
 (global `rules/machine.md` → "VS Code settings and extensions", with `<id>` = `4f1684d1`).
 
 Extensions are on or off per profile, not per repo. This repo's `.vscode/` (tracked) holds
-`settings.json`, `launch.json`, `tasks.json` and `jdt.prefs`, and has no `extensions.json`.
+`settings.json`, `launch.json`, `tasks.json`, `jdt.prefs` and `extensions.json`, a recommendation list
+that turns nothing on or off.
 
 ## Traps on this machine
 

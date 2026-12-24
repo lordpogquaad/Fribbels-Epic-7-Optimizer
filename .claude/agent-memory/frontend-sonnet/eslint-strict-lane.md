@@ -20,7 +20,7 @@ metadata:
 
 Root: `.editorconfig`, `.markdownlint-cli2.jsonc`. `sonar-project.properties`. `1. App/`: `knip.jsonc`, `.dependency-cruiser.cjs`, `.jscpd.json`.
 
-- Run md lint from `1. App/` with `"../**/*.md"`; the root config is found by walking up and `extends: markdownlint/style/prettier` resolves via the hoisted package.
+- Run md lint from `1. App/` with `"../**/*.md"`; the root config is found by walking up.
 - knip's webpack plugin executes the webpack configs, which throw without NODE_ENV=production: use `"webpack": false` and list configs as entries. Renderer packages are in the inner manifest, so `exclude: ["unlisted"]`.
 - depcruise `enhancedResolveOptions` rejects `modules`; inner node_modules resolves by walking up, except from `5. Dev Only/`.
 - jscpd with `reporters: ["console"]` writes nothing into the repo.

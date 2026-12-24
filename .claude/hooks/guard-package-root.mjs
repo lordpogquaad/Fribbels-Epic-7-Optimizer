@@ -19,7 +19,8 @@
 //   * npm/pnpm mutations anywhere except the frontend Source dir
 //   * npm/pnpm mutations in the frontend Source dir, unless npm carries both installer flags
 //   * yarn mutations (a mutation verb, or bare yarn) in the frontend Source dir
-// ALLOW everything else: read-only commands, quoted text, other folders, `-g`, the installer script.
+// ALLOW everything else: read-only commands, quoted text that no shell runs (the string of `bash -c`,
+// `pwsh -Command` or `cmd /c` is judged), other folders, `-g`, the installer script.
 // A folder that cannot be resolved counts as inside the repo for npm, unless both flags are present.
 //
 // Blocking form is JSON permissionDecision at exit 0. onFailure "block" in settings makes a crash,
@@ -536,6 +537,28 @@ function cdTarget(args, dir) {
   return resolveDir(target, dir);
 }
 
+/** The deny reason of one program call made from `dir`, or null to allow it. */
+function judgeProgram(program, args, dir, depth) {
+  const nested = nestedCommand(program, args);
+  if (nested !== null) {
+    return judge(nested, dir, depth + 1, SHELL_PROGRAMS.has(program) ? 'posix' : 'other');
+  }
+  if (program === 'npm' || program === 'pnpm') return judgeNodeManager(program, args, dir);
+  return program === 'yarn' ? judgeYarn(args, dir) : null;
+}
+
+/** One statement run from `dir`: the folder the next statement runs in, and any deny reason. */
+function judgeStatement(statement, dir, depth) {
+  const at = { dir };
+  const words = commandWords(statement, at);
+  if (!words.length) return { dir, reason: null };
+  const program = programName(words[0]);
+  const args = words.slice(1);
+  if (CD_PROGRAMS.has(program)) return { dir: cdTarget(args, at.dir), reason: null };
+  if (POP_PROGRAMS.has(program)) return { dir: null, reason: null };
+  return { dir, reason: judgeProgram(program, args, at.dir, depth) };
+}
+
 /**
  * Returns a deny reason for the command text, or null to allow it. `shell` is 'posix' when
  * parentheses open a subshell (Bash), anything else when they only group (PowerShell, cmd).
@@ -549,21 +572,9 @@ export function judge(text, cwd, depth = 0, shell = 'posix') {
       if (shell === 'posix') dir = afterMarker(statement, dir, saved);
       continue;
     }
-    const at = { dir };
-    const words = commandWords(statement, at);
-    if (!words.length) continue;
-    const program = programName(words[0]);
-    const args = words.slice(1);
-    const nested = nestedCommand(program, args);
-    let reason = null;
-    if (CD_PROGRAMS.has(program)) dir = cdTarget(args, at.dir);
-    else if (POP_PROGRAMS.has(program)) dir = null;
-    else if (nested !== null) {
-      reason = judge(nested, at.dir, depth + 1, SHELL_PROGRAMS.has(program) ? 'posix' : 'other');
-    } else if (program === 'npm' || program === 'pnpm')
-      reason = judgeNodeManager(program, args, at.dir);
-    else if (program === 'yarn') reason = judgeYarn(args, at.dir);
-    if (reason) return reason;
+    const step = judgeStatement(statement, dir, depth);
+    if (step.reason) return step.reason;
+    dir = step.dir;
   }
   return null;
 }

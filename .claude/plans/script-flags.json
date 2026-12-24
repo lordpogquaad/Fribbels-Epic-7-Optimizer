@@ -124,19 +124,69 @@
     },
     {
       "name": "lint",
-      "command": "cross-env NODE_ENV=development eslint . --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+      "command": "yarn lint:app && yarn lint:root",
       "run": "yarn lint",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "lint:app"
+        },
+        {
+          "kind": "npm-run",
+          "script": "lint:root"
+        }
+      ]
+    },
+    {
+      "name": "lint:app",
+      "command": "cross-env NODE_ENV=development eslint . --max-warnings 0 --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
+      "run": "yarn lint:app",
       "steps": [
         {
           "kind": "external",
           "bin": "eslint",
           "args": [
             ".",
+            "--max-warnings",
+            "0",
             "--cache",
             "--cache-strategy",
             "content",
             "--cache-location",
             "node_modules/.cache/eslint/"
+          ],
+          "envSet": {
+            "NODE_ENV": "development"
+          }
+        }
+      ]
+    },
+    {
+      "name": "lint:root",
+      "command": "cd .. && cross-env NODE_ENV=development eslint -c \"1. App/eslint.config.mjs\" .claude/hooks .claude/hooks-test .claude/skills \"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\" --max-warnings 0 --cache --cache-strategy content --cache-location \"1. App/node_modules/.cache/eslint-root/\"",
+      "run": "yarn lint:root",
+      "steps": [
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "external",
+          "bin": "eslint",
+          "args": [
+            "-c",
+            "1. App/eslint.config.mjs",
+            ".claude/hooks",
+            ".claude/hooks-test",
+            ".claude/skills",
+            "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+            "--max-warnings",
+            "0",
+            "--cache",
+            "--cache-strategy",
+            "content",
+            "--cache-location",
+            "1. App/node_modules/.cache/eslint-root/"
           ],
           "envSet": {
             "NODE_ENV": "development"
@@ -182,8 +232,36 @@
       ]
     },
     {
+      "name": "lint:strict:root",
+      "command": "cd .. && eslint -c \"1. App/eslint.strict.config.mjs\" .claude/hooks .claude/hooks-test .claude/skills \"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\" --cache --cache-strategy content --cache-location \"1. App/node_modules/.cache/eslint-strict-root/\"",
+      "run": "yarn lint:strict:root",
+      "steps": [
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "external",
+          "bin": "eslint",
+          "args": [
+            "-c",
+            "1. App/eslint.strict.config.mjs",
+            ".claude/hooks",
+            ".claude/hooks-test",
+            ".claude/skills",
+            "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+            "--cache",
+            "--cache-strategy",
+            "content",
+            "--cache-location",
+            "1. App/node_modules/.cache/eslint-strict-root/"
+          ]
+        }
+      ]
+    },
+    {
       "name": "format:base",
-      "command": "cd .. && prettier --ignore-path .prettierignore --cache --cache-strategy content --cache-location \"1. App/node_modules/.cache/prettier/.prettier-cache\" . \"!1. App/release\" \"!1. App/.mypy_cache\" \"!1. App/.yarn\" \"!1. App/3. Backend\" \"!1. App/2. Frontend/1. Source/1. HTML/assets\" \"!1. App/2. Frontend/1. Source/8. DIST\" \"!1. App/2. Frontend/1. Source/3. ASSETS\" \"!1. App/2. Frontend/1. Source/2. CSS\" \"!1. App/2. Frontend/1. Source/6. JSON/2. CACHE\" \"!.mypy_cache\" \"!2. Personal\" \"!trashcan\" \"!.remember\" \"!.github\" \"!localization\"",
+      "command": "cd .. && prettier --ignore-path .gitignore --ignore-path .prettierignore --cache --cache-strategy content --cache-location \"1. App/node_modules/.cache/prettier-repo/.prettier-cache\" . \"!1. App/release\" \"!1. App/.mypy_cache\" \"!1. App/.yarn\" \"!1. App/3. Backend/2. Apache Maven\" \"!1. App/3. Backend/1. Source/target\" \"!1. App/2. Frontend/1. Source/1. HTML/assets\" \"!1. App/2. Frontend/1. Source/8. DIST\" \"!1. App/2. Frontend/1. Source/3. ASSETS\" \"!1. App/2. Frontend/1. Source/6. JSON/2. CACHE\" \"!.mypy_cache\" \"!2. Personal\" \"!trashcan\" \"!.remember\" \"!.github\" \"!localization\"",
       "run": "yarn format:base",
       "steps": [
         {
@@ -195,21 +273,23 @@
           "bin": "prettier",
           "args": [
             "--ignore-path",
+            ".gitignore",
+            "--ignore-path",
             ".prettierignore",
             "--cache",
             "--cache-strategy",
             "content",
             "--cache-location",
-            "1. App/node_modules/.cache/prettier/.prettier-cache",
+            "1. App/node_modules/.cache/prettier-repo/.prettier-cache",
             ".",
             "!1. App/release",
             "!1. App/.mypy_cache",
             "!1. App/.yarn",
-            "!1. App/3. Backend",
+            "!1. App/3. Backend/2. Apache Maven",
+            "!1. App/3. Backend/1. Source/target",
             "!1. App/2. Frontend/1. Source/1. HTML/assets",
             "!1. App/2. Frontend/1. Source/8. DIST",
             "!1. App/2. Frontend/1. Source/3. ASSETS",
-            "!1. App/2. Frontend/1. Source/2. CSS",
             "!1. App/2. Frontend/1. Source/6. JSON/2. CACHE",
             "!.mypy_cache",
             "!2. Personal",
@@ -247,20 +327,8 @@
     },
     {
       "name": "lint:md",
-      "command": "markdownlint-cli2 --config ../.markdownlint-cli2.jsonc \"../**/*.md\" \"#**/node_modules/**\"",
-      "run": "yarn lint:md",
-      "steps": [
-        {
-          "kind": "external",
-          "bin": "markdownlint-cli2",
-          "args": ["--config", "../.markdownlint-cli2.jsonc", "../**/*.md", "#**/node_modules/**"]
-        }
-      ]
-    },
-    {
-      "name": "lint:ps",
-      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-ps.mjs",
-      "run": "yarn lint:ps <flags>",
+      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-md.mjs",
+      "run": "yarn lint:md <flags>",
       "steps": [
         {
           "kind": "cd",
@@ -268,27 +336,15 @@
         },
         {
           "kind": "config-tool",
-          "tool": "lint-ps.mjs",
+          "tool": "lint-md.mjs",
           "bakedArgs": [],
           "cwd": "..",
-          "parser": "util-parseArgs",
-          "strict": false,
+          "parser": "hand-rolled",
+          "strict": null,
           "flags": [
-            {
-              "name": "json",
-              "type": "boolean",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
             {
               "name": "no-cache",
               "type": "boolean",
-              "short": null,
-              "default": null,
-              "multiple": false,
               "inHeader": true,
               "inCode": true
             },
@@ -299,7 +355,7 @@
               "inCode": true
             }
           ],
-          "positionals": true,
+          "positionals": null,
           "env": [],
           "forwardsArgv": true,
           "usage": {
@@ -307,18 +363,21 @@
               {
                 "requires": [],
                 "depends": {},
-                "mentions": ["--json", "--no-cache"]
+                "mentions": ["--no-cache"]
               }
             ]
           },
-          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-ps.mjs"]
+          "scanned": [
+            "$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-md.mjs",
+            "$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lib/lint-md-cache.mjs"
+          ]
         }
       ]
     },
     {
-      "name": "lint:claude",
-      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" check-yaml.mjs .claude/agents .claude/skills && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-agent-frontmatter.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-skill-wiring.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" render-agents.mjs .claude/agent-families/section --check",
-      "run": "yarn lint:claude <flags>",
+      "name": "lint:yaml",
+      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" check-yaml.mjs --tracked --exclude .github/",
+      "run": "yarn lint:yaml <flags>",
       "steps": [
         {
           "kind": "cd",
@@ -327,7 +386,7 @@
         {
           "kind": "config-tool",
           "tool": "check-yaml.mjs",
-          "bakedArgs": [".claude/agents", ".claude/skills"],
+          "bakedArgs": ["--tracked", "--exclude", ".github/"],
           "cwd": "..",
           "parser": "util-parseArgs",
           "strict": false,
@@ -393,6 +452,392 @@
             ]
           },
           "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/check-yaml.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "lint:prompts",
+      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-prompt-md.mjs .claude/agents .claude/skills .claude/rules .claude/CLAUDE.md",
+      "run": "yarn lint:prompts <flags>",
+      "steps": [
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "config-tool",
+          "tool": "lint-prompt-md.mjs",
+          "bakedArgs": [".claude/agents", ".claude/skills", ".claude/rules", ".claude/CLAUDE.md"],
+          "cwd": "..",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "style",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "signals",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "raw",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "surface",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "view",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": ["PROMPT_AUDIT_CHECKS"],
+          "usage": {
+            "forms": [
+              {
+                "requires": ["<file-or-folder>"],
+                "depends": {},
+                "mentions": ["--json", "--raw", "--signals", "--style", "--surface", "--view"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-prompt-md.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "lint:spelling",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-spelling.mjs --root ..",
+      "run": "yarn lint:spelling <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-spelling.mjs",
+          "bakedArgs": ["--root", ".."],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "forwardsArgv": true,
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--no-cache", "--root"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-spelling.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "lint:spelling:no-cache",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-spelling.mjs --root .. --no-cache",
+      "run": "yarn lint:spelling:no-cache <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-spelling.mjs",
+          "bakedArgs": ["--root", "..", "--no-cache"],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "forwardsArgv": true,
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--no-cache", "--root"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-spelling.mjs"]
+        }
+      ],
+      "alias": true
+    },
+    {
+      "name": "remark:lint",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-remark-rc.mjs --root .. --surface-prefix .claude/",
+      "run": "yarn remark:lint <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-remark-rc.mjs",
+          "bakedArgs": ["--root", "..", "--surface-prefix", ".claude/"],
+          "cwd": ".",
+          "parser": "hand-rolled",
+          "strict": null,
+          "flags": [
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "root",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "surface-prefix",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": null,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--no-cache", "--root", "--surface-prefix"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-remark-rc.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "remark:lint:no-cache",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-remark-rc.mjs --root .. --surface-prefix .claude/ --no-cache",
+      "run": "yarn remark:lint:no-cache <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-remark-rc.mjs",
+          "bakedArgs": ["--root", "..", "--surface-prefix", ".claude/", "--no-cache"],
+          "cwd": ".",
+          "parser": "hand-rolled",
+          "strict": null,
+          "flags": [
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "root",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "surface-prefix",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": null,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--no-cache", "--root", "--surface-prefix"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-remark-rc.mjs"]
+        }
+      ],
+      "alias": true
+    },
+    {
+      "name": "lint:ps",
+      "command": "cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-ps.mjs",
+      "run": "yarn lint:ps <flags>",
+      "steps": [
+        {
+          "kind": "cd",
+          "dir": ".."
+        },
+        {
+          "kind": "config-tool",
+          "tool": "lint-ps.mjs",
+          "bakedArgs": [],
+          "cwd": "..",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "forwardsArgv": true,
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--json", "--no-cache"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-ps.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "lint:claude",
+      "command": "yarn lint:yaml && yarn remark:lint && cd .. && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-agent-frontmatter.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" audit-skill-wiring.mjs && node \"1. App/4. Both/2. Build/1. Scripts/config-tool.mjs\" render-agents.mjs .claude/agent-families/section --check",
+      "run": "yarn lint:claude <flags>",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "lint:yaml"
+        },
+        {
+          "kind": "npm-run",
+          "script": "remark:lint"
+        },
+        {
+          "kind": "cd",
+          "dir": ".."
         },
         {
           "kind": "config-tool",
@@ -2527,12 +2972,17 @@
     },
     {
       "name": "lint:fix",
-      "command": "yarn lint --fix",
+      "command": "yarn lint:app --fix && yarn lint:root --fix",
       "run": "yarn lint:fix",
       "steps": [
         {
           "kind": "npm-run",
-          "script": "lint",
+          "script": "lint:app",
+          "args": ["--fix"]
+        },
+        {
+          "kind": "npm-run",
+          "script": "lint:root",
           "args": ["--fix"]
         }
       ]
@@ -2671,19 +3121,19 @@
     },
     {
       "name": "lint:py",
-      "command": "python -m ruff check .. --exit-zero",
+      "command": "python -m ruff check ..",
       "run": "yarn lint:py",
       "steps": [
         {
           "kind": "external",
           "bin": "python",
-          "args": ["-m", "ruff", "check", "..", "--exit-zero"]
+          "args": ["-m", "ruff", "check", ".."]
         }
       ]
     },
     {
       "name": "lint:py:types",
-      "command": "python -m mypy \"2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py\" --ignore-missing-imports",
+      "command": "python -m mypy --config-file ../mypy.ini \"2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py\"",
       "run": "yarn lint:py:types",
       "steps": [
         {
@@ -2692,8 +3142,9 @@
           "args": [
             "-m",
             "mypy",
-            "2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py",
-            "--ignore-missing-imports"
+            "--config-file",
+            "../mypy.ini",
+            "2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py"
           ]
         }
       ]
@@ -2917,7 +3368,7 @@
     },
     {
       "name": "typecheck",
-      "command": "node node_modules/tsc7/bin/tsc -p ./ --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
+      "command": "node node_modules/tsc7/bin/tsc -p ./ --noEmit --pretty false --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo && node node_modules/tsc7/bin/tsc -p ../jsconfig.json --noEmit --pretty false --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck-root.tsbuildinfo",
       "run": "yarn typecheck",
       "steps": [
         {
@@ -2928,9 +3379,26 @@
             "-p",
             "./",
             "--noEmit",
+            "--pretty",
+            "false",
             "--incremental",
             "--tsBuildInfoFile",
             "node_modules/.cache/tsc/typecheck.tsbuildinfo"
+          ]
+        },
+        {
+          "kind": "external",
+          "bin": "tsc7",
+          "args": [
+            "node_modules/tsc7/bin/tsc",
+            "-p",
+            "../jsconfig.json",
+            "--noEmit",
+            "--pretty",
+            "false",
+            "--incremental",
+            "--tsBuildInfoFile",
+            "node_modules/.cache/tsc/typecheck-root.tsbuildinfo"
           ]
         }
       ]

@@ -1,6 +1,6 @@
 {
   "gitignore": true,
-  "globs": ["**/*.md"],
+  "globs": ["**/*.{md,markdown}"],
   // The block is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it. It is
   // listed here as well as in .gitignore so the editor extension skips the same files.
   "ignores": [
@@ -11,9 +11,12 @@
     "**/logs/**",
     "**/*.log",
     "**/.eslintcache",
+    "**/.venv/**",
     "**/.mypy_cache/**",
     "**/.ruff_cache/**",
     "**/__pycache__/**",
+    "**/.sonar-secrets-cli-workdir/**",
+    "**/coverage/**",
     "**/release/**",
     "**/target/**",
     "**/8. DIST/**",
@@ -28,9 +31,11 @@
     "**/TYPECHECK-REPORT.*",
     "**/translation.missing.json",
     "**/2. CACHE/**",
-    "**/2. CSS/**",
+    "1. App/2. Frontend/1. Source/2. CSS/awn.css",
+    "1. App/2. Frontend/1. Source/2. CSS/rangeslider.css",
     "1. App/2. Frontend/1. Source/3. ASSETS/**",
     "**/.remember/**",
+    "**/.claude/worktrees/**",
     "**/.sonarlint/**",
     "**/.superpowers/**",
     "**/.playwright-mcp/**",
@@ -44,15 +49,11 @@
   ],
   "config": {
     "default": true,
-    // markdownlint's own list of the rules that conflict with Prettier, all off. It is the one
-    // home of that list: do not copy its rules here. The path is relative to this file, because the
-    // repo root has no node_modules and the VS Code extension resolves from here, not from "1. App/".
-    "extends": "./1. App/node_modules/markdownlint/style/prettier.json",
-    // Formatting Prettier also owns that the style above does not name: list marker, final
-    // newline, blank lines around tables, table column alignment.
-    "MD004": false,
-    "MD047": false,
-    "MD058": false,
-    "MD060": false
+    // The rules that are off in every repo; lint:configs in the config repo compares this list. The other
+    // layout rules agree with what Prettier writes. MD013: our prose is not wrapped at 80 columns.
+    // MD029: a list may go on after a break. MD010: generated pages hold tabs.
+    "MD013": false,
+    "MD029": false,
+    "MD010": false
   }
 }

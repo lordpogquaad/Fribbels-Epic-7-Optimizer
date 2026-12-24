@@ -1,0 +1,27 @@
+{
+  // The repo root's own JavaScript and TypeScript (.claude/ and the root config files), which
+  // "1. App/jsconfig.json" does not reach: `yarn typecheck` compiles it after the app, and the root
+  // run of eslint.strict.config.mjs types files through it. With checkJs off the compile reports
+  // syntax errors only; `strict` is on because typescript-eslint's no-unnecessary-condition needs
+  // strictNullChecks. The packages sit in "1. App/", so typeRoots points there.
+  "compilerOptions": {
+    "target": "ES2025",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["esnext"],
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "maxNodeModuleJsDepth": 0,
+    "typeRoots": ["1. App/node_modules/@types"],
+    "types": ["node"]
+  },
+  // A folder name takes in all eight JavaScript and TypeScript types; "*" and ".*" do the same for
+  // the files of the root folder itself. A folder that starts with a dot must be named.
+  "include": [".claude/hooks", ".claude/hooks-test", ".claude/skills", "*", ".*"],
+  "exclude": ["**/node_modules"]
+}

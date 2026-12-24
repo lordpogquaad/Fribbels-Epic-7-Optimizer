@@ -19,9 +19,12 @@ package-lock.json
 logs/
 *.log
 .eslintcache
+.venv/
 .mypy_cache/
 .ruff_cache/
 __pycache__/
+.sonar-secrets-cli-workdir/
+coverage/
 release/
 target/
 8. DIST/
@@ -36,10 +39,12 @@ SONAR-REPORT.*
 TYPECHECK-REPORT.*
 translation.missing.json
 2. CACHE/
-2. CSS/
+/1. App/2. Frontend/1. Source/2. CSS/awn.css
+/1. App/2. Frontend/1. Source/2. CSS/rangeslider.css
 /1. App/2. Frontend/1. Source/3. ASSETS/
-3. Backend/
+/1. App/3. Backend/1. Source/1. Java/10. Tests/damageMultipliersParity.json
 .remember/
+**/.claude/worktrees/
 .sonarlint/
 .superpowers/
 .playwright-mcp/

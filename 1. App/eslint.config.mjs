@@ -1,7 +1,9 @@
-// Flat ESLint config (ESLint 10 dropped .eslintrc support).
-// Deliberately minimal + vanilla-JS focused: this is a jQuery/Electron app, not React,
-// so the old airbnb/erb/React ruleset was removed. Goal: catch real bugs, not style noise
-// (Prettier owns formatting). See project memory "modernization 2026".
+// Flat ESLint config of the app and of the repo root's own code (ESLint 10 dropped .eslintrc support).
+// Vanilla-JS focused: this is a jQuery/Electron app, not React. Goal: catch real bugs, not style
+// noise (Prettier owns formatting). The bug rules are the claude-config repo's set. All eight
+// JavaScript and TypeScript types are linted. Two runs use this file, each from its own folder, and
+// ESLint resolves the patterns below against that folder: `yarn lint:app` in "1. App/", and
+// `yarn lint:root` at the repo root (-c "1. App/eslint.config.mjs") on .claude/ and .remarkrc.mjs.
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -9,8 +11,7 @@ import prettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  // ---- Ignored paths (ESLint's own ignores; the deprecated .eslintignore file is
-  // gone — Prettier uses ../.prettierignore via --ignore-path) ----
+  // ---- Ignored paths (ESLint's own list; Prettier reads ../.gitignore and ../.prettierignore) ----
   globalIgnores([
     '**/node_modules/**',
     '2. Frontend/1. Source/node_modules/**',
@@ -22,7 +23,8 @@ export default defineConfig([
     '2. Frontend/1. Source/3. ASSETS/**', // images and fonts, no JS to lint
     '.mypy_cache/**', // mypy cache, no JS
     'release/**', // electron-builder output
-    '3. Backend/**', // Java backend
+    '3. Backend/2. Apache Maven/**', // a downloaded Maven
+    '3. Backend/1. Source/target/**', // Maven build output
     '**/*.min.js',
   ]),
 
@@ -65,7 +67,7 @@ export default defineConfig([
   // ---- Renderer globals (4. JS only; main process and build scripts do not get them) ----
   // `Log` is set by `5. Dev Only/LogControl.js`, the first <script> in app.html;
   // `createGridCompat` is set by `globalThis.createGridCompat =` in `6. Shared/1. Core/inputHandler.js`.
-  // Neither is assigned anywhere under `4. JS/`, so both are readonly. Do not also declare
+  // That line is the only assignment under `4. JS/`, so both are readonly. Do not also declare
   // them in a file's `/* global */` comment: no-redeclare fires.
   {
     files: ['2. Frontend/1. Source/4. JS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
@@ -90,6 +92,49 @@ export default defineConfig([
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'off',
     },
+  },
+
+  // ---- Bug rules, on every file (JavaScript and TypeScript) ----
+  {
+    rules: {
+      eqeqeq: ['error', 'smart'],
+      'no-throw-literal': 'error',
+      'array-callback-return': 'error',
+      'default-case-last': 'error',
+      'no-caller': 'error',
+      'no-constructor-return': 'error',
+      'no-eval': 'error',
+      'no-extra-bind': 'error',
+      'no-implied-eval': 'error',
+      'no-new-func': 'error',
+      'no-new-wrappers': 'error',
+      'no-proto': 'error',
+      'no-return-assign': 'error',
+      'no-self-compare': 'error',
+      'no-unmodified-loop-condition': 'error',
+      'no-unreachable-loop': 'error',
+      'no-useless-computed-key': 'error',
+      'no-useless-rename': 'error',
+      'no-var': 'error',
+      radix: 'error',
+    },
+  },
+
+  // The two shared constant files are loaded by <script> tags and declare their names with top-level
+  // `var`, which makes them globals; `let` and `const` would not.
+  {
+    files: [
+      '2. Frontend/1. Source/4. JS/7. Gear Analysis Tab/constants/archetypeRules.js',
+      '2. Frontend/1. Source/4. JS/7. Gear Analysis Tab/constants/epicSevenGearConstant.js',
+    ],
+    rules: { 'no-var': 'off' },
+  },
+
+  // ---- CommonJS: by extension, and the .js files under .claude/, which no package.json makes
+  // modules (Node reads them as CommonJS) ----
+  {
+    files: ['**/*.{cjs,cts}', '.claude/**/*.js'],
+    languageOptions: { sourceType: 'commonjs' },
   },
 
   // ---- Disable all formatting rules Prettier owns (keep last) ----

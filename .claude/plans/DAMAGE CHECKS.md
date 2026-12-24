@@ -141,6 +141,8 @@ Share of max HP.
 
 ## 9. Single target or AOE
 
+<!-- cspell:ignore Bicom -->
+
 This decides whether the Penetration set's 15% applies. Marcus confirmed on 2026-10-30 that the set works on
 single-target attacks only, which is how our code and e7calc treat it, so a wrong flag here gives or withholds
 that 15%. S2 rows where ours says 1 may be placeholder data.

@@ -19,7 +19,7 @@ binary `eng.traineddata`. This section is small, so one shard usually fits.
 
 ## Tool pass
 
-- `yarn lint:py`: Ruff over the whole repo. Exit 0 includes findings, so count those under `7. PY/`.
+- `yarn lint:py`: Ruff over the whole repo. Exit 1 means findings; count those under `7. PY/`.
 - `yarn lint:py:types`: mypy on `scanner.py`. Exit 1 means findings.
 - `yarn lint`, read for the files under `4. JS/4. Importer Tab/1. Scanner/`.
 - A syntax check of `scanner.py`:

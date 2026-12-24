@@ -4,22 +4,27 @@
   // commas, and Prettier keeps this file free of them.
   "$schema": "./node_modules/knip/schema.json",
   "entry": [
-    "4. Both/1. Webpack/webpack.config.*.js",
+    "4. Both/1. Webpack/webpack.config.*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "4. Both/2. Build/1. Scripts/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
-    "2. Frontend/1. Source/4. JS/6. Shared/1. Core/init.js",
+    "2. Frontend/1. Source/4. JS/6. Shared/1. Core/init.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "2. Frontend/1. Source/4. JS/7. Gear Analysis Tab/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
-    "5. Dev Only/LogControl.js"
+    "5. Dev Only/LogControl.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+    "2. Frontend/1. Source/6. JSON/3. TRANSLATION/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+    "3. Backend/1. Source/1. Java/10. Tests/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
   ],
   "project": [
     "5. Dev Only/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "4. Both/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "2. Frontend/1. Source/4. JS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "2. Frontend/1. Source/5. TS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+    "2. Frontend/1. Source/6. JSON/3. TRANSLATION/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+    "3. Backend/1. Source/1. Java/10. Tests/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
   ],
   // The webpack plugin executes the configs, which refuse to load without NODE_ENV=production;
   // they are listed as entries above instead. The Gear Analysis files and LogControl.js are loaded
-  // by <script> tags in app.html, which knip does not read.
+  // by <script> tags in app.html, which knip does not read. i18n.js loads the locale scripts by a path
+  // it builds, and generate-damage-parity.mjs is run by hand.
   "webpack": false,
   // The renderer's packages are declared in "2. Frontend/1. Source/package.json", a second manifest
   // knip does not read, so every import of one would be reported as unlisted.
@@ -30,8 +35,13 @@
     "core-js", // entry string in webpack.config.renderer.*
     "regenerator-runtime", // entry string in webpack.config.renderer.*
     "css-loader", // loader string in webpack.config.renderer.*
-    "style-loader" // loader string in webpack.config.renderer.*
+    "style-loader", // loader string in webpack.config.renderer.*
+    "markdownlint-cli2" // the config repo's diag_scan runs this copy by path
   ],
   // pwsh is a system binary the lint:java, lint:spotbugs and coverage:java scripts call, not a package.
-  "ignoreBinaries": ["pwsh", "biome"]
+  "ignoreBinaries": ["pwsh", "biome"],
+  "rules": {
+    "exports": "warn",
+    "duplicates": "warn"
+  }
 }

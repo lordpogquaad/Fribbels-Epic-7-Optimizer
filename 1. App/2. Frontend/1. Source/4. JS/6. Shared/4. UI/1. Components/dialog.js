@@ -4561,7 +4561,7 @@ const Dialog = {
 
         document.querySelectorAll('.editModToggle').forEach((btn) => {
           btn.addEventListener('click', function () {
-            const idx = parseInt(this.dataset.idx);
+            const idx = Number.parseInt(this.dataset.idx, 10);
             const nowOn = this.dataset.on !== 'true';
             setModOn(idx, nowOn);
             if (!nowOn) setTargetOn(idx, false); // MOD off → TARGET also off
@@ -4570,7 +4570,7 @@ const Dialog = {
 
         document.querySelectorAll('.editTargetToggle').forEach((btn) => {
           btn.addEventListener('click', function () {
-            const idx = parseInt(this.dataset.idx);
+            const idx = Number.parseInt(this.dataset.idx, 10);
             const nowOn = this.dataset.on !== 'true';
             setTargetOn(idx, nowOn);
             if (nowOn) setModOn(idx, true); // TARGET on → MOD auto-on

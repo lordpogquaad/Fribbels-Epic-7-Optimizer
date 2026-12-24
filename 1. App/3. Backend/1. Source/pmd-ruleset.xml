@@ -10,6 +10,7 @@
          - errorprone: likely defects (null handling, equals/hashCode, broken switches, empty catches).
          - multithreading: the optimizer runs worker threads and a shared HTTP server.
          - performance: the search is CPU-bound, so allocation and string-in-loop findings matter.
+         - security: hard-coded crypto keys and IVs.
          Left out on purpose: codestyle, design, documentation and the other style/metrics
          categories (naming and brace opinions, not problems).
          No path is excluded. Rules are removed only when listed below, each with its reason.
@@ -37,4 +38,5 @@
         <exclude name="DoNotUseThreads" />
     </rule>
     <rule ref="category/java/performance.xml" />
+    <rule ref="category/java/security.xml" />
 </ruleset>

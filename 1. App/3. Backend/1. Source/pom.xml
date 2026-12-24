@@ -165,7 +165,8 @@
             </plugin>
             <!-- Report-only static analysis (yarn lint:java). No executions: it is bound to no phase, so
                  build_backend.ps1 never runs it. The plugin's bundled PMD (7.17) cannot parse Java 27, so
-                 the net.sourceforge.pmd artifacts are overridden to 7.30.0, which can. -->
+                 the net.sourceforge.pmd artifacts are overridden to 7.30.0, which can. The analysis cache sits in
+                 the app's git-ignored node_modules/.cache, because target/ is wiped by every mvn clean. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
@@ -176,6 +177,7 @@
                     </rulesets>
                     <targetJdk>27</targetJdk>
                     <analysisCache>true</analysisCache>
+                    <analysisCacheLocation>${project.basedir}/../../node_modules/.cache/pmd/pmd.cache</analysisCacheLocation>
                     <!-- Same exclusion as the compiler: the numbered folders are junctions to com/fribbels/*,
                          so each file is analysed once. Tests are added back through includeTests. -->
                     <excludes>
@@ -249,7 +251,9 @@
                 <version>2.26.0</version>
             </plugin>
             <!-- Report-only (yarn lint:spotbugs). No executions: bound to no phase, never runs in build_backend.ps1.
-                 failOnError=false so findings never fail a run. Report: target/spotbugsXml.xml -->
+                 failOnError=false so findings never fail a run. It reads the main and the test classes, with the
+                 find-sec-bugs security detectors added as a SpotBugs plugin (not a project dependency, so the jar
+                 does not carry it). Report: target/spotbugsXml.xml -->
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
@@ -259,6 +263,14 @@
                     <effort>Max</effort>
                     <threshold>Low</threshold>
                     <xmlOutput>true</xmlOutput>
+                    <includeTests>true</includeTests>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.h3xstream.findsecbugs</groupId>
+                            <artifactId>findsecbugs-plugin</artifactId>
+                            <version>1.14.0</version>
+                        </plugin>
+                    </plugins>
                 </configuration>
             </plugin>
             <!-- Pinned as Sonar recommends. No executions: bound to no phase, so no build or test run starts it.

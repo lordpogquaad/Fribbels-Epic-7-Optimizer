@@ -9,6 +9,23 @@ node_modules/
 .env
 .env.*
 !.env.example
+.credentials.json*
+.claude.json
+*.pem
+*.key
+
+# Machine-local Claude Code state, plugin scratch and tool work folders.
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory-local/
+CLAUDE.local.md
+.superpowers/
+.playwright-mcp/
+.scannerwork/
+
+# Python bytecode at the root (1. App/.gitignore covers its own tree).
+__pycache__/
+*.pyc
 
 # Tool output: ESLint cache and the JSON twins of the plans reports.
 .eslintcache

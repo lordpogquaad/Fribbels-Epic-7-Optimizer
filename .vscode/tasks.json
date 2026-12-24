@@ -24,13 +24,14 @@
       },
       "problemMatcher": "$eslint-stylish"
     },
-    // `yarn typecheck` is tsc7 (TypeScript 7 native). --pretty false gives `file(line,col): error TSn: msg`,
-    // which $tsc reads; its paths are relative to the task's cwd, so `1. App` resolves them.
+    // `yarn typecheck` is tsc7 (TypeScript 7 native), run twice. The script sets --pretty false on both runs,
+    // which gives `file(line,col): error TSn: msg`, the form $tsc reads; its paths are relative to the
+    // task's cwd, so `1. App` resolves them.
     {
       "label": "Typecheck: tsc7 (yarn typecheck)",
       "type": "shell",
       "command": "yarn",
-      "args": ["typecheck", "--pretty", "false"],
+      "args": ["typecheck"],
       "options": {
         "cwd": "${workspaceFolder}/1. App"
       },
@@ -44,7 +45,7 @@
       },
       "problemMatcher": "$tsc"
     },
-    // `yarn lint:py` is `python -m ruff check .. --exit-zero`. Concise output is `path:line:col: CODE message`, paths
+    // `yarn lint:py` is `python -m ruff check ..`. Concise output is `path:line:col: CODE message`, paths
     // relative to the cwd. The Ruff extension contributes no matcher; Ruff has no severity, so all are warnings.
     {
       "label": "Lint: ruff (yarn lint:py)",

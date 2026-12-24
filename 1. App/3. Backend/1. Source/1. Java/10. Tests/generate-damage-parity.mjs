@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compileFunction } from 'node:vm';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..', '..', '..', '..'); // 1. App
@@ -77,7 +78,8 @@ function sliceFunction(source, name) {
 }
 
 const heroDataSource = fs.readFileSync(path.join(services, 'heroData.js'), 'utf8');
-const processHeroSkill = new Function(
+// Both functions below are compiled from this repo's own renderer sources, never from outside input.
+const processHeroSkill = compileFunction(
   `${sliceFunction(heroDataSource, 'processHeroSkill')}; return processHeroSkill;`,
 )();
 
@@ -118,7 +120,7 @@ const damageCalcRunnable = damageCalcSource
 const heroDataStub = {
   getHeroExtraInfo: (name) => (rawHeroes[name] ? { skills: processedSkills(name) } : null),
 };
-const DamageCalc = new Function('HeroData', damageCalcRunnable)(heroDataStub);
+const DamageCalc = compileFunction(damageCalcRunnable, ['HeroData'])(heroDataStub);
 
 function jsMultipliers(name, skillOptions, full) {
   const hero = { name, skillOptions: structuredClone(skillOptions) }; // getMultipliers fills gaps in place

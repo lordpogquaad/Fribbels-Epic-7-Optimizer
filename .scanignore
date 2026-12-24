@@ -25,21 +25,29 @@ node_modules/
 # VS Code's git integration watches .git itself.
 .git/ @-watcher
 # Semgrep's built-in list, which .semgrepignore replaces, so it is repeated here.
-.venv/ @semgrep
 build/ @semgrep
 dist/ @semgrep
 vendor/ @semgrep
-# Prettier leaves lockfiles alone; Semgrep reads them.
+# Prettier leaves lockfiles alone; Semgrep reads them. Sonar's JSON analyzer would take
+# package-lock.json, so it is kept out of the upload too.
 yarn.lock @prettier
-package-lock.json @prettier
+package-lock.json @prettier @sonar
 
 # Logs and caches
 logs/
 *.log
 .eslintcache
+.venv/
 .mypy_cache/
 .ruff_cache/
 __pycache__/
+
+# Tool work folders: the Sonar secrets scan's scratch and coverage output
+.sonar-secrets-cli-workdir/
+coverage/
+
+# Test fixtures hold planted findings.
+fixtures/ @semgrep @sonar @sonar-js
 
 # Build output: the packaged app, the Maven target, webpack bundles, minified files and maps
 release/
@@ -60,17 +68,19 @@ translation.missing.json
 
 # Generated or synced data
 2. CACHE/
-# Vendored stylesheets: diff before replacing, never reformat. Semgrep still reads them, and the
-# watcher keeps reporting their changes.
-2. CSS/ @-semgrep @-watcher
+# Third-party stylesheets, by name: diff before replacing, never reformat. Semgrep still reads them,
+# and the watcher keeps reporting their changes. The other sheets in that folder are the app's own.
+/1. App/2. Frontend/1. Source/2. CSS/awn.css @-semgrep @-watcher
+/1. App/2. Frontend/1. Source/2. CSS/rangeslider.css @-semgrep @-watcher
 # Images only; the watcher keeps showing new ones.
 /1. App/2. Frontend/1. Source/3. ASSETS/ @-watcher
-# The Java backend: nothing Prettier or Biome owns, and its stray IDE folders can hold long paths.
-3. Backend/ @prettier @biome
+# Written on one line by generate-damage-parity.mjs beside it, which the Java parity test reads.
+/1. App/3. Backend/1. Source/1. Java/10. Tests/damageMultipliersParity.json @prettier @biome
 
 # Session state, editor state, personal and archived folders. The state folders change while a tool
 # walks the tree: a file removed mid-walk stopped Semgrep's server from starting (2026-12-12).
 .remember/
+.claude/worktrees/
 .sonarlint/
 .superpowers/
 .playwright-mcp/

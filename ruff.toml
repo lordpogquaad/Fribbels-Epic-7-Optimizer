@@ -1,5 +1,5 @@
 # Ruff config for the repo's own Python (the scanner under "7. PY/").
-# Replaces .flake8. Run via `yarn lint:py` from "1. App/" (report-only).
+# Replaces .flake8. Run via `yarn lint:py` from "1. App/".
 
 target-version = "py315"
 line-length = 88          # carried over from .flake8 (aligned with Black)
@@ -19,9 +19,12 @@ extend-exclude = [
   "logs",
   "*.log",
   ".eslintcache",
+  ".venv",
   ".mypy_cache",
   ".ruff_cache",
   "__pycache__",
+  ".sonar-secrets-cli-workdir",
+  "coverage",
   "release",
   "target",
   "8. DIST",
@@ -36,9 +39,11 @@ extend-exclude = [
   "TYPECHECK-REPORT.*",
   "translation.missing.json",
   "2. CACHE",
-  "2. CSS",
+  "1. App/2. Frontend/1. Source/2. CSS/awn.css",
+  "1. App/2. Frontend/1. Source/2. CSS/rangeslider.css",
   "1. App/2. Frontend/1. Source/3. ASSETS",
   ".remember",
+  "**/.claude/worktrees",
   ".sonarlint",
   ".superpowers",
   ".playwright-mcp",

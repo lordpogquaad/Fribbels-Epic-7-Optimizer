@@ -11,7 +11,9 @@
     "4. Both",
     "5. Dev Only",
     "../.claude/hooks",
-    "../.claude/skills"
+    "../.claude/hooks-test",
+    "../.claude/skills",
+    "../.remarkrc.mjs"
   ],
   "format": [
     "javascript",

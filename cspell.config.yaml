@@ -1,0 +1,25 @@
+# cspell.config.yaml: the spelling check of this repo's own documents. On demand only:
+# `yarn lint:spelling` (lint-spelling.mjs, a claude-config tool); no gate or hook runs it.
+# The import brings the shared settings and the `files` list (every Markdown file, gitignored files
+# left out). A term that is right and not in the dictionaries goes into cspell-words.txt, one per
+# line, sorted.
+version: '0.2'
+import:
+  - '${env:CLAUDE_CONFIG_DIR}/cspell.config.yaml'
+dictionaryDefinitions:
+  # ⚠ Not `repo-words`: a dictionary of that name would replace the shared list.
+  - name: opt-words
+    path: ./cspell-words.txt
+    addWords: true
+dictionaries:
+  - opt-words
+ignorePaths:
+  # Generated reports and the tracker: their words are another file's.
+  - .claude/plans/*REPORT*.md
+  - .claude/plans/FIX LIST.md
+  - .claude/plans/LEDGER.md
+  # Personal and archived folders, the Copilot-era leftovers and the translated README.
+  - 2. Personal
+  - trashcan
+  - .github
+  - localization

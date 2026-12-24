@@ -1,0 +1,21 @@
+{
+  // The extensions this repo's config files serve. A recommendation list only: it turns nothing on or
+  // off (extensions are set per VS Code profile).
+  "recommendations": [
+    "anthropic.claude-code",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "biomejs.biome",
+    "sonarsource.sonarlint-vscode",
+    "semgrep.semgrep",
+    "davidanson.vscode-markdownlint",
+    "unifiedjs.vscode-remark",
+    "foam.foam-vscode",
+    "editorconfig.editorconfig",
+    "charliermarsh.ruff",
+    "ms-vscode.powershell",
+    "timonwong.shellcheck",
+    "redhat.vscode-yaml",
+    "redhat.java"
+  ]
+}
