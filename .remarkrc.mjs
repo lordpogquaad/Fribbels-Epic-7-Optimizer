@@ -38,7 +38,7 @@ const SURFACES = [
 /** Validates a file's frontmatter against the schema of the surface its path belongs to. */
 function frontmatterBySurface() {
   const checks = SURFACES.map(({ schema, pattern }) => ({
-    // nosemgrep: diag-scan.detect-non-literal-regexp-escaped
+    // nosemgrep: diag-scan.detect-non-literal-regexp-escaped, gitlab.eslint.detect-non-literal-regexp, javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     match: new RegExp(pattern),
     run: remarkLintFrontmatterSchema.call(this, {
       embed: JSON.parse(readFileSync(new URL(schema, configUrl), 'utf8')),

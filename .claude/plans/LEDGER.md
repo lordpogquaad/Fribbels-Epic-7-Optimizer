@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-23
 
+- `[Repo]` **Ignore comments re-checked in all four repos; two here hid nothing and are gone.** `10. Tests/generate-damage-parity.mjs` had two `eslint-disable-next-line no-new-func` comments, but ESLint ignores that file. The script still says "fixture is up to date". The `.remarkrc.mjs` Semgrep marker now names every rule that fires on its line, so the website files it as ignored as well. The scanner's `type: ignore` comments and the five Java `@SuppressWarnings("unchecked")` are all still needed.
 - `[Repo]` **The section agents no longer grant or name the denied `mcp__claude-vscode__getDiagnostics` (`e0f04178`).** The user settings deny that tool, so the grant on twelve agents was dead and the bodies told them to call a tool they cannot. The family template (`.claude/agent-families/section/`) names `mcp__config-tools__ide_problems` (`mcp__ide__getDiagnostics` in a terminal session), the eight members are re-rendered and the four `-opus48` lanes lose the grant. Render check, `yarn lint:claude` and `yarn test:hooks` exit 0. The same fix in the config repo is its `cb899db33`.
 - `[Repo]` **`biome.json` names the 2.6.12 schema (`fc17c823`)**, after Marcus updated the shared `biome.exe`.
 

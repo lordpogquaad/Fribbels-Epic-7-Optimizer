@@ -77,7 +77,6 @@ function sliceFunction(source, name) {
 }
 
 const heroDataSource = fs.readFileSync(path.join(services, 'heroData.js'), 'utf8');
-// eslint-disable-next-line no-new-func
 const processHeroSkill = new Function(
   `${sliceFunction(heroDataSource, 'processHeroSkill')}; return processHeroSkill;`,
 )();
@@ -119,7 +118,6 @@ const damageCalcRunnable = damageCalcSource
 const heroDataStub = {
   getHeroExtraInfo: (name) => (rawHeroes[name] ? { skills: processedSkills(name) } : null),
 };
-// eslint-disable-next-line no-new-func
 const DamageCalc = new Function('HeroData', damageCalcRunnable)(heroDataStub);
 
 function jsMultipliers(name, skillOptions, full) {
