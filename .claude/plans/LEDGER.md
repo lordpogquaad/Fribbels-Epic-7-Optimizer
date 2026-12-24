@@ -4,6 +4,13 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-24
+
+- `[Repo]` **Every checker config lists the file types its tool accepts, not only the ones present today (Marcus, 2026-12-24).** ESLint (both configs), jscpd, knip, Biome and `sonar.inclusions` name all eight JavaScript and TypeScript types. `.mts` and `.cts` had no ESLint config before, and the strict config gave `.jsx` and TypeScript files no regexp or promise rules. `yarn lint` exits 0; `yarn lint:strict` reports 657 warnings and no errors.
+  - **`.jscpd.json` also covers the other code languages**: Java, Python, PowerShell, Bash, batch, CSS, SCSS, Less and HTML, with the folders that hold them and this repo's hooks and skills. `yarn lint:dupes` now reads 148 files (78 before) and lists 136 duplicates (79 before): 32 in Java, 22 in `app.html`, 2 in CSS and 1 in PowerShell are new. Its `gitignore` key had no effect and `pattern` repeated `format`, so both are gone. Left out on purpose: tests, which repeat their setup, and the locale `gridlocale.js` files, which are translations.
+  - **Semgrep lists stay as they are:** Semgrep 1.190.0 does not read `.mts` or `.cts` even when a file is named.
+  - **Filed:** fix-list `B49`, the Java duplicates.
+
 ## 2026-12-23
 
 - `[Repo]` **Ignore comments re-checked in all four repos; two here hid nothing and are gone.** `10. Tests/generate-damage-parity.mjs` had two `eslint-disable-next-line no-new-func` comments, but ESLint ignores that file. The script still says "fixture is up to date". The `.remarkrc.mjs` Semgrep marker now names every rule that fires on its line, so the website files it as ignored as well. The scanner's `type: ignore` comments and the five Java `@SuppressWarnings("unchecked")` are all still needed.

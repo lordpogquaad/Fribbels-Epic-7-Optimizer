@@ -1,18 +1,36 @@
 {
-  "path": ["2. Frontend/1. Source/4. JS", "2. Frontend/1. Source/5. TS", "5. Dev Only", "4. Both"],
-  "format": ["javascript", "typescript"],
-  "pattern": "**/*.{js,ts}",
-  "ignore": [
-    "**/node_modules/**",
-    "**/*.d.ts",
-    "**/logs/**",
-    "2. Frontend/1. Source/8. DIST/**",
-    "2. Frontend/1. Source/main.prod.js",
-    "2. Frontend/1. Source/renderer.dev.js"
+  "path": [
+    "1. Master",
+    "2. Frontend/1. Source/1. HTML",
+    "2. Frontend/1. Source/2. CSS",
+    "2. Frontend/1. Source/4. JS",
+    "2. Frontend/1. Source/5. TS",
+    "2. Frontend/1. Source/7. PY",
+    "3. Backend/1. Source/1. Java/com",
+    "3. Backend/1. Source/1. Java/10. Tests",
+    "4. Both",
+    "5. Dev Only",
+    "../.claude/hooks",
+    "../.claude/skills"
   ],
+  "format": [
+    "javascript",
+    "jsx",
+    "typescript",
+    "tsx",
+    "java",
+    "python",
+    "powershell",
+    "bash",
+    "batch",
+    "css",
+    "scss",
+    "less",
+    "markup"
+  ],
+  "ignore": ["**/node_modules/**", "**/*.d.ts", "**/*Test.java", "**/logs/**"],
   "minLines": 8,
   "minTokens": 70,
   "reporters": ["console"],
-  "absolute": true,
-  "gitignore": false
+  "absolute": true
 }

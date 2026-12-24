@@ -8,20 +8,26 @@ import base from './eslint.config.mjs';
 // `lint` script (eslint.config.mjs) is unaffected. Same ignores as the base config; findings are
 // triaged by hand, so every rule here may be noisy on a given day.
 //
-// Layers: the base config, type-aware typescript-eslint rules over JS (type info from
-// jsconfig.strict.json: allowJs + strict, checkJs off), eslint-plugin-regexp, eslint-plugin-promise,
-// eslint-plugin-n (Node/Electron code only) and a few core rules the base set leaves off. The
-// no-unsafe-* family is left out because untyped JS is `any` everywhere. The base config keeps
-// no-undef off and exempts unused arguments and empty catch blocks; this lane turns those back on,
-// so it shows what the gating lint hides.
+// Layers: the base config, type-aware typescript-eslint rules over JavaScript and TypeScript (type
+// info from jsconfig.strict.json: allowJs + strict, checkJs off), eslint-plugin-regexp,
+// eslint-plugin-promise, eslint-plugin-n (Node/Electron code only) and a few core rules the base set
+// leaves off. The no-unsafe-* family is left out because untyped JS is `any` everywhere. The base
+// config exempts unused arguments and (in JavaScript) empty catch blocks; this lane reports both, so
+// it shows what the gating lint hides.
 // Report-only: the config repo keeps its strict rules at 'warn' and omits --max-warnings, so ESLint
 // exits 0. Here the recommended presets ship some 'error' rules, so the export demotes them all.
-const jsFiles = ['**/*.{js,mjs,cjs}'];
+const jsFiles = ['**/*.{js,jsx,mjs,cjs}'];
+const tsFiles = ['**/*.{ts,tsx,mts,cts}'];
+const codeFiles = [...jsFiles, ...tsFiles];
 
 // Node/Electron code: eslint-plugin-n fits here. The renderer is a bundled jQuery app that runs in
 // a browser-like window; Node resolution rules would only report bundler-resolved imports there.
-const electronMainFiles = ['5. Dev Only/**/*.{js,mjs,cjs}'];
-const nodeFiles = ['4. Both/**/*.{js,mjs,cjs}', ...electronMainFiles, '*.{js,mjs,cjs}'];
+const electronMainFiles = ['5. Dev Only/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'];
+const nodeFiles = [
+  '4. Both/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+  ...electronMainFiles,
+  '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+];
 
 const typeAwareRules = {
   '@typescript-eslint/await-thenable': 'warn',
@@ -45,7 +51,7 @@ const typeAwareRules = {
 const layers = [
   ...base,
   {
-    files: jsFiles,
+    files: codeFiles,
     plugins: { '@typescript-eslint': tseslint.plugin },
     languageOptions: {
       parser: tseslint.parser,
@@ -56,9 +62,9 @@ const layers = [
     },
     rules: typeAwareRules,
   },
-  { ...regexp.configs['flat/recommended'], files: jsFiles },
+  { ...regexp.configs['flat/recommended'], files: codeFiles },
   {
-    files: jsFiles,
+    files: codeFiles,
     rules: {
       'regexp/no-super-linear-move': 'warn',
       'regexp/strict': 'warn',
@@ -76,15 +82,31 @@ const layers = [
       'regexp/prefer-predefined-assertion': 'warn',
     },
   },
-  { ...promise.configs['flat/recommended'], files: jsFiles },
+  { ...promise.configs['flat/recommended'], files: codeFiles },
   { ...nodePlugin.configs['flat/recommended-module'], files: nodeFiles },
   // These files run on Electron's Node, not the tooling Node that `engines` describes.
   { files: electronMainFiles, settings: { n: { version: '>=24.22.0' } } },
+  // JavaScript only: in TypeScript the compiler covers undefined names (typescript-eslint turns
+  // no-undef off there) and @typescript-eslint/no-unused-vars replaces the core rule.
   {
     files: jsFiles,
     rules: {
       'no-undef': 'warn',
       'no-unused-vars': ['warn', { args: 'after-used', varsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: tsFiles,
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { args: 'after-used', varsIgnorePattern: '^_' },
+      ],
+    },
+  },
+  {
+    files: codeFiles,
+    rules: {
       'no-empty': ['warn', { allowEmptyCatch: false }],
       'array-callback-return': 'warn',
       'no-self-compare': 'warn',

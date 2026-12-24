@@ -55,13 +55,20 @@ export default defineConfig([
     },
   },
 
+  // JSX parsing for .jsx only: a .js file holding JSX stays a parse error, as webpack has no JSX
+  // loader and would fail on it too.
+  {
+    files: ['**/*.jsx'],
+    languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+  },
+
   // ---- Renderer globals (4. JS only; main process and build scripts do not get them) ----
   // `Log` is set by `5. Dev Only/LogControl.js`, the first <script> in app.html;
   // `createGridCompat` is set by `globalThis.createGridCompat =` in `6. Shared/1. Core/inputHandler.js`.
   // Neither is assigned anywhere under `4. JS/`, so both are readonly. Do not also declare
   // them in a file's `/* global */` comment: no-redeclare fires.
   {
-    files: ['2. Frontend/1. Source/4. JS/**/*.js'],
+    files: ['2. Frontend/1. Source/4. JS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
     languageOptions: {
       globals: {
         Log: 'readonly',
@@ -70,9 +77,9 @@ export default defineConfig([
     },
   },
 
-  // ---- TypeScript (.ts/.tsx — minimal, non-type-checked) ----
+  // ---- TypeScript (minimal, non-type-checked) ----
   {
-    files: ['**/*.{ts,tsx}'],
+    files: ['**/*.{ts,tsx,mts,cts}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 'latest',

@@ -8,15 +8,15 @@
   },
   "files": {
     "includes": [
-      "1. App/*.{js,mjs,cjs}",
-      "1. App/2. Frontend/1. Source/4. JS/**/*.{js,mjs,cjs,ts,mts}",
-      "1. App/2. Frontend/1. Source/5. TS/**/*.{js,mjs,cjs,ts,mts}",
-      "1. App/2. Frontend/1. Source/*.js",
-      "1. App/4. Both/**/*.{js,mjs,cjs,ts,mts}",
-      "1. App/5. Dev Only/**/*.{js,mjs,cjs,ts,mts}",
-      ".claude/hooks/**/*.{js,mjs,cjs,ts,mts}",
-      ".claude/hooks-test/**/*.{js,mjs,cjs,ts,mts}",
-      ".claude/skills/**/*.{js,mjs,cjs,ts,mts}",
+      "1. App/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/2. Frontend/1. Source/4. JS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/2. Frontend/1. Source/5. TS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/2. Frontend/1. Source/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/4. Both/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/5. Dev Only/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      ".claude/hooks/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      ".claude/hooks-test/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      ".claude/skills/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "!**/renderer.dev.js",
       "!**/renderer.prod.js",
       "!1. App/2. Frontend/1. Source/main.prod.js",
@@ -337,7 +337,7 @@
   },
   "overrides": [
     {
-      "includes": ["**/*.ts", "**/*.mts", "**/*.cts"],
+      "includes": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "linter": {
         "rules": {
           "complexity": {
