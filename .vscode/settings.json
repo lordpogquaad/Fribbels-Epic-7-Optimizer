@@ -69,10 +69,11 @@
     "/.github/_archive/"
   ],
   "semgrep.scan.include": [],
-  // Which files SonarQube for IDE treats as tests (one glob, braces for the alternatives), and the files it skips
-  // (split at commas, so no braces). While the folder is bound to its SonarQube Cloud project the website's lists
-  // are used instead; these hold the same patterns for a window that is not bound. The skip list
-  // is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.
+  // Which files SonarQube for IDE treats as tests (one glob, braces for the alternatives). It counts in a bound
+  // window too, and must match the website's Test File Inclusions: a file on that list and not marked here is skipped.
+  // Then the files it skips (split at commas, so no braces), used only while the folder is not bound to its
+  // SonarQube Cloud project; a bound one takes the website's list.
+  // The skip list is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.
   "sonarlint.testFilePattern": "{**/10. Tests/**,**/hooks-test/**,**/*.test.*}",
   "sonarlint.analysisExcludesStandalone": "**/node_modules/**,**/.yarn/**,**/.git/**,**/package-lock.json,**/logs/**,**/*.log,**/.eslintcache,**/.venv/**,**/.mypy_cache/**,**/.ruff_cache/**,**/__pycache__/**,**/.sonar-secrets-cli-workdir/**,**/coverage/**,**/fixtures/**,**/release/**,**/target/**,**/8. DIST/**,1. App/2. Frontend/1. Source/1. HTML/assets/**,**/renderer.dev.js,**/main.prod.js,**/*.min.js,**/*.map,1. App/3. Backend/2. Apache Maven/**,**/LINT-STRICT-REPORT.*,**/SONAR-REPORT.*,**/TYPECHECK-REPORT.*,**/translation.missing.json,**/2. CACHE/**,1. App/2. Frontend/1. Source/2. CSS/awn.css,1. App/2. Frontend/1. Source/2. CSS/rangeslider.css,1. App/2. Frontend/1. Source/3. ASSETS/**,**/.remember/**,**/.claude/worktrees/**,**/.sonarlint/**,**/.superpowers/**,**/.playwright-mcp/**,**/.idea/**,**/.DS_Store,2. Personal/**,**/trashcan/**,.github/**,.claude/rules/machine.md,**/*.d.ts",
   "npm.scriptRunner": "yarn",
