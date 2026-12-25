@@ -21,9 +21,58 @@
   "sonarlint.analyzerProperties": {
     "sonar.javascript.exclusions": "**/*.d.ts,**/.git,**/.git/**,**/node_modules,**/node_modules/**,**/bower_components,**/bower_components/**,**/dist,**/dist/**,**/vendor,**/vendor/**,**/external,**/external/**,**/contrib,**/contrib/**,**/.yarn,**/.yarn/**,**/logs,**/logs/**,**/*.log,**/.eslintcache,**/.venv,**/.venv/**,**/.mypy_cache,**/.mypy_cache/**,**/.ruff_cache,**/.ruff_cache/**,**/__pycache__,**/__pycache__/**,**/.sonar-secrets-cli-workdir,**/.sonar-secrets-cli-workdir/**,**/coverage,**/coverage/**,**/fixtures,**/fixtures/**,**/release,**/release/**,**/target,**/target/**,**/8. DIST,**/8. DIST/**,1. App/2. Frontend/1. Source/1. HTML/assets,1. App/2. Frontend/1. Source/1. HTML/assets/**,**/renderer.dev.js,**/main.prod.js,**/*.min.js,**/*.map,1. App/3. Backend/2. Apache Maven,1. App/3. Backend/2. Apache Maven/**,**/LINT-STRICT-REPORT.*,**/SONAR-REPORT.*,**/TYPECHECK-REPORT.*,**/translation.missing.json,**/2. CACHE,**/2. CACHE/**,1. App/2. Frontend/1. Source/2. CSS/awn.css,1. App/2. Frontend/1. Source/2. CSS/rangeslider.css,1. App/2. Frontend/1. Source/3. ASSETS,1. App/2. Frontend/1. Source/3. ASSETS/**,**/.remember,**/.remember/**,**/.claude/worktrees,**/.claude/worktrees/**,**/.sonarlint,**/.sonarlint/**,**/.superpowers,**/.superpowers/**,**/.playwright-mcp,**/.playwright-mcp/**,**/.idea,**/.idea/**,**/.DS_Store,2. Personal,2. Personal/**,**/trashcan,**/trashcan/**,.github,.github/**"
   },
+  // The Semgrep extension: what it skips, generated from .scanignore by scan-ignore.mjs (edit .scanignore and
+  // rerun it), and an empty include list, which puts no limit on what it scans. VS Code applies both only when
+  // this folder is opened alone, not through the two-folder workspace file; there the extension still reads
+  // .semgrepignore, which holds the same list.
+  "semgrep.scan.exclude": [
+    "node_modules/",
+    ".yarn/",
+    ".git/",
+    "build/",
+    "dist/",
+    "vendor/",
+    "logs/",
+    "*.log",
+    ".eslintcache",
+    ".venv/",
+    ".mypy_cache/",
+    ".ruff_cache/",
+    "__pycache__/",
+    ".sonar-secrets-cli-workdir/",
+    "coverage/",
+    "fixtures/",
+    "release/",
+    "target/",
+    "8. DIST/",
+    "/1. App/2. Frontend/1. Source/1. HTML/assets/",
+    "renderer.dev.js",
+    "main.prod.js",
+    "*.min.js",
+    "*.map",
+    "/1. App/3. Backend/2. Apache Maven/",
+    "LINT-STRICT-REPORT.*",
+    "SONAR-REPORT.*",
+    "TYPECHECK-REPORT.*",
+    "translation.missing.json",
+    "2. CACHE/",
+    "/1. App/2. Frontend/1. Source/3. ASSETS/",
+    ".remember/",
+    "**/.claude/worktrees/",
+    ".sonarlint/",
+    ".superpowers/",
+    ".playwright-mcp/",
+    ".idea/",
+    ".DS_Store",
+    "/2. Personal/",
+    "trashcan/",
+    "/.github/_archive/"
+  ],
+  "semgrep.scan.include": [],
   // Which files SonarQube for IDE treats as tests (one glob, braces for the alternatives), and the files it skips
   // (split at commas, so no braces). While the folder is bound to its SonarQube Cloud project the website's lists
-  // are used instead; these hold the same patterns for a window that is not bound.
+  // are used instead; these hold the same patterns for a window that is not bound. The skip list
+  // is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.
   "sonarlint.testFilePattern": "{**/10. Tests/**,**/hooks-test/**,**/*.test.*}",
   "sonarlint.analysisExcludesStandalone": "**/node_modules/**,**/.yarn/**,**/.git/**,**/package-lock.json,**/logs/**,**/*.log,**/.eslintcache,**/.venv/**,**/.mypy_cache/**,**/.ruff_cache/**,**/__pycache__/**,**/.sonar-secrets-cli-workdir/**,**/coverage/**,**/fixtures/**,**/release/**,**/target/**,**/8. DIST/**,1. App/2. Frontend/1. Source/1. HTML/assets/**,**/renderer.dev.js,**/main.prod.js,**/*.min.js,**/*.map,1. App/3. Backend/2. Apache Maven/**,**/LINT-STRICT-REPORT.*,**/SONAR-REPORT.*,**/TYPECHECK-REPORT.*,**/translation.missing.json,**/2. CACHE/**,1. App/2. Frontend/1. Source/2. CSS/awn.css,1. App/2. Frontend/1. Source/2. CSS/rangeslider.css,1. App/2. Frontend/1. Source/3. ASSETS/**,**/.remember/**,**/.claude/worktrees/**,**/.sonarlint/**,**/.superpowers/**,**/.playwright-mcp/**,**/.idea/**,**/.DS_Store,2. Personal/**,**/trashcan/**,.github/**,.claude/rules/machine.md,**/*.d.ts",
   "npm.scriptRunner": "yarn",

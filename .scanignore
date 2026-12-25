@@ -2,7 +2,8 @@
 # scan-ignore.mjs (Claude config repo, tools/tools/lint-tools/) writes every entry into each tool's own
 # list: .prettierignore, biome.json, .markdownlint-cli2.jsonc, .semgrepignore, ruff.toml,
 # sonar-project.properties and .vscode/settings.json (sonarlint.analyzerProperties,
-# files.watcherExclude). Edit this file, never a generated block, then run from "1. App/":
+# sonarlint.analysisExcludesStandalone, semgrep.scan.exclude, files.watcherExclude). Edit this file,
+# never a generated block, then run from "1. App/":
 #   node "4. Both/2. Build/1. Scripts/config-tool.mjs" scan-ignore.mjs --write
 # `--check` instead of `--write` changes nothing and exits 1 on drift; the config repo's
 # `npm run scanignore:check` checks every repo.
@@ -12,7 +13,10 @@
 #   *.ext       a file pattern at any depth               /a/b.json  that file at the repo root
 #   a/b/        the folder a/b at any depth (a slash inside, none in front)
 #   `*` matches inside one folder level; there is no other wildcard and no negation.
-#   An entry applies to every tool: prettier biome markdownlint semgrep ruff sonar sonar-js watcher.
+#   An entry applies to every tool: prettier biome markdownlint semgrep ruff sonar sonar-upload
+#   sonar-js watcher. `sonar` is the SonarQube website and the editor, `sonar-upload` a hand-run
+#   upload; `@sonar` means both. The website is set by hand: `npm run sonar:server-settings` in the
+#   config repo fails while it differs from the `sonar` entries.
 #   ` @a @b` after it limits it to those tools; ` @-a @-b` keeps it from those. watcher takes
 #   folders only. A comment above an entry says why, where that is not obvious.
 # Policy that belongs to one tool (files Prettier leaves alone, ESLint's ignores in
