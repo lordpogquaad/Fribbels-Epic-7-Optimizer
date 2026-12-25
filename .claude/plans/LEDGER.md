@@ -17,6 +17,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
   - **`.jscpd.json` also covers the other code languages**: Java, Python, PowerShell, Bash, batch, CSS, SCSS, Less and HTML, with the folders that hold them and this repo's hooks and skills. `yarn lint:dupes` now reads 148 files (78 before) and lists 136 duplicates (79 before): 32 in Java, 22 in `app.html`, 2 in CSS and 1 in PowerShell are new. Its `gitignore` key had no effect and `pattern` repeated `format`, so both are gone. Left out on purpose: tests, which repeat their setup, and the locale `gridlocale.js` files, which are translations.
   - **Semgrep lists stay as they are:** Semgrep 1.190.0 does not read `.mts` or `.cts` even when a file is named.
   - **Filed:** fix-list `B49`, the Java duplicates.
+- `[Repo]` **The SonarQube website and VS Code hold the same skip and test lists as `sonar-project.properties` (Marcus, 2026-12-24).** The website lacked nine entries and still hid the whole `2. CSS` folder; it now names the two third-party sheets only, so the editor checks the app's own stylesheets. More: CONFIG LEDGER, "SonarQube skip and test lists agree in every repo".
 
 ## 2026-12-23
 
