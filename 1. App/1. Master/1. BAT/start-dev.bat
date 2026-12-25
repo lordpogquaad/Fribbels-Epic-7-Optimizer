@@ -1,12 +1,21 @@
 @echo off
 cd /d "%~dp0..\.."
 title Pog E7 Optimizer - Dev
-REM CLI_NODE, CLI_NPM and JAVA_HOME come from the user/machine environment. Only an undefined one takes
-REM the fallback set below; one set to a missing folder is kept, and the preflight reports node or the JDK.
-if not defined CLI_NODE set "CLI_NODE=C:\Users\Marcus\.CLI\Node"
-if not defined CLI_NPM set "CLI_NPM=C:\Users\Marcus\.CLI\Npm"
+REM CLI_NODE, CLI_NPM and JAVA_HOME come from the environment. One this process lacks is read from the
+REM Windows environment store (user key, then machine key), and one neither holds stops the script. A
+REM stored %OTHER% reference is expanded once from this process's environment. A variable set to a
+REM missing folder is kept, and the preflight reports node or the JDK.
+for %%V in (CLI_NODE CLI_NPM JAVA_HOME) do (
+    if not defined %%V for /f "tokens=2,*" %%A in ('reg query "HKCU\Environment" /v %%V 2^>nul') do set "%%V=%%B"
+    if not defined %%V for /f "tokens=2,*" %%A in ('reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v %%V 2^>nul') do set "%%V=%%B"
+)
+call set "CLI_NODE=%CLI_NODE%"
+call set "CLI_NPM=%CLI_NPM%"
+call set "JAVA_HOME=%JAVA_HOME%"
+if not defined CLI_NODE echo ERROR: the location variable CLI_NODE is not set (process environment or Windows). Set it, then run again.& pause & exit /b 1
+if not defined CLI_NPM echo ERROR: the location variable CLI_NPM is not set (process environment or Windows). Set it, then run again.& pause & exit /b 1
+if not defined JAVA_HOME echo ERROR: the location variable JAVA_HOME is not set (process environment or Windows). Set it, then run again.& pause & exit /b 1
 set "PATH=%CLI_NODE%;%CLI_NPM%;%APPDATA%\npm;%PATH%"
-if not defined JAVA_HOME set "JAVA_HOME=C:\Program Files\Java\latest\jdk-27"
 
 REM --- Separate-process logging controls. The renderer switchboard is 5. Dev Only\LogControl.js;
 REM     these env vars control the processes that cannot read it. Defaults = current behavior. ---

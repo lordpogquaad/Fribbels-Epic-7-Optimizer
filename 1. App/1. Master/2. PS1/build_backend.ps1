@@ -3,11 +3,11 @@ $root = $PSScriptRoot
 $backendRoot = "$root\..\..\3. Backend"
 . "$PSScriptRoot\maven_exe.ps1"
 $mvnExe = Get-MavenExe
-# JAVA_HOME when set and present, else the jdk-27 junction (java_home.ps1).
+# JAVA_HOME from the environment or the Windows store (java_home.ps1).
 . "$PSScriptRoot\java_home.ps1"
 
 if (!(Test-Path $env:JAVA_HOME)) {
-    Write-Error "JAVA_HOME not found: $env:JAVA_HOME`nInstall JDK 27 (pom.xml targets release 27) and point the JAVA_HOME variable at it, or restore the fallback folder C:\Program Files\Java\latest\jdk-27 (java_home.ps1)."
+    Write-Error "JAVA_HOME not found: $env:JAVA_HOME`nInstall JDK 27 (pom.xml targets release 27) and point the JAVA_HOME variable at it."
     exit 1
 }
 

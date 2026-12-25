@@ -4,6 +4,14 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-25
+
+- `[Repo]` **The launch and backend scripts name no machine folder (Marcus, 2026-12-25: "anything name a hardcoded location needs fixed now").** `start-dev.bat` and `java_home.ps1` take `CLI_NODE`, `CLI_NPM` and `JAVA_HOME` from the process environment, then from the Windows environment store (user, then machine), and stop with one line naming the variable when neither holds it. The written fallback folders are gone, and so is the JDK path in the `build_backend.ps1` message and the `maven_exe.ps1` comment. `.claude/rules/machine.md` states the new behaviour.
+  - **Behaviour change:** a `JAVA_HOME` that names a missing folder is kept, and the caller reports the missing JDK; it no longer switches to another JDK.
+  - **Proof:** a copy of the `start-dev.bat` lookup block exits 0 with the variables present, cleared, or stored as a `%OTHER%` reference, and exits 1 with the one line for a made-up name. `java_home.ps1` with `JAVA_HOME` cleared in the child reads it from the machine store; a copy with a made-up name stops the calling script with exit 1 and leaves the terminal open (a thrown error, not a process exit).
+  - **Checks:** `diag_scan` on the five files reports nothing (PSScriptAnalyzer and Semgrep included); `yarn lint:md` exits 0. The app was not started.
+  - **Left, filed:** `R76` (the Yarn plugin path) and `R77` (two paths in `sonar-project.properties`). Claude Code reads no variable in `autoMemoryDirectory`, `permissions.additionalDirectories`, `env` or `$schema` (`settings-reference.md`), so those four rows of `.claude/settings.json` stay written.
+
 ## 2026-12-24
 
 - `[Repo]` **The checkers, formatters, caches and ignore files match the other three repos (Marcus, 2026-12-24; `a7ff87d4`).** The config repo holds one list of what each repo must have, and its `npm run lint:configs` reports any difference. New here: `yarn typecheck` and `yarn lint` also read the repo root's own files, `mypy.ini`, `cspell.config.yaml`, `.vscode/extensions.json`, and a cache for every checker under `1. App/node_modules/.cache`.
