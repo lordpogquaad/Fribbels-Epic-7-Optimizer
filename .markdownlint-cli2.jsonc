@@ -1,5 +1,7 @@
 {
-  "gitignore": true,
+  // The root ignore file alone, not `true`: `true` makes markdownlint-cli2 search the whole tree for
+  // ignore files on every run, a one-file run included. `yarn lint:md` takes its file list from git.
+  "gitignore": ".gitignore",
   "globs": ["**/*.{md,markdown}"],
   // The block is generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it. It is
   // listed here as well as in .gitignore so the editor extension skips the same files.
