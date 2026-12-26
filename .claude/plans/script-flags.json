@@ -1252,7 +1252,7 @@
             }
           ],
           "positionals": null,
-          "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "env": ["LINT_HOOKS_ROOT"],
           "forwardsArgv": true,
           "usage": {
             "forms": [
@@ -1318,7 +1318,7 @@
             }
           ],
           "positionals": null,
-          "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "env": ["LINT_HOOKS_ROOT"],
           "forwardsArgv": true,
           "usage": {
             "forms": [
@@ -1385,7 +1385,7 @@
             }
           ],
           "positionals": null,
-          "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "env": ["LINT_HOOKS_ROOT"],
           "forwardsArgv": true,
           "usage": {
             "forms": [
@@ -1452,7 +1452,7 @@
             }
           ],
           "positionals": null,
-          "env": ["CLAUDE_CONFIG_DIR", "HOME", "LINT_HOOKS_ROOT", "USERPROFILE"],
+          "env": ["LINT_HOOKS_ROOT"],
           "forwardsArgv": true,
           "usage": {
             "forms": [
