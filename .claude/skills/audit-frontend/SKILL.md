@@ -33,8 +33,8 @@ These write only ignored output.
   exit 0, so read the output. `yarn lint:deps-graph`: the exit code is the number of error-severity
   violations, so any non-zero code is findings. Read the output to confirm the tool finished.
 - `yarn lint:dupes`: exit 0 includes clones, so read its `Found N clones` line.
-- `node "$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-scan.mjs" <files>`: the local Sonar engine, JS and TS
-  only, when a file needs a second opinion. Exit 1 means findings, and exit 2 means not scanned.
+- `node "$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-scan.mjs" --backend sonar <files>`: JS and TS only,
+  as a second opinion. Exit 1 means findings, and exit 2 means not scanned.
 
 ## What the agents check
 
