@@ -1,6 +1,3 @@
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import regexp from 'eslint-plugin-regexp';
@@ -40,19 +37,6 @@ const nodeFiles = [
   '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
 ];
 
-// ESLint keys a cached result on the whole computed config, not on what the parser reads. This hash of
-// the files that define the type-aware programs puts them in that key, so an edit to one of them stops
-// old cached rows being served: jsconfig.strict.json, its parent, the root project, and the lockfile, for
-// the types the installed packages bring.
-const projectFiles = ['jsconfig.strict.json', 'jsconfig.json', '../jsconfig.json', 'yarn.lock'];
-const projectFileHash = createHash('sha256')
-  .update(
-    projectFiles
-      .map((file) => readFileSync(path.join(import.meta.dirname, file), 'utf8'))
-      .join('\0'),
-  )
-  .digest('hex');
-
 const typeAwareRules = {
   '@typescript-eslint/await-thenable': 'warn',
   '@typescript-eslint/no-array-delete': 'warn',
@@ -74,7 +58,6 @@ const typeAwareRules = {
 
 const layers = [
   ...base,
-  { settings: { projectFileHash } },
   {
     files: codeFiles,
     plugins: { '@typescript-eslint': tseslint.plugin },
