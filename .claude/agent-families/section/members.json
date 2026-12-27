@@ -6,7 +6,7 @@
         "name": "backend-sonnet",
         "description": "Default choice for the section: Java, Maven or `pom.xml` work, optimizer search or damage-model changes, backend bugs and JDK or Java dependency updates in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, Agent, mcp__config-tools__*, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "sonnet",
         "effort": "medium",
         "memory": "project",
@@ -23,7 +23,7 @@
         "twin": "backend-opus",
         "delete_tail": " The gate's `mvn clean` of `target/` is the one exception.",
         "advisor_when": "before changing search logic or the damage model, and when a result differs from the old jar with no clear cause",
-        "scan_gap": "It has no Java backend, so a `.java` file comes back not scanned (exit 2): the gates above are the check for it."
+        "scan_gap": "No scan compiles or tests a `.java` file: the gates above are the check for it."
       },
       "blocks": {
         "role": "You own Java and Maven backend work in the Pog E7 Optimizer: `3. Backend/1. Source/` (`1. Java/`, `pom.xml`), `3. Backend/2. Apache Maven/`, `1. Master/3. Jar/` and `1. Master/2. PS1/build_backend.ps1`: the optimizer engine, HTTP handlers, request and response models, the database layer, the Maven build and the GPU path.",
@@ -38,7 +38,7 @@
         "name": "backend-opus",
         "description": "Use for trap-dense or high-stakes units; routine work goes to the Sonnet twin: Java, Maven or `pom.xml` work, optimizer search or damage-model changes, backend bugs and JDK or Java dependency updates in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, Agent, mcp__config-tools__*, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "opus",
         "effort": "high",
         "memory": "project",
@@ -55,7 +55,7 @@
         "twin": "backend-sonnet",
         "delete_tail": " The gate's `mvn clean` of `target/` is the one exception.",
         "advisor_when": "before changing search logic or the damage model, and when a result differs from the old jar with no clear cause",
-        "scan_gap": "It has no Java backend, so a `.java` file comes back not scanned (exit 2): the gates above are the check for it."
+        "scan_gap": "No scan compiles or tests a `.java` file: the gates above are the check for it."
       },
       "blocks": {
         "role": "You own Java and Maven backend work in the Pog E7 Optimizer: `3. Backend/1. Source/` (`1. Java/`, `pom.xml`), `3. Backend/2. Apache Maven/`, `1. Master/3. Jar/` and `1. Master/2. PS1/build_backend.ps1`: the optimizer engine, HTTP handlers, request and response models, the database layer, the Maven build and the GPU path.",
@@ -70,7 +70,7 @@
         "name": "frontend-sonnet",
         "description": "Default choice for the section: renderer JavaScript or TypeScript, webpack, ESLint or `tsconfig` work, package updates, and bugs in the tabs in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, mcp__config-tools__*, Agent, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "sonnet",
         "effort": "medium",
         "memory": "project",
@@ -87,7 +87,7 @@
         "twin": "frontend-opus",
         "delete_tail": "",
         "advisor_when": "before a change that crosses tabs or alters shared services, and when a build or runtime failure resists a first fix",
-        "scan_gap": "It has no backend for `.json`, `.html` or `.css`: name each such file you changed as not scanned (exit 2), never as clean; `yarn lint` and `yarn build` are the checks that reach it."
+        "scan_gap": "No scan builds a `.json`, `.html` or `.css` file: `yarn lint` and `yarn build` are the checks that reach it."
       },
       "blocks": {
         "role": "You own JavaScript, TypeScript, ESLint and JSON work in the Pog E7 Optimizer: `2. Frontend/1. Source/4. JS/`, `5. TS/`, `6. JSON/` except the `translation.json` locales, which the UI agents own (all under `2. Frontend/1. Source/`), `4. Both/`, `5. Dev Only/` and both `package.json` manifests: renderer logic, the tabs, shared services, webpack, ESLint, TypeScript and packages.",
@@ -102,7 +102,7 @@
         "name": "frontend-opus",
         "description": "Use for trap-dense or high-stakes units; routine work goes to the Sonnet twin: renderer JavaScript or TypeScript, webpack, ESLint or `tsconfig` work, package updates, and bugs in the tabs in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, mcp__config-tools__*, Agent, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "opus",
         "effort": "high",
         "memory": "project",
@@ -119,7 +119,7 @@
         "twin": "frontend-sonnet",
         "delete_tail": "",
         "advisor_when": "before a change that crosses tabs or alters shared services, and when a build or runtime failure resists a first fix",
-        "scan_gap": "It has no backend for `.json`, `.html` or `.css`: name each such file you changed as not scanned (exit 2), never as clean; `yarn lint` and `yarn build` are the checks that reach it."
+        "scan_gap": "No scan builds a `.json`, `.html` or `.css` file: `yarn lint` and `yarn build` are the checks that reach it."
       },
       "blocks": {
         "role": "You own JavaScript, TypeScript, ESLint and JSON work in the Pog E7 Optimizer: `2. Frontend/1. Source/4. JS/`, `5. TS/`, `6. JSON/` except the `translation.json` locales, which the UI agents own (all under `2. Frontend/1. Source/`), `4. Both/`, `5. Dev Only/` and both `package.json` manifests: renderer logic, the tabs, shared services, webpack, ESLint, TypeScript and packages.",
@@ -134,7 +134,7 @@
         "name": "scanner-sonnet",
         "description": "Default choice for the section: gear or hero scan failures, missing or wrong imported data, Python changes and scapy or Npcap issues in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, Agent, mcp__config-tools__*, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "sonnet",
         "effort": "medium",
         "memory": "project",
@@ -151,7 +151,7 @@
         "twin": "scanner-opus",
         "delete_tail": "",
         "advisor_when": "before changing how scan data is decoded or merged, and when imported data disagrees with the game with no clear cause",
-        "scan_gap": "It has no Python backend, so a `.py` file comes back not scanned (exit 2): the gates above are the check for it."
+        "scan_gap": "No scan runs a `.py` file: the gates above are the check for it."
       },
       "blocks": {
         "role": "You own Python scanner and importer work in the Pog E7 Optimizer: `2. Frontend/1. Source/7. PY/` and its caller `2. Frontend/1. Source/4. JS/4. Importer Tab/1. Scanner/`: packet capture, the scan flow, unit and item conversion, and the import path into the backend.",
@@ -166,7 +166,7 @@
         "name": "scanner-opus",
         "description": "Use for trap-dense or high-stakes units; routine work goes to the Sonnet twin: gear or hero scan failures, missing or wrong imported data, Python changes and scapy or Npcap issues in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, LSP, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, Agent, mcp__config-tools__*, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "opus",
         "effort": "high",
         "memory": "project",
@@ -183,7 +183,7 @@
         "twin": "scanner-sonnet",
         "delete_tail": "",
         "advisor_when": "before changing how scan data is decoded or merged, and when imported data disagrees with the game with no clear cause",
-        "scan_gap": "It has no Python backend, so a `.py` file comes back not scanned (exit 2): the gates above are the check for it."
+        "scan_gap": "No scan runs a `.py` file: the gates above are the check for it."
       },
       "blocks": {
         "role": "You own Python scanner and importer work in the Pog E7 Optimizer: `2. Frontend/1. Source/7. PY/` and its caller `2. Frontend/1. Source/4. JS/4. Importer Tab/1. Scanner/`: packet capture, the scan flow, unit and item conversion, and the import path into the backend.",
@@ -198,7 +198,7 @@
         "name": "ui-sonnet",
         "description": "Default choice for the section: layout, styling, dark mode, icon or asset work, and visual bugs in any tab in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, mcp__config-tools__*, Agent, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "sonnet",
         "effort": "medium",
         "memory": "project",
@@ -215,7 +215,7 @@
         "twin": "ui-opus",
         "delete_tail": "",
         "advisor_when": "before a layout change that touches several tabs, and when a visual bug has no clear cause in the styles you read",
-        "scan_gap": "It has no backend for `.html`, `.css` or `.json`, which is most of what you change: name each such file as not scanned (exit 2), never as clean. It does scan a `.js` or `.ts` file you touch."
+        "scan_gap": "No scan renders `.html`, `.css` or `.json`, which is most of what you change: the gates above are the check for it."
       },
       "blocks": {
         "role": "You own UI design work in the Pog E7 Optimizer: `2. Frontend/1. Source/1. HTML/app.html`, `2. CSS/`, `3. ASSETS/` and the `translation.json` locales: layout, styling, dark mode, icons and the visual side of the tabs.",
@@ -230,7 +230,7 @@
         "name": "ui-opus",
         "description": "Use for trap-dense or high-stakes units; routine work goes to the Sonnet twin: layout, styling, dark mode, icon or asset work, and visual bugs in any tab in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section's gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.",
         "tools": "Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, mcp__config-tools__*, Agent, Skill",
-        "disallowedTools": "mcp__config-tools__server_reload",
+        "disallowedTools": "mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full",
         "model": "opus",
         "effort": "medium",
         "memory": "project",
@@ -247,7 +247,7 @@
         "twin": "ui-sonnet",
         "delete_tail": "",
         "advisor_when": "before a layout change that touches several tabs, and when a visual bug has no clear cause in the styles you read",
-        "scan_gap": "It has no backend for `.html`, `.css` or `.json`, which is most of what you change: name each such file as not scanned (exit 2), never as clean. It does scan a `.js` or `.ts` file you touch."
+        "scan_gap": "No scan renders `.html`, `.css` or `.json`, which is most of what you change: the gates above are the check for it."
       },
       "blocks": {
         "role": "You own UI design work in the Pog E7 Optimizer: `2. Frontend/1. Source/1. HTML/app.html`, `2. CSS/`, `3. ASSETS/` and the `translation.json` locales: layout, styling, dark mode, icons and the visual side of the tabs.",

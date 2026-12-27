@@ -2,7 +2,7 @@
 name: ui-opus48
 description: 'The `claude-opus-4-8`-pinned lane of `ui-opus`: the same mandate, inputs and return contract. Dispatch only after the default model refuses the unit; never the default lane.'
 tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, mcp__config-tools__*, Agent, Skill
-disallowedTools: mcp__config-tools__server_reload
+disallowedTools: mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full
 model: claude-opus-4-8
 effort: xhigh
 color: green

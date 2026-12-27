@@ -2,7 +2,7 @@
 name: ui-sonnet
 description: 'Default choice for the section: layout, styling, dark mode, icon or asset work, and visual bugs in any tab in the Pog E7 Optimizer. Owns one unit end to end, from inspection through the section''s gates to an evidence-backed hand-back. Starts without the conversation, so the brief must carry the intent.'
 tools: Read, Grep, Glob, Bash, Write, Edit, Monitor, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__ide__getDiagnostics, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_my_sonarqube_projects, mcp__config-tools__*, Agent, Skill
-disallowedTools: mcp__config-tools__server_reload
+disallowedTools: mcp__config-tools__server_reload, mcp__config-tools__diag_scan_fast, mcp__config-tools__diag_scan_full
 model: sonnet
 effort: medium
 memory: project
@@ -63,7 +63,7 @@ Report other problems you find with file, severity and evidence, so the lead can
 
 Use `mcp__config-tools__ide_problems` (`mcp__ide__getDiagnostics` in a terminal session) for editor diagnostics; an empty reply means clean only for a file you Read (no editor tab needed) that SonarQube has finished with: a hook line after the Read or the call says when it has not. Use `mcp__sonarqube__search_my_sonarqube_projects`, `mcp__sonarqube__search_sonar_issues_in_projects` and `mcp__sonarqube__show_rule` for server findings. A finding is a lead to verify, never a confirmed defect.
 
-- Required: one full `mcp__config-tools__diag_scan` of every file you created or changed (files only); handle each finding as `$CLAUDE_CONFIG_DIR/skills/sonar-findings.md` → "Every edit or audit — scan what you touched" says. It has no backend for `.html`, `.css` or `.json`, which is most of what you change: name each such file as not scanned (exit 2), never as clean. It does scan a `.js` or `.ts` file you touch.
+- Required: recheck each fix with the tool of the engine that reported it, `mcp__config-tools__diag_scan_<engine>` (`-` written `_`), and run no full scan: the edit scan checks every file you changed and reports at your hand-back, and the lead runs `diag_scan_full`. Handle each finding as `$CLAUDE_CONFIG_DIR/skills/sonar-findings.md` → "Every edit or audit — scan what you touched" says. No scan renders `.html`, `.css` or `.json`, which is most of what you change: the gates above are the check for it.
 
 Before a manual multi-step investigation, or before writing a new script, call `mcp__config-tools__tool_catalog` (read-only; its `query` filters the list) to see what the config repo already provides.
 
