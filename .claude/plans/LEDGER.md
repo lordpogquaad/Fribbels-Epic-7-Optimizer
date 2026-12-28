@@ -4,6 +4,14 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-27
+
+- `[Repo]` **In-range package updates (`/audit-machine runtimes packages config optimizer fix`).** Outer manifest, through Yarn: `knip` 6.58.0, `stylelint` 18.3.0, `webpack` 5.114.4, `webpack-cli` 7.3.4. Renderer manifest, through npm and then `install_frontend.ps1`: `i18next` 27.2.17. Each range names its new version.
+  - **Checks:** `yarn lint`, `yarn typecheck` and `yarn build` exit 0. The build prints the one webpack warning it printed before the update (the expression `require` in `5. Dev Only/main.dev.js`). The app was not started.
+  - **Waiting:** `knip` 6.59.0 is inside Yarn's 24-hour gate until 2026-12-28T14:43Z. `sweetalert2` 11.26.40 was published at 2026-12-27T15:55Z; it ships inside the app, so it was left for the next run, as Yarn's gate does for the outer manifest.
+  - **Proposals:** `webpack-cli` 8.0.0 and `@fontsource/fira-sans-condensed` 6.0.1 are majors. `maven-enforcer-plugin` 3.8.0 is a pom pin (3.7.0 now) and needs one run under the machine's JDK first. `typescript` stays on 6.0.3 beside the `tsc7` alias. The pom's dependencies are all current (`yarn outdated:java`).
+  - **Found:** `yarn npm audit --all --recursive` lists 40 advisories, 23 of them high (fix-list `R73`, count updated); the renderer's `npm audit` lists none. `electron-builder` 26.18.1 is npm's `v26` tag while `latest` names 26.18.0; it is not deprecated, so nothing to change. Semgrep's `package-dependencies-check` flags the caret range on the changed `i18next` line: every renderer dependency has one, and that manifest has no lockfile by design.
+
 ## 2026-12-25
 
 - `[Repo]` **The launch and backend scripts name no machine folder (Marcus, 2026-12-25: "anything name a hardcoded location needs fixed now").** `start-dev.bat` and `java_home.ps1` take `CLI_NODE`, `CLI_NPM` and `JAVA_HOME` from the process environment, then from the Windows environment store (user, then machine), and stop with one line naming the variable when neither holds it. The written fallback folders are gone, and so is the JDK path in the `build_backend.ps1` message and the `maven_exe.ps1` comment. `.claude/rules/machine.md` states the new behaviour.
