@@ -4,6 +4,14 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-28
+
+- `[Repo]` **In-range package updates (`/audit-machine runtimes packages config optimizer fix`): `knip` 6.59.0; renderer `sweetalert2` 11.26.40.** `knip` went through Yarn once its 24-hour gate had passed. `sweetalert2` went through npm in the renderer folder by exact version: 11.26.41 to 11.26.43 were under a day old, so 11.26.40 is the newest one older than a day. Each range names its new version.
+  - **Checks:** `yarn lint`, `yarn typecheck` and `yarn build` exit 0. The build prints the one webpack warning it printed before the update (the expression `require` in `5. Dev Only/main.dev.js`). `npm ls sweetalert2` in the renderer folder names 11.26.40. `install_frontend.ps1` was not run after the npm install, and the app was not started.
+  - **Waiting on Yarn's 24-hour gate:** `jscpd` 5.5.0 (until 2026-12-29T09:50Z) and `typescript-eslint` 8.79.0 (until 2026-12-29T20:55Z; 8.78.0 clears at 17:07Z).
+  - **Proposals:** `webpack-cli` 8.0.0 and `@fontsource/fira-sans-condensed` 6.0.1 are majors. PMD 7.31.0 (7.30.0 now, four `net.sourceforge.pmd` plugin dependencies) and `maven-enforcer-plugin` 3.8.0 (3.7.0 now) are pom pins. `typescript` stays on 6.0.3 beside the `tsc7` alias. The pom's own dependencies are all current (`yarn outdated:java`).
+  - **Not rechecked:** the `yarn npm audit` count behind fix-list `R73`.
+
 ## 2026-12-27
 
 - `[Repo]` **In-range package updates (`/audit-machine runtimes packages config optimizer fix`).** Outer manifest, through Yarn: `knip` 6.58.0, `stylelint` 18.3.0, `webpack` 5.114.4, `webpack-cli` 7.3.4. Renderer manifest, through npm and then `install_frontend.ps1`: `i18next` 27.2.17. Each range names its new version.
