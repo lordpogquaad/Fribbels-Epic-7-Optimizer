@@ -11,6 +11,9 @@ Dated record of findings and finished work, newest first, with the evidence behi
   - **Waiting on Yarn's 24-hour gate:** `jscpd` 5.5.0 (until 2026-12-29T09:50Z) and `typescript-eslint` 8.79.0 (until 2026-12-29T20:55Z; 8.78.0 clears at 17:07Z).
   - **Proposals:** `webpack-cli` 8.0.0 and `@fontsource/fira-sans-condensed` 6.0.1 are majors. PMD 7.31.0 (7.30.0 now, four `net.sourceforge.pmd` plugin dependencies) and `maven-enforcer-plugin` 3.8.0 (3.7.0 now) are pom pins. `typescript` stays on 6.0.3 beside the `tsc7` alias. The pom's own dependencies are all current (`yarn outdated:java`).
   - **Not rechecked:** the `yarn npm audit` count behind fix-list `R73`.
+- `[Repo]` **`webpack-cli` 8.0.0, a major, on Marcus's yes after a read of its changelog against our scripts.** Its floors are met (Node 22.18, `webpack` ^5.112.0, `webpack-dev-server` ^6.2.0), and the two flags our scripts pass, `--config` and `serve --config`, are unchanged; the CLI is ESM now and loads the four CommonJS configs in `4. Both/1. Webpack/`. `yarn lint`, `yarn typecheck` and `yarn build` exit 0, the build with its one known warning.
+  - **Open:** `yarn dev` (the `serve` path) was not run; it needs the PC.
+  - **Left:** `@fontsource/fira-sans-condensed` 6.0.1 re-splits its subsets, so the seven `@font-face` blocks in `2. CSS/style.css` need the v6 `unicode-range` values and an eighth block for the new `extra` subset, then a look at the app.
 
 ## 2026-12-27
 
