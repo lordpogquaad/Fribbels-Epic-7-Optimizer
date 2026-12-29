@@ -27,7 +27,9 @@ CLAUDE.local.md
 __pycache__/
 *.pyc
 
-# Tool output: ESLint cache and the JSON twins of the plans reports.
+# Tool output: ESLint cache, the codemap diff report (/ecc:update-codemaps) and the JSON twins of
+# the plans reports.
 .eslintcache
+.reports/
 .claude/plans/LINT-STRICT-REPORT.json
 .claude/plans/SONAR-REPORT.json
