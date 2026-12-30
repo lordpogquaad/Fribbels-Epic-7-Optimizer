@@ -10,8 +10,9 @@ Dated record of findings and finished work, newest first, with the evidence behi
   - **Checks:** `yarn lint`, `yarn typecheck` and `yarn build` exit 0. The build prints the one webpack warning it printed before the update (the expression `require` in `5. Dev Only/main.dev.js`). `yarn lint:dupes` on `jscpd` 5.5.0 exits 0 and lists 136 duplicates. The app was not started.
   - **Waiting:** `electron` 45.8.3 is inside Yarn's 24-hour gate until 2026-12-31T00:15Z.
   - **Proposals:** `@fontsource/fira-sans-condensed` 6.0.2 is a major. `typescript` stays on 6.0.3 beside the `tsc7` alias. The pom's own dependencies are all current (`yarn outdated:java`).
-  - **Found:** `yarn npm audit --all --recursive`, read before the update, lists 81 entries, 36 of them high (fix-list `R73`, rewritten with the parents). The audit of the section agents exits 1 (fix-list `R80`).
+  - **Found:** `yarn npm audit --all --recursive`, read before the update, lists 81 entries, 36 of them high (fix-list `R73`, rewritten with the parents). The audit of the section agents exits 1 (`R80`, closed the same day, below).
 - `[Backend]` **Two pom pins raised on Marcus's yes: PMD 7.31.0 and `maven-enforcer-plugin` 3.8.0.** `build_backend.ps1` exits 0 with its `SUCCESS` line: 160 tests pass, and both enforcer rules pass on JDK 27.0.1.1 and Maven 3.10.3. `yarn lint:java` lists 264 findings, 265 on PMD 7.30.0 just before: 7.31.0 no longer reports `MethodReturnsInternalArray` on `OptimizationDb.getRows`, and no rule is new. The rebuilt jar differed from the committed one only in its embedded `pom.xml`, so the committed `backend.jar` stays.
+- `[Repo]` **The section agents match their template again (closes `R80`).** `render-agents.mjs` rewrote the eight members of the `section` family and `agent-wire.mjs --restamp docs` rewrote `section-haiku`. In all nine files only the host table of "Docs you can search" changed: it now lists `remark`, `remark-lint`, `unified-engine` and `unified`, which the docs corpus had gained. `render-agents.mjs --check`, `yarn lint:claude` (the agent audit included) and `yarn lint:prompts` exit 0.
 
 ## 2026-12-28
 
