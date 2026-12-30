@@ -4,6 +4,14 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-30
+
+- `[Repo]` **In-range package updates (`/audit-machine runtimes packages config optimizer fix`).** Outer manifest, through Yarn: `detect-port` 2.1.1, `jscpd` 5.5.0, `typescript-eslint` 8.79.0, `webpack` 5.114.5. Renderer manifest, through npm by exact version and then `install_frontend.ps1`: `sweetalert2` 11.27.0 (11.27.1 was hours old). Each range names its new version.
+  - **Checks:** `yarn lint`, `yarn typecheck` and `yarn build` exit 0. The build prints the one webpack warning it printed before the update (the expression `require` in `5. Dev Only/main.dev.js`). `yarn lint:dupes` on `jscpd` 5.5.0 exits 0 and lists 136 duplicates. The app was not started.
+  - **Waiting:** `electron` 45.8.3 is inside Yarn's 24-hour gate until 2026-12-31T00:15Z.
+  - **Proposals:** `@fontsource/fira-sans-condensed` 6.0.2 is a major. PMD 7.31.0 and `maven-enforcer-plugin` 3.8.0 are pom pins. `typescript` stays on 6.0.3 beside the `tsc7` alias. The pom's own dependencies are all current (`yarn outdated:java`).
+  - **Found:** `yarn npm audit --all --recursive`, read before the update, lists 81 entries, 36 of them high (fix-list `R73`, rewritten with the parents). The audit of the section agents exits 1 (fix-list `R80`).
+
 ## 2026-12-28
 
 - `[Repo]` **In-range package updates (`/audit-machine runtimes packages config optimizer fix`): `knip` 6.59.0; renderer `sweetalert2` 11.26.40.** `knip` went through Yarn once its 24-hour gate had passed. `sweetalert2` went through npm in the renderer folder by exact version: 11.26.41 to 11.26.43 were under a day old, so 11.26.40 is the newest one older than a day. Each range names its new version.
