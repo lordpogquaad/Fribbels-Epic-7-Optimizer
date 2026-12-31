@@ -1,7 +1,6 @@
-// Gate commands as tasks, each with a problem matcher so findings land in the Problems panel.
+// Gate commands as tasks, each but the Sonar report with a problem matcher so findings land in the Problems panel.
 // Run from the Terminal menu: Run Task. Commands run from `1. App/` (`.claude/CLAUDE.md` -> Commands).
-// None of these runs on folder open; to load the last Sonar report at startup, add
-// "runOptions": { "runOn": "folderOpen" } to "Sonar: problems (last scan)" (needs Allow Automatic Tasks once).
+// None of these runs on folder open.
 {
   "version": "2.0.0",
   "tasks": [
@@ -239,72 +238,22 @@
         }
       }
     },
-    // Sonar findings for every file, not only open ones. Renders the last report that `yarn sonar:report`
-    // (or the scan task below) wrote, through the shared diag-scan-repo tool (config-tool.mjs finds the
-    // config repo). Line shape: `<abs path>:<line>:<col>: <level> <rule> <message>`. Quick, no scan; with no
-    // report yet it prints one line and exits 0.
+    // Sonar over the whole repo (minutes), as a checklist: `optimizer.sonar.txt` in the config repo's
+    // tools/docs/diag-tools/scan-reports/, whose path the last line prints. Its findings are not Problems rows. Every
+    // other check has its own `diag:report:<check>` script in `1. App/package.json`.
     {
-      "label": "Sonar: problems (last scan)",
+      "label": "Sonar: report (yarn diag:report:sonar)",
       "type": "shell",
-      "command": "node",
-      "args": [
-        "${workspaceFolder}/1. App/4. Both/2. Build/1. Scripts/config-tool.mjs",
-        "diag-scan-repo.mjs",
-        "--render",
-        "${workspaceFolder}/.claude/plans/SONAR-REPORT.json",
-        "--problems"
-      ],
-      "presentation": {
-        "reveal": "silent",
-        "clear": true
+      "command": "yarn",
+      "args": ["diag:report:sonar"],
+      "options": {
+        "cwd": "${workspaceFolder}/1. App"
       },
-      "problemMatcher": {
-        "owner": "diag-scan-repo",
-        "fileLocation": "absolute",
-        "pattern": {
-          "regexp": "^(.+):(\\d+):(\\d+): (error|warning|info) (\\S+) (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
-      }
-    },
-    // Full repo scan (minutes). Same as `yarn sonar:report:problems`: it rewrites `.claude/plans/SONAR-REPORT.md`
-    // (tracked) and `.json` (gitignored, local only) that the task above renders.
-    {
-      "label": "Sonar: scan repo → problems",
-      "type": "shell",
-      "command": "node",
-      "args": [
-        "${workspaceFolder}/1. App/4. Both/2. Build/1. Scripts/config-tool.mjs",
-        "diag-scan-repo.mjs",
-        "--repo",
-        "${workspaceFolder}",
-        "--report",
-        "--out",
-        "${workspaceFolder}/.claude/plans/SONAR-REPORT.md",
-        "--problems"
-      ],
       "presentation": {
         "reveal": "always",
         "clear": true
       },
-      "problemMatcher": {
-        "owner": "diag-scan-repo",
-        "fileLocation": "absolute",
-        "pattern": {
-          "regexp": "^(.+):(\\d+):(\\d+): (error|warning|info) (\\S+) (.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        }
-      }
+      "problemMatcher": []
     }
   ]
 }
