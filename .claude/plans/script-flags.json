@@ -2355,6 +2355,18 @@
       ]
     },
     {
+      "name": "diag:report:jscpd-unused",
+      "command": "yarn diag:report --engines jscpd-unused",
+      "run": "yarn diag:report:jscpd-unused",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "jscpd-unused"]
+        }
+      ]
+    },
+    {
       "name": "diag:report:knip",
       "command": "yarn diag:report --engines knip",
       "run": "yarn diag:report:knip",
@@ -4160,6 +4172,18 @@
           "kind": "external",
           "bin": "jscpd",
           "args": []
+        }
+      ]
+    },
+    {
+      "name": "lint:unused",
+      "command": "jscpd --dead-code --config .jscpd-unused.json",
+      "run": "yarn lint:unused",
+      "steps": [
+        {
+          "kind": "external",
+          "bin": "jscpd",
+          "args": ["--dead-code", "--config", ".jscpd-unused.json"]
         }
       ]
     },

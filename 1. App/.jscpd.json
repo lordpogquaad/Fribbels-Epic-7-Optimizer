@@ -15,21 +15,6 @@
     "../.claude/skills",
     "../.remarkrc.mjs"
   ],
-  "format": [
-    "javascript",
-    "jsx",
-    "typescript",
-    "tsx",
-    "java",
-    "python",
-    "powershell",
-    "bash",
-    "batch",
-    "css",
-    "scss",
-    "less",
-    "markup"
-  ],
   "ignore": ["**/node_modules/**", "**/*.d.ts", "**/*Test.java", "**/logs/**"],
   "minLines": 8,
   "minTokens": 70,

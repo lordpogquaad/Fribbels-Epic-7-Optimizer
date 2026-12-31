@@ -1,0 +1,21 @@
+{
+  "path": [
+    "2. Frontend/1. Source/4. JS",
+    "2. Frontend/1. Source/5. TS",
+    "2. Frontend/1. Source/7. PY",
+    "3. Backend/1. Source/1. Java/10. Tests",
+    "4. Both",
+    "5. Dev Only",
+    "../.claude/hooks",
+    "../.claude/hooks-test",
+    "../.claude/skills",
+    "../.remarkrc.mjs"
+  ],
+  "ignore": ["**/node_modules/**", "**/*.d.ts", "**/logs/**"],
+  "reporters": ["console"],
+  "absolute": true,
+  "deadCode": {
+    "categories": ["exports", "symbols", "imports"],
+    "entry": ["**/multiOptimizerTab.js", "**/heroesGrid.js"]
+  }
+}
