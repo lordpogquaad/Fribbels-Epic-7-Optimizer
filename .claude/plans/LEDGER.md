@@ -4,6 +4,10 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2026-12-31
+
+- `[Repo]` **The agents list the new docs host `claude-dev`.** The docs sync gained `claude.dev` on 2026-12-30, so the host table of "Docs you can search" was one entry short in all nine files. `render-agents.mjs` on `.claude/agent-families/section` rewrote eight, `audit-agent-frontmatter.mjs --fix` rewrote `section-haiku`; nothing else changed. `yarn lint:claude` exits 0.
+
 ## 2026-12-30
 
 - `[Repo]` **In-range package updates (`/audit-machine runtimes packages config optimizer fix`).** Outer manifest, through Yarn: `detect-port` 2.1.1, `jscpd` 5.5.0, `typescript-eslint` 8.79.0, `webpack` 5.114.5. Renderer manifest, through npm by exact version and then `install_frontend.ps1`: `sweetalert2` 11.27.0 (11.27.1 was hours old). Each range names its new version.
