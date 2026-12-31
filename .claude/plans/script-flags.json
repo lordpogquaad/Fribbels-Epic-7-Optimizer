@@ -584,6 +584,15 @@
               "inCode": true
             },
             {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "help",
               "type": "boolean",
               "inHeader": true,
@@ -598,13 +607,77 @@
               {
                 "requires": [],
                 "depends": {},
-                "mentions": ["--no-cache", "--root"]
+                "mentions": ["--json", "--no-cache", "--root"]
               }
             ]
           },
           "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-spelling.mjs"]
         }
       ]
+    },
+    {
+      "name": "lint:spelling:json",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-spelling.mjs --root .. --json",
+      "run": "yarn lint:spelling:json <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-spelling.mjs",
+          "bakedArgs": ["--root", "..", "--json"],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "forwardsArgv": true,
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--json", "--no-cache", "--root"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-spelling.mjs"]
+        }
+      ],
+      "alias": true
     },
     {
       "name": "lint:spelling:no-cache",
@@ -638,6 +711,15 @@
               "inCode": true
             },
             {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "help",
               "type": "boolean",
               "inHeader": true,
@@ -652,7 +734,7 @@
               {
                 "requires": [],
                 "depends": {},
-                "mentions": ["--no-cache", "--root"]
+                "mentions": ["--json", "--no-cache", "--root"]
               }
             ]
           },
@@ -681,6 +763,12 @@
               "inCode": true
             },
             {
+              "name": "json",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "root",
               "type": "string",
               "inHeader": true,
@@ -706,13 +794,73 @@
               {
                 "requires": [],
                 "depends": {},
-                "mentions": ["--no-cache", "--root", "--surface-prefix"]
+                "mentions": ["--json", "--no-cache", "--root", "--surface-prefix"]
               }
             ]
           },
           "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-remark-rc.mjs"]
         }
       ]
+    },
+    {
+      "name": "remark:lint:json",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-remark-rc.mjs --root .. --surface-prefix .claude/ --json",
+      "run": "yarn remark:lint:json <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-remark-rc.mjs",
+          "bakedArgs": ["--root", "..", "--surface-prefix", ".claude/", "--json"],
+          "cwd": ".",
+          "parser": "hand-rolled",
+          "strict": null,
+          "flags": [
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "json",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "root",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "surface-prefix",
+              "type": "string",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": null,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--json", "--no-cache", "--root", "--surface-prefix"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-remark-rc.mjs"]
+        }
+      ],
+      "alias": true
     },
     {
       "name": "remark:lint:no-cache",
@@ -734,6 +882,12 @@
               "inCode": true
             },
             {
+              "name": "json",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            },
+            {
               "name": "root",
               "type": "string",
               "inHeader": true,
@@ -759,7 +913,7 @@
               {
                 "requires": [],
                 "depends": {},
-                "mentions": ["--no-cache", "--root", "--surface-prefix"]
+                "mentions": ["--json", "--no-cache", "--root", "--surface-prefix"]
               }
             ]
           },
@@ -1519,6 +1673,948 @@
             ]
           },
           "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-strict-report.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-report.mjs",
+      "run": "yarn diag:report <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "diag-report.mjs",
+          "bakedArgs": [],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": true,
+          "flags": [
+            {
+              "name": "repo",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "engines",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "out",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "recheck",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "item",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": true,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "final",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "files",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": false,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--engines", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--engines", "--recheck", "<list>"],
+                "depends": {},
+                "mentions": [
+                  "--engines",
+                  "--item",
+                  "--no-cache",
+                  "--out",
+                  "--path",
+                  "--recheck",
+                  "--repo"
+                ]
+              },
+              {
+                "requires": ["--final"],
+                "depends": {},
+                "mentions": ["--engines", "--final", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--files"],
+                "depends": {},
+                "mentions": ["--engines", "--files", "--out", "--path", "--repo"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-report.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:files",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-report.mjs --files",
+      "run": "yarn diag:report:files <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "diag-report.mjs",
+          "bakedArgs": ["--files"],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": true,
+          "flags": [
+            {
+              "name": "repo",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "engines",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "out",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "recheck",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "item",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": true,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "final",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "files",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": false,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--engines", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--engines", "--recheck", "<list>"],
+                "depends": {},
+                "mentions": [
+                  "--engines",
+                  "--item",
+                  "--no-cache",
+                  "--out",
+                  "--path",
+                  "--recheck",
+                  "--repo"
+                ]
+              },
+              {
+                "requires": ["--final"],
+                "depends": {},
+                "mentions": ["--engines", "--final", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--files"],
+                "depends": {},
+                "mentions": ["--engines", "--files", "--out", "--path", "--repo"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-report.mjs"]
+        }
+      ],
+      "alias": true
+    },
+    {
+      "name": "diag:report:final",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-report.mjs --final",
+      "run": "yarn diag:report:final <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "diag-report.mjs",
+          "bakedArgs": ["--final"],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": true,
+          "flags": [
+            {
+              "name": "repo",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "engines",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "out",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "recheck",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "item",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": true,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "final",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "files",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": false,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--engines", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--engines", "--recheck", "<list>"],
+                "depends": {},
+                "mentions": [
+                  "--engines",
+                  "--item",
+                  "--no-cache",
+                  "--out",
+                  "--path",
+                  "--recheck",
+                  "--repo"
+                ]
+              },
+              {
+                "requires": ["--final"],
+                "depends": {},
+                "mentions": ["--engines", "--final", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--files"],
+                "depends": {},
+                "mentions": ["--engines", "--files", "--out", "--path", "--repo"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-report.mjs"]
+        }
+      ],
+      "alias": true
+    },
+    {
+      "name": "diag:report:no-cache",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-report.mjs --no-cache",
+      "run": "yarn diag:report:no-cache <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "diag-report.mjs",
+          "bakedArgs": ["--no-cache"],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": true,
+          "flags": [
+            {
+              "name": "repo",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "engines",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "no-cache",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "out",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "recheck",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "item",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": true,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "final",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "files",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": false,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--engines", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--engines", "--recheck", "<list>"],
+                "depends": {},
+                "mentions": [
+                  "--engines",
+                  "--item",
+                  "--no-cache",
+                  "--out",
+                  "--path",
+                  "--recheck",
+                  "--repo"
+                ]
+              },
+              {
+                "requires": ["--final"],
+                "depends": {},
+                "mentions": ["--engines", "--final", "--no-cache", "--out", "--path", "--repo"]
+              },
+              {
+                "requires": ["--files"],
+                "depends": {},
+                "mentions": ["--engines", "--files", "--out", "--path", "--repo"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/diag-tools/diag-report.mjs"]
+        }
+      ],
+      "alias": true
+    },
+    {
+      "name": "diag:report:all",
+      "command": "yarn diag:report",
+      "run": "yarn diag:report:all",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report"
+        }
+      ]
+    },
+    {
+      "name": "diag:report:biome",
+      "command": "yarn diag:report --engines biome",
+      "run": "yarn diag:report:biome",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "biome"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:biome-project",
+      "command": "yarn diag:report --engines biome-project",
+      "run": "yarn diag:report:biome-project",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "biome-project"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:configs",
+      "command": "yarn diag:report --engines configs",
+      "run": "yarn diag:report:configs",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "configs"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:deps-graph",
+      "command": "yarn diag:report --engines deps-graph",
+      "run": "yarn diag:report:deps-graph",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "deps-graph"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:eslint",
+      "command": "yarn diag:report --engines eslint",
+      "run": "yarn diag:report:eslint",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "eslint"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:eslint-strict",
+      "command": "yarn diag:report --engines eslint-strict",
+      "run": "yarn diag:report:eslint-strict",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "eslint-strict"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:hook-wiring",
+      "command": "yarn diag:report --engines hook-wiring",
+      "run": "yarn diag:report:hook-wiring",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "hook-wiring"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:hooks-coverage",
+      "command": "yarn diag:report --engines hooks-coverage",
+      "run": "yarn diag:report:hooks-coverage",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "hooks-coverage"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:jscpd",
+      "command": "yarn diag:report --engines jscpd",
+      "run": "yarn diag:report:jscpd",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "jscpd"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:knip",
+      "command": "yarn diag:report --engines knip",
+      "run": "yarn diag:report:knip",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "knip"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:markdownlint",
+      "command": "yarn diag:report --engines markdownlint",
+      "run": "yarn diag:report:markdownlint",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "markdownlint"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:markers",
+      "command": "yarn diag:report --engines markers",
+      "run": "yarn diag:report:markers",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "markers"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:mypy",
+      "command": "yarn diag:report --engines mypy",
+      "run": "yarn diag:report:mypy",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "mypy"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:pmd",
+      "command": "yarn diag:report --engines pmd",
+      "run": "yarn diag:report:pmd",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "pmd"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:prettier",
+      "command": "yarn diag:report --engines prettier",
+      "run": "yarn diag:report:prettier",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "prettier"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:prompt",
+      "command": "yarn diag:report --engines prompt",
+      "run": "yarn diag:report:prompt",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "prompt"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:psscriptanalyzer",
+      "command": "yarn diag:report --engines psscriptanalyzer",
+      "run": "yarn diag:report:psscriptanalyzer",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "psscriptanalyzer"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:remark",
+      "command": "yarn diag:report --engines remark",
+      "run": "yarn diag:report:remark",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "remark"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:ruff",
+      "command": "yarn diag:report --engines ruff",
+      "run": "yarn diag:report:ruff",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "ruff"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:rules",
+      "command": "yarn diag:report --engines rules",
+      "run": "yarn diag:report:rules",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "rules"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:secrets",
+      "command": "yarn diag:report --engines secrets",
+      "run": "yarn diag:report:secrets",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "secrets"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:semgrep",
+      "command": "yarn diag:report --engines semgrep",
+      "run": "yarn diag:report:semgrep",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "semgrep"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:setup",
+      "command": "yarn diag:report --engines setup",
+      "run": "yarn diag:report:setup",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "setup"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:sonar",
+      "command": "yarn diag:report --engines sonar",
+      "run": "yarn diag:report:sonar",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "sonar"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:sonar-ls",
+      "command": "yarn diag:report --engines sonar-ls",
+      "run": "yarn diag:report:sonar-ls",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "sonar-ls"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:spelling",
+      "command": "yarn diag:report --engines spelling",
+      "run": "yarn diag:report:spelling",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "spelling"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:spotbugs",
+      "command": "yarn diag:report --engines spotbugs",
+      "run": "yarn diag:report:spotbugs",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "spotbugs"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:stylelint",
+      "command": "yarn diag:report --engines stylelint",
+      "run": "yarn diag:report:stylelint",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "stylelint"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:tsc",
+      "command": "yarn diag:report --engines tsc",
+      "run": "yarn diag:report:tsc",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "tsc"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:typecheck-strict",
+      "command": "yarn diag:report --engines typecheck-strict",
+      "run": "yarn diag:report:typecheck-strict",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "typecheck-strict"]
+        }
+      ]
+    },
+    {
+      "name": "diag:report:yaml",
+      "command": "yarn diag:report --engines yaml",
+      "run": "yarn diag:report:yaml",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "yaml"]
         }
       ]
     },
