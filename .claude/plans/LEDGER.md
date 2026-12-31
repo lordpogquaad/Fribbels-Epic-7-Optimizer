@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2026-12-31
 
+- `[Repo]` **The agents list the new docs host `jscpd`** (jscpd.dev, added to the docs sync on 2026-12-31): the same nine files, by the same two tools.
 - `[Repo]` **The agents list the new docs host `claude-dev`.** The docs sync gained `claude.dev` on 2026-12-30, so the host table of "Docs you can search" was one entry short in all nine files. `render-agents.mjs` on `.claude/agent-families/section` rewrote eight, `audit-agent-frontmatter.mjs --fix` rewrote `section-haiku`; nothing else changed. `yarn lint:claude` exits 0.
 
 ## 2026-12-30
