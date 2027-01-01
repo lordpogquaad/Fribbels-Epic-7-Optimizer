@@ -20,3 +20,12 @@ end_of_line = crlf
 # them, so this does not change what `prettier --check` reports.
 [*.{java,py,pyi,ps1,psm1,psd1,xml}]
 indent_size = 4
+
+# Third-party stylesheets: an editor leaves their bytes as they are.
+[1. App/2. Frontend/1. Source/2. CSS/{awn,rangeslider}.css]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset
