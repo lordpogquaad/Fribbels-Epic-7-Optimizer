@@ -5,6 +5,7 @@ importer. Controlled over stdin ('E' = flush buffers and finish)."""
 import os
 import sys
 import threading
+from typing import Any
 
 # scapy.all builds its namespace dynamically, so static analysis can't see every
 # name at import time (pylint's no-name-in-module, mypy's attr-defined) — they
@@ -19,7 +20,7 @@ from scapy.all import (  # type: ignore[attr-defined]
     sniff,
 )
 
-acks: dict[int, list] = {}
+acks: dict[int, list[dict[str, Any]]] = {}
 loads: dict[str, bool] = {}
 
 # Optional diagnostics: set E7_SCANNER_DEBUG=1 (see 5. Dev Only/LogControl.js header)
@@ -28,12 +29,12 @@ loads: dict[str, bool] = {}
 _DEBUG = bool(os.environ.get("E7_SCANNER_DEBUG"))
 
 
-def _dbg(*args):
+def _dbg(*args: object) -> None:
     if _DEBUG:
         print("[scanner]", *args, file=sys.stderr, flush=True)
 
 
-def try_buffer(curr_ack):
+def try_buffer(curr_ack: int) -> None:
     """Reassemble one ACK's buffered payloads (ordered by TCP seq) and emit the
     concatenated bytes as a hex line followed by a '&' delimiter."""
     buffers = acks[curr_ack]
@@ -47,7 +48,7 @@ def try_buffer(curr_ack):
     print("&")
 
 
-def check_packet(packet):
+def check_packet(packet: Any) -> None:
     """Buffer a sniffed packet's TCP payload, de-duplicated by its bytes and
     grouped by ACK number, for later reassembly by try_buffer."""
     if IP in packet and Raw in packet and packet[Raw].load:
@@ -64,12 +65,12 @@ def check_packet(packet):
             acks[curr_ack] = [{"data": packet_bytes, "seq": packet[TCP].seq}]
 
 
-def terminate():
+def terminate() -> None:
     """Hard-exit the process (the watchdog timer's 1-hour kill switch)."""
     os._exit(0)
 
 
-def thread_sniff():
+def thread_sniff() -> None:
     """Background Scapy sniff loop on all working interfaces, feeding each Epic
     Seven packet to check_packet until the process exits."""
     try:

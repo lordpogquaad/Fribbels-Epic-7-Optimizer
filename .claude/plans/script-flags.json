@@ -4382,19 +4382,13 @@
     },
     {
       "name": "lint:py:types",
-      "command": "python -m mypy --config-file ../mypy.ini \"2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py\"",
+      "command": "python -m mypy --config-file ../mypy.ini ..",
       "run": "yarn lint:py:types",
       "steps": [
         {
           "kind": "external",
           "bin": "python",
-          "args": [
-            "-m",
-            "mypy",
-            "--config-file",
-            "../mypy.ini",
-            "2. Frontend/1. Source/7. PY/1. Scanner/1. Core/scanner.py"
-          ]
+          "args": ["-m", "mypy", "--config-file", "../mypy.ini", ".."]
         }
       ]
     },
