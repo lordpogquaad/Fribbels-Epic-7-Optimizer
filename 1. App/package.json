@@ -60,6 +60,7 @@
     "diag:report:all": "yarn diag:report",
     "diag:report:biome": "yarn diag:report --engines biome",
     "diag:report:biome-project": "yarn diag:report --engines biome-project",
+    "diag:report:complexity": "yarn diag:report --engines complexity",
     "diag:report:configs": "yarn diag:report --engines configs",
     "diag:report:deps-graph": "yarn diag:report --engines deps-graph",
     "diag:report:eslint": "yarn diag:report --engines eslint",
@@ -108,6 +109,8 @@
     "lint:deps-graph": "depcruise --config .dependency-cruiser.cjs \"2. Frontend/1. Source/4. JS\" \"2. Frontend/1. Source/5. TS\" \"2. Frontend/1. Source/6. JSON\" \"3. Backend/1. Source/1. Java/10. Tests\" \"5. Dev Only\" \"4. Both\" .dependency-cruiser.cjs babel.config.cjs eslint.config.mjs eslint.strict.config.mjs",
     "lint:dupes": "jscpd",
     "lint:unused": "jscpd --dead-code --config .jscpd-unused.json",
+    "lint:complexity": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-complexity.mjs",
+    "lint:complexity:json": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-complexity.mjs --json",
     "lint:java": "pwsh -NoProfile -NonInteractive -File \"1. Master/2. PS1/lint_java.ps1\"",
     "lint:spotbugs": "pwsh -NoProfile -NonInteractive -File \"1. Master/2. PS1/lint_spotbugs.ps1\"",
     "coverage:java": "pwsh -NoProfile -NonInteractive -File \"1. Master/2. PS1/coverage_java.ps1\"",
@@ -149,6 +152,7 @@
     "`sonar:report:problems` -- sonar:report with --problems",
     "`scripts:aliases:quiet` -- scripts:aliases with --quiet",
     "`scripts:aliases:check:quiet` -- scripts:aliases:check with --quiet",
+    "`lint:complexity:json` -- lint:complexity with --json",
     "remark:config --schemas takes a value (string), run by hand",
     "remark:config:check --schemas takes a value (string), run by hand",
     "hooks:lint --inventory takes a value (string), run by hand",
@@ -168,7 +172,8 @@
     "scripts:aliases --manifest takes a value (string), run by hand",
     "scripts:aliases --skip takes a value (string), run by hand",
     "scripts:aliases:check --manifest takes a value (string), run by hand",
-    "scripts:aliases:check --skip takes a value (string), run by hand"
+    "scripts:aliases:check --skip takes a value (string), run by hand",
+    "lint:complexity --root takes a value (string), run by hand"
   ],
   "build": {
     "productName": "PogE7Optimizer",

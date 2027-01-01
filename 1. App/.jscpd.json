@@ -21,6 +21,8 @@
   "reporters": ["console"],
   "absolute": true,
   "failOnEmpty": true,
+  "health": { "complexFile": 250 },
+  "lsp": { "complexity": { "enabled": true, "functionLimit": 15 } },
   "deadCode": {
     "entry": ["**/multiOptimizerTab.js", "**/heroesGrid.js"]
   }

@@ -40,6 +40,7 @@ yarn lint:yaml          real YAML parse of every tracked .yml, .yaml and Markdow
 yarn lint:prompts       JSON fences and heading order in the agents, skills, rules and this file
 yarn lint:spelling      cspell over the Markdown (cspell.config.yaml, repo words in cspell-words.txt); on demand, not a gate
 yarn lint:biome         report-only Biome, one line per finding (biome.json at the repo root; the machine's shared biome.exe); not a gate
+yarn lint:complexity    report-only: functions over 15 branches and files from 250, counted by jscpd (limits in .jscpd.json); not a gate
 yarn lint:py            ruff on the scanner's Python (config ruff.toml at the repo root)
 yarn lint:py:types      mypy on the same Python (config mypy.ini at the repo root)
 yarn typecheck          tsc7 (TypeScript 7 alias) --noEmit on this folder, then on the repo root (../jsconfig.json); checkJs is off, so JS types are not checked

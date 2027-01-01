@@ -2273,6 +2273,18 @@
       ]
     },
     {
+      "name": "diag:report:complexity",
+      "command": "yarn diag:report --engines complexity",
+      "run": "yarn diag:report:complexity",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report",
+          "args": ["--engines", "complexity"]
+        }
+      ]
+    },
+    {
       "name": "diag:report:configs",
       "command": "yarn diag:report --engines configs",
       "run": "yarn diag:report:configs",
@@ -4192,6 +4204,113 @@
           "args": ["--dead-code", "--config", ".jscpd-unused.json"]
         }
       ]
+    },
+    {
+      "name": "lint:complexity",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-complexity.mjs",
+      "run": "yarn lint:complexity <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-complexity.mjs",
+          "bakedArgs": [],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--json", "--root"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-complexity.mjs"]
+        }
+      ]
+    },
+    {
+      "name": "lint:complexity:json",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-complexity.mjs --json",
+      "run": "yarn lint:complexity:json <flags>",
+      "steps": [
+        {
+          "kind": "config-tool",
+          "tool": "lint-complexity.mjs",
+          "bakedArgs": ["--json"],
+          "cwd": ".",
+          "parser": "util-parseArgs",
+          "strict": false,
+          "flags": [
+            {
+              "name": "root",
+              "type": "string",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "json",
+              "type": "boolean",
+              "short": null,
+              "default": null,
+              "multiple": false,
+              "inHeader": true,
+              "inCode": true
+            },
+            {
+              "name": "help",
+              "type": "boolean",
+              "inHeader": true,
+              "inCode": true
+            }
+          ],
+          "positionals": true,
+          "env": [],
+          "usage": {
+            "forms": [
+              {
+                "requires": [],
+                "depends": {},
+                "mentions": ["--json", "--root"]
+              }
+            ]
+          },
+          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-complexity.mjs"]
+        }
+      ],
+      "alias": true
     },
     {
       "name": "lint:java",
