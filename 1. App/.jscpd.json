@@ -20,5 +20,8 @@
   "minTokens": 70,
   "reporters": ["console"],
   "absolute": true,
-  "failOnEmpty": true
+  "failOnEmpty": true,
+  "deadCode": {
+    "entry": ["**/multiOptimizerTab.js", "**/heroesGrid.js"]
+  }
 }
