@@ -14,6 +14,7 @@
   "ignore": ["**/node_modules/**", "**/*.d.ts", "**/logs/**"],
   "reporters": ["console"],
   "absolute": true,
+  "failOnEmpty": true,
   "deadCode": {
     "categories": ["exports", "symbols", "imports"],
     "entry": ["**/multiOptimizerTab.js", "**/heroesGrid.js"]
