@@ -43,7 +43,7 @@ const SURFACES = [
   }, // .claude/commands/**/*.md
 ];
 /** Files Claude Code documents no frontmatter for. */
-const NO_HEADER = ['AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md'];
+const NO_HEADER = new Set(['AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md']);
 
 /** Validates a file's frontmatter against the schema of the surface its path belongs to. */
 function frontmatterBySurface() {
@@ -66,7 +66,7 @@ function frontmatterBySurface() {
       .join('/');
     const hit = checks.find((c) => c.match.test(rel));
     const header = tree.children[0]?.type === 'yaml' ? tree.children[0] : null;
-    if (header && NO_HEADER.includes(path.basename(rel))) {
+    if (header && NO_HEADER.has(path.basename(rel))) {
       file.message(
         'Frontmatter found: the docs give this file none; to scope instructions by path, use a rule with paths',
         header,
