@@ -10,9 +10,17 @@ node_modules/
 .env.*
 !.env.example
 .credentials.json*
-.claude.json
+.claude.json*
+gen-lang-client-*.json
 *.pem
 *.key
+*.pfx
+*.p12
+
+# A writer's temp copy, left behind when the run is killed: our tools' `<name>.tmp-<pid>` and Claude
+# Code's `<name>.tmp.<pid>.<hex>`.
+*.tmp-*
+*.tmp.*
 
 # Machine-local Claude Code state, plugin scratch and tool work folders.
 .claude/settings.local.json
@@ -22,6 +30,7 @@ CLAUDE.local.md
 .superpowers/
 .playwright-mcp/
 .scannerwork/
+.sonar-secrets-cli-workdir/
 
 # Python bytecode at the root (1. App/.gitignore covers its own tree).
 __pycache__/
