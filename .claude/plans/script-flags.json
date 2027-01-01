@@ -4144,7 +4144,7 @@
     },
     {
       "name": "lint:deps-graph",
-      "command": "depcruise --config .dependency-cruiser.cjs \"2. Frontend/1. Source/4. JS\" \"5. Dev Only\" \"4. Both\" .dependency-cruiser.cjs babel.config.cjs eslint.config.mjs eslint.strict.config.mjs --cache --cache-strategy content",
+      "command": "depcruise --config .dependency-cruiser.cjs \"2. Frontend/1. Source/4. JS\" \"2. Frontend/1. Source/5. TS\" \"2. Frontend/1. Source/6. JSON\" \"3. Backend/1. Source/1. Java/10. Tests\" \"5. Dev Only\" \"4. Both\" .dependency-cruiser.cjs babel.config.cjs eslint.config.mjs eslint.strict.config.mjs",
       "run": "yarn lint:deps-graph",
       "steps": [
         {
@@ -4154,15 +4154,15 @@
             "--config",
             ".dependency-cruiser.cjs",
             "2. Frontend/1. Source/4. JS",
+            "2. Frontend/1. Source/5. TS",
+            "2. Frontend/1. Source/6. JSON",
+            "3. Backend/1. Source/1. Java/10. Tests",
             "5. Dev Only",
             "4. Both",
             ".dependency-cruiser.cjs",
             "babel.config.cjs",
             "eslint.config.mjs",
-            "eslint.strict.config.mjs",
-            "--cache",
-            "--cache-strategy",
-            "content"
+            "eslint.strict.config.mjs"
           ]
         }
       ]
