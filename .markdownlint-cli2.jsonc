@@ -51,11 +51,15 @@
   ],
   "config": {
     "default": true,
-    // The rules that are off in every repo; lint:configs in the config repo compares this list. The other
-    // layout rules agree with what Prettier writes. MD013: our prose is not wrapped at 80 columns.
-    // MD029: a list may go on after a break. MD010: generated pages hold tabs.
+    // lint:configs in the config repo compares these values in every repo. Two rules are off. MD013: our
+    // prose is not wrapped at 80 columns. MD029: a list may go on after a break.
     "MD013": false,
     "MD029": false,
-    "MD010": false
+    // A tab is refused in prose and allowed in code, where generated pages show one.
+    "MD010": { "code_blocks": false },
+    // Code goes in a fence. An indented block is nearly always a mistake: a table or a second paragraph
+    // six spaces under a `- [ ]` task shows as raw text, and Prettier leaves it so.
+    "MD046": { "style": "fenced" }
+    // The heading, list, emphasis and table styles stay at their defaults: Prettier writes one form of each.
   }
 }
