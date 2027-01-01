@@ -110,6 +110,11 @@ const layers = [
     files: COMMONJS_FILES,
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
+  // The main process has no window, so its own `closed` variable clashes with no browser global.
+  {
+    files: ['5. Dev Only/main.dev.js'],
+    languageOptions: { globals: { closed: 'off' } },
+  },
   // JavaScript only: in TypeScript the compiler covers undefined names (typescript-eslint turns
   // no-undef off there) and @typescript-eslint/no-unused-vars replaces the core rule.
   {
