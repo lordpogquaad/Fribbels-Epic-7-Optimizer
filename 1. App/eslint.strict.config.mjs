@@ -103,7 +103,7 @@ const layers = [
   { ...nodePlugin.configs['flat/recommended-module'], files: nodeFiles },
   // These files run on Electron's Node, not the tooling Node that `engines` describes.
   { files: electronMainFiles, settings: { n: { version: '>=24.22.0' } } },
-  { files: rootCodeFiles, settings: { n: { version: '>=26' } } },
+  { files: rootCodeFiles, settings: { n: { version: '>=26.15.0' } } },
   // eslint-plugin-n's module preset above sets every file it covers to ES modules without the
   // CommonJS globals; the CommonJS files get both back.
   {

@@ -4,6 +4,10 @@ Dated record of findings and finished work, newest first, with the evidence behi
 `[Repo]`, `[Backend]`, `[Frontend]`, `[Scanner]`, `[UI]`. Open work lives in
 [FIX LIST.md](FIX LIST.md). Entries from 2026-06 and earlier were moved here unchanged from the old change logs on 2026-10-30. They were confirmed applied at the time, and Java fixes needed a JAR rebuild unless noted.
 
+## 2027-01-01
+
+- `[Repo]` **`engines.node` is `>=26.15.0` (closes `R75`), on Marcus's yes.** 26.12.1, 26.13.1 and 26.15.0 are Node security releases with high-severity fixes (Node's `CHANGELOG_V26.md`), so `>=26` allowed versions with known holes. `eslint.strict.config.mjs` names the same floor for the `.claude` code. `.nvmrc` stays `26`: a version manager takes the newest 26 it has. Node 26.15.1 is installed.
+
 ## 2026-12-31
 
 - `[Repo]` **The agents list the new docs host `jscpd`** (jscpd.dev, added to the docs sync on 2026-12-31): the same nine files, by the same two tools.
