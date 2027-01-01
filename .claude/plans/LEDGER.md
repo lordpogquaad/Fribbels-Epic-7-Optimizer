@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2027-01-01
 
+- `[Repo]` **The strict ESLint config has seven more bug rules** (a promise settled twice, a dropped callback error, a path joined with `+`, `new require`, a misread `$` in replacement text, a `switch` that misses a value, a hook child process with no timeout). One hit: `CheckPortInUse.js` dropped the error of its port check and said "port in use" instead; it now shows the real error. Run with a free and a busy port: exit 0 and 1, as before.
 - `[Repo]` **`engines.node` is `>=26.15.0` (closes `R75`), on Marcus's yes.** 26.12.1, 26.13.1 and 26.15.0 are Node security releases with high-severity fixes (Node's `CHANGELOG_V26.md`), so `>=26` allowed versions with known holes. `eslint.strict.config.mjs` names the same floor for the `.claude` code. `.nvmrc` stays `26`: a version manager takes the newest 26 it has. Node 26.15.1 is installed.
 
 ## 2026-12-31

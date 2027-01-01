@@ -59,6 +59,11 @@ const typeAwareRules = {
   // Only a promise returned un-awaited where a try, catch or finally would miss its rejection; the
   // rule's default option also reports a harmless `return await`.
   '@typescript-eslint/return-await': ['warn', 'error-handling-correctness-only'],
+  // A switch over a typed list of values that misses one and has no default.
+  '@typescript-eslint/switch-exhaustiveness-check': [
+    'warn',
+    { considerDefaultExhaustiveForUnions: true },
+  ],
   '@typescript-eslint/unbound-method': 'warn',
 };
 
@@ -84,6 +89,8 @@ const layers = [
     rules: {
       'regexp/no-super-linear-move': 'warn',
       'regexp/strict': 'warn',
+      // A `$` in replacement text that JavaScript may read as a group.
+      'regexp/prefer-escape-replacement-dollar-char': 'warn',
       // Style rewrites, on as warnings. Removing a capturing group renumbers the later ones, so every
       // reader of the match changes with it. use-ignore-case stays off: its
       // rewrite changes how a pattern reads for no gain.
@@ -109,6 +116,22 @@ const layers = [
   {
     files: COMMONJS_FILES,
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
+    // `const crypto = require('node:crypto')` takes the name of a Node global on purpose.
+    rules: { 'no-redeclare': ['warn', { builtinGlobals: false }] },
+  },
+  {
+    files: nodeFiles,
+    rules: {
+      // A callback that drops its error, a path joined with `+`, and `new require(…)`.
+      'n/handle-callback-err': 'warn',
+      'n/no-path-concat': 'warn',
+      'n/no-new-require': 'warn',
+    },
+  },
+  {
+    // A hook that waits for a child process needs a timeout or a signal, or a stuck child outlives it.
+    files: ['.claude/hooks/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
+    rules: { 'n/require-child-process-timeout': 'warn' },
   },
   // The main process has no window, so its own `closed` variable clashes with no browser global.
   {
@@ -142,6 +165,8 @@ const layers = [
       'no-unmodified-loop-condition': 'warn',
       'no-unreachable-loop': 'warn',
       'require-atomic-updates': 'warn',
+      // A promise settled twice.
+      'promise/no-multiple-resolved': 'warn',
       // `(res)`/`(ok)` for resolve is a naming style, not a bug.
       'promise/param-names': 'off',
       'promise/catch-or-return': ['warn', { allowThen: true, allowFinally: true }],

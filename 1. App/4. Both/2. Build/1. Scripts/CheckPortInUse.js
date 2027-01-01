@@ -4,6 +4,7 @@ import detectPort from 'detect-port';
 const port = process.env.PORT || '1212';
 
 detectPort(port, (err, availablePort) => {
+  if (err) throw err;
   if (port !== String(availablePort)) {
     throw new Error(
       chalk.whiteBright.bgRed.bold(
