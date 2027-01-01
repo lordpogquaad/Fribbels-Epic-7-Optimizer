@@ -163,7 +163,7 @@
     },
     {
       "name": "lint:root",
-      "command": "cd .. && cross-env NODE_ENV=development eslint -c \"1. App/eslint.config.mjs\" .claude/hooks .claude/hooks-test .claude/skills \"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\" --max-warnings 0 --cache --cache-strategy content --cache-location \"1. App/node_modules/.cache/eslint-root/\"",
+      "command": "cd .. && cross-env NODE_ENV=development eslint -c \"1. App/eslint.config.mjs\" .claude/hooks .claude/hooks-test .claude/skills \"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\" \".*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\" --max-warnings 0 --cache --cache-strategy content --cache-location \"1. App/node_modules/.cache/eslint-root/\"",
       "run": "yarn lint:root",
       "steps": [
         {
@@ -180,6 +180,7 @@
             ".claude/hooks-test",
             ".claude/skills",
             "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+            ".*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
             "--max-warnings",
             "0",
             "--cache",
@@ -224,7 +225,7 @@
     },
     {
       "name": "lint:strict:root",
-      "command": "cd .. && eslint -c \"1. App/eslint.strict.config.mjs\" .claude/hooks .claude/hooks-test .claude/skills \"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
+      "command": "cd .. && eslint -c \"1. App/eslint.strict.config.mjs\" .claude/hooks .claude/hooks-test .claude/skills \"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\" \".*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
       "run": "yarn lint:strict:root",
       "steps": [
         {
@@ -240,7 +241,8 @@
             ".claude/hooks",
             ".claude/hooks-test",
             ".claude/skills",
-            "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+            "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+            ".*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
           ]
         }
       ]

@@ -447,11 +447,15 @@ function _gradeRange(a, b) {
 const _cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 // Analyze one Fribbels hero across a grade range (single grade if from === to).
-async function analyzeHeroStoveRange(fribbelsHeroName, gradeFrom = 'champion', gradeTo) {
+async function analyzeHeroStoveRange(
+  fribbelsHeroName,
+  gradeFrom = 'champion',
+  gradeTo = gradeFrom,
+) {
   const code = await RtaStats.resolveHeroCode(fribbelsHeroName);
   if (!code) throw new Error(`No Stove entry for "${fribbelsHeroName}".`);
   const season = await getCurrentSeasonCode();
-  const grades = _gradeRange(gradeFrom, gradeTo || gradeFrom);
+  const grades = _gradeRange(gradeFrom, gradeTo);
   const label =
     grades.length === 1 ? _cap(grades[0]) : `${_cap(grades[grades.length - 1])}–${_cap(grades[0])}`;
 

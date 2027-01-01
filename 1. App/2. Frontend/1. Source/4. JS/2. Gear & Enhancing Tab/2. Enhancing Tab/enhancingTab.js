@@ -547,9 +547,7 @@ const EnhancingTab = {
               position: 'right',
               fontSize: 10,
               color: DarkMode.isDark() ? '#f0f0f0' : '#363636',
-              formatter: function x() {
-                return barLabel;
-              },
+              formatter: () => barLabel,
             },
             itemStyle: {
               color: '#f5bea9',
