@@ -12,6 +12,14 @@
 # POSIX scripts must stay LF (explicit, in case of misdetection).
 *.sh    text eol=lf
 
+# Git's built-in diff styles: a change is shown under its heading, function or rule.
+*.md diff=markdown
+*.py diff=python
+*.java diff=java
+*.cs diff=csharp
+*.css diff=css
+*.html diff=html
+
 # Binary assets — never normalize bytes (svg stays text: it's XML).
 *.png   binary
 *.jpg   binary
