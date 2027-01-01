@@ -15,6 +15,7 @@
       "1. App/2. Frontend/1. Source/5. TS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/2. Frontend/1. Source/6. JSON/3. TRANSLATION/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/2. Frontend/1. Source/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      "1. App/2. Frontend/1. Source/1. HTML/app.html",
       "1. App/3. Backend/1. Source/1. Java/10. Tests/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/4. Both/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       "1. App/5. Dev Only/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
@@ -78,7 +79,7 @@
       "!.claude/settings.json",
       "!.claude/settings.local.json",
       "!**/package.json",
-      "!localization"
+      "!localization/**"
     ],
     "bracketSpacing": true,
     "bracketSameLine": false
@@ -323,7 +324,7 @@
         "noUnassignedVariables": "error",
         "noUnnecessaryConditions": "off",
         "noUnsafeNegation": "error",
-        "noUnusedExpressions": "warn",
+        "noUnusedExpressions": "error",
         "noUselessRegexBackrefs": "error",
         "noVar": "error",
         "noWith": "error",
@@ -343,9 +344,6 @@
     }
   },
   "json": {
-    "parser": {
-      "allowComments": true
-    },
     "formatter": {
       "trailingCommas": "none"
     }
@@ -356,6 +354,27 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/*.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useButtonType": "off",
+            "useSemanticElements": "warn",
+            "useMediaCaption": "warn",
+            "noLabelWithoutControl": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["1. App/jsconfig.strict.json"],
+      "json": {
+        "parser": {
+          "allowComments": true
+        }
+      }
+    },
     {
       "includes": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "linter": {
@@ -402,7 +421,6 @@
             "noTsIgnore": "error",
             "noUnsafeDeclarationMerging": "error",
             "noUnsafeNegation": "off",
-            "noUnusedExpressions": "off",
             "noWith": "off",
             "useGetterReturn": "off",
             "useNamespaceKeyword": "error"
@@ -462,7 +480,6 @@
           "suspicious": {
             "noFocusedTests": "warn",
             "noSkippedTests": "warn",
-            "noUnusedExpressions": "off",
             "useArraySortCompare": "off",
             "useErrorMessage": "off"
           }

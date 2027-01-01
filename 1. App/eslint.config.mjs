@@ -10,6 +10,16 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
+// The files Node loads as CommonJS: `.cjs` and `.cts` always, and the `.js` files below, since neither
+// package.json nor the repo root says `"type": "module"`. The two scripts left out are written with
+// `import`, which Node detects by itself. The renderer's `.js` is a module that webpack builds.
+export const COMMONJS_FILES = [
+  '**/*.{cjs,cts}',
+  '.claude/**/*.js',
+  '4. Both/**/!(CheckNativeDep|CheckPortInUse).js',
+  '5. Dev Only/**/*.js',
+];
+
 export default defineConfig([
   // ---- Ignored paths (ESLint's own list; Prettier reads ../.gitignore and ../.prettierignore) ----
   globalIgnores([
@@ -37,7 +47,9 @@ export default defineConfig([
       sourceType: 'module',
       globals: {
         ...globals.browser,
-        ...globals.node,
+        // Without `require`, `module`, `exports`, `__dirname` and `__filename`, which an ES module does
+        // not have: no-undef reports them there. The renderer and COMMONJS_FILES get them below.
+        ...globals.nodeBuiltin,
         // Do NOT add globals.jquery here: the source files already declare `$`/`jQuery`
         // (and the other app.html globals such as `DarkMode`) via per-file
         // `/* global ... */` comments, and declaring them here too makes no-redeclare
@@ -53,6 +65,8 @@ export default defineConfig([
         { args: 'after-used', argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
       'no-empty': ['warn', { allowEmptyCatch: true }],
+      // On TypeScript the preset's own version of this rule is on.
+      'no-unused-expressions': 'error',
       'no-console': 'off',
     },
   },
@@ -68,11 +82,13 @@ export default defineConfig([
   // `Log` is set by `5. Dev Only/LogControl.js`, the first <script> in app.html;
   // `createGridCompat` is set by `globalThis.createGridCompat =` in `6. Shared/1. Core/inputHandler.js`.
   // That line is the only assignment under `4. JS/`, so both are readonly. Do not also declare
-  // them in a file's `/* global */` comment: no-redeclare fires.
+  // them in a file's `/* global */` comment: no-redeclare fires. webpack and Electron's Node
+  // integration give the renderer `require` and its companions.
   {
     files: ['2. Frontend/1. Source/4. JS/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
     languageOptions: {
       globals: {
+        ...globals.node,
         Log: 'readonly',
         createGridCompat: 'readonly',
       },
@@ -130,11 +146,10 @@ export default defineConfig([
     rules: { 'no-var': 'off' },
   },
 
-  // ---- CommonJS: by extension, and the .js files under .claude/, which no package.json makes
-  // modules (Node reads them as CommonJS) ----
+  // ---- CommonJS, after the blocks above, which make every file a module ----
   {
-    files: ['**/*.{cjs,cts}', '.claude/**/*.js'],
-    languageOptions: { sourceType: 'commonjs' },
+    files: COMMONJS_FILES,
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
 
   // ---- Disable all formatting rules Prettier owns (keep last) ----

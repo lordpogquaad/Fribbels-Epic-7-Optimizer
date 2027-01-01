@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 import regexp from 'eslint-plugin-regexp';
 import promise from 'eslint-plugin-promise';
 import nodePlugin from 'eslint-plugin-n';
-import base from './eslint.config.mjs';
+import base, { COMMONJS_FILES } from './eslint.config.mjs';
 
 // REPORT-ONLY strict lint: `yarn lint:strict` (the app) and `yarn lint:strict:root` (.claude/ and
 // .remarkrc.mjs, run from the repo root). Not part of `yarn lint` or any gate; the gating scripts
@@ -41,6 +41,7 @@ const typeAwareRules = {
   '@typescript-eslint/await-thenable': 'warn',
   '@typescript-eslint/no-array-delete': 'warn',
   '@typescript-eslint/no-base-to-string': 'warn',
+  '@typescript-eslint/no-deprecated': 'warn',
   '@typescript-eslint/no-floating-promises': 'warn',
   '@typescript-eslint/no-for-in-array': 'warn',
   '@typescript-eslint/no-implied-eval': 'warn',
@@ -49,10 +50,15 @@ const typeAwareRules = {
   '@typescript-eslint/no-misused-spread': 'warn',
   '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'warn',
   '@typescript-eslint/no-unnecessary-condition': 'warn',
+  '@typescript-eslint/no-unsafe-unary-minus': 'warn',
   '@typescript-eslint/only-throw-error': 'warn',
   '@typescript-eslint/prefer-promise-reject-errors': 'warn',
   '@typescript-eslint/require-await': 'warn',
+  '@typescript-eslint/restrict-comparison-operands': 'warn',
   '@typescript-eslint/restrict-plus-operands': 'warn',
+  // Only a promise returned un-awaited where a try, catch or finally would miss its rejection; the
+  // rule's default option also reports a harmless `return await`.
+  '@typescript-eslint/return-await': ['warn', 'error-handling-correctness-only'],
   '@typescript-eslint/unbound-method': 'warn',
 };
 
@@ -99,10 +105,9 @@ const layers = [
   { files: electronMainFiles, settings: { n: { version: '>=24.22.0' } } },
   { files: rootCodeFiles, settings: { n: { version: '>=26' } } },
   // eslint-plugin-n's module preset above sets every file it covers to ES modules without the
-  // CommonJS globals; .cjs, .cts and the .js files under .claude/ (no package.json makes them
-  // modules) get both back.
+  // CommonJS globals; the CommonJS files get both back.
   {
-    files: ['**/*.{cjs,cts}', '.claude/**/*.js'],
+    files: COMMONJS_FILES,
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
   // JavaScript only: in TypeScript the compiler covers undefined names (typescript-eslint turns

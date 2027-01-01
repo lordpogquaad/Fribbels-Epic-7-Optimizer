@@ -30,9 +30,13 @@
   "include": ["**/*", ".*"],
   "exclude": [
     "**/node_modules",
-    "release",
-    "3. Backend/2. Apache Maven",
-    "3. Backend/1. Source/target",
+    // ⚠ A folder name without a dot needs its `*`, or TypeScript still lists the folder.
+    ".mypy_cache",
+    ".yarn",
+    "release*",
+    "5. Dev Only/logs*",
+    "3. Backend/2. Apache Maven*",
+    "3. Backend/1. Source/target*",
     "2. Frontend/1. Source/8. DIST",
     "**/renderer.dev.js",
     "**/renderer.prod.js",
