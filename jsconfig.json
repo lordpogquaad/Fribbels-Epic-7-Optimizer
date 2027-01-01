@@ -12,6 +12,9 @@
     "allowJs": true,
     "checkJs": false,
     "strict": true,
+    // For the strict ESLint run: `list[0]` and a regex group can be undefined, which TypeScript otherwise
+    // leaves out of the type, so no-unnecessary-condition calls a right check needless.
+    "noUncheckedIndexedAccess": true,
     "noEmit": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,

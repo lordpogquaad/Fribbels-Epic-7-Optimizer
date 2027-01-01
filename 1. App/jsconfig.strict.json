@@ -5,6 +5,10 @@
   "extends": "./jsconfig.json",
   "compilerOptions": {
     "strict": true,
+    // `list[0]` and a regex group `m[2]` can be undefined. Without this TypeScript types them as always
+    // there, and no-unnecessary-condition calls a right `m[2] ?? ''` needless (5 such false findings,
+    // measured 2027-01-01).
+    "noUncheckedIndexedAccess": true,
     "noEmit": true
   }
 }
