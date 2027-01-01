@@ -1,0 +1,7 @@
+# Bulk formatting commits. git blame skips them and names the commit that wrote the line.
+# GitHub reads this file by itself. Git needs this once per clone:
+#   git config blame.ignoreRevsFile ":(optional).git-blame-ignore-revs"
+# Add a bulk formatting commit here by its full hash, in a later commit.
+
+# 2026-12-06 style: one-time Prettier pass over the files format:check flagged
+23b888ea0695900d24599c9cf08e6f2eaf75752b
