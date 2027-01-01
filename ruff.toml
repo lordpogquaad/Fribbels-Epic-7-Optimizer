@@ -1,13 +1,17 @@
 # Ruff config for the repo's own Python (the scanner under "7. PY/").
-# Replaces .flake8. Run via `yarn lint:py` from "1. App/".
+# Run from "1. App/" by `yarn lint:py` and, as the formatter, by `yarn format` and `format:check`.
 
 target-version = "py315"
-line-length = 88          # carried over from .flake8 (aligned with Black)
+line-length = 88          # aligned with Black
 respect-gitignore = true
 # One line per finding (`path:line:col: CODE message`) is what a captured `yarn lint:py` run turns into
 # Problems rows. The flag cannot go in the script: ruff refuses a repeated --output-format, and
 # ScanReport.mjs adds its own `--output-format json`, which overrides this key.
 output-format = "concise"
+# With its code: preview mode prints the rule name instead, which the Problems rows do not read.
+output-prefer-rule-codes = true
+# A file handed over by name (an editor, a hook) is held to the lists below as well.
+force-exclude = true
 
 # Not our source: build/package output, vendored deps, personal and scratch folders. The block is
 # generated from .scanignore by scan-ignore.mjs: edit .scanignore and rerun it.
@@ -56,12 +60,24 @@ extend-exclude = [
 ]
 
 [lint]
-# E/W pycodestyle, F pyflakes (the flake8 baseline), B bugbear (likely bugs),
-# UP pyupgrade (modernize for 3.15), I import order, S bandit (security: this
-# code handles network captures and account data), C4 comprehensions, SIM
-# simplifications, PL pylint-style checks, RUF ruff-specific.
-select = ["E", "F", "W", "B", "UP", "I", "S", "C4", "SIM", "RUF", "PL"]
+# `select` replaces the rules ruff turns on by itself, so the first line names those: the five categories of
+# its default set, which need preview mode. VS Code has preview on too (`ruff.lint.preview`). The second
+# line adds whole groups: E/W pycodestyle, F pyflakes, B bugbear, UP pyupgrade, I import order, S bandit
+# (security), C4 comprehensions, SIM simplifications, PL pylint-style checks, RUF ruff-specific.
+preview = true
+select = [
+  "correctness", "suspicious", "complexity", "performance", "style",
+  "E", "F", "W", "B", "UP", "I", "S", "C4", "SIM", "RUF", "PL",
+]
+ignore = [
+  "RUF105",  # wants `ruff: ignore` for `noqa`; `noqa` is the marker our rules and SonarQube know
+  "RUF106",  # wants rule names in those comments; we write codes
+  "RUF201",  # wants rule names in this file; we write codes
+  "S404",    # the bare `import subprocess`; S602 to S607 judge the calls
+  "PLR6301", # a method that does not use self: a matter of taste
+  "PLW0717", # more than five statements in a try: a matter of taste
+]
 
-# E203 / W503 were ignored in .flake8 only because they clash with Black. Ruff
-# does not implement W503 or E203 (E203 is preview-only), so nothing to carry.
-ignore = []
+[format]
+# Prettier formats Markdown; ruff would rewrite the Python examples in it.
+exclude = ["*.md"]

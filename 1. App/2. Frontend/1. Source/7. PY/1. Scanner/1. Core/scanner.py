@@ -83,7 +83,7 @@ def thread_sniff() -> None:
             filter="tcp and ( port 5222 or port 3333 )",
             session=TCPSession,
         )
-    except Exception as exc:  # pylint: disable=broad-exception-caught
+    except Exception as exc:  # noqa: BLE001  # any failure ends the sniff
         # A failed capture (no Npcap / missing perms / no matching iface) must
         # not crash this daemon thread — just stop sniffing.
         _dbg("sniff failed:", exc)

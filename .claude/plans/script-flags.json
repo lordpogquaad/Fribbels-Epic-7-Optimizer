@@ -291,7 +291,7 @@
     },
     {
       "name": "format",
-      "command": "yarn format:base --write && cd .. && biome format --write",
+      "command": "yarn format:base --write && cd .. && biome format --write && python -m ruff format .",
       "run": "yarn format",
       "steps": [
         {
@@ -307,12 +307,17 @@
           "kind": "external",
           "bin": "biome",
           "args": ["format", "--write"]
+        },
+        {
+          "kind": "external",
+          "bin": "python",
+          "args": ["-m", "ruff", "format", "."]
         }
       ]
     },
     {
       "name": "format:check",
-      "command": "yarn format:base --check && cd .. && biome format --max-diagnostics=none --reporter=concise",
+      "command": "yarn format:base --check && cd .. && biome format --max-diagnostics=none --reporter=concise && python -m ruff format --check .",
       "run": "yarn format:check",
       "steps": [
         {
@@ -328,6 +333,11 @@
           "kind": "external",
           "bin": "biome",
           "args": ["format", "--max-diagnostics=none", "--reporter=concise"]
+        },
+        {
+          "kind": "external",
+          "bin": "python",
+          "args": ["-m", "ruff", "format", "--check", "."]
         }
       ]
     },
