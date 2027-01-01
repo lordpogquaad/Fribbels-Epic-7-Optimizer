@@ -6,6 +6,7 @@ Dated record of findings and finished work, newest first, with the evidence behi
 
 ## 2027-01-01
 
+- `[Repo]` **`yarn lint:dead` lists unused exports of entry files too.** `1. App/knip.jsonc` turns `includeEntryExports`, `nsExports` and `nsTypes` on: two more unused exports, `runCheck` and `render` in `ScanReport.mjs` (fix-list `F2`). An entry of that file that matches nothing now fails the script (`treatConfigHintsAsErrors`).
 - `[Repo]` **Strict ESLint knows that `list[0]` or a regex group can be missing.** `1. App/jsconfig.strict.json` and the root `jsconfig.json` turn `noUncheckedIndexedAccess` on, which ends five false `no-unnecessary-condition` findings (525 typed findings before, 520 after).
 - `[Repo]` **The root `jsconfig.json` turns `typeAcquisition` off.** The editor downloaded `@types` packages at start and showed types `yarn typecheck` does not have. The app folder uses `tsconfig.json`, where it is off by default.
 - `[Repo]` **The strict ESLint config has seven more bug rules** (a promise settled twice, a dropped callback error, a path joined with `+`, `new require`, a misread `$` in replacement text, a `switch` that misses a value, a hook child process with no timeout). One hit: `CheckPortInUse.js` dropped the error of its port check and said "port in use" instead; it now shows the real error. Run with a free and a busy port: exit 0 and 1, as before.
