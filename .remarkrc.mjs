@@ -23,38 +23,53 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const SURFACES = [
   {
     schema: 'tools/docs/agent-tools/agent-frontmatter.schema.json',
-    pattern: '^[.]claude/agents/[^/]*[.]md$',
-  }, // .claude/agents/*.md
+    pattern: '^[.]claude/agents/(?:[^/]+/)*[^/]*[.]md$',
+  }, // .claude/agents/**/*.md
   {
     schema: 'tools/docs/memory-tools/memory-frontmatter.schema.json',
     pattern: '^[.]claude/agent-memory/[^/]*/(?!MEMORY[.]md$)[^/]*[.]md$',
   }, // .claude/agent-memory/*/*.md, not MEMORY.md
   {
     schema: 'tools/docs/rule-tools/rules-frontmatter.schema.json',
-    pattern: '^[.]claude/rules/[^/]*[.]md$',
-  }, // .claude/rules/*.md
+    pattern: '^[.]claude/rules/(?:[^/]+/)*[^/]*[.]md$',
+  }, // .claude/rules/**/*.md
   {
     schema: 'tools/docs/skill-tools/skill-frontmatter.schema.json',
     pattern: '^[.]claude/skills/[^/]*/SKILL[.]md$',
   }, // .claude/skills/*/SKILL.md
+  {
+    schema: 'tools/docs/skill-tools/skill-frontmatter.schema.json',
+    pattern: '^[.]claude/commands/(?:[^/]+/)*[^/]*[.]md$',
+  }, // .claude/commands/**/*.md
 ];
 
 /** Validates a file's frontmatter against the schema of the surface its path belongs to. */
 function frontmatterBySurface() {
-  const checks = SURFACES.map(({ schema, pattern }) => ({
-    // nosemgrep: diag-scan.detect-non-literal-regexp-escaped, gitlab.eslint.detect-non-literal-regexp, javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
-    match: new RegExp(pattern),
-    run: remarkLintFrontmatterSchema.call(this, {
-      embed: JSON.parse(readFileSync(new URL(schema, configUrl), 'utf8')),
-      ajvOptions: { validateSchema: false },
-    }),
-  }));
+  const checks = SURFACES.map(({ schema, pattern }) => {
+    const embed = JSON.parse(readFileSync(new URL(schema, configUrl), 'utf8'));
+    return {
+      // nosemgrep: diag-scan.detect-non-literal-regexp-escaped, gitlab.eslint.detect-non-literal-regexp, javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
+      match: new RegExp(pattern),
+      required: embed.required ?? [],
+      run: remarkLintFrontmatterSchema.call(this, {
+        embed,
+        ajvOptions: { validateSchema: false },
+      }),
+    };
+  });
   return (tree, file, next) => {
     const rel = path
       .relative(root, path.resolve(file.cwd, file.path ?? ''))
       .split(path.sep)
       .join('/');
     const hit = checks.find((c) => c.match.test(rel));
+    if (hit?.required.length > 0 && tree.children[0]?.type !== 'yaml') {
+      const keys = hit.required.join(', ');
+      file.message(
+        `No frontmatter found: this file needs ${keys} between two --- lines, the first on line 1`,
+        { line: 1, column: 1 },
+      );
+    }
     return hit ? hit.run(tree, file, next) : next();
   };
 }
