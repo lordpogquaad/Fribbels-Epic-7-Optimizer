@@ -6,7 +6,8 @@
       "name": "Main",
       "request": "launch",
       "mainClass": "com.fribbels.Main",
-      "projectName": "backend"
+      "projectName": "backend",
+      "vmArgs": "-Xmx6G --enable-native-access=ALL-UNNAMED"
     },
     {
       "name": "Electron: Main",

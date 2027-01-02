@@ -157,7 +157,7 @@ const Subprocess = {
       // suppress
     }
 
-    const maxRamGb = Number.parseInt(Settings.parseNumberValue('settingMaxRamGb') || 6, 10);
+    const maxRamGb = Settings.readMaxRamGb();
 
     const jvmArgs = [
       `-Xmx${maxRamGb}G`,

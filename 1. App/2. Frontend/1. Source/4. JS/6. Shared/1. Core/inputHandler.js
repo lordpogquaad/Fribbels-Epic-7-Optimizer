@@ -1,6 +1,6 @@
 /* global I18n, Dialog,
    OptimizerGrid, ItemsTab, ItemsGrid, HeroesTab, HeroesGrid,
-   MultiOptimizerTab, ColorPicker, DarkMode, $, electron */
+   MultiOptimizerTab, ColorPicker, DarkMode, $, electron, i18next */
 
 import Files from './files';
 import OptimizerTab from '../../1. Optimizer & Multi-Hero Optimizer Tab/1. Optimizer/1. Optimizer/optimizerTab';
@@ -157,10 +157,19 @@ globalThis.DamageCalc = require('../3. Services/damageCalc').default;
 globalThis.ItemSimulator = ItemSimulator;
 
 function setupLinks() {
-  $('body').on('click', 'a', (event) => {
+  $('body').on('click', 'a:not(.languageToggle)', (event) => {
     event.preventDefault();
     const link = event.target.href;
     electron.shell.openExternal(link);
+  });
+
+  // The language links in Settings: i18next remembers the choice, and the reload starts from the
+  // English page again. The address stays the same, because the page zoom is kept per address.
+  $('body').on('click', '.languageToggle', (event) => {
+    event.preventDefault();
+    void i18next
+      .changeLanguage(event.currentTarget.dataset.language)
+      .then(() => globalThis.location.reload());
   });
 
   $('#discordBadge').on('click', () => {

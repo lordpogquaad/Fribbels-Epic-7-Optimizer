@@ -219,6 +219,17 @@ const Settings = {
     return parseInt(value, 10);
   },
 
+  // The memory limit for the Java engine, read from the file: the engine starts before
+  // loadSettings has filled the Settings tab.
+  readMaxRamGb: () => {
+    try {
+      const saved = JSON.parse(Files.readFileSync(Files.path(settingsPath)));
+      return Number.parseInt(saved.settingMaxRamGb, 10) || 6;
+    } catch {
+      return 6;
+    }
+  },
+
   loadSettings: async () => {
     try {
       Saves.createFolder();
