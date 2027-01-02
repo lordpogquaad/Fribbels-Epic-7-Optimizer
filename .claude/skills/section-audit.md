@@ -25,8 +25,8 @@ agents, so the lead does not stop for approval.
 
 - **Read-only.** The only tracked files an audit writes are `.claude/plans/FIX LIST.md` and
   `.claude/plans/LEDGER.md`. Agent memory is the one other write, and each agent lists it.
-- **No tracked output.** `yarn scan`, the `*:report` scripts and `build_backend.ps1` rewrite tracked
-  reports or `backend.jar`, so an audit never runs them. The tool passes use only commands that write
+- **No tracked output.** `yarn typecheck:strict:report` and `build_backend.ps1` rewrite a tracked report
+  and `backend.jar`, and the `diag:report` scripts replace a report with its ticks, so an audit never runs them. The tool passes use only commands that write
   ignored output.
 - **A tool that did not run is not clean.** Give every tool its real exit status. A tool that exits
   outside the codes its section lists, cannot start, or stops before its summary is a finding, never

@@ -65,9 +65,7 @@ main.prod.js
 *.map
 /1. App/3. Backend/2. Apache Maven/
 
-# Reports the lint, Sonar and typecheck lanes write, and the generated translation gaps
-LINT-STRICT-REPORT.*
-SONAR-REPORT.*
+# The report the strict typecheck writes, and the generated translation gaps
 TYPECHECK-REPORT.*
 translation.missing.json
 

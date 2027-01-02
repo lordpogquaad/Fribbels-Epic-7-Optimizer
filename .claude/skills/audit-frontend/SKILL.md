@@ -53,6 +53,6 @@ These write only ignored output.
 
 ## Not run in an audit
 
-`yarn scan`, `yarn lint:strict:report`, `yarn sonar:report` and `yarn typecheck:strict:report` rewrite
-tracked reports, so read the existing report and its date instead. Running the app stays in the
+`yarn typecheck:strict:report` rewrites a tracked report, and a `yarn diag:report:<check>` run replaces
+the report of that check with its ticks, so read the existing report and its date instead. Running the app stays in the
 report's `Not run` line.

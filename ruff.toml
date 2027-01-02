@@ -5,8 +5,8 @@ target-version = "py315"
 line-length = 88          # aligned with Black
 respect-gitignore = true
 # One line per finding (`path:line:col: CODE message`) is what a captured `yarn lint:py` run turns into
-# Problems rows. The flag cannot go in the script: ruff refuses a repeated --output-format, and
-# ScanReport.mjs adds its own `--output-format json`, which overrides this key.
+# Problems rows. The flag cannot go in the script: ruff refuses a repeated --output-format, so a caller could then
+# not ask for JSON.
 output-format = "concise"
 # With its code: preview mode prints the rule name instead, which the Problems rows do not read.
 output-prefer-rule-codes = true
@@ -38,8 +38,6 @@ extend-exclude = [
   "*.min.js",
   "*.map",
   "1. App/3. Backend/2. Apache Maven",
-  "LINT-STRICT-REPORT.*",
-  "SONAR-REPORT.*",
   "TYPECHECK-REPORT.*",
   "translation.missing.json",
   "2. CACHE",

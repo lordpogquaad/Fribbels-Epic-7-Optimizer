@@ -1621,69 +1621,12 @@
     },
     {
       "name": "lint:strict:report",
-      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" lint-strict-report.mjs --repo . --out \"../.claude/plans/LINT-STRICT-REPORT.md\"",
-      "run": "yarn lint:strict:report <flags>",
+      "command": "yarn diag:report:eslint-strict",
+      "run": "yarn lint:strict:report",
       "steps": [
         {
-          "kind": "config-tool",
-          "tool": "lint-strict-report.mjs",
-          "bakedArgs": ["--repo", ".", "--out", "../.claude/plans/LINT-STRICT-REPORT.md"],
-          "cwd": ".",
-          "parser": "util-parseArgs",
-          "strict": true,
-          "flags": [
-            {
-              "name": "out",
-              "type": "string",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
-            {
-              "name": "render",
-              "type": "string",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
-            {
-              "name": "repo",
-              "type": "string",
-              "short": null,
-              "default": null,
-              "multiple": false,
-              "inHeader": true,
-              "inCode": true
-            },
-            {
-              "name": "help",
-              "type": "boolean",
-              "inHeader": true,
-              "inCode": true
-            }
-          ],
-          "positionals": true,
-          "env": [],
-          "forwardsArgv": true,
-          "usage": {
-            "forms": [
-              {
-                "requires": ["--out", "<file.md>"],
-                "depends": {},
-                "mentions": ["--out", "--repo"]
-              },
-              {
-                "requires": ["--render", "<eslint.json>"],
-                "depends": {},
-                "mentions": ["--out", "--render", "--repo"]
-              }
-            ]
-          },
-          "scanned": ["$CLAUDE_CONFIG_DIR/tools/tools/lint-tools/lint-strict-report.mjs"]
+          "kind": "npm-run",
+          "script": "diag:report:eslint-strict"
         }
       ]
     },
@@ -2655,13 +2598,24 @@
     },
     {
       "name": "sonar:report",
-      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --report --out \"../.claude/plans/SONAR-REPORT.md\"",
-      "run": "yarn sonar:report <flags>",
+      "command": "yarn diag:report:sonar",
+      "run": "yarn sonar:report",
+      "steps": [
+        {
+          "kind": "npm-run",
+          "script": "diag:report:sonar"
+        }
+      ]
+    },
+    {
+      "name": "sonar:scan",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --problems",
+      "run": "yarn sonar:scan <flags>",
       "steps": [
         {
           "kind": "config-tool",
           "tool": "diag-scan-repo.mjs",
-          "bakedArgs": ["--repo", "..", "--report", "--out", "../.claude/plans/SONAR-REPORT.md"],
+          "bakedArgs": ["--repo", "..", "--problems"],
           "cwd": ".",
           "parser": "util-parseArgs",
           "strict": true,
@@ -2839,21 +2793,14 @@
       ]
     },
     {
-      "name": "sonar:report:no-cache",
-      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --report --out \"../.claude/plans/SONAR-REPORT.md\" --no-cache",
-      "run": "yarn sonar:report:no-cache <flags>",
+      "name": "sonar:scan:no-cache",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --problems --no-cache",
+      "run": "yarn sonar:scan:no-cache <flags>",
       "steps": [
         {
           "kind": "config-tool",
           "tool": "diag-scan-repo.mjs",
-          "bakedArgs": [
-            "--repo",
-            "..",
-            "--report",
-            "--out",
-            "../.claude/plans/SONAR-REPORT.md",
-            "--no-cache"
-          ],
+          "bakedArgs": ["--repo", "..", "--problems", "--no-cache"],
           "cwd": ".",
           "parser": "util-parseArgs",
           "strict": true,
@@ -3032,21 +2979,14 @@
       "alias": true
     },
     {
-      "name": "sonar:report:no-secrets",
-      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --report --out \"../.claude/plans/SONAR-REPORT.md\" --no-secrets",
-      "run": "yarn sonar:report:no-secrets <flags>",
+      "name": "sonar:scan:no-secrets",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --problems --no-secrets",
+      "run": "yarn sonar:scan:no-secrets <flags>",
       "steps": [
         {
           "kind": "config-tool",
           "tool": "diag-scan-repo.mjs",
-          "bakedArgs": [
-            "--repo",
-            "..",
-            "--report",
-            "--out",
-            "../.claude/plans/SONAR-REPORT.md",
-            "--no-secrets"
-          ],
+          "bakedArgs": ["--repo", "..", "--problems", "--no-secrets"],
           "cwd": ".",
           "parser": "util-parseArgs",
           "strict": true,
@@ -3225,21 +3165,14 @@
       "alias": true
     },
     {
-      "name": "sonar:report:no-server",
-      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --report --out \"../.claude/plans/SONAR-REPORT.md\" --no-server",
-      "run": "yarn sonar:report:no-server <flags>",
+      "name": "sonar:scan:no-server",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --problems --no-server",
+      "run": "yarn sonar:scan:no-server <flags>",
       "steps": [
         {
           "kind": "config-tool",
           "tool": "diag-scan-repo.mjs",
-          "bakedArgs": [
-            "--repo",
-            "..",
-            "--report",
-            "--out",
-            "../.claude/plans/SONAR-REPORT.md",
-            "--no-server"
-          ],
+          "bakedArgs": ["--repo", "..", "--problems", "--no-server"],
           "cwd": ".",
           "parser": "util-parseArgs",
           "strict": true,
@@ -3418,21 +3351,14 @@
       "alias": true
     },
     {
-      "name": "sonar:report:problems",
-      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --report --out \"../.claude/plans/SONAR-REPORT.md\" --problems",
-      "run": "yarn sonar:report:problems <flags>",
+      "name": "sonar:scan:report",
+      "command": "node \"4. Both/2. Build/1. Scripts/config-tool.mjs\" diag-scan-repo.mjs --repo .. --problems --report",
+      "run": "yarn sonar:scan:report <flags>",
       "steps": [
         {
           "kind": "config-tool",
           "tool": "diag-scan-repo.mjs",
-          "bakedArgs": [
-            "--repo",
-            "..",
-            "--report",
-            "--out",
-            "../.claude/plans/SONAR-REPORT.md",
-            "--problems"
-          ],
+          "bakedArgs": ["--repo", "..", "--problems", "--report"],
           "cwd": ".",
           "parser": "util-parseArgs",
           "strict": true,
@@ -4587,20 +4513,12 @@
     },
     {
       "name": "scan",
-      "command": "node \"./4. Both/2. Build/1. Scripts/ScanReport.mjs\"",
+      "command": "yarn diag:report:all",
       "run": "yarn scan",
       "steps": [
         {
-          "kind": "node",
-          "entry": "4. Both/2. Build/1. Scripts/ScanReport.mjs",
-          "bakedArgs": [],
-          "cwd": ".",
-          "parser": "hand-rolled",
-          "strict": null,
-          "flags": [],
-          "positionals": null,
-          "env": [],
-          "scanned": ["4. Both/2. Build/1. Scripts/ScanReport.mjs"]
+          "kind": "npm-run",
+          "script": "diag:report:all"
         }
       ]
     },

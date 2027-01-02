@@ -15,7 +15,7 @@ import { spawnSync } from 'node:child_process';
 // Besides the report it prints one problem line per error for the Problems panel,
 // `<abs path>:<line>:<col>: warning <TS code> <message>` (the shape the capture tool reads; a warning as
 // in `yarn lint:strict`, since this run is no gate and `yarn typecheck` owns the real errors), then the
-// summary line `N errors in M files -> <report> (...)` that ScanReport.mjs parses. The panel keeps only
+// summary line `N errors in M files -> <report> (...)`. The panel keeps only
 // the first PANEL_CAP rows of a run, which the summary line states.
 
 const appDir = path.resolve(import.meta.dirname, '../../..');
