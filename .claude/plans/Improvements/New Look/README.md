@@ -42,7 +42,7 @@ level, Quick Filter, Quick Cancel, and saving a priority by name.
 
 ## Packages
 
-All four are installed but not used yet (2027-01-01). The free Web Awesome package holds three themes (default, awesome and shoelace); the others on its site are paid.
+All four are installed (2027-01-01). Only `electron-context-menu` is used so far, for the right-click menu. The free Web Awesome package holds three themes (default, awesome and shoelace); the others on its site are paid.
 
 | Package                  | For                                    | License |
 | ------------------------ | -------------------------------------- | ------- |
