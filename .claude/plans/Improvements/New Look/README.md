@@ -42,14 +42,17 @@ level, Quick Filter, Quick Cancel, and saving a priority by name.
 
 ## Packages
 
-Web Awesome and `electron-context-menu` are installed but not used yet (2027-01-01). The font waits
-for the picked look. The free Web Awesome package holds three themes (default, awesome and shoelace); the others on its site are paid.
+All four are installed but not used yet (2027-01-01). The free Web Awesome package holds three themes (default, awesome and shoelace); the others on its site are paid.
 
 | Package                  | For                                    | License |
 | ------------------------ | -------------------------------------- | ------- |
 | `@awesome.me/webawesome` | Buttons, sliders, menus and dialogs    | MIT     |
 | `electron-context-menu`  | A right-click menu with copy and paste | MIT     |
 | `@fontsource/barlow`     | The font in the mockup, offline        | OFL 1.1 |
+| `@formkit/auto-animate`  | Lists slide smoothly when they change  | MIT     |
+
+AutoAnimate stays still while Windows has its animations off, as on this PC (2027-01-01); its
+`disrespectUserMotionPreference` option overrides that.
 
 A color pack needs no package: its colors are copied into the stylesheets. React kits (shadcn/ui,
 Mantine, Blueprint) do not fit, because the page uses jQuery.
