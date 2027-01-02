@@ -21,6 +21,20 @@
   --accent-green: #00be9b;
   --scrollbar-grey: #5a5a5a;
   --link-blue: #1e90ff;
+
+  /* text, from strong to soft */
+  --strong-color: #fff;
+  --dim-color: #ccc;
+  --faint-color: #aaa;
+  --soft-color: var(--inactive-color);
+  --amber-color: #d4c050;
+
+  /* boxes */
+  --panel-bg: #2a2a2a;
+  --input-bg: #222;
+  --control-bg: #2a2a2a;
+  --control-hover-bg: #3d3d3d;
+  --well-bg: #1c1c1c;
 }
 
 /* scrollbar */
@@ -935,4 +949,12 @@ tr.ga-row-scored > td {
 tr.ga-row-unscored > td {
   background-color: rgb(244 67 54 / 22%);
   box-shadow: inset 0 0 0 1px rgb(244 67 54 / 34%);
+}
+
+.slider-icon {
+  filter: none;
+}
+
+.ag-loading-text {
+  color: var(--font-color);
 }

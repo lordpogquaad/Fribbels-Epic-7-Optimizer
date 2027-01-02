@@ -55,6 +55,11 @@
       disabled
       href="../2. CSS/darktheme.css"
     />
+    <!-- Opens in the theme used last; settings.js applies the saved setting later. -->
+    <script>
+      globalThis.windowLook = require('electron').ipcRenderer.sendSync('window-look');
+      document.getElementById('darkThemeCss').disabled = !windowLook.dark;
+    </script>
 
     <link rel="stylesheet" href="../node_modules/tippy.js/dist/tippy.css" />
     <link rel="stylesheet" type="text/css" href="../2. CSS/awn.css" />
@@ -62,6 +67,10 @@
 
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header id="titleBar">
+      <nav id="titleBarMenu" aria-label="App menu"></nav>
+      <span id="titleBarName">Fribbels Epic 7 Optimizer</span>
+    </header>
     <div class="darkModeToggleContainer">
       <label id="darkSwitch" class="darkSwitch">
         <input type="checkbox" id="darkSlider" aria-label="Dark mode" />
@@ -266,7 +275,7 @@
                       gap: 8px;
                       align-items: center;
                       font-size: 10px;
-                      color: #ccc;
+                      color: var(--dim-color);
                       margin-top: 2px;
                     "
                   >
@@ -973,7 +982,7 @@
                           gap: 4px;
                           cursor: pointer;
                           font-size: 12px;
-                          color: #ccc;
+                          color: var(--dim-color);
                           white-space: nowrap;
                         "
                         title="AND mode: item must pass ALL configured checks"
@@ -3150,7 +3159,7 @@
                       "
                     >
                       <div style="display: flex; align-items: center; gap: 4px">
-                        <span style="font-size: 11px; white-space: nowrap; color: #ccc"
+                        <span style="font-size: 11px; white-space: nowrap; color: var(--dim-color)"
                           >All slots %</span
                         >
                         <button
@@ -3179,7 +3188,12 @@
                         </button>
                         <span
                           id="globalSlotFilterValue"
-                          style="font-size: 11px; min-width: 32px; text-align: right; color: #ccc"
+                          style="
+                            font-size: 11px;
+                            min-width: 32px;
+                            text-align: right;
+                            color: var(--dim-color);
+                          "
                           >100%</span
                         >
                       </div>
@@ -6677,11 +6691,19 @@
           <!-- Breakdown pivot view (toggled by JS) -->
           <div
             id="ga-breakdown"
-            style="display: none; overflow: auto; height: calc(100vh - 170px); padding: 10px"
+            style="
+              display: none;
+              overflow: auto;
+              height: calc(100vh - 170px - var(--title-bar-height));
+              padding: 10px;
+            "
           ></div>
 
           <!-- Scrollable grid table -->
-          <div id="ga-table-wrap" style="overflow: auto; height: calc(100vh - 170px)">
+          <div
+            id="ga-table-wrap"
+            style="overflow: auto; height: calc(100vh - 170px - var(--title-bar-height))"
+          >
             <table
               id="gear-analysis-table"
               style="border-collapse: collapse; width: 100%; font-size: 14px"

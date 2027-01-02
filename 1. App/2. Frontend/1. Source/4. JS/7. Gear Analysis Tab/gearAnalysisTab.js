@@ -780,7 +780,7 @@
         allRows.length > ROW_RENDER_LIMIT
           ? `Showing first ${ROW_RENDER_LIMIT} of ${allRows.length} — use filters to narrow`
           : `Showing ${allRows.length} items`;
-      countEl.style.color = allRows.length > ROW_RENDER_LIMIT ? '#ffc107' : '';
+      countEl.style.color = allRows.length > ROW_RENDER_LIMIT ? 'var(--amber-color)' : '';
     }
   }
 

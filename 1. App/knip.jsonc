@@ -44,6 +44,7 @@
   "ignoreDependencies": [
     "core-js", // entry string in webpack.config.renderer.*
     "regenerator-runtime", // entry string in webpack.config.renderer.*
+    "@types/jquery", // named in jsconfig.json "types"
     "css-loader", // loader string in webpack.config.renderer.*
     "style-loader", // loader string in webpack.config.renderer.*
     "markdownlint-cli2" // the config repo's diag_scan runs this copy by path

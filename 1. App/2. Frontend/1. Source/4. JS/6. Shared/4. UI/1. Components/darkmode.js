@@ -1,4 +1,5 @@
-/* global $, OptimizerGrid, ItemsGrid, HeroesGrid, MultiOptimizerTab */
+/* global $, OptimizerGrid, ItemsGrid, HeroesGrid, MultiOptimizerTab, ColorPicker,
+   electron, windowLook */
 
 let dark = false;
 
@@ -38,9 +39,20 @@ const DarkMode = {
     return dark;
   },
 
+  // Gives the window's own buttons the page's colors. The next start opens in them too.
+  paintWindow: () => {
+    const page = getComputedStyle(document.documentElement);
+    electron.ipcRenderer.send('window-theme', {
+      dark,
+      color: page.getPropertyValue('--bg-color').trim(),
+      symbolColor: page.getPropertyValue('--font-color').trim(),
+    });
+  },
+
   toggle: () => {
     dark = document.getElementById('darkSlider').checked;
     $('#darkThemeCss').prop('disabled', !dark);
+    ColorPicker.setDark(dark);
 
     // Stat icons: dark uses the `_dt` variant, light the `…dark` variant.
     const statSuffix = dark ? '_dt' : 'dark';
@@ -60,9 +72,12 @@ const DarkMode = {
     ItemsGrid.toggleDarkMode(dark);
     HeroesGrid.toggleDarkMode(dark);
     MultiOptimizerTab.toggleDarkMode(dark);
+    DarkMode.paintWindow();
   },
 
   initialize: () => {
+    dark = windowLook.dark; // app.html opened the page in it
+    document.getElementById('darkSlider').checked = dark;
     document.getElementById('darkSlider').addEventListener('click', () => {
       DarkMode.toggle();
     });

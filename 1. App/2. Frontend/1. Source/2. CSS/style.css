@@ -149,7 +149,7 @@
   border-radius: 5px;
   border: 1px solid var(--border-color, #555);
   background: var(--bg-color, #2a2a2a);
-  color: var(--inactive-color, #888);
+  color: var(--soft-color);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -183,7 +183,7 @@
 #gear-analysis-legend {
   background: var(--bg-color, #efefef);
   border-bottom: 1px solid var(--border-color, #e0e0e0);
-  color: var(--inactive-color, #888);
+  color: var(--soft-color);
 }
 
 #gear-analysis-table thead tr {
@@ -211,7 +211,7 @@
 
 /* Substat cell element classes — overridden per theme in darktheme.css */
 .ga-stat-name {
-  color: var(--inactive-color, #777);
+  color: var(--soft-color);
 }
 
 .ga-stat-value {
@@ -220,7 +220,7 @@
 
 .ga-stat-roll {
   font-size: 11px;
-  color: var(--inactive-color, #bbb);
+  color: var(--soft-color);
 }
 
 .ga-stat-reforged {
@@ -228,7 +228,7 @@
 } /* blue in light mode */
 .ga-mod-hint {
   font-size: 11px;
-  color: var(--inactive-color, #888);
+  color: var(--soft-color);
   white-space: nowrap;
 }
 
@@ -278,7 +278,7 @@ tr.ga-row-unscored > td {
 
 #archetypeTableContainer {
   overflow: auto;
-  max-height: calc(100vh - 90px);
+  max-height: calc(100vh - 90px - var(--title-bar-height));
   padding: 4px 6px;
 }
 
@@ -553,6 +553,58 @@ body {
   color: #333;
   user-select: none;
   font-weight: 300;
+  margin-top: calc(var(--title-bar-height) + 8px);
+}
+
+/* The window's title bar (titleBar.js). Windows draws its own buttons over the right end;
+   titlebar-area-* is the part left of them. */
+:root {
+  --title-bar-height: env(titlebar-area-height, 32px);
+}
+
+#titleBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--title-bar-height);
+  padding-left: 6px;
+  padding-right: calc(100vw - env(titlebar-area-width, 100vw));
+  font-size: 13px;
+  background-color: var(--bg-color);
+  color: var(--font-color);
+  app-region: drag;
+}
+
+#titleBarMenu {
+  display: flex;
+}
+
+#titleBarName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.65;
+}
+
+.titleBarButton {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  background: none;
+  color: inherit;
+  app-region: no-drag;
+}
+
+.titleBarButton:hover,
+.titleBarButton:focus-visible {
+  background-color: rgb(128 128 128 / 25%);
 }
 
 input[type='submit'] {
@@ -973,6 +1025,7 @@ input {
 }
 
 .slider-icon {
+  filter: invert(1); /* the icons are white */
   width: 20px;
   height: 20px;
   object-fit: contain;
@@ -981,7 +1034,7 @@ input {
 
 .slot-filter-count {
   font-size: 10px;
-  color: #aaa;
+  color: var(--faint-color);
   white-space: nowrap;
   padding-left: 4px;
 }
@@ -1000,7 +1053,7 @@ input {
   flex-direction: column;
   align-items: center;
   font-size: 10px;
-  color: #aaa;
+  color: var(--faint-color);
   gap: 1px;
 }
 
@@ -1036,7 +1089,7 @@ input {
 
 .slider-heatmap {
   font-size: 13px;
-  color: #aaa;
+  color: var(--faint-color);
   white-space: nowrap;
   align-self: center;
   padding-left: 5px;
@@ -1049,7 +1102,7 @@ input {
 }
 
 .slider-heatmap.heatmap-mid {
-  color: #d4c050;
+  color: var(--amber-color);
 }
 
 .slider-heatmap.heatmap-low {
@@ -1058,7 +1111,7 @@ input {
 
 .slot-filter-est-combo {
   font-size: 11px;
-  color: #aaa;
+  color: var(--faint-color);
   padding: 2px 0 1px 2px;
   min-height: 14px;
 }
@@ -1068,7 +1121,7 @@ input {
 }
 
 .slot-filter-est-combo.combo-warn {
-  color: #d4c050;
+  color: var(--amber-color);
 }
 
 .slot-filter-est-combo.combo-high {
@@ -1077,7 +1130,7 @@ input {
 
 .auto-target-label {
   font-size: 11px;
-  color: #aaa;
+  color: var(--faint-color);
   white-space: nowrap;
 }
 
@@ -1185,7 +1238,7 @@ input {
 .compare-build-close {
   background: none;
   border: none;
-  color: #aaa;
+  color: var(--faint-color);
   font-size: 16px;
   cursor: pointer;
   padding: 2px 6px;
@@ -1212,7 +1265,7 @@ input {
 }
 
 .compare-build-table thead th {
-  color: #aaa;
+  color: var(--faint-color);
   font-weight: 600;
   font-size: 11px;
   padding-bottom: 6px;
@@ -1229,18 +1282,18 @@ input {
 
 .cmp-label {
   text-align: left !important;
-  color: #bbb;
+  color: var(--dim-color);
   width: 52px;
   font-weight: 500;
 }
 
 .cmp-a {
-  color: #ccc;
+  color: var(--dim-color);
   min-width: 90px;
 }
 
 .cmp-b {
-  color: #ccc;
+  color: var(--dim-color);
   min-width: 90px;
 }
 
@@ -1282,13 +1335,13 @@ input {
 
 .priority-hint {
   font-size: 12px;
-  color: #ccc;
+  color: var(--dim-color);
   white-space: nowrap;
   width: 52px;
   flex-shrink: 0;
   text-align: center;
   align-self: center;
-  background: #1c1c1c;
+  background: var(--well-bg);
   border: 1px solid #444;
   border-radius: 3px;
   padding: 1px 4px;
@@ -1316,7 +1369,7 @@ input {
   flex-shrink: 0;
   align-self: center;
   margin-left: 3px;
-  background: #1c1c1c;
+  background: var(--well-bg);
   border: 1px solid #444;
   border-radius: 3px;
   padding: 1px 4px;
@@ -1350,9 +1403,9 @@ input {
 }
 
 .priority-step-btn {
-  background: #2a2a2a;
+  background: var(--control-bg);
   border: 1px solid #555;
-  color: #aaa;
+  color: var(--faint-color);
   border-radius: 3px;
   cursor: pointer;
   flex-shrink: 0;
@@ -1362,8 +1415,8 @@ input {
 }
 
 .priority-step-btn:hover {
-  background: #3d3d3d;
-  color: #fff;
+  background: var(--control-hover-bg);
+  color: var(--strong-color);
   border-color: #888;
 }
 
@@ -4063,6 +4116,22 @@ input:checked + .darkSlider::before {
   --bg-color: #fff;
   --font-color: #333;
   --link-blue: #0d6efd;
+  --btn-color: #f0f0f0;
+  --outline-color: #f84b4840;
+
+  /* text, from strong to soft */
+  --strong-color: #111;
+  --dim-color: #555;
+  --faint-color: #666;
+  --soft-color: #707070;
+  --amber-color: #8a6a00;
+
+  /* boxes */
+  --panel-bg: #fff;
+  --input-bg: #fff;
+  --control-bg: #f0f0f0;
+  --control-hover-bg: #ddd;
+  --well-bg: #f0f0f0;
 }
 
 /* Collapse */
@@ -4734,7 +4803,7 @@ input:checked + .darkSlider::before {
   cursor: pointer;
   border: 1px solid #888;
   background: transparent;
-  color: #ccc;
+  color: var(--dim-color);
   padding: 3px 6px;
   font-size: 12px;
   border-radius: 3px;
@@ -4742,7 +4811,7 @@ input:checked + .darkSlider::before {
 
 .optimizer-btn:hover {
   border-color: #aaa;
-  color: #fff;
+  color: var(--strong-color);
 }
 
 .optimizer-btn.slot-filter-active {
@@ -4752,14 +4821,14 @@ input:checked + .darkSlider::before {
 
 /* select elements need an explicit background — transparent shows OS chrome */
 select.optimizer-btn {
-  background: #2a2a2a;
+  background: var(--control-bg);
 }
 
 .slot-heatmap-select {
   cursor: pointer;
   border: 1px solid #888;
-  background: #2a2a2a;
-  color: #ccc;
+  background: var(--control-bg);
+  color: var(--dim-color);
   padding: 2px 4px;
   font-size: 12px;
   border-radius: 3px;
@@ -4767,7 +4836,7 @@ select.optimizer-btn {
 
 .slot-heatmap-select:hover {
   border-color: #aaa;
-  color: #fff;
+  color: var(--strong-color);
 }
 
 /* ── Accessibility: keyboard focus indicators ─────────────────────────────── */
@@ -4788,7 +4857,7 @@ textarea:focus-visible,
 /* Skip link — visually hidden until focused (WCAG 2.4.1) */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: -100px;
   left: 0;
   padding: 8px 16px;
   background: #000;

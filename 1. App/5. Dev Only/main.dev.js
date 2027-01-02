@@ -15,6 +15,7 @@ const { app, BrowserWindow, ipcMain, Menu, shell } = require('electron');
 // concern here -- unlike LogControl.js, which loads raw and can't rely on
 // __dirname (see that file's FILE LOG init comment).
 const FileLog = require('./FileLog.js');
+const WindowLook = require('./WindowLook.js');
 
 // In dev __dirname is '5. Dev Only/' (1 level below app root).
 // In prod webpack compiles this to '2. Frontend/1. Source/main.prod.js' (2 levels below).
@@ -125,6 +126,7 @@ const createWindow = async () => {
   };
 
   mainWindow = new BrowserWindow({
+    ...WindowLook.windowOptions(),
     show: false,
     width: 1400,
     height: 1000,
@@ -145,6 +147,7 @@ const createWindow = async () => {
 
   remoteMain.initialize();
   remoteMain.enable(mainWindow.webContents);
+  WindowLook.attach(mainWindow);
 
   mainWindow.loadURL(`file://${path.join(appRoot, '2. Frontend/1. Source/1. HTML/app.html')}`);
 

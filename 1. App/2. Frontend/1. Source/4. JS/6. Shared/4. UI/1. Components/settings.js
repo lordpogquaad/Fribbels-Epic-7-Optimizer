@@ -354,10 +354,9 @@ const Settings = {
       settings.settingLocatorWidth = 5;
     }
 
-    if (settings.settingDarkMode) {
-      document.getElementById('darkSlider').checked = true;
-      DarkMode.toggle();
-    }
+    // Applied for light too: the page opened in the theme used last, which can differ.
+    document.getElementById('darkSlider').checked = Boolean(settings.settingDarkMode);
+    DarkMode.toggle();
 
     if (settings.settingExcludeEquipped) {
       $('#optionsExcludeGearFrom').multipleSelect('setSelects', settings.settingExcludeEquipped);

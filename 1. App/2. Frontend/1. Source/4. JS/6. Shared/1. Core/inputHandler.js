@@ -14,6 +14,7 @@ import FlatStatCalibration from '../../2. Gear & Enhancing Tab/3. Gear/flatStatC
 import ArchetypeTab from '../../5. Archetype Tab/archetypeTab';
 import HeroData from '../3. Services/heroData';
 import HtmlGenerator from '../4. UI/2. Display/htmlGenerator';
+import TitleBar from '../4. UI/1. Components/titleBar';
 import Importer from '../../4. Importer Tab/2. Importer/importer';
 import ItemAugmenter from '../../2. Gear & Enhancing Tab/3. Gear/itemAugmenter';
 import ItemSerializer from '../../2. Gear & Enhancing Tab/3. Gear/itemSerializer';
@@ -181,6 +182,7 @@ function setupLinks() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   setupLinks();
+  TitleBar.initialize();
 
   await I18n.initialize();
 

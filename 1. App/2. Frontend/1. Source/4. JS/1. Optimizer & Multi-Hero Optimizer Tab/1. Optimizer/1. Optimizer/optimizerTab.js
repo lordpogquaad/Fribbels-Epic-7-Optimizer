@@ -2754,7 +2754,7 @@ const OptimizerTab = {
       optimizerTabEl.style.display = 'none';
       // Give optimizer-section a fixed height so the fribbels flex chain has
       // a height source — without this it collapses to min-height: 350px only.
-      optimizerSection.style.height = '100vh';
+      optimizerSection.style.height = 'calc(100vh - var(--title-bar-height))';
       fribbelsPanel.style.display = 'flex';
       FribbelsLibrary.initGrid();
       gearBtn.classList.remove('active');
