@@ -4,6 +4,7 @@
   // commas, and Prettier keeps this file free of them.
   "$schema": "./node_modules/knip/schema.json",
   "entry": [
+    "i18next.config.mjs",
     "4. Both/1. Webpack/webpack.config.*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "4. Both/2. Build/1. Scripts/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
     "2. Frontend/1. Source/4. JS/6. Shared/1. Core/init.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",

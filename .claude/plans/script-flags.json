@@ -4080,6 +4080,30 @@
       ]
     },
     {
+      "name": "lint:i18n",
+      "command": "i18next-cli status",
+      "run": "yarn lint:i18n",
+      "steps": [
+        {
+          "kind": "external",
+          "bin": "i18next-cli",
+          "args": ["status"]
+        }
+      ]
+    },
+    {
+      "name": "lint:i18n:unused",
+      "command": "i18next-cli status en --unused",
+      "run": "yarn lint:i18n:unused",
+      "steps": [
+        {
+          "kind": "external",
+          "bin": "i18next-cli",
+          "args": ["status", "en", "--unused"]
+        }
+      ]
+    },
+    {
       "name": "lint:dead",
       "command": "knip --cache",
       "run": "yarn lint:dead",
