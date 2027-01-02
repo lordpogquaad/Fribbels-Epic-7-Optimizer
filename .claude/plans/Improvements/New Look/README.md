@@ -40,9 +40,10 @@ level, Quick Filter, Quick Cancel, and saving a priority by name.
 - Gear tables: the [AG Grid theme builder](https://www.ag-grid.com/theme-builder/), which goes with
   fix-list row `U9`
 
-## Packages, when a look is picked
+## Packages
 
-Nothing to install before that. Versions and licenses were read from npm on 2027-01-01.
+Web Awesome and `electron-context-menu` are installed but not used yet (2027-01-01). The font waits
+for the picked look. The free Web Awesome package holds three themes (default, awesome and shoelace); the others on its site are paid.
 
 | Package                  | For                                    | License |
 | ------------------------ | -------------------------------------- | ------- |
