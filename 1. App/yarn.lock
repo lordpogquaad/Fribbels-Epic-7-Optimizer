@@ -2524,6 +2524,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ansi-styles@npm:^7.0.0":
+  version: 7.0.0
+  resolution: "ansi-styles@npm:7.0.0"
+  checksum: 10c0/406cf8984c682d632738964db918d895d84ec4ff39bffd0dddc81c4a4669a77b57adb0b58b26a1cc6ebcff0e30581d5946fc9b6f0394f6d9ac0b42f5ea97d216
+  languageName: node
+  linkType: hard
+
 "app-builder-lib@npm:26.18.1":
   version: 26.18.1
   resolution: "app-builder-lib@npm:26.18.1"
@@ -3098,6 +3105,17 @@ __metadata:
   version: 4.4.0
   resolution: "ci-info@npm:4.4.0"
   checksum: 10c0/44156201545b8dde01aa8a09ee2fe9fc7a73b1bef9adbd4606c9f61c8caeeb73fb7a575c88b0443f7b4edb5ee45debaa59ed54ba5f99698339393ca01349eb3a
+  languageName: node
+  linkType: hard
+
+"cli-truncate@npm:^6.1.1":
+  version: 6.2.1
+  resolution: "cli-truncate@npm:6.2.1"
+  dependencies:
+    slice-ansi: "npm:^10.0.0"
+    string-width: "npm:^8.3.0"
+    strip-ansi: "npm:^7.2.0"
+  checksum: 10c0/1e0791901d8a6e19d4be1a01dccdf5407c1440e010ae2c3cafff54faf9b8830fa9455c5af48bc62e8d014962afde1123729df75448d671f86fe8188efd626d98
   languageName: node
   linkType: hard
 
@@ -3907,12 +3925,35 @@ __metadata:
   languageName: node
   linkType: hard
 
+"electron-context-menu@npm:^5.1.0":
+  version: 5.1.0
+  resolution: "electron-context-menu@npm:5.1.0"
+  dependencies:
+    cli-truncate: "npm:^6.1.1"
+    electron-dl: "npm:^5.0.0"
+    electron-is-dev: "npm:^3.0.1"
+  checksum: 10c0/43d63023f7678dd57e6ea4f9e46a2079bbc98f27c749c0fcd39f17727fc0bdd626268e9435011f90cc6662c468733825f9dbbb976bfec57e4fffa3d531e1dc5e
+  languageName: node
+  linkType: hard
+
 "electron-debug@npm:^5.0.0":
   version: 5.0.0
   resolution: "electron-debug@npm:5.0.0"
   dependencies:
     electron-is-dev: "npm:^3.0.1"
   checksum: 10c0/f2fa10e3efd627905f0159baf81ded9bf47fe2463d9eb270cc982217d174d923d9196861f2ee63d2a313279b231c3a47360964951cac012b68ba0795131347cc
+  languageName: node
+  linkType: hard
+
+"electron-dl@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "electron-dl@npm:5.0.0"
+  dependencies:
+    ext-name: "npm:^5.0.0"
+    is-safe-filename: "npm:^0.1.1"
+    pupa: "npm:^3.3.0"
+    unused-filename: "npm:^4.0.1"
+  checksum: 10c0/5861a73a55f448754d4edeaca810246036179ad6bfcdb5b5afa77010cdfa02468a22920d09b592b264f6c1e74147bae4fcbffc423c41068b58013f170ab88f98
   languageName: node
   linkType: hard
 
@@ -4118,6 +4159,13 @@ __metadata:
   version: 3.2.0
   resolution: "escalade@npm:3.2.0"
   checksum: 10c0/ced4dd3a78e15897ed3be74e635110bbf3b08877b0a41be50dcb325ee0e0b5f65fc2d50e9845194d7c4633f327e2e1c6cce00a71b617c5673df0374201d67f65
+  languageName: node
+  linkType: hard
+
+"escape-goat@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "escape-goat@npm:4.0.0"
+  checksum: 10c0/9d2a8314e2370f2dd9436d177f6b3b1773525df8f895c8f3e1acb716f5fd6b10b336cb1cd9862d4709b36eb207dbe33664838deca9c6d55b8371be4eebb972f6
   languageName: node
   linkType: hard
 
@@ -4397,6 +4445,25 @@ __metadata:
     type-is: "npm:^2.1.0"
     vary: "npm:^1.1.2"
   checksum: 10c0/7d6c1a3e404db0a26f7ed1143ad6bb0bcf33fec8dc66b3e56b59f94f4660e7d3d8395bf03f80e51f6b74ce976856a3e97133a371ec4d012409729fff9233eb15
+  languageName: node
+  linkType: hard
+
+"ext-list@npm:^2.0.0":
+  version: 2.2.2
+  resolution: "ext-list@npm:2.2.2"
+  dependencies:
+    mime-db: "npm:^1.28.0"
+  checksum: 10c0/bfdb435f333dccbf3f9698dc9d8e38eb47b42d756800bfafa9ec0c1c8aace877c40095baf36f691bcfd09bb88ed247c6e51596e75a158280fa19cf8588a7e258
+  languageName: node
+  linkType: hard
+
+"ext-name@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "ext-name@npm:5.0.0"
+  dependencies:
+    ext-list: "npm:^2.0.0"
+    sort-keys-length: "npm:^1.0.0"
+  checksum: 10c0/6750b34636bb6dca78e1bcc797615af68ecf50d62cf774624a32ee7879da99c949b5c41e8aa56ede4eb15c6abad6b1a8858d0934faab75ff6e2fd6f408debe18
   languageName: node
   linkType: hard
 
@@ -5454,6 +5521,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"is-plain-obj@npm:^1.0.0":
+  version: 1.1.0
+  resolution: "is-plain-obj@npm:1.1.0"
+  checksum: 10c0/daaee1805add26f781b413fdf192fc91d52409583be30ace35c82607d440da63cc4cac0ac55136716688d6c0a2c6ef3edb2254fecbd1fe06056d6bd15975ee8c
+  languageName: node
+  linkType: hard
+
 "is-plain-obj@npm:^4.1.0":
   version: 4.1.0
   resolution: "is-plain-obj@npm:4.1.0"
@@ -5474,6 +5548,13 @@ __metadata:
   version: 4.0.0
   resolution: "is-promise@npm:4.0.0"
   checksum: 10c0/ebd5c672d73db781ab33ccb155fb9969d6028e37414d609b115cc534654c91ccd061821d5b987eefaa97cf4c62f0b909bb2f04db88306de26e91bfe8ddc01503
+  languageName: node
+  linkType: hard
+
+"is-safe-filename@npm:^0.1.1":
+  version: 0.1.1
+  resolution: "is-safe-filename@npm:0.1.1"
+  checksum: 10c0/45c35d2253b96348e2c26590e14feed51d1e6b72aaa567930ccb34e68c0eef00ebcf3b7e01b46bf45e578a27355cd8f5bc12f7d6d79a34d33dc93d4560c0f6b6
   languageName: node
   linkType: hard
 
@@ -6462,7 +6543,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mime-db@npm:^1.54.0":
+"mime-db@npm:^1.28.0, mime-db@npm:^1.54.0":
   version: 1.54.0
   resolution: "mime-db@npm:1.54.0"
   checksum: 10c0/8d907917bc2a90fa2df842cdf5dfeaf509adc15fe0531e07bb2f6ab15992416479015828d6a74200041c492e42cce3ebf78e5ce714388a0a538ea9c53eece284
@@ -7112,6 +7193,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"path-exists@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "path-exists@npm:5.0.0"
+  checksum: 10c0/b170f3060b31604cde93eefdb7392b89d832dfbc1bed717c9718cbe0f230c1669b7e75f87e19901da2250b84d092989a0f9e44d2ef41deb09aa3ad28e691a40a
+  languageName: node
+  linkType: hard
+
 "path-is-absolute@npm:^1.0.0":
   version: 1.0.1
   resolution: "path-is-absolute@npm:1.0.1"
@@ -7235,6 +7323,7 @@ __metadata:
     detect-port: "npm:^2.1.1"
     electron: "npm:^45.8.2"
     electron-builder: "npm:^26.18.1"
+    electron-context-menu: "npm:^5.1.0"
     electron-debug: "npm:^5.0.0"
     eslint: "npm:^10.17.0"
     eslint-config-prettier: "npm:^10.2.0"
@@ -7782,6 +7871,15 @@ __metadata:
   version: 2.1.1
   resolution: "punycode@npm:2.1.1"
   checksum: 10c0/83815ca9b9177f055771f31980cbec7ffaef10257d50a95ab99b4a30f0404846e85fa6887ee1bbc0aaddb7bad6d96e2fa150a016051ff0f6b92be4ad613ddca8
+  languageName: node
+  linkType: hard
+
+"pupa@npm:^3.3.0":
+  version: 3.3.1
+  resolution: "pupa@npm:3.3.1"
+  dependencies:
+    escape-goat: "npm:^4.0.0"
+  checksum: 10c0/109a12d6dccf00a01bced7cbf13f8c2fad26f14e2d76c37631a2c67deaa4d86f492d07b07b9f9b7c2ef954cdbbeb2dfd72f8f7f99143c19353b4f2b206c64470
   languageName: node
   linkType: hard
 
@@ -8467,6 +8565,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"slice-ansi@npm:^10.0.0":
+  version: 10.0.1
+  resolution: "slice-ansi@npm:10.0.1"
+  dependencies:
+    ansi-styles: "npm:^7.0.0"
+    string-width: "npm:^8.3.0"
+  checksum: 10c0/f0fbdb3b860047f8bc6f16131e28293f36072555104bb64415241a313d218f5a0a95470648d8dde36983d2723b7a523501b8bbafc9c3051a19957c74295745db
+  languageName: node
+  linkType: hard
+
 "slugify@npm:1.6.9":
   version: 1.6.9
   resolution: "slugify@npm:1.6.9"
@@ -8498,6 +8606,24 @@ __metadata:
   bin:
     sonar-scanner-npm: bin/sonar-scanner.js
   checksum: 10c0/cc676939de7929d5e1ecac27bb6dc28bb92d25481fc1c9a7c0867a71980e822e32c59d7ec1d85528b39d38e22879b3f55a124cd5473e108f15c228fb4bdbf219
+  languageName: node
+  linkType: hard
+
+"sort-keys-length@npm:^1.0.0":
+  version: 1.0.1
+  resolution: "sort-keys-length@npm:1.0.1"
+  dependencies:
+    sort-keys: "npm:^1.0.0"
+  checksum: 10c0/4567d08aa859c7e48b7e2cba14a8ae09a100f6a3bd7cf5d21dccd808d6332c945b9a7e2230a95c16e0e6eac1a943cd050ae51a5d1b4c8ec4b1e89a5801be9aa2
+  languageName: node
+  linkType: hard
+
+"sort-keys@npm:^1.0.0":
+  version: 1.1.2
+  resolution: "sort-keys@npm:1.1.2"
+  dependencies:
+    is-plain-obj: "npm:^1.0.0"
+  checksum: 10c0/5dd383b0299a40277051f7498c3999520138e2eb50d422962f658738341c9e82349fad4a3024d5ba1a3122688fbaf958f2a472d4c53bade55515097c2ce15420
   languageName: node
   linkType: hard
 
@@ -8564,7 +8690,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"string-width@npm:8.3.0, string-width@npm:^8.2.1":
+"string-width@npm:8.3.0, string-width@npm:^8.2.1, string-width@npm:^8.3.0":
   version: 8.3.0
   resolution: "string-width@npm:8.3.0"
   dependencies:
@@ -8614,7 +8740,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-ansi@npm:^7.1.0, strip-ansi@npm:^7.1.2":
+"strip-ansi@npm:^7.1.0, strip-ansi@npm:^7.1.2, strip-ansi@npm:^7.2.0":
   version: 7.2.0
   resolution: "strip-ansi@npm:7.2.0"
   dependencies:
@@ -9252,6 +9378,16 @@ __metadata:
   version: 1.0.0
   resolution: "unpipe@npm:1.0.0"
   checksum: 10c0/193400255bd48968e5c5383730344fbb4fa114cdedfab26e329e50dd2d81b134244bb8a72c6ac1b10ab0281a58b363d06405632c9d49ca9dfd5e90cbd7d0f32c
+  languageName: node
+  linkType: hard
+
+"unused-filename@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "unused-filename@npm:4.0.1"
+  dependencies:
+    escape-string-regexp: "npm:^5.0.0"
+    path-exists: "npm:^5.0.0"
+  checksum: 10c0/8a670b61800a3887a425543ee800007208db50a9face20508867fcf8cdd50547c1359db65a6d7e66643ffc95f620e04efa4912fa49439069b2c022d1a6c5d349
   languageName: node
   linkType: hard
 

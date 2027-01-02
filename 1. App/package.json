@@ -300,6 +300,7 @@
     "webpack-merge": "^6.0.1"
   },
   "dependencies": {
+    "electron-context-menu": "^5.1.0",
     "electron-debug": "^5.0.0",
     "regenerator-runtime": "^0.14.1",
     "source-map-support": "^0.5.21"
