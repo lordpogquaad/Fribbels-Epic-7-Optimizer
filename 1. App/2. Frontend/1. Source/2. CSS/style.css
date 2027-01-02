@@ -558,10 +558,6 @@ body {
 
 /* The window's title bar (titleBar.js). Windows draws its own buttons over the right end;
    titlebar-area-* is the part left of them. */
-:root {
-  --title-bar-height: env(titlebar-area-height, 32px);
-}
-
 #titleBar {
   position: fixed;
   top: 0;
@@ -4116,6 +4112,7 @@ input:checked + .darkSlider::before {
   --bg-color: #fff;
   --font-color: #333;
   --link-blue: #0d6efd;
+  --title-bar-height: env(titlebar-area-height, 32px);
   --btn-color: #f0f0f0;
   --outline-color: #f84b4840;
 
