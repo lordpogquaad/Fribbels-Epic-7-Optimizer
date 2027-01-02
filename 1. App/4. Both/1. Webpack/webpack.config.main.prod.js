@@ -1,5 +1,6 @@
 /**
- * Webpack config for production electron main process
+ * Production build of the Electron main process (main.prod.js), which `yarn start` runs. The packaged
+ * app starts 5. Dev Only/main.dev.js itself ("main" in package.json).
  */
 
 const path = require('node:path');
@@ -18,6 +19,8 @@ module.exports = merge(baseConfig, {
   devtool: false,
 
   mode: 'production',
+
+  cache: { name: 'main-prod', buildDependencies: { config: [__filename] } },
 
   stats: 'errors-warnings',
 
@@ -46,15 +49,7 @@ module.exports = merge(baseConfig, {
       openAnalyzer: process.env.OPEN_ANALYZER === 'true',
     }),
 
-    /**
-     * Create global constants which can be configured at compile time.
-     *
-     * Useful for allowing different behaviour between development builds and
-     * release builds
-     *
-     * NODE_ENV should be production so that modules do not perform certain
-     * development checks
-     */
+    // Written into the bundle at build time; each value is the default when the variable is unset.
     new webpack.EnvironmentPlugin({
       NODE_ENV: 'production',
       DEBUG_PROD: false,
@@ -63,11 +58,7 @@ module.exports = merge(baseConfig, {
     }),
   ],
 
-  /**
-   * Disables webpack processing of __dirname and __filename.
-   * If you run the bundle in node.js it falls back to these values of node.js.
-   * https://github.com/webpack/webpack/issues/2010
-   */
+  // __dirname and __filename keep Node's own values instead of webpack's.
   node: {
     __dirname: false,
     __filename: false,

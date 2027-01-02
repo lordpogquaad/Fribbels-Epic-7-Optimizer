@@ -1,5 +1,5 @@
 /**
- * Build config for electron renderer process
+ * Production build of the renderer, into 8. DIST.
  */
 
 const path = require('node:path');
@@ -20,6 +20,15 @@ module.exports = merge(baseConfig, {
   devtool: process.env.DEBUG_PROD === 'true' ? 'source-map' : false,
 
   mode: 'production',
+
+  cache: {
+    name: 'renderer-prod',
+    // These variables change `devtool` and `target` below, so each combination needs its own cache.
+    version: ['DEBUG_PROD', 'E2E_BUILD', 'ERB_SECURE']
+      .map((key) => process.env[key] ?? '')
+      .join('|'),
+    buildDependencies: { config: [__filename] },
+  },
 
   stats: 'errors-warnings',
 
@@ -43,7 +52,8 @@ module.exports = merge(baseConfig, {
 
   module: {
     rules: [
-      // Extract all .global.css to style.css as is
+      // app.global.css, the one stylesheet init.js imports, goes to style.css. The page links every other
+      // stylesheet, font and image itself, so no other file type needs a rule.
       {
         test: /\.global\.css$/,
         use: [
@@ -61,27 +71,6 @@ module.exports = merge(baseConfig, {
           },
         ],
       },
-      // Fonts — webpack 5 asset modules (replaces url-loader / file-loader)
-      {
-        test: /\.(woff|woff2|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/,
-        type: 'asset',
-        parser: {
-          dataUrlCondition: { maxSize: 10000 },
-        },
-      },
-      // SVG
-      {
-        test: /\.svg(\?v=\d+\.\d+\.\d+)?$/,
-        type: 'asset',
-        parser: {
-          dataUrlCondition: { maxSize: 10000 },
-        },
-      },
-      // Common Image Formats
-      {
-        test: /\.(?:ico|gif|png|jpg|jpeg|webp)$/,
-        type: 'asset',
-      },
     ],
   },
 
@@ -97,15 +86,7 @@ module.exports = merge(baseConfig, {
   },
 
   plugins: [
-    /**
-     * Create global constants which can be configured at compile time.
-     *
-     * Useful for allowing different behaviour between development builds and
-     * release builds
-     *
-     * NODE_ENV should be production so that modules do not perform certain
-     * development checks
-     */
+    // Written into the bundle at build time; each value is the default when the variable is unset.
     new webpack.EnvironmentPlugin({
       NODE_ENV: 'production',
       DEBUG_PROD: false,

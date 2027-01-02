@@ -17,7 +17,7 @@ This file supplies the frontend's values. The agents are `frontend-sonnet` and `
 Under `1. App/`: `2. Frontend/1. Source/4. JS/`, `5. TS/`, `6. JSON/`, `4. Both/`, `5. Dev Only/`, both
 `package.json` files, and the tool configs at its root (`eslint.config.mjs`,
 `eslint.strict.config.mjs`, `tsconfig.json`, `knip.jsonc`, `.dependency-cruiser.cjs`, `.jscpd.json`,
-`babel.config.cjs`, `.yarnrc.yml`).
+`.yarnrc.yml`).
 
 Exclude `4. JS/4. Importer Tab/1. Scanner/` (it belongs to `/audit-scanner`), every
 `locales/*/translation.json` (`/audit-ui` owns them), the `dev/` locale and generated output. Shard by

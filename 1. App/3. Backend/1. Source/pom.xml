@@ -6,9 +6,14 @@
     <artifactId>backend</artifactId>
     <version>1.0.2</version>
     <properties>
-        <maven.compiler.source>27</maven.compiler.source>
-        <maven.compiler.target>27</maven.compiler.target>
+        <!-- The one Java version: the compiler, PMD and the enforcer's minimum all read it. -->
         <maven.compiler.release>27</maven.compiler.release>
+        <!-- Versions that more than one entry below must share. -->
+        <junit.version>6.1.3</junit.version>
+        <lombok.version>1.18.48</lombok.version>
+        <pmd.version>7.31.0</pmd.version>
+        <!-- A fixed file time inside the jar, so the tracked backend.jar changes only when its content does. -->
+        <project.build.outputTimestamp>2027-01-01T00:00:00Z</project.build.outputTimestamp>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <!-- Empty by default so surefire's @{argLine} resolves with no JaCoCo; -Pcoverage fills it with the agent. -->
@@ -42,33 +47,34 @@
         <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
         <sonar.java.spotbugs.reportPaths>${project.build.directory}/spotbugsXml.xml</sonar.java.spotbugs.reportPaths>
     </properties>
-    <dependencies>        <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+    <dependencies>
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.15.0</version>
-        </dependency>        <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+        </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
             <version>3.22.0</version>
-        </dependency>        <!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
-            <version>6.1.3</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
-        </dependency>        <!-- JUnit 5 engine — surefire needs it on the test classpath to discover/run the @Test methods -->
+        </dependency>
+        <!-- Surefire needs the engine on the test classpath to find and run the @Test methods. -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
-            <version>6.1.3</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
-        </dependency>        <!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.48</version>
+            <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -86,6 +92,17 @@
         <sourceDirectory>1. Java</sourceDirectory>
         <testSourceDirectory>1. Java/10. Tests</testSourceDirectory>
         <plugins>
+            <!-- Pinned: unnamed, each would follow the default of whichever Maven runs. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>3.5.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.5.1</version>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -110,8 +127,8 @@
                         <exclude>8. GPU/**</exclude>
                         <exclude>10. Tests/**</exclude>
                     </excludes>
-                    <!-- JDK 23+ no longer runs annotation processors found only on the classpath;
-                         declare Lombok explicitly as a processor and force full processing. -->
+                    <!-- ⚠ JDK 23+ runs no annotation processor it finds only on the classpath, so Lombok is named
+                         as a processor below and processing is switched on. -->
                     <proc>full</proc>
                     <!-- Warnings only (B8): the build never fails on a lint warning, so no -Werror. -->
                     <showWarnings>true</showWarnings>
@@ -122,7 +139,7 @@
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.48</version>
+                            <version>${lombok.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
@@ -136,10 +153,18 @@
                     <failIfNoTests>true</failIfNoTests>
                     <!-- Native access matches the backend's runtime flag: aparapi's GPU path calls System.load,
                          which JDK 24+ restricts. CPU-only test runs never reach it. -->
-                    <argLine>@{argLine}                        --enable-native-access=ALL-UNNAMED                        --add-opens java.base/java.lang=ALL-UNNAMED                        --add-opens java.base/java.lang.reflect=ALL-UNNAMED                        --add-opens java.base/java.nio=ALL-UNNAMED                        --add-opens java.base/java.util=ALL-UNNAMED                    </argLine>
+                    <argLine>
+                        @{argLine}
+                        --enable-native-access=ALL-UNNAMED
+                        --add-opens java.base/java.lang=ALL-UNNAMED
+                        --add-opens java.base/java.lang.reflect=ALL-UNNAMED
+                        --add-opens java.base/java.nio=ALL-UNNAMED
+                        --add-opens java.base/java.util=ALL-UNNAMED
+                    </argLine>
                 </configuration>
             </plugin>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
                 <version>3.8.0</version>
                 <configuration>
@@ -164,8 +189,8 @@
                 </executions>
             </plugin>
             <!-- Report-only static analysis (yarn lint:java). No executions: it is bound to no phase, so
-                 build_backend.ps1 never runs it. The plugin's bundled PMD (7.17) cannot parse Java 27, so
-                 the net.sourceforge.pmd artifacts are overridden to 7.31.0, which can. The analysis cache sits in
+                 build_backend.ps1 never runs it. The plugin's bundled PMD cannot parse Java 27, so
+                 the net.sourceforge.pmd artifacts are overridden to a newer one that can. The analysis cache sits in
                  the app's git-ignored node_modules/.cache, because target/ is wiped by every mvn clean. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -175,7 +200,7 @@
                     <rulesets>
                         <ruleset>${project.basedir}/pmd-ruleset.xml</ruleset>
                     </rulesets>
-                    <targetJdk>27</targetJdk>
+                    <targetJdk>${maven.compiler.release}</targetJdk>
                     <analysisCache>true</analysisCache>
                     <analysisCacheLocation>${project.basedir}/../../node_modules/.cache/pmd/pmd.cache</analysisCacheLocation>
                     <!-- Same exclusion as the compiler: the numbered folders are junctions to com/fribbels/*,
@@ -200,22 +225,22 @@
                     <dependency>
                         <groupId>net.sourceforge.pmd</groupId>
                         <artifactId>pmd-core</artifactId>
-                        <version>7.31.0</version>
+                        <version>${pmd.version}</version>
                     </dependency>
                     <dependency>
                         <groupId>net.sourceforge.pmd</groupId>
                         <artifactId>pmd-java</artifactId>
-                        <version>7.31.0</version>
+                        <version>${pmd.version}</version>
                     </dependency>
                     <dependency>
                         <groupId>net.sourceforge.pmd</groupId>
                         <artifactId>pmd-javascript</artifactId>
-                        <version>7.31.0</version>
+                        <version>${pmd.version}</version>
                     </dependency>
                     <dependency>
                         <groupId>net.sourceforge.pmd</groupId>
                         <artifactId>pmd-jsp</artifactId>
-                        <version>7.31.0</version>
+                        <version>${pmd.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
@@ -237,7 +262,7 @@
                                     <version>[3.9.0,)</version>
                                 </requireMavenVersion>
                                 <requireJavaVersion>
-                                    <version>[27,)</version>
+                                    <version>[${maven.compiler.release},)</version>
                                 </requireJavaVersion>
                             </rules>
                         </configuration>

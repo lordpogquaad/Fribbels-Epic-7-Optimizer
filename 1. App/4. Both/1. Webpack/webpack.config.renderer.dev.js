@@ -1,8 +1,6 @@
 /**
- * Build config for development electron renderer process that uses
- * Hot-Module-Replacement
- *
- * https://webpack.js.org/concepts/hot-module-replacement/
+ * The `yarn dev` build of the renderer: webpack-dev-server with hot module replacement, which writes
+ * renderer.dev.js to disk and starts Electron after the first build without errors.
  */
 
 const path = require('node:path');
@@ -12,8 +10,7 @@ const { spawn } = require('node:child_process');
 const baseConfig = require('./webpack.config.base.js');
 const CheckNodeEnv = require('../2. Build/1. Scripts/CheckNodeEnv.js');
 
-// When an ESLint server is running, we can't set the NODE_ENV so we'll check if it's
-// at the dev webpack config is not accidentally run in a production environment
+// A tool that only loads this file may leave NODE_ENV unset, so only `production` is refused.
 if (process.env.NODE_ENV === 'production') {
   CheckNodeEnv('development');
 }
@@ -26,15 +23,7 @@ module.exports = merge(baseConfig, {
 
   mode: 'development',
 
-  // Webpack 5 persistent filesystem cache — replaces the old dev DLL. Caches compiled
-  // modules (incl. node_modules deps) under node_modules/.cache/webpack, so incremental
-  // dev rebuilds stay fast without a separate build-dll step.
-  cache: {
-    type: 'filesystem',
-    buildDependencies: {
-      config: [__filename, require.resolve('./webpack.config.base.js')],
-    },
-  },
+  cache: { name: 'renderer-dev', buildDependencies: { config: [__filename] } },
 
   target: 'electron-renderer',
 
@@ -52,6 +41,8 @@ module.exports = merge(baseConfig, {
 
   module: {
     rules: [
+      // app.global.css, the one stylesheet init.js imports. The page links every other stylesheet, font and
+      // image itself, so no other file type needs a rule.
       {
         test: /\.global\.css$/,
         use: [
@@ -66,43 +57,10 @@ module.exports = merge(baseConfig, {
           },
         ],
       },
-      // Fonts — webpack 5 asset modules (replaces url-loader / file-loader)
-      {
-        test: /\.(woff|woff2|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/,
-        type: 'asset',
-        parser: {
-          dataUrlCondition: { maxSize: 10000 },
-        },
-      },
-      // SVG
-      {
-        test: /\.svg(\?v=\d+\.\d+\.\d+)?$/,
-        type: 'asset',
-        parser: {
-          dataUrlCondition: { maxSize: 10000 },
-        },
-      },
-      // Common Image Formats
-      {
-        test: /\.(?:ico|gif|png|jpg|jpeg|webp)$/,
-        type: 'asset',
-      },
     ],
   },
-  resolve: {},
   plugins: [
-    /**
-     * Create global constants which can be configured at compile time.
-     *
-     * Useful for allowing different behaviour between development builds and
-     * release builds
-     *
-     * NODE_ENV should be production so that modules do not perform certain
-     * development checks
-     *
-     * By default, use 'development' as NODE_ENV. This can be overriden with
-     * 'staging', for example, by changing the ENV variables in the npm scripts
-     */
+    // Written into the bundle at build time; the value is the default when the variable is unset.
     new webpack.EnvironmentPlugin({
       NODE_ENV: 'development',
     }),
@@ -117,10 +75,8 @@ module.exports = merge(baseConfig, {
     emitOnErrors: false,
   },
 
-  // Compiler watch tuning. These used to sit under devServer.watchFiles.options with no
-  // `paths`, which webpack-dev-server 5 silently tolerated and v6 (chokidar 5) rejects with
-  // "Non-string provided as watch path". They are webpack watchOptions, not dev-server file
-  // watches, so this is where they belong.
+  // ⚠ The compiler's watch options belong here, not under devServer.watchFiles: webpack-dev-server 6 stops
+  // there with "Non-string provided as watch path".
   watchOptions: {
     aggregateTimeout: 300,
     ignored: /node_modules/,

@@ -1,7 +1,9 @@
-import fs from 'fs';
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
 import chalk from 'chalk';
-import { execSync } from 'child_process';
-import { dependencies } from '../../../package.json';
+import manifest from '../../../package.json' with { type: 'json' };
+
+const { dependencies } = manifest;
 
 if (dependencies) {
   const dependenciesKeys = Object.keys(dependencies);

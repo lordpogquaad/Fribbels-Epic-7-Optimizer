@@ -11,12 +11,11 @@ import prettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 // The files Node loads as CommonJS: `.cjs` and `.cts` always, and the `.js` files below, since neither
-// package.json nor the repo root says `"type": "module"`. The two scripts left out are written with
-// `import`, which Node detects by itself. The renderer's `.js` is a module that webpack builds.
+// package.json nor the repo root says `"type": "module"`. The renderer's `.js` is a module that webpack builds.
 export const COMMONJS_FILES = [
   '**/*.{cjs,cts}',
   '.claude/**/*.js',
-  '4. Both/**/!(CheckNativeDep|CheckPortInUse).js',
+  '4. Both/**/*.js',
   '5. Dev Only/**/*.js',
 ];
 

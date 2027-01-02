@@ -71,7 +71,7 @@
     },
     {
       "name": "dev",
-      "command": "yarn copy-assets && cross-env START_HOT=1 node -r @babel/register \"./4. Both/2. Build/1. Scripts/CheckPortInUse.js\" && cross-env START_HOT=1 yarn start-renderer-dev",
+      "command": "yarn copy-assets && cross-env START_HOT=1 node \"./4. Both/2. Build/1. Scripts/CheckPortInUse.mjs\" && cross-env START_HOT=1 yarn start-renderer-dev",
       "run": "yarn dev",
       "steps": [
         {
@@ -80,16 +80,15 @@
         },
         {
           "kind": "node",
-          "entry": "4. Both/2. Build/1. Scripts/CheckPortInUse.js",
+          "entry": "4. Both/2. Build/1. Scripts/CheckPortInUse.mjs",
           "bakedArgs": [],
           "cwd": ".",
-          "nodeArgs": ["-r", "@babel/register"],
           "parser": "none",
           "strict": null,
           "flags": [],
           "positionals": null,
           "env": ["PORT"],
-          "scanned": ["4. Both/2. Build/1. Scripts/CheckPortInUse.js"],
+          "scanned": ["4. Both/2. Build/1. Scripts/CheckPortInUse.mjs"],
           "envSet": {
             "START_HOT": "1"
           }
@@ -4168,7 +4167,7 @@
     },
     {
       "name": "lint:deps-graph",
-      "command": "depcruise --config .dependency-cruiser.cjs \"2. Frontend/1. Source/4. JS\" \"2. Frontend/1. Source/5. TS\" \"2. Frontend/1. Source/6. JSON\" \"3. Backend/1. Source/1. Java/10. Tests\" \"5. Dev Only\" \"4. Both\" .dependency-cruiser.cjs babel.config.cjs eslint.config.mjs eslint.strict.config.mjs",
+      "command": "depcruise --config .dependency-cruiser.cjs \"2. Frontend/1. Source/4. JS\" \"2. Frontend/1. Source/5. TS\" \"2. Frontend/1. Source/6. JSON\" \"3. Backend/1. Source/1. Java/10. Tests\" \"5. Dev Only\" \"4. Both\" .dependency-cruiser.cjs eslint.config.mjs eslint.strict.config.mjs",
       "run": "yarn lint:deps-graph",
       "steps": [
         {
@@ -4184,7 +4183,6 @@
             "5. Dev Only",
             "4. Both",
             ".dependency-cruiser.cjs",
-            "babel.config.cjs",
             "eslint.config.mjs",
             "eslint.strict.config.mjs"
           ]
@@ -4484,21 +4482,20 @@
     },
     {
       "name": "postinstall",
-      "command": "node -r @babel/register \"4. Both/2. Build/1. Scripts/CheckNativeDep.js\" && electron-builder install-app-deps",
+      "command": "node \"4. Both/2. Build/1. Scripts/CheckNativeDep.mjs\" && electron-builder install-app-deps",
       "run": "yarn postinstall",
       "steps": [
         {
           "kind": "node",
-          "entry": "4. Both/2. Build/1. Scripts/CheckNativeDep.js",
+          "entry": "4. Both/2. Build/1. Scripts/CheckNativeDep.mjs",
           "bakedArgs": [],
           "cwd": ".",
-          "nodeArgs": ["-r", "@babel/register"],
           "parser": "none",
           "strict": null,
           "flags": [],
           "positionals": null,
           "env": [],
-          "scanned": ["4. Both/2. Build/1. Scripts/CheckNativeDep.js"]
+          "scanned": ["4. Both/2. Build/1. Scripts/CheckNativeDep.mjs"]
         },
         {
           "kind": "external",
