@@ -21,7 +21,7 @@ const GAME_DATA = ['herodata', 'artifactdata'].map(
 const NS = 'translation';
 
 /** A start tag, its name and attributes. A bare `<` ends the try, so a comparison in a script swallows no tag. */
-const TAG = /<(?<tag>[a-z][\w-]*)(?<attributes>(?:[\s/](?:"[^"]*"|'[^']*'|[^'"<>])*)?)>/gi;
+const TAG = /<(?<tag>[a-z][\w-]*)(?![\w-])(?<attributes>(?:"[^"]*"|'[^']*'|[^'"<>])*)>/gi;
 const MARK = /\sdata-t(?=[\s/]|$)/i;
 const ATTRIBUTE = /\s(?:placeholder|title|alt|data-content)="(?<text>[^"]+)"/gi;
 // A button made with `<input>` shows its `value`; on any other element the value is data.
