@@ -17,6 +17,7 @@ Kanna
 Kayron
 Khawazu
 Landy
+languagedetector
 Melany
 misassembled
 misorder
