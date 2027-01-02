@@ -40,6 +40,8 @@ translation.missing.json
 .sonarlint/
 .superpowers/
 .playwright-mcp/
+.ecc/
+.reports/
 .idea/
 .DS_Store
 /2. Personal/

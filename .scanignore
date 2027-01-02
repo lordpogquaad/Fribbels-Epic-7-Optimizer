@@ -14,9 +14,10 @@
 #   a/b/        the folder a/b at any depth (a slash inside, none in front)
 #   `*` matches inside one folder level; there is no other wildcard and no negation.
 #   An entry applies to every tool: prettier biome markdownlint semgrep ruff sonar sonar-upload
-#   sonar-js watcher. `sonar` is the SonarQube website and the editor, `sonar-upload` a hand-run
-#   upload; `@sonar` means both. The website is set by hand: `npm run sonar:server-settings` in the
-#   config repo fails while it differs from the `sonar` entries.
+#   sonar-js watcher report. `report` is `npm run diag:report` alone; a ` @-x` line never reaches it.
+#   `sonar` is the SonarQube website and the editor, `sonar-upload` a hand-run upload; `@sonar` means
+#   both. The website is set by hand: `npm run sonar:server-settings` in the config repo fails while it
+#   differs from the `sonar` entries.
 #   ` @a @b` after it limits it to those tools; ` @-a @-b` keeps it from those. watcher takes
 #   folders only. A comment above an entry says why, where that is not obvious.
 # Policy that belongs to one tool (files Prettier leaves alone, ESLint's ignores in
@@ -88,6 +89,10 @@ translation.missing.json
 .sonarlint/
 .superpowers/
 .playwright-mcp/
+# ECC's local memory notes and its codemap report. They hold no file Sonar reads, so the website's
+# hand-set list does not need them.
+.ecc/ @-sonar
+.reports/ @-sonar
 .idea/
 .DS_Store
 /2. Personal/
