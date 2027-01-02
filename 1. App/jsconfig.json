@@ -6,7 +6,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "lib": ["dom", "esnext"],
-    "types": ["node"],
+    "types": ["node", "jquery"],
     "allowJs": true,
     "checkJs": false,
     "resolveJsonModule": true,
